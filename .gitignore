@@ -1,0 +1,18 @@
+# BMSuite docs repo (ตั้ง 2026-12-16) — โค้ดจริงอยู่ใน 00-PRODUCTS/* ซึ่งแต่ละตัวเป็น git repo ของตัวเอง
+# ห้าม commit ชั้นข้อมูลอ่อนไหวด้านล่างนี้เด็ดขาด (มี secret/credential/snapshot เซสชั่น)
+00-PRODUCTS/
+02-SESSIONS/
+05-SECRETS/
+.playwright-mcp/
+.agents/
+.devin/
+node_modules/
+.next/
+dist/
+__pycache__/
+*.jpeg
+*.jpg
+*.png
+.env*
+!.env.example
+.DS_Store

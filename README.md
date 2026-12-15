@@ -1,0 +1,142 @@
+# BMSuite — ศูนย์รวมแหล่งความจริงเดียว (Single Source of Truth)
+
+> สร้าง: 2026-12-09 · เจ้าของ: พี่ฆัง · ผู้ดูแล: ฌอน
+> เป้าหมาย: **รวมทุกอย่างเกี่ยวกับ BMSuite ไว้ที่เดียว** เพื่อสืบค้น/อ้างอิงโดยไม่ต้องเดา และไม่ตัดข้อมูลใดทิ้ง
+
+---
+
+## โครงสร้าง
+
+```
+~/workspace/services/next/BMSuite/
+├── 00-PRODUCTS/     10 โปรเจกต์จริง (git repo เดิม พร้อม .git/history)
+├── 01-DOCS/         เอกสารขาย/พรีเซนท์ที่ทำล่าสุด
+├── 02-SESSIONS/     ประวัติเซสชั่น OpenCode (snapshot + transcript ที่ค้นได้)
+├── 03-REFERENCE/    snapshot ความรู้ระบบ (skill mbs-system-knowledge)
+├── 04-ARTIFACTS/    diff/log ประวัติการแก้ไขที่ยังไม่ commit + บันทึกไฟล์ความลับ
+├── 05-SECRETS/      ⛔ สำรอง .env จริง 3 ชั้น + checksum + archive เข้ารหัส + ทะเบียนตำแหน่ง (700/600)
+├── README.md        ไฟล์นี้ — วิธีใช้/กติกา
+└── MANIFEST.md      บัญชีรายการทั้งหมด (path, remote, HEAD, ขนาด)
+```
+
+---
+
+## 00-PRODUCTS — 10 โปรเจกต์
+
+| กลุ่ม | โปรเจกต์ |
+|---|---|
+| Core | `Micro-Business-Suite` |
+| โมดูลธุรกิจ 6 ตัว | `Micro-Business-FNB`, `Micro-Business-Hotel`, `Micro-Business-Pharmacy`, `Micro-Business-Rental`, `Micro-Business-Retail`, `Micro-Business-Service` |
+| ชั้นสนับสนุน | `Micro-Business-Admin` (MBA / license authority), `Micro-Business-Contracts` (`@mbs/contracts`), `MBSuite.Dev` (เว็บเอกสาร/การตลาด) |
+
+**หมายเหตุสำคัญ:**
+- ทุกโฟลเดอร์เป็น **git repo เดิม** — remote, branch, commit history ครบ ไม่ได้สร้างใหม่
+- วางเรียงเป็นพี่น้องกันเหมือนเดิม → `Micro-Business-Suite7app.code-workspace` (`../Micro-Business-*`) **ยังใช้ได้**
+- `microtronic.biz.code-workspace` ถูกแก้ path ให้ชี้ `../../BMSuite/00-PRODUCTS/...` แล้ว (สำรองอยู่ที่ `/tmp/opencode/`)
+
+---
+
+## 01-DOCS — เอกสารล่าสุด
+
+| ไฟล์ | เนื้อหา |
+|---|---|
+| `MBSUITE-PRESENTATION-MASTER.md` | ชุดข้อมูลทั้งระบบ + หลักฐาน + Security Evidence Pack (หมวด 13) |
+| `MBSUITE-LAO-CUSTOMER-DECK-15.md` | Deck 15 สไลด์ Security-First สำหรับลูกค้าลาว |
+
+---
+
+## 02-SESSIONS — ประวัติเซสชั่น
+
+| ไฟล์/โฟลเดอร์ | ใช้ทำอะไร |
+|---|---|
+| `opencode.db.snapshot-20261209.db` | snapshot ฐานข้อมูล session ทั้งหมด (163 sessions, ~31.6k messages) — lossless |
+| `INDEX-ALL.md` | ดัชนีทุก session |
+| `BMSUITE-SESSION-INDEX.md` | ดัชนีเฉพาะ session ที่เกี่ยวกับ BMSuite |
+| `sessions.jsonl` | metadata แบบ machine-readable |
+| `transcripts/*.md` | transcript อ่านได้ของ session ที่เกี่ยวกับ BMSuite |
+
+### วิธีค้นหา
+
+```bash
+cd ~/workspace/services/next/BMSuite
+
+# 1) ค้นใน transcript (เร็ว อ่านง่าย)
+grep -rin "license authority" 02-SESSIONS/transcripts
+
+# 2) ค้น metadata
+grep -i "pharmacy" 02-SESSIONS/sessions.jsonl
+
+# 3) query snapshot DB โดยตรง (อ่านอย่างเดียว)
+python3 - <<'PY'
+import sqlite3
+p='02-SESSIONS/opencode.db.snapshot-20261209.db'
+con=sqlite3.connect(f'file:{p}?mode=ro',uri=True)
+for r in con.execute("select id,title,directory from session_v2 where title like '%license%'"):
+    print(r)
+PY
+```
+
+> ⚠️ **สำคัญ:** ฐาน session ยังใช้งานสดที่ `~/.local/share/opencode/opencode.db` — ที่นี่เป็น **snapshot ณ 2026-12-09** ไม่ใช่ตัว live
+> ⚠️ transcript/snapshot อาจมีข้อมูลที่เคย paste ไว้ในอดีต (รวมถึงค่า env/credential) → ตั้งสิทธิ์ `600` ไว้แล้ว **ห้าม commit/push/แชร์ออกนอกเครื่อง**
+
+---
+
+## 03-REFERENCE — ความรู้ระบบ
+
+`mbs-system-knowledge-snapshot-2026-12-09/` = สำเนา skill ความรู้ทั้งระบบ (sync หลังอัปเดต path ใหม่แล้ว — เหมือน live 100%)
+ประกอบด้วย system map, canonical sources, auth contract, license standard, database, guardrails, micro-admin, data dictionary, verification playbook
+
+`mbs-system-knowledge.backup-pre-pathupdate-2026-12-09/` = สำเนาก่อนแก้ path (เก็บไว้ย้อนกลับได้)
+
+> skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `BMSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
+
+---
+
+## 04-ARTIFACTS — ประวัติการแก้ไขและหลักฐานประกอบ
+
+| รายการ | เนื้อหา |
+|---|---|
+| `backup-check-2026-12-04/*.diff` | diff ของทั้ง 10 โปรเจกต์ ณ 2026-12-04 — หลักฐานการเปลี่ยนแปลงที่ยังไม่ commit ในอดีต |
+| `logs-2026-12/` | build log, contracts validate log, MBA start/error log |
+| `SENSITIVE-NOT-COPIED.md` | บันทึกตำแหน่งไฟล์ env/secret ที่ **ไม่คัดลอกเข้ามา** (ต้นฉบับยังอยู่ที่เดิม) |
+
+> diff เหล่านี้เป็นเพียงข้อความซอร์สโค้ด ไม่มีค่า secret เป็น literal (ตรวจแล้ว) แต่ยังตั้งสิทธิ์ `600` เพื่อความปลอดภัย
+
+## 05-SECRETS — สำรอง ENV ระดับวิกฤต (ห้าม commit)
+
+| รายการ | เนื้อหา |
+|---|---|
+| `env-backup-2026-12-09/` | สำเนา `.env`/`.env.local` จริง 12 ไฟล์ + `.env.example` 8 ไฟล์ + `env.local.bak` |
+| `ENV-INVENTORY.md` | รายชื่อ/ขนาด/เวลา/SHA-256 (ไม่มีค่า secret) |
+| `MANIFEST.sha256` | ตรวจความสมบูรณ์ด้วย `sha256sum -c` |
+| `backup-envs.sh` | รันซ้ำได้ทุกครั้งที่ env เปลี่ยน |
+| `make-encrypted-archive.sh` | สร้าง archive เข้ารหัส GPG/AES-256 สำหรับเก็บนอกเครื่อง |
+| `LOCATIONS.md` | **ทะเบียนตำแหน่ง** สำเนาทุกชั้น (ฌอนใช้ตอบได้ทันทีว่า env อยู่ไหน) |
+| `README.md` | วิธีตรวจ/กู้คืน/rotate key/สำรองนอกเครื่อง |
+
+**สำเนา 3 ชั้น (ทุกชั้น checksum ผ่าน, 21 ไฟล์เท่ากัน):**
+1. `BMSuite/05-SECRETS/env-backup-2026-12-09/` (primary)
+2. `~/.local/share/bmsuite-env-backup-2026-12-09/` (secondary)
+3. `~/Documents/bmsuite-env-backup-2026-12-09/` (tertiary)
+
+**สิทธิ์:** โฟลเดอร์ `700` · ไฟล์ `600` — ตรวจแล้วไม่มีไฟล์ที่ group/other เข้าถึงได้
+
+> ระบบไม่ track `.env.*` ใน git (ตรวจแล้วทั้ง 10 repo) — ทั้ง 3 ชั้นอยู่ดิสก์เดียวกัน **ต้องสร้าง archive เข้ารหัส (`make-encrypted-archive.sh`) ไปเก็บนอกเครื่องเพิ่ม** เพื่อกันดิสก์เสีย
+
+## กติกาการใช้ (สำคัญ)
+
+1. **แหล่งความจริงตามลำดับ:** โค้ดจริง → `03-REFERENCE/02-canonical-sources.md` → เอกสารในโปรเจกต์ → transcript (ประวัติ)
+2. **Transcript เก่ามี path เก่า:** ข้อความในอดีตจะยังอ้าง `00-MAIN-WEB/...` — ให้ใช้ตาราง mapping ใน `MANIFEST.md`
+3. **ห้ามลบ/ย้ายออกโดยไม่บันทึก:** ถ้าต้องย้ายอีก ให้เพิ่มบันทึกใน `MANIFEST.md` ก่อน
+4. **ไม่แตะ production โดยพลการ:** งาน BMSuite ทั้งหมดยังอยู่ภายใต้กฎ original (ห้าม push/deploy/แตะ prod DB/login Vercel โดยไม่มีคำสั่ง)
+5. **ข้อมูลส่วนตัว:** `02-SESSIONS/` และ `05-SECRETS/` ตั้งสิทธิ์จำกัดแล้ว ห้ามคัดลอกออกนอกเครื่อง
+6. **ENV คือจุดตายของระบบ:** git ไม่ track `.env.*` → ทุกครั้งที่แก้ env ต้องรัน `05-SECRETS/backup-envs.sh` และตรวจ `sha256sum -c` ทันที
+
+---
+
+## สิ่งที่ไม่ได้ย้าย (ไม่ใช่ BMSuite)
+
+ยังอยู่ที่ `~/workspace/services/next/00-MAIN-WEB/`:
+`Micro-Badged-Tags`, `Micro-Free-Service`, `Micro-Gallery`, `Micro-Gallery-security-upgrade`, `microtronic-automation`, `microtronic.biz`, `microtronic.dev`
+
+> ถ้าพี่ฆังต้องการรวมโครงการเหล่านี้ด้วย บอกได้ครับ — แต่ยังไม่อยู่ในขอบเขต BMSuite
