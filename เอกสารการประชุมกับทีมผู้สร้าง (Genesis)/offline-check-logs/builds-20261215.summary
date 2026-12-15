@@ -1,0 +1,10 @@
+PASS Micro-Business-FNB
+PASS Micro-Business-Hotel
+PASS Micro-Business-Pharmacy
+PASS Micro-Business-Rental
+PASS Micro-Business-Retail
+PASS Micro-Business-Service
+PASS Micro-Business-Suite
+PASS MBSuite.Dev
+FAIL(1) Micro-Business-Contracts
+PASS Micro-Business-Admin

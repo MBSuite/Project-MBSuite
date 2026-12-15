@@ -1,0 +1,794 @@
+{
+  "generated_at": "2026-12-15T20:32:11+07:00",
+  "root": "/home/neon13/workspace/services/next/BMSuite",
+  "script": "/home/neon13/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "network_probe_informational": {
+    "dns_lookup_ok": false,
+    "detail": "dns lookup failed: [Errno -2] Name or service not known (expected when offline)"
+  },
+  "run_safe_commands": true,
+  "run_builds": false,
+  "repos": [
+    {
+      "name": "Micro-Business-Suite",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": true,
+      "has_package_json": true,
+      "scripts": {
+        "test": true,
+        "test_tenant": false,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "bfb8b5e 2026-12-14 80%",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 4,
+      "git_dirty_sample": [
+        " M app/api/payments/[id]/route.ts",
+        " M docs/DECISIONS.md",
+        " M lib/auth.ts",
+        " M next-env.d.ts"
+      ],
+      "has_prisma_schema": false,
+      "has_prisma_migrations": false,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n> micro-business-suite@0.1.0 typecheck /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite\n> tsc --noEmit\n",
+          "stderr_tail": ""
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/utils.ts\n  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any' or 'react-hooks/set-state-in-effect')\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/auto-backup.mjs\n  1:8  warning  'fs' is defined but never used    @typescript-eslint/no-unused-vars\n  4:8  warning  'path' is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/dashboard-sheet.mjs\n  6:7  warning  'round2' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/services/taxUpdater.ts\n  1:1  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tmp/secret-gate.mjs\n  11:7  warning  'PUBLIC_URL' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 331 problems (0 errors, 331 warnings)\n  0 errors and 173 warnings potentially fixable with the `--fix` option.\n",
+          "stderr_tail": ""
+        },
+        {
+          "cmd": [
+            "npm",
+            "test"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "▶ Phase 1a - TaxProfile (additive, no DB)\n  ✔ TH_TAX_PROFILE matches current TH behavior constants (1.381338ms)\n  ✔ resolveTaxProfile defaults to TH when settings missing/empty (0.234894ms)\n  ✔ resolveTaxProfile reads settings overrides and rejects unknown country (0.386576ms)\n  ✔ roundThaiTaxAmount wrapper is identical to legacy formula (30 cases) (0.976123ms)\n  ✔ calculateVatExclusive matches legacy exclusive formulas (TH 7%) (0.451665ms)\n  ✔ extractVatInclusive matches legacy expenses formula (TH 7/107) (0.381988ms)\n  ✔ validateVatAmount matches legacy taxAutomator validation (0.294559ms)\n  ✔ calculateVatExclusive returns 0 when not VAT registered (0.149147ms)\n  ✔ calculateWithholdingAmount uses profile rate and rounds to satang (0.272574ms)\n  ✔ wht_rate = 0 is preserved (not treated as missing) for WHT53/recurring (0.239757ms)\n✔ Phase 1a - TaxProfile (additive, no DB) (6.159814ms)\nℹ tests 53\nℹ suites 10\nℹ pass 53\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 238.323209",
+          "stderr_tail": ""
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Admin",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": true,
+        "test_tenant": false,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "a915310 2026-12-14 feat(mcp): add Phase 1.3 mutation admin tools (create/update only)",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 9,
+      "git_dirty_sample": [
+        " M README.md",
+        " M app/api/admin/users/[id]/route.ts",
+        " M lib/db.ts",
+        " M lib/license-service.ts",
+        " M lib/mcp-core/tools/admin_mutation_tools.ts",
+        " M proxy.ts",
+        " M tests/mcp-admin-tools.test.mts",
+        " M tests/mcp-roll-dice.test.mts",
+        "?? lib/superadmin-guard.ts"
+      ],
+      "has_prisma_schema": false,
+      "has_prisma_migrations": false,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "test"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "✔ CSRF: mutation ที่มี session แต่ไม่มี Origin → 403 (ก่อนแตะ DB) (4.190309ms)\n✔ Login: input ไม่ถูกต้อง → 400 และ rate limit → 429 (68.962251ms)\n✔ สิทธิ์: catalog ตรง Core + ไม่คืนความลับของผู้ใช้ (0.247089ms)\n✔ License mutation ทุกเส้นทางต้องยืนยันสิทธิ์และใช้ MBA authority service (0.33955ms)\n✔ Legacy bridge client (ถ้ายังมี) ต้องไม่ถูกใช้เป็น license authority และต้องตั้งค่าปลอดภัย (0.183382ms)\n✔ License write endpoint ตรวจ AUDIT ว่าเป็น superadmin ก่อนออก license (0.113907ms)\n✔ ไม่มีร่องรอยช่องโหว่เดิมเหลือในโค้ด (3.483856ms)\n✔ CSP: unsafe-eval เฉพาะ dev — production ห้าม (กัน React dev พังโดยไม่ลดความปลอดภัย prod) (0.214348ms)\n✔ migration ไม่มี DDL/DML ที่รันแล้วกระทบ Core (ตรวจเฉพาะบรรทัดที่ไม่ใช่ comment) (0.462505ms)\n✔ หน้า Login อยู่ที่ \"/\" — /login เป็นแค่ทางลัดและ proxy ส่งคนไม่มี session ไป / (3.746718ms)\n✔ create and admin password update share the same password policy (6.954399ms)\n✔ admin user updates may omit a password (0.271379ms)\nℹ tests 58\nℹ suites 0\nℹ pass 58\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 496.095817",
+          "stderr_tail": "$ tsx --test tests/*.test.mts"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Contracts",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Contracts",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": false,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": true,
+        "test_tenant": false,
+        "typecheck": false,
+        "lint": false,
+        "build": false
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Contracts",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "e1d1f98 2026-12-04 docs(contracts): add MBA license authority and verify contract v1",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 8,
+      "git_dirty_sample": [
+        " M CHANGELOG.md",
+        " M README.md",
+        " M contracts/consumers.json",
+        " M contracts/license/v1/verify.request.schema.json",
+        " M docs/DECISIONS.md",
+        " M docs/ROLLOUT.md",
+        " M scripts/validate.mjs",
+        "?? pnpm-lock.yaml"
+      ],
+      "has_prisma_schema": false,
+      "has_prisma_migrations": false,
+      "command_results": [
+        {
+          "cmd": [
+            "npm",
+            "run",
+            "validate"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Contracts",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "✓ examples/license.verify.revoked.response.json\n✓ examples/link.claim.request.json\n✓ examples/link.claim.response.json\n✓ examples/link.code.request.json\n✓ examples/link.code.response.json\n✓ examples/link.revoke.request.json\n✓ examples/link.revoke.response.json\n✓ examples/link.status.response.json\n✓ examples/order.paid.json — sync.request\n✓ examples/order.paid.json — event.envelope\n✓ examples/order.paid.json — order.paid.data\n✓ examples/payment.received.json — sync.request\n✓ examples/payment.received.json — event.envelope\n✓ examples/payment.received.json — payment.received.data\n✓ examples/response.success.json\n↷ examples/tenant.updated.json — ข้าม sync.request (event ขาออก/ยังไม่รองรับใน v1)\n✓ examples/tenant.updated.json — event.envelope\n✓ examples/tenant.updated.json — tenant.updated.data\n\nสรุป: ผ่าน 22 / ล้มเหลว 0",
+          "stderr_tail": ""
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "MBSuite.Dev",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/MBSuite.Dev",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": false,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": false,
+        "typecheck": false,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/MBSuite.Dev",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "63b5013 2026-12-04 Update package.json",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 7,
+      "git_dirty_sample": [
+        " M PLAN/price.md",
+        " M README.md",
+        " M src/components/CapabilityShowcase.tsx",
+        " M src/components/Pricing.css",
+        " M src/components/Pricing.tsx",
+        " M src/i18n/en.json",
+        " M src/i18n/th.json"
+      ],
+      "has_prisma_schema": false,
+      "has_prisma_migrations": false,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/MBSuite.Dev",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "Found 0 warnings and 0 errors.\nFinished in 21ms on 29 files with 116 rules using 12 threads.",
+          "stderr_tail": "$ oxlint"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "build"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/MBSuite.Dev",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "vite v8.3.8 building client environment for production...\ntransforming...\n✓ 84 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.26 kB │ gzip:   0.66 kB\ndist/assets/index-CdEbV_wG.css   54.11 kB │ gzip:   9.77 kB\ndist/assets/index-Dh7EmxZ5.js   479.95 kB │ gzip: 135.43 kB\n\n✓ built in 1.36s",
+          "stderr_tail": "$ tsc -b && vite build"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-FNB",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "a73ddbc 2026-12-15 update by BMSuite",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 0,
+      "git_dirty_sample": [],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB/app/menu/[tableId]/customer-menu.tsx\n  683:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB/app/staff/products/page.tsx\n  162:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB/components/staff/order-modal.tsx\n  228:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n✖ 3 problems (0 errors, 3 warnings)\n",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Hotel",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "3c3ff9a 2026-12-14 Update AGENTS.md",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 3,
+      "git_dirty_sample": [
+        " M README.md",
+        " M app/api/bookings/[id]/route.ts",
+        " M app/api/bookings/route.ts"
+      ],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel/app/staff/settings/page.tsx\n  280:28  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n  323:30  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel/prisma.config.ts\n  2:24  warning  'env' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)\n",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Pharmacy",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "7fcdf93 2026-12-13 fix(license): show Thai message for read-only license guard",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 5,
+      "git_dirty_sample": [
+        " M AUDIT.md",
+        " M README.md",
+        " M app/api/orders/[id]/route.ts",
+        " M app/api/stock-batches/[id]/route.ts",
+        " M lib/bridge-sync.ts"
+      ],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy/app/staff/(workspace)/products/page.tsx\n  132:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n  306:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy/scripts/seed-manual-testdata.mjs\n  29:9  warning  'admin' is assigned a value but never used       @typescript-eslint/no-unused-vars\n  30:9  warning  'pharmacist' is assigned a value but never used  @typescript-eslint/no-unused-vars\n  31:9  warning  'cashier' is assigned a value but never used     @typescript-eslint/no-unused-vars\n\n✖ 5 problems (0 errors, 5 warnings)\n",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Rental",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Rental",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Rental",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "b6d1067 2026-12-14 Update AGENTS.md",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 16,
+      "git_dirty_sample": [
+        " M AUDIT.md",
+        " M README.md",
+        " M app/api/contracts/[id]/renew/route.ts",
+        " M app/api/rents/[id]/route.ts",
+        " M app/api/rents/route.ts",
+        " M generated/prisma/browser.ts",
+        " M generated/prisma/client.ts",
+        " M generated/prisma/internal/class.ts",
+        " M generated/prisma/internal/prismaNamespace.ts",
+        " M generated/prisma/internal/prismaNamespaceBrowser.ts"
+      ],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Rental",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Rental",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Retail",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "d038643 2026-12-13 fix(license): show Thai message for read-only license guard",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 0,
+      "git_dirty_sample": [],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail/app/staff/products/page.tsx\n  132:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n  306:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail/app/staff/settings/page.tsx\n  369:28  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n  412:30  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail/db/seed.ts\n  75:37  warning  '_stock' is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail/prisma.config.ts\n  2:24  warning  'env' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 6 problems (0 errors, 6 warnings)\n",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    },
+    {
+      "name": "Micro-Business-Service",
+      "path": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service",
+      "exists": true,
+      "has_node_modules": true,
+      "has_env_example": true,
+      "has_license_file": false,
+      "has_package_json": true,
+      "scripts": {
+        "test": false,
+        "test_tenant": true,
+        "typecheck": true,
+        "lint": true,
+        "build": true
+      },
+      "license_field": null,
+      "private": true,
+      "git_head": {
+        "cmd": [
+          "git",
+          "-C",
+          "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service",
+          "log",
+          "-1",
+          "--format=%h %ad %s",
+          "--date=short"
+        ],
+        "cwd": "/home/neon13/workspace/services/next/BMSuite",
+        "exit_code": 0,
+        "ok": true,
+        "stdout_tail": "b8936f1 2026-12-13 fix(license): show Thai message for read-only license guard",
+        "stderr_tail": ""
+      },
+      "git_dirty_count": 0,
+      "git_dirty_sample": [],
+      "has_prisma_schema": true,
+      "has_prisma_migrations": true,
+      "command_results": [
+        {
+          "cmd": [
+            "pnpm",
+            "typecheck"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "",
+          "stderr_tail": "$ tsc --noEmit"
+        },
+        {
+          "cmd": [
+            "pnpm",
+            "lint"
+          ],
+          "cwd": "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service",
+          "exit_code": 0,
+          "ok": true,
+          "stdout_tail": "\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service/app/staff/products/page.tsx\n  187:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n  346:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service/app/staff/settings/page.tsx\n  303:28  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n  346:30  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars\n\n/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service/prisma.config.ts\n  2:24  warning  'env' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 5 problems (0 errors, 5 warnings)\n",
+          "stderr_tail": "$ eslint"
+        }
+      ],
+      "build_results": []
+    }
+  ],
+  "docs": [
+    {
+      "path": "README.md",
+      "exists": true,
+      "size": 10762
+    },
+    {
+      "path": "MANIFEST.md",
+      "exists": true,
+      "size": 12085
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/GENESIS-HANDOFF-DETAIL.md",
+      "exists": true,
+      "size": 66902
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/discuss.md",
+      "exists": true,
+      "size": 31366
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/EVIDENCE-PLAN-AND-LOG.md",
+      "exists": true,
+      "size": 14993
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/GENESIS-READINESS-CHECKLIST.md",
+      "exists": true,
+      "size": 12219
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/OWNER-DECISION-SHEET-2026-12-15.md",
+      "exists": true,
+      "size": 13679
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/OFFLINE-PILOT-ACCEPTANCE-TEST.md",
+      "exists": true,
+      "size": 6454
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/OFFLINE-CHECK-README.md",
+      "exists": true,
+      "size": 8079
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py",
+      "exists": true,
+      "size": 13431
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/PRICE-CONSISTENCY-AUDIT.md",
+      "exists": true,
+      "size": 9330
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/DEFECT-REGISTER.md",
+      "exists": true,
+      "size": 9402
+    },
+    {
+      "path": "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/GENESIS-MEETING-AGENDA-AND-TALK-TRACK.md",
+      "exists": true,
+      "size": 7440
+    }
+  ],
+  "summary": {
+    "repos_present": 10,
+    "repos_total": 10,
+    "repos_with_node_modules": 10,
+    "repos_with_env_example": 8,
+    "repos_with_test_script": 3,
+    "repos_with_test_tenant_script": 6,
+    "repos_with_license_file": 1,
+    "docs_present": 13,
+    "docs_total": 13,
+    "command_runs": 21,
+    "command_pass": 21,
+    "command_fail": 0,
+    "build_runs": 0,
+    "build_pass": 0,
+    "build_fail": 0
+  }
+}

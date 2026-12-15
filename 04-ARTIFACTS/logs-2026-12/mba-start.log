@@ -1,0 +1,30 @@
+
+> micro-business-admin@0.1.0 start
+> next start
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3010
+- Network:       http://192.168.1.195:3010
+✓ Ready in 161ms
+✓ Running next.config.ts took 44ms
+Failed to prepare server Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+⨯ Failed to preload entries: Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+Failed to prepare server Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)
+Error: An error occurred while loading instrumentation hook: FATAL: MBS_CORE_URL must use https in production
+    at <unknown> (.next/server/chunks/lib_env_ts_03s8n9_g1tm1m._.js:1:1370)
+    at Module.e [as register] (.next/server/chunks/_1d_217wssbzpl._.js:1:95)

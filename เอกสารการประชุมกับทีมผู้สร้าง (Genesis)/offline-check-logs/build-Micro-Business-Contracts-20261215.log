@@ -1,0 +1,15 @@
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Update available! 12.26.0 → 12.29.0.
+Changelog: https://pnpm.io/v/12.29.0
+To update, run: pnpm self-update
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/neon13/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 6, reused 6, downloaded 0, added 6, done
+Packages: +6 (100% reused)
+++++++
+Done in 684ms using pnpm v12.26.0
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × Command "build" not found
+

@@ -1,0 +1,70 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local, .env
+✓ Running next.config.ts took 19ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1272ms
+  Running TypeScript ...
+  Finished TypeScript in 1128ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/33) ...
+  Generating static pages using 11 workers (8/33) 
+  Generating static pages using 11 workers (16/33) 
+  Generating static pages using 11 workers (24/33) 
+✓ Generating static pages using 11 workers (33/33) in 212ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/me
+├ ƒ /api/bridge-sync
+├ ƒ /api/categories
+├ ƒ /api/categories/[id]
+├ ƒ /api/core-link
+├ ƒ /api/health
+├ ƒ /api/health/ready
+├ ƒ /api/images/[...pathname]
+├ ƒ /api/license/configure
+├ ƒ /api/license/status
+├ ƒ /api/orders
+├ ƒ /api/orders/[id]
+├ ƒ /api/orders/[id]/receipt
+├ ƒ /api/orders/active
+├ ƒ /api/payments
+├ ƒ /api/payments/batch
+├ ƒ /api/prescriptions
+├ ƒ /api/prescriptions/[id]
+├ ƒ /api/products
+├ ƒ /api/products/[id]
+├ ƒ /api/register
+├ ƒ /api/reports/daily
+├ ƒ /api/settings
+├ ƒ /api/stock-batches
+├ ƒ /api/stock-batches/[id]
+├ ƒ /api/upload
+├ ƒ /api/users
+├ ƒ /api/users/[id]
+├ ○ /login
+├ ƒ /owner/dashboard
+├ ○ /owner/login
+├ ƒ /receipt/[id]
+├ ○ /register
+├ ƒ /staff/dashboard
+├ ○ /staff/login
+├ ƒ /staff/prescriptions
+├ ƒ /staff/products
+├ ƒ /staff/reports
+├ ƒ /staff/settings
+├ ƒ /staff/stock-batches
+└ ƒ /staff/users
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,9 @@
+▲ Next.js 16.4.6
+- Local:         http://localhost:3011
+- Network:       http://192.168.1.195:3011
+✓ Ready in 148ms
+✓ Running next.config.ts took 43ms
+[env:JWT_SECRET_WEAK] NEXTAUTH_SECRET/AUTH_SECRET is weak or placeholder — generate with: openssl rand -base64 32
+[env:MBS_CORE_URL_NOT_HTTPS] MBS_CORE_URL must use https in production (http allowed only for localhost in dev)
+[env:LICENSE_SALT_MISSING] LICENSE_SALT (or MBA_LICENSE_SALT) is not set — MBA license authority needs it
+⚠️ Production env มีข้อผิดพลาด — เซิร์ฟเวอร์ยัง boot เพื่อให้ตรวจ /api/health ได้ แต่ต้องแก้ env ใน Vercel Dashboard ก่อนใช้งานจริง

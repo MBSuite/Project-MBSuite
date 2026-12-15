@@ -1,0 +1,11 @@
+
+> micro-business-admin@0.1.0 start
+> next start
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3010
+- Network:       http://192.168.1.195:3010
+✓ Ready in 146ms
+✓ Running next.config.ts took 43ms
+[env:POSTGRES_URL_NOT_ORIGIN] POSTGRES_URL must be an origin only (no path/query/hash)
+⚠️ Production env มีข้อผิดพลาด — เซิร์ฟเวอร์ยัง boot เพื่อให้ตรวจ /api/health ได้ แต่ต้องแก้ env ใน Vercel Dashboard ก่อนใช้งานจริง

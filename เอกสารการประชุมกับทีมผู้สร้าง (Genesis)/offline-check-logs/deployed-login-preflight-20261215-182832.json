@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-15T18:28:32.817Z",
+  "mode": "DEPLOYED_READ_ONLY_LOGIN_PREFLIGHT",
+  "results": [
+    {
+      "name": "FNB",
+      "url": "https://micro-business-fnb.vercel.app",
+      "creds_found": 1,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Retail",
+      "url": "https://micro-business-retail.vercel.app",
+      "creds_found": 1,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Service",
+      "url": "https://micro-business-service.vercel.app",
+      "creds_found": 1,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Rental",
+      "url": "https://micro-business-rental.vercel.app",
+      "creds_found": 2,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Pharmacy",
+      "url": "https://micro-business-pharmacy.vercel.app",
+      "creds_found": 2,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Core",
+      "url": "https://micro-business-suite.vercel.app",
+      "creds_found": 2,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    },
+    {
+      "name": "Hotel",
+      "url": "https://micro-business-hotel.vercel.app",
+      "creds_found": 1,
+      "login_ok": false,
+      "logged_in_as": null,
+      "nav_checks": [],
+      "console_errors": 0,
+      "note": null
+    }
+  ]
+}

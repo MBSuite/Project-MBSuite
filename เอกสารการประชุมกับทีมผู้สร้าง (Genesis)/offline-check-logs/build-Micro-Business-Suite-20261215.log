@@ -1,0 +1,198 @@
+
+> micro-business-suite@0.1.0 build /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 110ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 16.4s
+  Running TypeScript ...
+  Finished TypeScript in 18.3s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/95) ...
+  Generating static pages using 11 workers (23/95) 
+  Generating static pages using 11 workers (47/95) 
+  Generating static pages using 11 workers (71/95) 
+✓ Generating static pages using 11 workers (95/95) in 1076ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /accounting/reconciliation
+├ ƒ /admin/backup
+├ ƒ /admin/bridge-link-management
+├ ƒ /admin/bridge-sync
+├ ƒ /admin/coa
+├ ƒ /admin/company
+├ ƒ /admin/customers
+├ ƒ /admin/groups
+├ ƒ /admin/members
+├ ƒ /admin/members/edit/[id]
+├ ƒ /admin/members/new
+├ ƒ /admin/modules
+├ ƒ /admin/permissions
+├ ƒ /admin/plugins
+├ ƒ /admin/support
+├ ƒ /ai
+├ ƒ /api/2fa/disable
+├ ƒ /api/2fa/enable
+├ ƒ /api/2fa/login
+├ ƒ /api/2fa/setup
+├ ƒ /api/2fa/status
+├ ƒ /api/2fa/verify
+├ ƒ /api/2fa/verify-login
+├ ƒ /api/accounting/reconciliation
+├ ƒ /api/admin/backup
+├ ƒ /api/admin/bridge-sync
+├ ƒ /api/admin/customers
+├ ƒ /api/admin/customers/[id]
+├ ƒ /api/admin/customers/[id]/license
+├ ƒ /api/admin/google-sync
+├ ƒ /api/admin/modules
+├ ƒ /api/admin/plugins
+├ ƒ /api/admin/restore
+├ ƒ /api/ai/accounting
+├ ƒ /api/ai/audit
+├ ƒ /api/auth/2fa/disable
+├ ƒ /api/auth/2fa/enable
+├ ƒ /api/auth/2fa/login
+├ ƒ /api/auth/2fa/setup
+├ ƒ /api/auth/2fa/status
+├ ƒ /api/auth/2fa/verify
+├ ƒ /api/auth/2fa/verify-login
+├ ƒ /api/auth/forgot-password
+├ ƒ /api/auth/reset-password
+├ ƒ /api/auth/session
+├ ƒ /api/bank-reconcile
+├ ƒ /api/branches
+├ ƒ /api/bridge/admin-license
+├ ƒ /api/bridge/link/claim
+├ ƒ /api/bridge/link/code
+├ ƒ /api/bridge/link/list
+├ ƒ /api/bridge/link/revoke
+├ ƒ /api/bridge/link/status
+├ ƒ /api/bridge/sync
+├ ƒ /api/company
+├ ƒ /api/company/update
+├ ƒ /api/contacts
+├ ƒ /api/crm/members
+├ ƒ /api/crm/members/[contactId]
+├ ƒ /api/db_schema
+├ ƒ /api/debug/auth
+├ ƒ /api/fb/orders
+├ ƒ /api/fb/orders/[id]
+├ ƒ /api/fb/tables
+├ ƒ /api/fx-rate
+├ ƒ /api/google-drive/callback
+├ ƒ /api/google-drive/connect
+├ ƒ /api/google-drive/disconnect
+├ ƒ /api/groups
+├ ƒ /api/groups/[id]
+├ ƒ /api/groups/[id]/permissions
+├ ƒ /api/health
+├ ƒ /api/import
+├ ƒ /api/integrations/connections
+├ ƒ /api/integrations/webhook
+├ ƒ /api/intl-sync/health
+├ ƒ /api/intl-sync/push
+├ ƒ /api/inventory
+├ ƒ /api/invoices/delete
+├ ƒ /api/login
+├ ƒ /api/logout
+├ ƒ /api/me
+├ ƒ /api/me/gate
+├ ƒ /api/migrate
+├ ƒ /api/modules
+├ ƒ /api/payments
+├ ƒ /api/payments/[id]
+├ ƒ /api/payroll
+├ ƒ /api/payroll/[id]
+├ ƒ /api/pos/checkout
+├ ƒ /api/promotions
+├ ƒ /api/promotions/[id]
+├ ƒ /api/recurring/generate
+├ ƒ /api/register
+├ ƒ /api/reports/sales-analytics
+├ ƒ /api/reset_billing
+├ ƒ /api/settings
+├ ƒ /api/support/line/webhook
+├ ƒ /api/support/threads
+├ ƒ /api/support/threads/[id]
+├ ƒ /api/support/threads/[id]/messages
+├ ƒ /api/user/permissions
+├ ƒ /api/users
+├ ƒ /api/users/[id]
+├ ƒ /api/users/[id]/groups
+├ ƒ /api/vouchers
+├ ƒ /bank-reconcile
+├ ƒ /branches
+├ ƒ /calendar
+├ ƒ /cash-flow
+├ ƒ /contacts
+├ ƒ /contacts/edit/[id]
+├ ƒ /contacts/new
+├ ƒ /crm
+├ ƒ /custom-forms
+├ ƒ /expenses
+├ ƒ /expenses/[id]/wht53
+├ ƒ /fb
+├ ƒ /hotel
+├ ○ /icon.png
+├ ƒ /integrations/delivery
+├ ƒ /integrations/ecommerce
+├ ƒ /inventory
+├ ƒ /inventory/categories
+├ ƒ /inventory/edit/[id]
+├ ƒ /inventory/new
+├ ƒ /inventory/variants
+├ ƒ /invoices
+├ ƒ /invoices/edit/[id]
+├ ƒ /invoices/new
+├ ƒ /invoices/preview/[id]
+├ ƒ /invoices/wht50/[id]
+├ ƒ /journals
+├ ƒ /journals/new
+├ ƒ /login
+├ ƒ /mrp
+├ ƒ /offline
+├ ƒ /payments
+├ ƒ /payments/edit/[id]
+├ ƒ /payments/new
+├ ƒ /payments/print/[id]
+├ ƒ /payroll
+├ ƒ /pharmacy
+├ ƒ /pos
+├ ƒ /profile
+├ ƒ /promotions
+├ ƒ /quotations
+├ ƒ /quotations/[id]/preview
+├ ƒ /quotations/edit/[id]
+├ ƒ /quotations/new
+├ ƒ /receipts
+├ ƒ /recurring
+├ ƒ /register
+├ ƒ /register/promote
+├ ƒ /rental
+├ ƒ /reports/employee-sales
+├ ƒ /reports/profit-loss
+├ ƒ /reports/sales-analytics
+├ ƒ /service
+├ ƒ /services
+├ ƒ /settings
+├ ƒ /settings/patterns
+├ ƒ /system-audit
+├ ƒ /tax-reports
+├ ƒ /vouchers
+└ ƒ /vouchers/new
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

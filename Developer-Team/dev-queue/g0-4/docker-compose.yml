@@ -1,0 +1,18 @@
+# G0-4 disposable local test DB (approved local-only)
+# Do NOT point this at prod. No prod secrets.
+services:
+  mbs-integration-pg:
+    image: postgres:16-alpine
+    container_name: mbs-integration-pg
+    ports:
+      - "127.0.0.1:54329:5432"
+    environment:
+      POSTGRES_DB: mbs_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mbs_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped

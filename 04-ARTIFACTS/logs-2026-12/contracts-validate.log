@@ -1,0 +1,29 @@
+
+> @mbs/contracts@0.3.0 validate
+> node scripts/validate.mjs
+
+✓ examples/invalid.license.verify.request.missing-key.json (ต้องไม่ผ่าน)
+✓ examples/invalid.link.claim.missing-code.json (ต้องไม่ผ่าน)
+✓ examples/invalid.order.paid.missing-idempotency.json (ต้องไม่ผ่าน)
+✓ examples/license.verify.request.json
+✓ examples/license.verify.response.json
+✓ examples/license.verify.revoked.response.json
+✓ examples/link.claim.request.json
+✓ examples/link.claim.response.json
+✓ examples/link.code.request.json
+✓ examples/link.code.response.json
+✓ examples/link.revoke.request.json
+✓ examples/link.revoke.response.json
+✓ examples/link.status.response.json
+✓ examples/order.paid.json — sync.request
+✓ examples/order.paid.json — event.envelope
+✓ examples/order.paid.json — order.paid.data
+✓ examples/payment.received.json — sync.request
+✓ examples/payment.received.json — event.envelope
+✓ examples/payment.received.json — payment.received.data
+✓ examples/response.success.json
+↷ examples/tenant.updated.json — ข้าม sync.request (event ขาออก/ยังไม่รองรับใน v1)
+✓ examples/tenant.updated.json — event.envelope
+✓ examples/tenant.updated.json — tenant.updated.data
+
+สรุป: ผ่าน 22 / ล้มเหลว 0

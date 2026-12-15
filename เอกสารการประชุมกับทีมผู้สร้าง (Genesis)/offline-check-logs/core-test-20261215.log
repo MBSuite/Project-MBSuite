@@ -1,0 +1,313 @@
+
+> micro-business-suite@0.1.0 test
+> node --test tests/**/*.test.mjs && DATABASE_URL=postgresql://test:***@127.0.0.1:1/test NEXTAUTH_SECRET=test-secret-only-for-unit-tests-32chars tsx --test tests/taxAutomator.test.ts tests/support-line.test.ts tests/taxProfile.test.ts tests/taxPhase1b.test.ts tests/password-reset-url.test.ts
+
+✔ Admin license bridge ใช้ token เฉพาะงาน (ไม่ใช้ MBS_BRIDGE_TOKEN ซ้ำ) (2.626657ms)
+✔ proxy อนุญาต bridge path ผ่านไปให้ route handler ตรวจ token เอง (0.24156ms)
+✔ Admin license bridge ปฏิเสธเมื่อยังไม่ตั้ง token (fail closed) (0.186501ms)
+✔ Core ไม่มีสิทธิ์เซ็น license — VERIFY เท่านั้น ISSUE/RENEW/REVOKE ตอบ 410 (0.456837ms)
+✔ Bridge service token accepts the configured Bearer credential (32.47653ms)
+✔ Bridge service token rejects missing, mismatched, or unconfigured credentials (0.896121ms)
+✔ SEC-02: legacy shared-token mode is denied by default (1.040488ms)
+✔ SEC-02: legacy shared-token mode requires explicit opt-in true (0.194003ms)
+✔ SEC-02: tenant-mapped token resolves identity (preferred path) (28.435093ms)
+✔ SEC-02: unmapped shared token has no tenant identity (route must deny by default) (0.509969ms)
+✔ SEC-02: mapped token with mismatched company_id remains detectable (0.504436ms)
+✔ ALLOWED_EVENTS contains only implemented finance events (3.114466ms)
+✔ isAllowedEvent accepts allowed and rejects unknown (0.261796ms)
+✔ validateBridgeSyncPayload rejects non-object body (0.336633ms)
+✔ validateBridgeSyncPayload requires event (0.302708ms)
+✔ validateBridgeSyncPayload rejects unsupported event (0.36725ms)
+✔ validateBridgeSyncPayload requires idempotency_key (0.201836ms)
+✔ validateBridgeSyncPayload requires data object (0.40641ms)
+✔ validateBridgeSyncPayload validates company_id (0.2889ms)
+✔ validateBridgeSyncPayload trims event and key (1.19738ms)
+✔ validateBridgeSyncPayload allows missing company_id (session auth) (0.990058ms)
+✔ validateOrderPaidData rejects non-object (0.38002ms)
+✔ validateOrderPaidData validates items (0.169441ms)
+✔ validateOrderPaidData validates total (0.798668ms)
+✔ validateOrderPaidData validates order_id (0.170555ms)
+✔ validateOrderPaidData validates payment_method (0.153957ms)
+✔ resolveDbTarget: production host URL is flagged as production and masked (2.917438ms)
+✔ resolveDbTarget: dev/local URL is not production (0.380131ms)
+✔ assertSafeWriteTarget: production URL → throw (0.968864ms)
+✔ assertSafeWriteTarget uses explicit databaseUrl for pg.Client callers (0.53739ms)
+✔ assertSafeWriteTarget checks POSTGRES_URL before DATABASE_URL (0.3445ms)
+✔ assertSafeWriteTarget allows POSTGRES_URL dev target even when DATABASE_URL is production (0.277421ms)
+✔ assertSafeWriteTarget: production URL + ALLOW_PROD_WRITE=1 but wrong confirm → throw (0.579847ms)
+✔ assertSafeWriteTarget: production URL + ALLOW_PROD_WRITE=1 + correct confirm → pass (0.315839ms)
+✔ assertSafeWriteTarget: dev/local URL → pass (0.833018ms)
+✔ NODE_ENV=production forces production classification (0.717801ms)
+✔ log/label output never contains password (0.507195ms)
+✔ pnpm db:target prints POSTGRES_URL target when DATABASE_URL also points at production (56.301072ms)
+✔ knowledge guard skips when no code paths changed (2.938157ms)
+✔ knowledge guard fails when code changed without knowledge update (0.217351ms)
+✔ knowledge guard passes when code and knowledge files changed (0.159073ms)
+✔ weekly consistency audit baseline passes (24.826901ms)
+﹣ test database is isolated from production configuration (0.798782ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ protected routes reject requests without a token (0.185227ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ Bridge metadata requires a session or service Bearer token (0.143589ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ registration page offers Rental and Hotel business types (0.187175ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ regular users cannot access admin actions (0.179723ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ superadmin can reach non-destructive admin backup on test database (0.223144ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ legacy webhook requires an idempotency key and creates an invoice only once (0.206465ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ legacy webhook rejects users without a valid company mapping (0.195447ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ admin can delete a company member and deleted sessions are invalid (0.253891ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ internal diagnostics: db_schema OK for superadmin; production-only routes stay blocked (0.217582ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ cross-company payment access is denied (0.202925ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ non-superadmins cannot assign the superadmin group (0.16306ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ cross-company invoice and contact pages do not disclose records (0.231003ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ company API scopes data and omits bank and OAuth credentials (0.230236ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+﹣ two-factor authentication can be enrolled and used for login (0.242331ms) # Set MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, and MBS_TEST_JWT_SECRET to run integration security tests
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - evil-signer.mjs: พบ createHmac ที่ผูกกับ license — อาจเป็นการเซ็น key (อนุญาตเฉพาะไฟล์ใน HMAC_ALLOWLIST)
+  - evil-signer.mjs: พบ signing primitive [sign() (unqualified/alias)] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - unqualified-sign.mjs: พบ signing primitive [sign() (unqualified/alias)] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+  - unqualified-sign.mjs: พบ signing primitive [import { sign } from node:crypto] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - whitespace-sign.ts: พบ signing primitive [crypto.sign] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+  - whitespace-sign.ts: พบ signing primitive [sign() (unqualified/alias)] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - alias-import.mjs: พบ signing primitive [import { sign } from node:crypto] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - mbs2-context.mjs: พบ signing primitive [crypto.sign] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+check:license-authority FAILED — สแกน 1 ไฟล์ พบการเซ็น license ใน Core:
+  - .hidden/evil.mjs: พบ signing primitive [sign() (unqualified/alias)] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+  - .hidden/evil.mjs: พบ signing primitive [import { sign } from node:crypto] ที่ผูกกับ license — Core ห้ามเซ็น (private key อยู่ MBA เท่านั้น)
+แก้โดยย้ายการออก/ต่อ license ไป Micro-Business-Admin (MBA) — ดู docs/LICENSE_STANDARD.md N1
+license v2 rejected: signature_mismatch (sig …_UNWx1AA)
+license v2 rejected: signature_mismatch (sig …svoNnmCQ)
+PASS valid v2 key valid=true reason=- error=-
+PASS tampered payload → signature_mismatch valid=false reason=signature_mismatch error=License signature verification failed
+PASS signed by other private key → signature_mismatch valid=false reason=signature_mismatch error=License signature verification failed
+PASS malformed v2 → invalid format valid=false reason=- error=Invalid v2 license key format
+PASS auto dispatch: v2 key valid valid=true reason=- error=-
+PASS auto dispatch: unknown prefix → unsupported_key_version valid=false reason=unsupported_key_version error=unsupported_key_version
+PASS second key in rotation list valid=true reason=- error=-
+PASS no public key configured valid=false reason=- error=LICENSE_PUBLIC_KEY is not configured
+PASS 1e999 max_users ok=false
+PASS Infinity max_users ok=false
+PASS NaN max_users ok=false
+PASS float max_users ok=false
+PASS 1e999 max_transactions_per_month ok=false
+PASS valid integer limits ok=true
+PASS verifyLicenseKeyAuto v1 without SALT
+PASS verifyConfiguredLicense v1 without SALT
+PASS verifyLicenseKeyAuto non-string null
+PASS verifyLicenseKeyAuto non-string undefined
+PASS verifyLicenseKeyAuto non-string number
+PASS verifyLicenseKeyAuto non-string object
+✔ archived license CLIs throw — เซ็น key ไม่ได้จริง (6.570141ms)
+✔ ไม่มีโค้ดใน repo ที่ประกอบ signed license key (MBS.<payload>.<sig>) (44.273196ms)
+✔ guard ผ่านกับ tree ปัจจุบัน (exit 0) (68.596415ms)
+✔ guard exit 1 กับ fixture ปลอมที่มี createHmac ผูก license (25.881081ms)
+✔ guard (CORE-003) จับ unqualified sign / whitespace / alias / MBS2 context / hidden dir (114.001073ms)
+✔ v2 Ed25519: valid key ผ่าน / tampered / wrong key / malformed ปฏิเสธ (206.742044ms)
+✔ v2 Ed25519: หลาย public key คั่นด้วย , (rotation) ยัง verify ได้ (139.495753ms)
+✔ v2 Ed25519: ไม่มี LICENSE_PUBLIC_KEY → fail closed (151.524097ms)
+✔ validateLicensePayload rejects non-finite / non-integer limits (1e999) (140.991286ms)
+✔ verifyConfiguredLicense/verifyLicenseKeyAuto do not throw when LICENSE_SALT missing (136.111147ms)
+✔ migration-safety: every ALTER COLUMN ... TYPE has per-ALTER guard + backup + rollback evidence (39.975333ms)
+✔ migration-safety: ไม่มี migration นอก migrations/manual/ ที่แก้ชนิดคอลัมน์ (4.137379ms)
+✔ migration-safety: ไฟล์ fix_column_types ถูกย้ายไป migrations/manual/ (0.234873ms)
+✔ migration-safety: bootstrap-init-db.mjs ไม่ได้ระบุ migration แก้ชนิดคอลัมน์ใน FILES (0.466591ms)
+✔ migration-safety NEGATIVE: ALTER ... TYPE without backup must fail (1.311719ms)
+✔ migration-safety NEGATIVE: backup exists but ALTER references different column must fail (0.580863ms)
+✔ migration-safety NEGATIVE: backup after ALTER must fail (position rule) (0.387867ms)
+✔ migration-safety POSITIVE: backup before ALTER passes (position rule) (0.806676ms)
+✔ migration-safety NEGATIVE: B1 backup is commented out must fail (0.615526ms)
+✔ migration-safety NEGATIVE: B2 schema-qualified ALTER (public.expenses) must fail (no backup) (0.480675ms)
+✔ migration-safety NEGATIVE: B3 SET DATA TYPE must be parsed (missing backup) (0.36213ms)
+✔ migration-safety NEGATIVE: B4 rollback is a mock (no actual DDL) must fail (0.328498ms)
+✔ MODULES matches the six module apps (1.904185ms)
+✔ normalizeLinkCode accepts 8 unambiguous chars and uppercases (0.274368ms)
+✔ normalizeLinkCode rejects ambiguous or wrong-length codes (0.204419ms)
+✔ normalizeShopCode accepts legacy numeric ids and R+6 shop codes (0.298643ms)
+✔ normalizeShopCode rejects invalid shop codes (0.213592ms)
+✔ generateLinkCode returns a code accepted by normalizeLinkCode (0.326147ms)
+✔ generateLinkCode is deterministic with an injected source (0.269166ms)
+✔ sha256Hex is stable and does not leak plaintext (6.09584ms)
+✔ linkCodeState classifies missing, used, expired and usable codes (0.469077ms)
+✔ toIso normalizes timestamps and rejects empty values (3.750665ms)
+✔ normalize payroll month accepts yyyy-mm and yyyy-mm-dd (1.25389ms)
+✔ validate payroll payload requires required fields (0.337919ms)
+✔ validate payroll payload enforces tax <= gross (0.213218ms)
+✔ validate payroll payload derives net amount when omitted (1.412848ms)
+✔ registration offers supported business types and matching plugin packs (0.895103ms)
+✔ registration rejects unsupported business types (0.251061ms)
+✔ known module origins resolve to their fixed business types (1.481044ms)
+✔ Core origin allows the form to choose a supported business type (0.199051ms)
+✔ unknown, malformed, opaque, or non-origin values are rejected (3.660977ms)
+✔ additional development origins must be explicitly configured (0.236604ms)
+﹣ DELETE payment ลบเฉพาะ journal ของ tenant ที่ถูกต้อง (0.4665ms) # ต้องตั้ง MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, MBS_TEST_JWT_SECRET และ MBS_BRIDGE_TOKEN
+﹣ Bridge idempotency key ใช้ซ้ำข้ามบริษัทได้ (0.160205ms) # ต้องตั้ง MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, MBS_TEST_JWT_SECRET และ MBS_BRIDGE_TOKEN
+﹣ reset token ใช้ได้ครั้งเดียว และ session เก่าใช้ไม่ได้หลังเปลี่ยนรหัสผ่าน (0.170529ms) # ต้องตั้ง MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, MBS_TEST_JWT_SECRET และ MBS_BRIDGE_TOKEN
+﹣ recovery code ของ 2FA ใช้พร้อมกันได้เพียงครั้งเดียว (0.153265ms) # ต้องตั้ง MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, MBS_TEST_JWT_SECRET และ MBS_BRIDGE_TOKEN
+﹣ backup ไม่ส่ง secret ออกไปแม้ไม่ได้เข้ารหัส (0.142696ms) # ต้องตั้ง MBS_TEST_BASE_URL, MBS_TEST_DATABASE_URL, MBS_TEST_JWT_SECRET และ MBS_BRIDGE_TOKEN
+ℹ tests 104
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 20
+ℹ todo 0
+ℹ duration_ms 1110.807545
+✔ uses only the configured URL and preserves its base path (1.358878ms)
+✔ rejects missing or non-canonical URLs (0.83025ms)
+▶ LINE webhook signature
+  ✔ accepts a signature produced with the channel secret (1.23872ms)
+  ✔ rejects a signature produced with another secret (0.327629ms)
+  ✔ rejects a body modified after signing (0.248356ms)
+  ✔ rejects a missing signature (0.185657ms)
+  ✔ rejects a malformed signature (0.174697ms)
+✔ LINE webhook signature (7.396571ms)
+▶ support credential encryption
+  ✔ round-trips a plaintext secret (1.381632ms)
+  ✔ produces a different ciphertext each time (0.419039ms)
+  ✔ rejects a value that is not encrypted (0.371277ms)
+  ✔ rejects tampered ciphertext (0.381246ms)
+✔ support credential encryption (3.017046ms)
+▶ support outbound rules
+  ✔ trims text and accepts normal input (1.102739ms)
+  ✔ rejects empty or whitespace-only text (0.149628ms)
+  ✔ rejects non-string input (0.098926ms)
+  ✔ rejects text longer than the provider limit (0.161584ms)
+  ✔ only LINE has outbound support (0.113628ms)
+  ✔ masks provider identifiers in API responses (0.093913ms)
+  ✔ validates thread status and priority values (0.097519ms)
+✔ support outbound rules (2.207187ms)
+▶ Tax Automator - Input Tax Validator
+  ✔ should validate correct invoice (net + 7% VAT) (0.93158ms)
+  ✔ should flag forbidden tax for specific categories and capitalize expense (0.160113ms)
+  ✔ should flag missing required fields (0.127479ms)
+  ✔ should flag VAT mismatch (0.111275ms)
+✔ Tax Automator - Input Tax Validator (2.037137ms)
+▶ Tax Automator - Withholding Tax Engine
+  ✔ should not calculate WHT for 999.99 (0.243506ms)
+  ✔ should calculate WHT for 1000.00 (0.109526ms)
+  ✔ should use ภ.ง.ด. 53 for Juristic Person (0.071706ms)
+  ✔ should use ภ.ง.ด. 3 for Natural Person (0.071593ms)
+  ✔ should calculate 1% for Transport (0.084514ms)
+✔ Tax Automator - Withholding Tax Engine (0.825221ms)
+▶ Tax Automator - Overseas Service Trigger
+  ✔ should trigger PP.36 for Foreigner Software (0.191155ms)
+  ✔ should not trigger for Thailand (0.099575ms)
+✔ Tax Automator - Overseas Service Trigger (0.401255ms)
+▶ Tax Automator - Tax Calendar Alerts
+  ✔ should alert for paper on the 10th (0.230063ms)
+  ✔ should alert for e-Filing on the 17th (0.060324ms)
+✔ Tax Automator - Tax Calendar Alerts (0.37051ms)
+▶ TASK-TAX-001 phase 1b
+  ✔ all original 9 files + references no longer contain hardcoded VAT in logic (2.111538ms)
+  ✔ TH profile + printed output uses satang; accepted output example (24.235861ms)
+  ✔ mandatory datasets: old-vs-new numeric + rendered + saved outputs at satang (0.630357ms)
+  ✔ inclusive expense + multi-currency + FX + fallbacks preserve satang; no FX change (0.243797ms)
+  ✔ company_settings source through resolveTaxProfile incl. explicit zero + WHT + fields (0.550543ms)
+  ✔ isTaxRegistered=false + synthetic 10% + rendered + numeric + saved outputs (0.494773ms)
+  ✔ InputTaxValidator uses profile + preserves fields + errors + capitalized expense (0.550932ms)
+  ✔ WithholdingTaxEngine reads profile table + thresholds + forms + service types + satang (0.173256ms)
+  ✔ OverseasServiceTrigger uses profile + preserves TH + maps TH/Thailand + overseas service (0.277133ms)
+✔ TASK-TAX-001 phase 1b (30.280323ms)
+▶ journal outputs
+  ✔ createSalesJournalEntry vatRate default TH + explicit + synthetic + zero + preserved fields (0.57187ms)
+  ✔ createSalesJournalEntry inserted VAT payload + vat_rate=0 + vatAmount=0 details (0.147411ms)
+  ✔ createExpenseJournalEntry writes vat_rate + vat_amount + preserved fields (0.391154ms)
+✔ journal outputs (1.260461ms)
+
+=== ROUNDING OLD vs NEW (30 cases) ===
+| # | input | old roundThaiTaxAmount | new roundThaiTaxAmount | satang match |
+|---:|---:|---:|---:|:---:|
+| 1 | 0 | 0.00 | 0.00 | YES |
+| 2 | 0.01 | 0.01 | 0.01 | YES |
+| 3 | 0.015 | 0.02 | 0.02 | YES |
+| 4 | 0.044 | 0.04 | 0.04 | YES |
+| 5 | 0.045 | 0.05 | 0.05 | YES |
+| 6 | 0.5 | 0.50 | 0.50 | YES |
+| 7 | 0.99 | 0.99 | 0.99 | YES |
+| 8 | 1 | 1.00 | 1.00 | YES |
+| 9 | 1.005 | 1.01 | 1.01 | YES |
+| 10 | 1.335 | 1.34 | 1.34 | YES |
+| 11 | 2.675 | 2.68 | 2.68 | YES |
+| 12 | 7 | 7.00 | 7.00 | YES |
+| 13 | 9.999 | 10.00 | 10.00 | YES |
+| 14 | 10.005 | 10.01 | 10.01 | YES |
+| 15 | 33.33 | 33.33 | 33.33 | YES |
+| 16 | 33.335 | 33.34 | 33.34 | YES |
+| 17 | 70.005 | 70.01 | 70.01 | YES |
+| 18 | 99.99 | 99.99 | 99.99 | YES |
+| 19 | 100.005 | 100.01 | 100.01 | YES |
+| 20 | 107 | 107.00 | 107.00 | YES |
+| 21 | 1234.56 | 1234.56 | 1234.56 | YES |
+| 22 | 1234.565 | 1234.57 | 1234.57 | YES |
+| 23 | 9999.99 | 9999.99 | 9999.99 | YES |
+| 24 | 9999.995 | 10000.00 | 10000.00 | YES |
+| 25 | 33333.33 | 33333.33 | 33333.33 | YES |
+| 26 | 70000.005 | 70000.01 | 70000.01 | YES |
+| 27 | 99999.99 | 99999.99 | 99999.99 | YES |
+| 28 | 123456.78 | 123456.78 | 123456.78 | YES |
+| 29 | 999999.995 | 1000000.00 | 1000000.00 | YES |
+| 30 | 1000000 | 1000000.00 | 1000000.00 | YES |
+
+=== VAT EXCLUSIVE OLD vs NEW (15 cases) ===
+| # | net | old taxAutomator (net*0.07) | old invoicePage (vatRate%) | old recurring (roundThai) | new calculateVatExclusive | all match |
+|---:|---:|---:|---:|---:|---:|:---:|
+| 1 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | YES |
+| 2 | 0.5 | 0.04 | 0.04 | 0.04 | 0.04 | YES |
+| 3 | 1 | 0.07 | 0.07 | 0.07 | 0.07 | YES |
+| 4 | 10 | 0.70 | 0.70 | 0.70 | 0.70 | YES |
+| 5 | 99.99 | 7.00 | 7.00 | 7.00 | 7.00 | YES |
+| 6 | 100 | 7.00 | 7.00 | 7.00 | 7.00 | YES |
+| 7 | 107 | 7.49 | 7.49 | 7.49 | 7.49 | YES |
+| 8 | 333.33 | 23.33 | 23.33 | 23.33 | 23.33 | YES |
+| 9 | 1000 | 70.00 | 70.00 | 70.00 | 70.00 | YES |
+| 10 | 1234.56 | 86.42 | 86.42 | 86.42 | 86.42 | YES |
+| 11 | 9999.99 | 700.00 | 700.00 | 700.00 | 700.00 | YES |
+| 12 | 33333.33 | 2333.33 | 2333.33 | 2333.33 | 2333.33 | YES |
+| 13 | 99999.99 | 7000.00 | 7000.00 | 7000.00 | 7000.00 | YES |
+| 14 | 123456.78 | 8641.97 | 8641.97 | 8641.97 | 8641.97 | YES |
+| 15 | 1000000 | 70000.00 | 70000.00 | 70000.00 | 70000.00 | YES |
+
+=== VAT INCLUSIVE OLD vs NEW (15 cases) ===
+| # | gross (inclusive) | old VAT (7/107) | new VAT | old net | new net | match |
+|---:|---:|---:|---:|---:|---:|:---:|
+| 1 | 0.01 | 0.00 | 0.00 | 0.01 | 0.01 | YES |
+| 2 | 0.07 | 0.00 | 0.00 | 0.07 | 0.07 | YES |
+| 3 | 1 | 0.07 | 0.07 | 0.93 | 0.93 | YES |
+| 4 | 7 | 0.46 | 0.46 | 6.54 | 6.54 | YES |
+| 5 | 10.7 | 0.70 | 0.70 | 10.00 | 10.00 | YES |
+| 6 | 100 | 6.54 | 6.54 | 93.46 | 93.46 | YES |
+| 7 | 107 | 7.00 | 7.00 | 100.00 | 100.00 | YES |
+| 8 | 214 | 14.00 | 14.00 | 200.00 | 200.00 | YES |
+| 9 | 1000 | 65.42 | 65.42 | 934.58 | 934.58 | YES |
+| 10 | 1234.56 | 80.77 | 80.77 | 1153.79 | 1153.79 | YES |
+| 11 | 9999.99 | 654.20 | 654.20 | 9345.79 | 9345.79 | YES |
+| 12 | 50000 | 3271.03 | 3271.03 | 46728.97 | 46728.97 | YES |
+| 13 | 99999.99 | 6542.06 | 6542.06 | 93457.93 | 93457.93 | YES |
+| 14 | 123456.78 | 8076.61 | 8076.61 | 115380.17 | 115380.17 | YES |
+| 15 | 1000000 | 65420.56 | 65420.56 | 934579.44 | 934579.44 | YES |
+▶ Phase 1a - TaxProfile (additive, no DB)
+  ✔ TH_TAX_PROFILE matches current TH behavior constants (2.095864ms)
+  ✔ resolveTaxProfile defaults to TH when settings missing/empty (0.391097ms)
+  ✔ resolveTaxProfile reads settings overrides and rejects unknown country (0.553169ms)
+  ✔ roundThaiTaxAmount wrapper is identical to legacy formula (30 cases) (1.361688ms)
+  ✔ calculateVatExclusive matches legacy exclusive formulas (TH 7%) (0.677017ms)
+  ✔ extractVatInclusive matches legacy expenses formula (TH 7/107) (0.669674ms)
+  ✔ validateVatAmount matches legacy taxAutomator validation (0.557991ms)
+  ✔ calculateVatExclusive returns 0 when not VAT registered (0.271066ms)
+  ✔ calculateWithholdingAmount uses profile rate and rounds to satang (0.366169ms)
+  ✔ wht_rate = 0 is preserved (not treated as missing) for WHT53/recurring (0.35763ms)
+✔ Phase 1a - TaxProfile (additive, no DB) (9.391614ms)
+ℹ tests 53
+ℹ suites 10
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.657461

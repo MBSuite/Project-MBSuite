@@ -1,0 +1,101 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local, .env
+✓ Running next.config.ts took 100ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1650ms
+  Running TypeScript ...
+  Finished TypeScript in 1364ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/49) ...
+  Generating static pages using 11 workers (12/49) 
+  Generating static pages using 11 workers (24/49) 
+  Generating static pages using 11 workers (36/49) 
+✓ Generating static pages using 11 workers (49/49) in 223ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/me
+├ ƒ /api/bridge-sync
+├ ƒ /api/categories
+├ ƒ /api/categories/[id]
+├ ƒ /api/core-link
+├ ƒ /api/customer/login
+├ ƒ /api/customer/logout
+├ ƒ /api/customer/me
+├ ƒ /api/customer/orders
+├ ƒ /api/customer/register
+├ ƒ /api/customers
+├ ƒ /api/customers/[id]
+├ ƒ /api/expenses
+├ ƒ /api/expenses/[id]
+├ ƒ /api/health
+├ ƒ /api/health/ready
+├ ƒ /api/images/[...pathname]
+├ ƒ /api/ingredients
+├ ƒ /api/ingredients/[id]
+├ ƒ /api/ingredients/usage
+├ ƒ /api/kot
+├ ƒ /api/manager/daily-close
+├ ƒ /api/menu
+├ ƒ /api/orders
+├ ƒ /api/orders/[id]
+├ ƒ /api/orders/[id]/receipt
+├ ƒ /api/orders/[id]/transfer
+├ ƒ /api/orders/active
+├ ƒ /api/orders/merge
+├ ƒ /api/orders/track
+├ ƒ /api/payments
+├ ƒ /api/payments/batch
+├ ƒ /api/products
+├ ƒ /api/products/[id]
+├ ƒ /api/recipes
+├ ƒ /api/recipes/[id]
+├ ƒ /api/register
+├ ƒ /api/reports/daily
+├ ƒ /api/reports/monthly
+├ ƒ /api/settings
+├ ƒ /api/tables
+├ ƒ /api/tables/[id]
+├ ƒ /api/tables/ensure-counter
+├ ƒ /api/upload
+├ ƒ /api/users
+├ ƒ /api/users/[id]
+├ ƒ /api/users/setup
+├ ○ /customer/login
+├ ○ /customer/orders
+├ ○ /customer/register
+├ ○ /login
+├ ƒ /menu/[tableId]
+├ ƒ /order
+├ ƒ /receipt/[id]
+├ ○ /register
+├ ƒ /staff/bills/merge
+├ ƒ /staff/cashier
+├ ƒ /staff/customers
+├ ƒ /staff/dashboard
+├ ƒ /staff/expenses
+├ ƒ /staff/ingredients
+├ ƒ /staff/kitchen
+├ ƒ /staff/manager/daily
+├ ƒ /staff/manager/monthly
+├ ƒ /staff/products
+├ ƒ /staff/recipes
+├ ƒ /staff/reports
+├ ƒ /staff/server
+├ ƒ /staff/settings
+├ ƒ /staff/tables
+├ ƒ /staff/tables/[id]/print
+└ ƒ /staff/users
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

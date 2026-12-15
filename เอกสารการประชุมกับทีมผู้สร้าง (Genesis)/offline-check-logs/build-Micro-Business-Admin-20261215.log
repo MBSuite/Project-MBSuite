@@ -1,0 +1,70 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 114ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.3s
+  Running TypeScript ...
+  Finished TypeScript in 1516ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/27) ...
+Error fetching own permissions: Route /api/admin/permissions/me needs to bail out of prerendering at this point because it used request.cookies.
+Error fetching merchant lines: Route /api/admin/merchant-lines needs to bail out of prerendering at this point because it used request.cookies.
+  Generating static pages using 11 workers (6/27) 
+Error fetching own permissions: Route /api/admin/permissions/me needs to bail out of prerendering at this point because it used request.cookies.
+Error fetching merchant lines: Route /api/admin/merchant-lines needs to bail out of prerendering at this point because it used request.cookies.
+  Generating static pages using 11 workers (13/27) 
+  Generating static pages using 11 workers (20/27) 
+✓ Generating static pages using 11 workers (27/27) in 606ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/licenses
+├   /admin/licenses/[id]
+│ └ ◐ /admin/licenses/[id]
+├ ○ /admin/licenses/issue
+├ ○ /admin/merchant-lines
+├ ○ /admin/permissions
+├ ○ /admin/shops
+├   /admin/shops/[id]/edit
+│ └ ◐ /admin/shops/[id]/edit
+├ ○ /admin/shops/create
+├ ○ /admin/users
+├   /admin/users/[id]/edit
+│ └ ◐ /admin/users/[id]/edit
+├ ○ /admin/users/create
+├ ƒ /api/admin/licenses
+├ ƒ /api/admin/licenses/[id]
+├ ƒ /api/admin/licenses/[id]/renew
+├ ƒ /api/admin/licenses/[id]/revoke
+├ ƒ /api/admin/licenses/[id]/verify
+├ ƒ /api/admin/merchant-lines
+├ ƒ /api/admin/permissions
+├ ƒ /api/admin/permissions/[id]
+├ ƒ /api/admin/permissions/me
+├ ƒ /api/admin/shops
+├ ƒ /api/admin/shops/[id]
+├ ƒ /api/admin/users
+├ ƒ /api/admin/users/[id]
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/health
+├ ƒ /api/license/verify
+├ ƒ /api/mcp
+└ ◐ /login
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

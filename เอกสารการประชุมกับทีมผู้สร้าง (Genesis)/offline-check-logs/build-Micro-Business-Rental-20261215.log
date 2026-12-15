@@ -1,0 +1,63 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local, .env
+✓ Running next.config.ts took 19ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 546ms
+  Running TypeScript ...
+  Finished TypeScript in 1123ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/26) ...
+  Generating static pages using 11 workers (6/26) 
+  Generating static pages using 11 workers (12/26) 
+  Generating static pages using 11 workers (19/26) 
+✓ Generating static pages using 11 workers (26/26) in 162ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/assets
+├ ƒ /api/assets/[id]
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/me
+├ ƒ /api/bridge-sync
+├ ƒ /api/categories
+├ ƒ /api/categories/[id]
+├ ƒ /api/contracts
+├ ƒ /api/contracts/[id]
+├ ƒ /api/contracts/[id]/renew
+├ ƒ /api/core-link
+├ ƒ /api/health
+├ ƒ /api/health/ready
+├ ƒ /api/images/[...pathname]
+├ ƒ /api/maintenance
+├ ƒ /api/maintenance/[id]
+├ ƒ /api/products
+├ ƒ /api/products/[id]
+├ ƒ /api/register
+├ ƒ /api/rents
+├ ƒ /api/rents/[id]
+├ ƒ /api/reports/daily
+├ ƒ /api/settings
+├ ƒ /api/upload
+├ ƒ /api/users
+├ ƒ /api/users/[id]
+├ ○ /login
+├ ○ /register
+├ ƒ /staff/assets
+├ ƒ /staff/contracts
+├ ƒ /staff/dashboard
+├ ƒ /staff/maintenance
+├ ƒ /staff/rents
+├ ƒ /staff/settings
+└ ƒ /staff/users
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

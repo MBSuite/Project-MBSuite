@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-15T17:04:19.874Z",
+  "module": "retail",
+  "base_url": "http://localhost:4314",
+  "mode": "LOCAL_BROWSER_OFFLINE_SIMULATION",
+  "steps": [
+    {
+      "id": "OFF-00",
+      "name": "app reachable (online)",
+      "ok": true,
+      "detail": "status=200 url=http://localhost:4314/",
+      "at": "2026-12-15T17:04:20.872Z"
+    },
+    {
+      "id": "OFF-01a",
+      "name": "login (online)",
+      "ok": true,
+      "detail": "url=http://localhost:4314/staff/dashboard",
+      "at": "2026-12-15T17:04:25.853Z"
+    },
+    {
+      "id": "OFF-01",
+      "name": "reload page while browser offline",
+      "ok": false,
+      "detail": "reload failed: Error: page.reload: net::ERR_INTERNET_DISCONNECTED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n",
+      "at": "2026-12-15T17:04:25.935Z"
+    },
+    {
+      "id": "OFF-02",
+      "name": "open create flow while offline (best-effort)",
+      "ok": false,
+      "detail": "no create/new control visible while offline",
+      "at": "2026-12-15T17:04:26.002Z"
+    },
+    {
+      "id": "OFF-05",
+      "name": "recover after going back online",
+      "ok": true,
+      "detail": "url=http://localhost:4314/",
+      "at": "2026-12-15T17:04:26.131Z"
+    },
+    {
+      "id": "OFF-08",
+      "name": "limitation disclosure (informational)",
+      "ok": true,
+      "detail": "This bot only simulates browser offline. It does NOT test power loss, local DB durability, or sync/idempotency/conflict. Use OFFLINE-PILOT-ACCEPTANCE-TEST.md for real on-prem pilot.",
+      "at": "2026-12-15T17:04:26.247Z"
+    }
+  ],
+  "notes": [
+    "Browser offline simulated with Playwright context.setOffline(true).",
+    "Does NOT prove real on-prem power-loss/sync/idempotency without local DB+sync stack.",
+    "No secrets recorded."
+  ],
+  "console_errors": [],
+  "summary": {
+    "pass": 4,
+    "fail": 2,
+    "total": 6
+  }
+}
