@@ -41,7 +41,7 @@ Goal: verify G0-3 read-only/blocked behavior 100% without touching real data.
 - [x] Case 3 quota full (forced) — script `CASE=quota-full` ผ่านครบ 6 โมดูล + Core (`/admin/members/new`)
 - [x] Quota-upgrade via MBA key E2E (local mock เท่านั้น) — script `CASE=quota-upgrade` ผ่านครบ 6 โมดูล (`TEST-UPGRADE-3`, 2→3 ผู้ใช้สำเร็จ) + Core positive control (`max_users=2`)
 - [x] Core forced-state — seat quota/expired + ธุรกรรม gate (`subscription_status=Expired` → 403) คลิกจริงผ่าน (ดู STATUS-2026-12-14 หัวข้อ Core)
-- [ ] Case 2 real load failure (forced) — มีเฉพาะ Rental F-01 แบบ manual (local) + hotfix แล้ว; ยังไม่มี script automation. Deployed (2026-12-16, Iceman คลิกจริง): normal path modal `/staff/rents` เปิด/โหลด/ปิดปกติ ไม่พบ regression แต่ **load-failure path ยังยืนยันบน deployed ไม่ได้โดยปลอดภัย** (ต้อง forced failure) → ยังไม่ปิด Case 2/F-01 deployed confirm เต็มเคส
+- [ ] Case 2 real load failure (forced) — มีเฉพาะ Rental F-01 แบบ manual (local) + hotfix แล้ว; ยังไม่มี script automation. Deployed (2026-12-16, Iceman คลิกจริง): normal path modal `/staff/rents` เปิด/โหลด/ปิดปกติ ไม่พบ regression แต่ **load-failure path ยังยืนยันบน deployed ไม่ได้โดยปลอดภัย** (ต้อง forced failure) → F-01 ปิดแล้ว 16/12 (deployed normal path PASS; deployed load-failure ไม่ทดสอบโดยปลอดภัย); ที่เหลือของ Case 2 = script automation
 
 ## Automation (mock cases) — วิธีรันซ้ำ
 1. สตาร์ท mock: `node Developer-Team/dev-queue/g0-4/mock-mba.mjs` (default `127.0.0.1:5999`, เลือกเคสจาก licenseKey: มี `EXPIRED` / `UPGRADE-<n>` / `VALID`)
