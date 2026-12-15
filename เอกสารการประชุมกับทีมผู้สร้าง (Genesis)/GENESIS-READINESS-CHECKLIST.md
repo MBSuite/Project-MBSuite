@@ -62,7 +62,7 @@
 - [x] Read-only DB schema verification — PARTIAL DONE 15/12 (พี่ฆังอนุมัติให้ตรวจ, SELECT `information_schema`/`pg_enum` เท่านั้น; **ไม่ใช่ staging แยก/full migration parity**) · 16/12 ตรวจซ้ำ: enum `mbs_fnb_role` = admin/kitchen/cashier/waiter (waiter มีใน DB ที่ตรวจแล้ว)
 - [ ] Golden E2E ข้ามระบบ บน disposable/staging: สมัคร → MBA ออก license → โมดูล verify/consume → ทำธุรกรรม → bridge sync → Core รับ/แสดงผล
 - [ ] Deployed read-only preflight พร้อมบัญชีทดสอบที่ยืนยันแล้ว (ทุกระบบที่ขาย) — 16/12: โค้ด login form ทุกแอปมี `type=email` ใน HEAD ปัจจุบันแล้ว; รอ test account ชุดใหม่ที่ owner ยืนยัน + ผ่าน TOTP ก่อน rerun (รอบ 15/12 login FAIL 7/7 ด้วย creds local เก่า — ดู DEFECT S-04)
-- [~] MCP status evidence (Admin): ตรวจโค้ด 16/12 — 10 tools (`roll_dice` + 5 read-only + 4 mutation create/update, **ไม่มี delete/revoke/license mutation**) ผ่าน `withMcpAuth` + per-tool permission, ไม่ whitelist ใน `proxy.ts`; รีวิวอิสระครบ 16/12 (อัลผ่าน POC/Phase 1 · ธารพบ 🟠 HIGH ใน Phase 1.3 เรื่องตั้ง role `admin` → **แก้แล้ว `cc94e2a` รอรีเทสยืนยันโดยธาร**); เหลือยืนยันสถานะบน deployed จริง + live E2E HTTP หลัง fix
+- [~] MCP status evidence (Admin): ตรวจโค้ด 16/12 — 10 tools (`roll_dice` + 5 read-only + 4 mutation create/update, **ไม่มี delete/revoke/license mutation**) ผ่าน `withMcpAuth` + per-tool permission, ไม่ whitelist ใน `proxy.ts`; รีวิวอิสระครบ 16/12 (อัลผ่าน POC/Phase 1 · ธารพบ 🟠 HIGH ใน Phase 1.3 เรื่องตั้ง role `admin` → แก้ `cc94e2a` แล้ว **ธารรีเทสยืนยันปิดครบ MCP+REST และ live E2E HTTP 9/9 ผ่าน — CLOSED ตามมติอัล+ธารและพี่ฆังยืนยัน**); เหลือยืนยันสถานะบน deployed จริง (พี่ฆังตรวจเอง)
 
 ### P1.3 หลักฐานที่ต้อง “ไม่สรุปเกินจริง”
 - [ ] ทุกข้อสรุปติดป้าย: `LOCAL/MOCK` / `DEPLOYED READ-ONLY` / `PRODUCTION VERIFIED` / `NO EVIDENCE`
