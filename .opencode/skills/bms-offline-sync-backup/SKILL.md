@@ -112,6 +112,7 @@ psql -d restore_check -c "select count(*) from mbs_fnb_orders"
 
 ## 7. ประวัติหลักฐาน
 
+- 2026-12-17: E2E กับ hub จริงในเครื่อง (Core dev ชี้ disposable `mbs_test` + FNB dev ชี้ Docker local): แก้ชื่อเมนูผ่าน UI → กด push จากหน้าแคชเชียร์ → hub projection ได้ event พร้อม `version` จริง ; จากนั้นสร้าง conflict: 2 event ของ entity เดียวกัน โดย event version ใหม่มาก่อน (seq 4) และ version เก่ามาตามหลัง (seq 5) → กด push → projection **คงค่า version ใหม่ไว้** (source_seq 4) แม้ inbox จะมีทั้ง 2 แถว, ไม่มี error บนการ์ด
 - 2026-12-17: P3 (app-side) ผ่านในเครื่อง: push ตอน hub ล่ม → แถวยัง `pending` + `last_error`/`retry_count` ถูกบันทึก และการ์ดขึ้น "ส่งไม่สำเร็จ 1 รายการ · …"; เปิด hub แล้ว push ซ้ำ → acked (seq 2) และข้อความล้มเหลวหาย ; สถานะแสดงรายการเก่าสุดที่ยังไม่ส่งด้วย
 - 2026-12-17: master-data conflict policy = **versioned merge** (มติเจ้าของ). ทดสอบ SQL บน disposable `mbs_test` ผ่านครบ: version ใหม่กว่า + seq ต่ำกว่าชนะ, version เก่ากว่า + seq สูงกว่าไม่ชนะ, version เท่ากันใช้ seq, ไม่มี version ใช้ seq เดิม. Core `tsc` + eslint ผ่าน ; ยังไม่ได้ทดสอบ conflict end-to-end กับ hub จริง
 - 2026-12-17: P1 push/status (mock hub) ผ่านในเครื่อง: pending 1 → acked 1, UI แสดง "ส่งแล้ว 1 รายการ (ถึง seq 1)" ; P2 backup+restore ผ่านบน disposable DB (`restore_check`) โดยนับแถวตรงกัน (orders 57, products 25, shops 27, users 83, payments 33)
