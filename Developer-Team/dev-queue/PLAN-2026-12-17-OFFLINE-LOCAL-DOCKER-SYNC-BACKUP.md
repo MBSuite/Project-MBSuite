@@ -66,6 +66,7 @@ Docker: PostgreSQL (local, ข้อมูลจริงของสาขา) 
 | P1 | พิสูจน์แนวคิด 1 สาขา: Docker Postgres local + app ชี้ local + sync agent push/pull | เดโม offline→online ได้ |
 | P1 (ทำแล้วบางส่วน) | การ์ด sync + ปุ่ม push + push ตอนปิดวัน ในแอป FNB (commit 2026-12-17) | กด push จากหน้าแคชเชียร์/ปิดวันได้ ; รอทดสอบกับ hub จริง |
 | P2 | Backup/restore local + runbook | กู้คืนได้จริง 1 เคส |
+| P2 (ทำแล้วบางส่วน 2026-12-17) | `backup.sh` (checksum+retention+encryption) + `restore.sh` (guarded) + ทดสอบ restore จริงบน disposable DB ยอดตรง | ยังไม่มี cron/cloud upload/runbook หน้างาน |
 | P3 | Conflict handling สำหรับ master data + status UI (offline indicator) | ไม่มีข้อมูลหายเงียบ |
 | P4 | หลายสาขา + token/mTLS จริง + monitoring | ใช้งานจริงสาขานำร่อง |
 | P5 | Pilot acceptance จริง (WAN cut, restart, power loss, conflict, on-site UX) | ปิด T-03 ได้ด้วยหลักฐาน |
