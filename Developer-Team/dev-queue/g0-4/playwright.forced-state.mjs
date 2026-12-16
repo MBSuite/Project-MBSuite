@@ -42,6 +42,16 @@ const loginPaths = {
 const loginPath = loginPaths[mod];
 if (!loginPath) { console.error('Unknown MODULE', mod); process.exit(2); }
 
+const extraPaths = {
+  core: '/admin/company',
+  pharmacy: '/staff/products',
+  retail: '/staff/products',
+  hotel: '/staff/rooms',
+  service: '/staff/products',
+  rental: '/staff/assets',
+  fnb: '/staff/products',
+};
+
 const executablePath = process.env.PW_EXECUTABLE_PATH || undefined;
 const browser = await chromium.launch({ headless: true, executablePath });
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
@@ -81,6 +91,21 @@ try {
     const ok = after.includes('จำนวนผู้ใช้ครบตามสิทธิ์แล้ว');
     console.log(ok ? `✅ core ${testCase} blocked` : `❌ core ${testCase} NOT blocked`);
     process.exit(ok ? 0 : 1);
+  }
+
+  if (testCase === 'banner-check') {
+    // Flow outside /staff/users: verify read-only/expired banner appears on a second page.
+    const extraPath = process.env.EXTRA_PATH || extraPaths[mod];
+    if (!extraPath) { console.error('no extra path for', mod); process.exit(2); }
+    await page.goto(base + extraPath, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(2500);
+    if (page.url().includes('/login')) throw new Error('not authorized for ' + extraPath + ' with this session');
+    const body = await page.textContent('body') || '';
+    const hasBanner = body.includes('โหมดอ่านอย่างเดียว') || body.includes('License ไม่ถูกต้องหรือหมดอายุ') || body.includes('license หมดอายุ') || body.includes('ตรวจสอบไม่ได้');
+    const title = await page.title();
+    console.log(`banner=${hasBanner} path=${extraPath} title=${title}`);
+    console.log(hasBanner ? `✅ ${mod} banner-check (${extraPath})` : `❌ ${mod} banner-check (${extraPath}) NOT confirmed`);
+    process.exit(hasBanner ? 0 : 1);
   }
 
   await page.goto(base + '/staff/users', { waitUntil: 'domcontentloaded', timeout: 30000 });

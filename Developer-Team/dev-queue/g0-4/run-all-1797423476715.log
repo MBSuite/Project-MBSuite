@@ -1,0 +1,124 @@
+G0-4 combined run 2026-12-16T12:17:56.715Z quick=true
+
+✅ regressions — Result: 62 passed, 0 failed
+✅ Core signup creates owner as admin
+✅ Core signup comment indicates owner/admin
+✅ FNB order modal checks response.ok for menu/tables
+✅ FNB order modal surfaces API error
+✅ FNB order modal has auth hint
+✅ Retail payment uses transaction
+✅ Retail payment has receipt-sequence fallback
+✅ Retail batch has receipt-sequence fallback
+✅ Retail products block add when no category
+✅ Retail products show category guidance
+✅ Pharmacy products guard no category
+✅ Service products guard no category
+✅ Rental rents separates contractsError/createError
+✅ Rental rents shows retry only for contractsError
+✅ Rental rents shows no-contract CTA
+✅ Core invoice delete has quota guard
+✅ Core payments/[id] has quota guard
+✅ Core support messages has quota guard
+✅ FNB rbac blocks writes on invalid license
+✅ FNB cached license check + read-only helper
+✅ FNB proxy tags write methods only
+✅ FNB proxy strips client-supplied header
+✅ FNB license/auth APIs exempt from read-only block
+✅ Hotel rbac blocks writes on invalid license
+✅ Hotel cached license check + read-only helper
+✅ Hotel proxy tags write methods only
+✅ Hotel proxy strips client-supplied header
+✅ Hotel license/auth APIs exempt from read-only block
+✅ Rental rbac blocks writes on invalid license
+✅ Rental cached license check + read-only helper
+✅ Rental proxy tags write methods only
+✅ Rental proxy strips client-supplied header
+✅ Rental license/auth APIs exempt from read-only block
+✅ Retail rbac blocks writes on invalid license
+✅ Retail cached license check + read-only helper
+✅ Retail proxy tags write methods only
+✅ Retail proxy strips client-supplied header
+✅ Retail license/auth APIs exempt from read-only block
+✅ Service rbac blocks writes on invalid license
+✅ Service cached license check + read-only helper
+✅ Service proxy tags write methods only
+✅ Service proxy strips client-supplied header
+✅ Service license/auth APIs exempt from read-only block
+✅ Pharmacy rbac blocks writes on invalid license
+✅ Pharmacy cached license check + read-only helper
+✅ Pharmacy proxy tags write methods only
+✅ Pharmacy proxy strips client-supplied header
+✅ Pharmacy license/auth APIs exempt from read-only block
+✅ Retail API returns Thai message for license_read_only
+✅ Retail no raw guard.error leak in API
+✅ Hotel API returns Thai message for license_read_only
+✅ Hotel no raw guard.error leak in API
+✅ Pharmacy API returns Thai message for license_read_only
+✅ Pharmacy no raw guard.error leak in API
+✅ Rental API returns Thai message for license_read_only
+✅ Rental no raw guard.error leak in API
+✅ Service API returns Thai message for license_read_only
+✅ Service no raw guard.error leak in API
+✅ FNB API returns Thai message for license_read_only
+✅ FNB no raw guard.error leak in API
+✅ Disposable postgres reachable (127.0.0.1:54329)
+✅ INTL PoC outbox table exists in test DB
+
+Result: 62 passed, 0 failed
+
+✅ pharmacy banner-check (outside /staff/users) — ✅ pharmacy banner-check (/staff/products) | RESULT pharmacy banner-check: exit=0
+
+--- pharmacy banner-check ---
+=== pharmacy banner-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Pharmacy Suite
+✅ pharmacy banner-check (/staff/products)
+RESULT pharmacy banner-check: exit=0
+
+✅ retail banner-check (outside /staff/users) — ✅ retail banner-check (/staff/products) | RESULT retail banner-check: exit=0
+
+--- retail banner-check ---
+=== retail banner-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Retail Suite
+✅ retail banner-check (/staff/products)
+RESULT retail banner-check: exit=0
+
+✅ hotel banner-check (outside /staff/users) — ✅ hotel banner-check (/staff/rooms) | RESULT hotel banner-check: exit=0
+
+--- hotel banner-check ---
+=== hotel banner-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/rooms title=Hotel & Booking Suite
+✅ hotel banner-check (/staff/rooms)
+RESULT hotel banner-check: exit=0
+
+✅ service banner-check (outside /staff/users) — ✅ service banner-check (/staff/products) | RESULT service banner-check: exit=0
+
+--- service banner-check ---
+=== service banner-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Service Suite
+✅ service banner-check (/staff/products)
+RESULT service banner-check: exit=0
+
+✅ rental banner-check (outside /staff/users) — ✅ rental banner-check (/staff/assets) | RESULT rental banner-check: exit=0
+
+--- rental banner-check ---
+=== rental banner-check key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/assets title=Rental Suite
+✅ rental banner-check (/staff/assets)
+RESULT rental banner-check: exit=0
+
+✅ fnb banner-check (outside /staff/users) — ✅ fnb banner-check (/staff/products) | RESULT fnb banner-check: exit=0
+
+--- fnb banner-check ---
+=== fnb banner-check key=TEST-EXPIRED-LABEL db=fnb_test port=4332 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=F&B Suite
+✅ fnb banner-check (/staff/products)
+RESULT fnb banner-check: exit=0
+
+
+SUMMARY: 7 passed, 0 failed, 7 total
