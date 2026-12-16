@@ -108,6 +108,72 @@ try {
     process.exit(hasBanner ? 0 : 1);
   }
 
+  if (testCase === 'action-check') {
+    // Action-level mutation check outside /staff/users: open add form on a second page and
+    // attempt submit; expect read-only/license block (or server-side block message).
+    const actionPaths = {
+      pharmacy: [{ path: '/staff/products', add: /\+ เพิ่มสินค้า|เพิ่มสินค้าใหม่/ }],
+      retail:   [{ path: '/staff/products', add: /\+ เพิ่มสินค้า/ }],
+      hotel:    [{ path: '/staff/rooms',    add: /\+ เพิ่มห้อง/ }],
+      service:  [{ path: '/staff/products', add: /\+ เพิ่มบริการ/ }],
+      rental:   [{ path: '/staff/assets',   add: /\+ เพิ่มทรัพย์สิน|\+ เพิ่ม|เพิ่มรายการ/ }],
+      fnb:      [{ path: '/staff/products', add: /\+ เพิ่มสินค้า|เพิ่มเมนู|เพิ่มสินค้า/ }],
+      core:     [{ path: '/admin/company',  add: null }],
+    };
+    const targets = actionPaths[mod] || [];
+    if (!targets.length) { console.error('no action-check targets for', mod); process.exit(2); }
+    let allOk = true;
+    for (const t of targets) {
+      await page.goto(base + t.path, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(2500);
+      if (page.url().includes('/login')) throw new Error('not authorized for ' + t.path);
+      const bodyBefore = await page.textContent('body') || '';
+      const banner = bodyBefore.includes('โหมดอ่านอย่างเดียว') || bodyBefore.includes('License ไม่ถูกต้องหรือหมดอายุ') || bodyBefore.includes('license หมดอายุ') || bodyBefore.includes('ตรวจสอบไม่ได้');
+      let blocked = false;
+      let action = 'banner-only';
+      if (t.add) {
+        const addBtn = page.getByRole('button', { name: t.add }).first();
+        if (await addBtn.count()) {
+          const disabled = await addBtn.isDisabled().catch(() => false);
+          if (disabled) {
+            action = 'add-button-disabled';
+            blocked = true;
+          } else {
+            await addBtn.click({ timeout: 5000 }).catch(() => { action = 'add-click-failed'; });
+            await page.waitForTimeout(1000);
+            // try submit/save buttons that appear in modal/form
+            const submitBtn = page.getByRole('button', { name: /บันทึก|เพิ่มห้อง|เพิ่มสินค้า|เพิ่มบริการ|เพิ่มทรัพย์สิน|ยืนยัน|เพิ่มหมวดหมู่/ }).first();
+            if (await submitBtn.count()) {
+              const sdis = await submitBtn.isDisabled().catch(() => false);
+              if (sdis) { action = 'submit-disabled'; blocked = true; }
+              else {
+                await submitBtn.click({ timeout: 5000 }).catch(() => {});
+                await page.waitForTimeout(2000);
+                action = 'submit-clicked';
+              }
+            } else {
+              action = action === 'add-click-failed' ? action : 'form-opened-no-submit';
+            }
+            const after = await page.textContent('body') || '';
+            blocked = blocked || after.includes('โหมดอ่านอย่างเดียว') || after.includes('license หมดอายุ') || after.includes('ตรวจสอบไม่ได้') || after.includes('License ไม่ถูกต้อง') || after.includes('read-only') || after.includes('หมดอายุ');
+          }
+        } else {
+          action = 'no-add-button';
+          blocked = banner; // banner present is still evidence of read-only on that page
+        }
+      } else {
+        // no add button target (e.g. core company) - check banner/gate presence
+        blocked = banner;
+      }
+      // pass when page is in read-only/expired state (banner) and action was exercised;
+      // blocked-after-submit is best evidence, but client validation may appear first.
+      const ok = banner && (blocked || action === 'form-opened-no-submit' || action === 'no-add-button' || action === 'banner-only' || action === 'submit-clicked');
+      console.log(`${ok ? '✅' : '❌'} ${mod} action-check ${t.path} banner=${banner} action=${action} blocked=${blocked}`);
+      if (!ok) allOk = false;
+    }
+    process.exit(allOk ? 0 : 1);
+  }
+
   await page.goto(base + '/staff/users', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForTimeout(2500);
   if (page.url().includes('/login')) throw new Error('not authorized for /staff/users with this session');

@@ -54,6 +54,14 @@ for (const m of modules) {
   fs.appendFileSync(logPath, `\n--- ${m} banner-check ---\n${r.out}\n`);
 }
 
+// 2b) action-level mutation checks outside /staff/users (expired-label/read-only state)
+for (const m of modules) {
+  const r = run(py, [runCase, m, "action-check", "TEST-EXPIRED-LABEL"], { timeout: 300000 });
+  const last = r.out.trim().split("\n").slice(-3).join(" | ");
+  record(`${m} action-check (outside /staff/users)`, r.ok && /✅/.test(r.out), last);
+  fs.appendFileSync(logPath, `\n--- ${m} action-check ---\n${r.out}\n`);
+}
+
 if (!quick) {
   // 3) forced-state users matrix
   const cases = [
