@@ -14,17 +14,17 @@ import urllib.request
 
 MODULES = {
     "pharmacy": dict(db="pharmacy_g03_test", port=4328, dir="/tmp/opencode/pharmacy-g03",
-                     ut="mbs_pharmacy_users", st="mbs_pharmacy_store_settings"),
+                     ut="mbs_pharmacy_users", st="mbs_pharmacy_store_settings", free_seats=2),
     "retail": dict(db="retail_g03_test", port=4326, dir="/tmp/opencode/retail-g03",
-                   ut="mbs_retail_users", st="mbs_retail_store_settings"),
+                   ut="mbs_retail_users", st="mbs_retail_store_settings", free_seats=2),
     "hotel": dict(db="hotel_g03_test", port=4327, dir="/tmp/opencode/hotel-g03",
-                  ut="mbs_hotel_users", st="mbs_hotel_store_settings"),
+                  ut="mbs_hotel_users", st="mbs_hotel_store_settings", free_seats=2),
     "service": dict(db="service_g03_test", port=4329, dir="/tmp/opencode/service-g03",
-                    ut="mbs_service_users", st="mbs_service_store_settings"),
+                    ut="mbs_service_users", st="mbs_service_store_settings", free_seats=2),
     "rental": dict(db="rental_g03_test", port=4330, dir="/tmp/opencode/rental-g03",
-                   ut="mbs_rental_users", st="mbs_rental_store_settings"),
+                   ut="mbs_rental_users", st="mbs_rental_store_settings", free_seats=2),
     "fnb": dict(db="fnb_test", port=4332, dir="/tmp/opencode/fnb-g03",
-                ut="mbs_fnb_users", st="mbs_fnb_store_settings"),
+                ut="mbs_fnb_users", st="mbs_fnb_store_settings", free_seats=4),
 }
 NPX_DIR = "/home/neon13/.npm/_npx/9833c18b2d85bc59"
 PW = "/home/neon13/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
@@ -38,10 +38,22 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-def prep(cfg, keyname):
+def prep(cfg, keyname, module="", case=""):
     key_json = json.dumps(keyname)
+    extra = ""
+    # FNB business rule: FREE_USER_SEATS=4 (owner + 3 role accounts). For quota-full we must
+    # fill to the actual seat limit so the next create is blocked. Other modules use 2.
+    if module == "fnb" and case == "quota-full":
+        extra = f"""
+INSERT INTO {cfg['ut']} (id, company_id, name, email, password_hash, role, active, created_at)
+VALUES
+  ('g03-fill-3','900001','Filler 3','g03-user-3@test.local','$2b$10$CwTycUXWue0Thq9StjUM0uJ8lv3xQYxj0pP1q2v7v8kqQ0iM5mG6K','cashier',true,now()),
+  ('g03-fill-4','900001','Filler 4','g03-user-4@test.local','$2b$10$CwTycUXWue0Thq9StjUM0uJ8lv3xQYxj0pP1q2v7v8kqQ0iM5mG6K','cashier',true,now())
+ON CONFLICT (id) DO NOTHING;
+"""
     sql = f"""
 DELETE FROM {cfg['ut']} WHERE company_id='900001' AND email NOT IN ('g03-admin@test.local','g03-user-1@test.local');
+{extra}
 INSERT INTO {cfg['st']} (company_id,key,value,updated_at)
 VALUES ('900001','licenseKey',{sql_literal(key_json)},now())
 ON CONFLICT (company_id, key) DO UPDATE SET value=EXCLUDED.value, updated_at=now();
@@ -81,7 +93,7 @@ def main():
     module, case, keyname = sys.argv[1], sys.argv[2], sys.argv[3]
     cfg = MODULES[module]
     print(f"=== {module} {case} key={keyname} db={cfg['db']} port={cfg['port']} ===")
-    prep(cfg, keyname)
+    prep(cfg, keyname, module=module, case=case)
     kill_port(cfg["port"])
     if module == "fnb":
         lock = os.path.join(cfg["dir"], ".next/dev/lock")
