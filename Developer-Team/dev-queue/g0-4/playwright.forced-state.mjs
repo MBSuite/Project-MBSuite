@@ -24,8 +24,10 @@ const mod = (process.env.MODULE || '').toLowerCase();
 const email = process.env.LOGIN_EMAIL || 'g03-admin@test.local';
 const password = process.env.LOGIN_PASSWORD || 'Test1234!';
 const testCase = process.env.CASE || 'quota-full';
-if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(base)) {
-  console.error('Refusing non-local BASE_URL:', base); process.exit(2);
+const allowNonLocal = process.env.ALLOW_NONLOCAL === '1';
+const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(base);
+if (!isLocal && !allowNonLocal) {
+  console.error('Refusing non-local BASE_URL:', base, '(set ALLOW_NONLOCAL=1 for safe client-side-only cases)'); process.exit(2);
 }
 
 const loginPaths = {
@@ -84,6 +86,37 @@ try {
   await page.goto(base + '/staff/users', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForTimeout(2500);
   if (page.url().includes('/login')) throw new Error('not authorized for /staff/users with this session');
+
+  if (testCase === 'load-failure') {
+    // Case 2: forced load failure (client-side interception; safe for deployed/local).
+    if (mod !== 'rental') {
+      console.error(`load-failure automation currently implemented for rental only (got ${mod})`);
+      process.exit(2);
+    }
+    await page.goto(base + '/staff/rents', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(2500);
+    if (page.url().includes('/login')) throw new Error('not authorized for /staff/rents with this session');
+    // Intercept contracts API to simulate real load failure.
+    await page.route('**/api/contracts', async (route) => {
+      await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'forced_load_failure' }) });
+    });
+    await page.getByRole('button', { name: /สร้างงวดค่าเช่า/ }).first().click();
+    await page.waitForTimeout(2000);
+    const body1 = await page.textContent('body') || '';
+    const hasError = body1.includes('โหลดสัญญาไม่สำเร็จ');
+    const hasRetry = await page.getByRole('button', { name: /โหลดสัญญาอีกครั้ง/ }).count() > 0;
+    const mixedValidation = body1.includes('กรุณากำหนดสัญญา จำนวนเงิน และวันครบกำหนด');
+    // Retry while still failing should keep error state (no mixed validation)
+    if (hasRetry) await page.getByRole('button', { name: /โหลดสัญญาอีกครั้ง/ }).first().click();
+    await page.waitForTimeout(2000);
+    const body2 = await page.textContent('body') || '';
+    const stillError = body2.includes('โหลดสัญญาไม่สำเร็จ');
+    const stillNoMixed = !body2.includes('กรุณากำหนดสัญญา จำนวนเงิน และวันครบกำหนด');
+    console.log(`hasError=${hasError} hasRetry=${hasRetry} mixedValidation=${mixedValidation} stillError=${stillError} stillNoMixed=${stillNoMixed}`);
+    const ok = hasError && hasRetry && !mixedValidation && stillError && stillNoMixed;
+    console.log(ok ? `✅ ${mod} load-failure blocked with retry (no mixed validation)` : `❌ ${mod} load-failure NOT confirmed`);
+    process.exit(ok ? 0 : 1);
+  }
 
   const body = await page.textContent('body') || '';
   const hasBanner = body.includes('โหมดอ่านอย่างเดียว') || body.includes('License ไม่ถูกต้องหรือหมดอายุ');
