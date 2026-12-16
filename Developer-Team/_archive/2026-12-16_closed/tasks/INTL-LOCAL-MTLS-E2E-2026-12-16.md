@@ -6,7 +6,13 @@
 - Assigned by: พี่ฆัง (เจ้าของ) · ร่างโดย SubQ Savant
 - Assignee: **ธาร (Tharn)** — read-only/security review โดยปกติ; รอบนี้พี่ฆังสั่งให้ทดสอบบน disposable เท่านั้น
 - Priority: P1
-- Status: ASSIGNED
+- Status: CLOSED (local disposable mTLS E2E transport/control-plane) — 2026-12-16
+
+## Closure (evidence)
+- Evidence: `เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs/intl-e2e-20261216-183408.md`
+- Result: PASS cases 1-7 (no-client-cert reject, wrong-cert reject, push OK, poll-queue lease+ACK+last_acked_seq, rotate/confirm/old-token-rejected, revoke immediate reject, replay idempotent inserted=0)
+- Scope closed: local disposable transport/control-plane only.
+- **NOT CLOSED / NO EVIDENCE:** T-03 real pilot acceptance (WAN cut / restart / power-loss / real CA provisioning / conflict acceptance / on-site UX). ห้ามปิด T-03 pilot.
 
 ## Objective (ชัดเจน 1 เรื่อง)
 พิสูจน์เส้นทาง HTTP เต็มเส้น **FNB sync-agent → mTLS gateway → Core intl-sync hub** บน environment disposable/local
