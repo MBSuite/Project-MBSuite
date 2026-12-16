@@ -1,0 +1,343 @@
+G0-4 combined run 2026-12-16T12:57:02.420Z quick=false
+
+✅ regressions — Result: 62 passed, 0 failed
+✅ Core signup creates owner as admin
+✅ Core signup comment indicates owner/admin
+✅ FNB order modal checks response.ok for menu/tables
+✅ FNB order modal surfaces API error
+✅ FNB order modal has auth hint
+✅ Retail payment uses transaction
+✅ Retail payment has receipt-sequence fallback
+✅ Retail batch has receipt-sequence fallback
+✅ Retail products block add when no category
+✅ Retail products show category guidance
+✅ Pharmacy products guard no category
+✅ Service products guard no category
+✅ Rental rents separates contractsError/createError
+✅ Rental rents shows retry only for contractsError
+✅ Rental rents shows no-contract CTA
+✅ Core invoice delete has quota guard
+✅ Core payments/[id] has quota guard
+✅ Core support messages has quota guard
+✅ FNB rbac blocks writes on invalid license
+✅ FNB cached license check + read-only helper
+✅ FNB proxy tags write methods only
+✅ FNB proxy strips client-supplied header
+✅ FNB license/auth APIs exempt from read-only block
+✅ Hotel rbac blocks writes on invalid license
+✅ Hotel cached license check + read-only helper
+✅ Hotel proxy tags write methods only
+✅ Hotel proxy strips client-supplied header
+✅ Hotel license/auth APIs exempt from read-only block
+✅ Rental rbac blocks writes on invalid license
+✅ Rental cached license check + read-only helper
+✅ Rental proxy tags write methods only
+✅ Rental proxy strips client-supplied header
+✅ Rental license/auth APIs exempt from read-only block
+✅ Retail rbac blocks writes on invalid license
+✅ Retail cached license check + read-only helper
+✅ Retail proxy tags write methods only
+✅ Retail proxy strips client-supplied header
+✅ Retail license/auth APIs exempt from read-only block
+✅ Service rbac blocks writes on invalid license
+✅ Service cached license check + read-only helper
+✅ Service proxy tags write methods only
+✅ Service proxy strips client-supplied header
+✅ Service license/auth APIs exempt from read-only block
+✅ Pharmacy rbac blocks writes on invalid license
+✅ Pharmacy cached license check + read-only helper
+✅ Pharmacy proxy tags write methods only
+✅ Pharmacy proxy strips client-supplied header
+✅ Pharmacy license/auth APIs exempt from read-only block
+✅ Retail API returns Thai message for license_read_only
+✅ Retail no raw guard.error leak in API
+✅ Hotel API returns Thai message for license_read_only
+✅ Hotel no raw guard.error leak in API
+✅ Pharmacy API returns Thai message for license_read_only
+✅ Pharmacy no raw guard.error leak in API
+✅ Rental API returns Thai message for license_read_only
+✅ Rental no raw guard.error leak in API
+✅ Service API returns Thai message for license_read_only
+✅ Service no raw guard.error leak in API
+✅ FNB API returns Thai message for license_read_only
+✅ FNB no raw guard.error leak in API
+✅ Disposable postgres reachable (127.0.0.1:54329)
+✅ INTL PoC outbox table exists in test DB
+
+Result: 62 passed, 0 failed
+
+✅ pharmacy banner-check (outside /staff/users) — ✅ pharmacy banner-check (/staff/products) | RESULT pharmacy banner-check: exit=0
+
+--- pharmacy banner-check ---
+=== pharmacy banner-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Pharmacy Suite
+✅ pharmacy banner-check (/staff/products)
+RESULT pharmacy banner-check: exit=0
+
+✅ retail banner-check (outside /staff/users) — ✅ retail banner-check (/staff/products) | RESULT retail banner-check: exit=0
+
+--- retail banner-check ---
+=== retail banner-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Retail Suite
+✅ retail banner-check (/staff/products)
+RESULT retail banner-check: exit=0
+
+✅ hotel banner-check (outside /staff/users) — ✅ hotel banner-check (/staff/rooms) | RESULT hotel banner-check: exit=0
+
+--- hotel banner-check ---
+=== hotel banner-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/rooms title=Hotel & Booking Suite
+✅ hotel banner-check (/staff/rooms)
+RESULT hotel banner-check: exit=0
+
+✅ service banner-check (outside /staff/users) — ✅ service banner-check (/staff/products) | RESULT service banner-check: exit=0
+
+--- service banner-check ---
+=== service banner-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=Service Suite
+✅ service banner-check (/staff/products)
+RESULT service banner-check: exit=0
+
+✅ rental banner-check (outside /staff/users) — ✅ rental banner-check (/staff/assets) | RESULT rental banner-check: exit=0
+
+--- rental banner-check ---
+=== rental banner-check key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/assets title=Rental Suite
+✅ rental banner-check (/staff/assets)
+RESULT rental banner-check: exit=0
+
+✅ fnb banner-check (outside /staff/users) — ✅ fnb banner-check (/staff/products) | RESULT fnb banner-check: exit=0
+
+--- fnb banner-check ---
+=== fnb banner-check key=TEST-EXPIRED-LABEL db=fnb_test port=4332 ===
+['------------------', '                2', '(1 row)']
+banner=true path=/staff/products title=F&B Suite
+✅ fnb banner-check (/staff/products)
+RESULT fnb banner-check: exit=0
+
+✅ pharmacy users quota-full — ✅ pharmacy quota-full blocked | RESULT pharmacy quota-full: exit=0
+
+--- pharmacy quota-full ---
+=== pharmacy quota-full key=TEST-VALID db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+✅ pharmacy quota-full blocked
+RESULT pharmacy quota-full: exit=0
+
+✅ pharmacy users read-only — banner=true blocked=true | RESULT pharmacy read-only: exit=0
+
+--- pharmacy read-only ---
+=== pharmacy read-only key=TEST-READONLY db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+✅ pharmacy read-only blocked
+banner=true blocked=true
+RESULT pharmacy read-only: exit=0
+
+✅ pharmacy users expired-label — bannerOk=true blocked=true | RESULT pharmacy expired-label: exit=0
+
+--- pharmacy expired-label ---
+=== pharmacy expired-label key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+✅ pharmacy expired-label blocked
+bannerOk=true blocked=true
+RESULT pharmacy expired-label: exit=0
+
+✅ pharmacy users quota-upgrade — quotaMsg=false emailInList=true | RESULT pharmacy quota-upgrade: exit=0
+
+--- pharmacy quota-upgrade ---
+=== pharmacy quota-upgrade key=TEST-UPGRADE-3 db=pharmacy_g03_test port=4328 ===
+['------------------', '                2', '(1 row)']
+✅ pharmacy quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT pharmacy quota-upgrade: exit=0
+
+✅ retail users quota-full — ✅ retail quota-full blocked | RESULT retail quota-full: exit=0
+
+--- retail quota-full ---
+=== retail quota-full key=TEST-VALID db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+✅ retail quota-full blocked
+RESULT retail quota-full: exit=0
+
+✅ retail users read-only — banner=true blocked=true | RESULT retail read-only: exit=0
+
+--- retail read-only ---
+=== retail read-only key=TEST-READONLY db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+✅ retail read-only blocked
+banner=true blocked=true
+RESULT retail read-only: exit=0
+
+✅ retail users expired-label — bannerOk=true blocked=true | RESULT retail expired-label: exit=0
+
+--- retail expired-label ---
+=== retail expired-label key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+✅ retail expired-label blocked
+bannerOk=true blocked=true
+RESULT retail expired-label: exit=0
+
+✅ retail users quota-upgrade — quotaMsg=false emailInList=true | RESULT retail quota-upgrade: exit=0
+
+--- retail quota-upgrade ---
+=== retail quota-upgrade key=TEST-UPGRADE-3 db=retail_g03_test port=4326 ===
+['------------------', '                2', '(1 row)']
+✅ retail quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT retail quota-upgrade: exit=0
+
+✅ hotel users quota-full — ✅ hotel quota-full blocked | RESULT hotel quota-full: exit=0
+
+--- hotel quota-full ---
+=== hotel quota-full key=TEST-VALID db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+✅ hotel quota-full blocked
+RESULT hotel quota-full: exit=0
+
+✅ hotel users read-only — banner=true blocked=true | RESULT hotel read-only: exit=0
+
+--- hotel read-only ---
+=== hotel read-only key=TEST-READONLY db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+✅ hotel read-only blocked
+banner=true blocked=true
+RESULT hotel read-only: exit=0
+
+✅ hotel users expired-label — bannerOk=true blocked=true | RESULT hotel expired-label: exit=0
+
+--- hotel expired-label ---
+=== hotel expired-label key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+✅ hotel expired-label blocked
+bannerOk=true blocked=true
+RESULT hotel expired-label: exit=0
+
+✅ hotel users quota-upgrade — quotaMsg=false emailInList=true | RESULT hotel quota-upgrade: exit=0
+
+--- hotel quota-upgrade ---
+=== hotel quota-upgrade key=TEST-UPGRADE-3 db=hotel_g03_test port=4327 ===
+['------------------', '                2', '(1 row)']
+✅ hotel quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT hotel quota-upgrade: exit=0
+
+✅ service users quota-full — ✅ service quota-full blocked | RESULT service quota-full: exit=0
+
+--- service quota-full ---
+=== service quota-full key=TEST-VALID db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+✅ service quota-full blocked
+RESULT service quota-full: exit=0
+
+✅ service users read-only — banner=true blocked=true | RESULT service read-only: exit=0
+
+--- service read-only ---
+=== service read-only key=TEST-READONLY db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+✅ service read-only blocked
+banner=true blocked=true
+RESULT service read-only: exit=0
+
+✅ service users expired-label — bannerOk=true blocked=true | RESULT service expired-label: exit=0
+
+--- service expired-label ---
+=== service expired-label key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+✅ service expired-label blocked
+bannerOk=true blocked=true
+RESULT service expired-label: exit=0
+
+✅ service users quota-upgrade — quotaMsg=false emailInList=true | RESULT service quota-upgrade: exit=0
+
+--- service quota-upgrade ---
+=== service quota-upgrade key=TEST-UPGRADE-3 db=service_g03_test port=4329 ===
+['------------------', '                2', '(1 row)']
+✅ service quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT service quota-upgrade: exit=0
+
+✅ rental users quota-full — ✅ rental quota-full blocked | RESULT rental quota-full: exit=0
+
+--- rental quota-full ---
+=== rental quota-full key=TEST-VALID db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+✅ rental quota-full blocked
+RESULT rental quota-full: exit=0
+
+✅ rental users read-only — banner=true blocked=true | RESULT rental read-only: exit=0
+
+--- rental read-only ---
+=== rental read-only key=TEST-READONLY db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+✅ rental read-only blocked
+banner=true blocked=true
+RESULT rental read-only: exit=0
+
+✅ rental users expired-label — bannerOk=true blocked=true | RESULT rental expired-label: exit=0
+
+--- rental expired-label ---
+=== rental expired-label key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+✅ rental expired-label blocked
+bannerOk=true blocked=true
+RESULT rental expired-label: exit=0
+
+✅ rental users quota-upgrade — quotaMsg=false emailInList=true | RESULT rental quota-upgrade: exit=0
+
+--- rental quota-upgrade ---
+=== rental quota-upgrade key=TEST-UPGRADE-3 db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+✅ rental quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT rental quota-upgrade: exit=0
+
+✅ fnb users quota-full — ✅ fnb quota-full blocked | RESULT fnb quota-full: exit=0
+
+--- fnb quota-full ---
+=== fnb quota-full key=TEST-VALID db=fnb_test port=4332 ===
+['------------------', '                4', '(1 row)']
+✅ fnb quota-full blocked
+RESULT fnb quota-full: exit=0
+
+✅ fnb users read-only — banner=true blocked=true | RESULT fnb read-only: exit=0
+
+--- fnb read-only ---
+=== fnb read-only key=TEST-READONLY db=fnb_test port=4332 ===
+['------------------', '                2', '(1 row)']
+✅ fnb read-only blocked
+banner=true blocked=true
+RESULT fnb read-only: exit=0
+
+✅ fnb users expired-label — bannerOk=true blocked=true | RESULT fnb expired-label: exit=0
+
+--- fnb expired-label ---
+=== fnb expired-label key=TEST-EXPIRED-LABEL db=fnb_test port=4332 ===
+['------------------', '                2', '(1 row)']
+✅ fnb expired-label blocked
+bannerOk=true blocked=true
+RESULT fnb expired-label: exit=0
+
+✅ fnb users quota-upgrade — quotaMsg=false emailInList=true | RESULT fnb quota-upgrade: exit=0
+
+--- fnb quota-upgrade ---
+=== fnb quota-upgrade key=TEST-UPGRADE-3 db=fnb_test port=4332 ===
+['------------------', '                2', '(1 row)']
+✅ fnb quota-upgrade created
+quotaMsg=false emailInList=true
+RESULT fnb quota-upgrade: exit=0
+
+✅ rental load-failure (/staff/rents) — ✅ rental load-failure blocked with retry (no mixed validation) | RESULT rental load-failure: exit=0
+
+--- rental load-failure ---
+=== rental load-failure key=TEST-VALID db=rental_g03_test port=4330 ===
+['------------------', '                2', '(1 row)']
+hasError=true hasRetry=true mixedValidation=false stillError=true stillNoMixed=true
+✅ rental load-failure blocked with retry (no mixed validation)
+RESULT rental load-failure: exit=0
+
+
+SUMMARY: 32 passed, 0 failed, 32 total
