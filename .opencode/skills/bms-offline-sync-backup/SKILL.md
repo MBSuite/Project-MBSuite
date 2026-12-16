@@ -1,6 +1,6 @@
 ---
 name: bms-offline-sync-backup
-description: BMS offline-first operations skill (local Docker Postgres, outbox push to HQ, backup/restore). Use when working on offline mode, branch sync, "push ขึ้นสำนักงานใหญ่", sync status, daily-close sync, local backup/restore, or when the internet at a shop is down and the app must keep selling. Triggers: offline, local-first, docker postgres, outbox, intl-sync, sync agent, backup, restore, pg_dump, branch sync, สำรองข้อมูล, กู้คืน, ปุ่ม push, ออฟไลน์.
+description: BMS offline-first operations skill (local Docker Postgres, outbox push to HQ, backup/restore, offline license grace). Use when working on offline mode, branch sync, "push ขึ้นสำนักงานใหญ่", sync status, daily-close sync, local backup/restore, license ตรวจไม่ได้ตอนเน็ตขาด, or when the internet at a shop is down and the app must keep selling. Triggers: offline, local-first, docker postgres, outbox, intl-sync, sync agent, backup, restore, pg_dump, branch sync, license offline, grace period, สำรองข้อมูล, กู้คืน, ปุ่ม push, ออฟไลน์, license หมดอายุ.
 ---
 
 # BMS Offline-first + Sync + Backup (ต้นแบบ)
@@ -110,7 +110,28 @@ psql -d restore_check -c "select count(*) from mbs_fnb_orders"
 - T-03 offline pilot ยัง **NO EVIDENCE** จนกว่าจะทดสอบจริงครบ
 - ข้อมูลทดสอบในระบบลบ/แก้ได้ทั้งหมด แต่ข้อมูล Neon จริงห้ามแตะโดยไม่มีอนุมัติ + TOTP
 
-## 7. ประวัติหลักฐาน
+## 7. License ในโหมดออฟไลน์ (แบบที่ทุกโมดูลต้องทำเหมือนกัน)
+
+> ข้อเท็จจริงจาก FNB 2026-12-17: key เก็บใน DB local (`store_settings` key `licenseKey`) แต่การตรวจยิง MBA ผ่าน HTTP (`MBA_LICENSE_VERIFY_URL`, timeout 8 วิ, cache 60 วิ) ; ถ้าเน็ตขาดแล้วตรวจไม่ได้ โค้ดตั้ง `unverified` → `isLicenseReadOnly()` = true → **อ่านอย่างเดียว ขายไม่ได้** ซึ่งขัดกับ offline mode
+
+**ห้าม:** คัดลอกตรรกะเซ็น/ตรวจ license key ของ MBA ไปไว้ในโมดูล (MBA เป็น authority เดียว)
+
+**ต้องทำ (pattern):**
+1. หลังตรวจ MBA สำเร็จ เก็บผลล่าสุดลง DB local ของโมดูล: `valid`, `license_type`, `expires_at`, `max_users`, `checked_at`
+2. ถ้าตรวจ MBA ไม่ได้ (timeout/network/5xx): ใช้ผลล่าสุด **เฉพาะเมื่อ** `valid=true` และยังไม่เลย `expires_at` และอยู่ใน grace ที่เจ้าของกำหนด → อนุญาตให้ขาย/เขียนต่อ + แสดงแถบเตือน "ตรวจ license ไม่ได้ กำลังใช้สถานะล่าสุด (ตรวจเมื่อ …)"
+3. ถ้าไม่มีผลล่าสุด / หมดอายุ / เกิน grace → read-only ตามเดิม
+4. ถ้า MBA ตอบชัดเจนว่า `valid:false` (ออนไลน์) → read-only ทันที ห้ามใช้ cache มาฝืน
+5. UI ต้องแสดงสถานะ license + เวลาตรวจล่าสุดเสมอ ไม่กลืนเงียบ
+
+**ยังต้องตัดสิน:** grace กี่วัน (เจ้าของกำหนด) · จะเก็บผลล่าสุดใน `store_settings` หรือตารางเฉพาะ
+
+**Acceptance:**
+- [ ] ออนไลน์ valid → ตัดเน็ต → ยังขายได้ภายใน grace + มีแถบเตือน
+- [ ] หมดอายุ/เกิน grace → read-only
+- [ ] MBA ตอบ invalid ตอนออนไลน์ → read-only ทันที
+- [ ] เน็ตกลับ → สถานะอัปเดตและแถบเตือนหาย
+
+## 8. ประวัติหลักฐาน
 
 - 2026-12-17: E2E กับ hub จริงในเครื่อง (Core dev ชี้ disposable `mbs_test` + FNB dev ชี้ Docker local): แก้ชื่อเมนูผ่าน UI → กด push จากหน้าแคชเชียร์ → hub projection ได้ event พร้อม `version` จริง ; จากนั้นสร้าง conflict: 2 event ของ entity เดียวกัน โดย event version ใหม่มาก่อน (seq 4) และ version เก่ามาตามหลัง (seq 5) → กด push → projection **คงค่า version ใหม่ไว้** (source_seq 4) แม้ inbox จะมีทั้ง 2 แถว, ไม่มี error บนการ์ด
 - 2026-12-17: P3 (app-side) ผ่านในเครื่อง: push ตอน hub ล่ม → แถวยัง `pending` + `last_error`/`retry_count` ถูกบันทึก และการ์ดขึ้น "ส่งไม่สำเร็จ 1 รายการ · …"; เปิด hub แล้ว push ซ้ำ → acked (seq 2) และข้อความล้มเหลวหาย ; สถานะแสดงรายการเก่าสุดที่ยังไม่ส่งด้วย
