@@ -14,6 +14,10 @@
 | Core | บัญชีธนาคารทดสอบ (company 1): `ธนาคารทดสอบ QA` / สาขาทดสอบ / `QA-TEST 2026-12-16` / `000-0-00000-0` | /settings → Bank |
 | Retail | หมวดหมู่สินค้า `QA-TEST Category 2026-12-16` | /staff/settings |
 | FNB | เมนู `QA-TEST Menu 2026-12-16` ราคา 99 บาท (มีตัวเลือก `QA Option`) | /staff/products |
+| FNB | โต๊ะ `1` (id 97a04553-da6a-421e-9288-42e14a2b49d5) | /staff/tables |
+| FNB | ออเดอร์กลับบ้าน คิว 005 (`706c54d6`) ฿100 โดย `QA-TEST Customer 2026-12-16` | /order?shop=R733CNW&channel=takeaway |
+| FNB | คิว 001–004 ที่ค้างสถานะ pending (จากการทดสอบก่อนหน้า/รอบนี้) | หน้าแคชเชียร์/ครัว |
+| FNB | ค่า VAT ร้าน: ตั้ง 7% ระหว่างทดสอบ แล้วคืนเป็น 0% (ยืนยันแล้ว) | /staff/settings → VAT |
 
 ## เขียนทดสอบแล้วกู้คืนค่าเดิมแล้ว (ไม่ต้องลบ)
 - /admin/company (company 1): เขียนค่าทดสอบชั่วคราว → กู้คืนเป็น `Your Company` + ฟิลด์อื่นว่าง ตามค่าเดิม
