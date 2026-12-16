@@ -68,7 +68,7 @@ Docker: PostgreSQL (local, ข้อมูลจริงของสาขา) 
 | P2 | Backup/restore local + runbook | กู้คืนได้จริง 1 เคส |
 | P2 (ทำแล้วบางส่วน 2026-12-17) | `backup.sh` (checksum+retention+encryption) + `restore.sh` (guarded) + ทดสอบ restore จริงบน disposable DB ยอดตรง | ยังไม่มี cron/cloud upload/runbook หน้างาน |
 | P3 | Conflict handling สำหรับ master data + status UI (offline indicator) | ไม่มีข้อมูลหายเงียบ |
-| P3 (ทำแล้วบางส่วน 2026-12-17) | status UI: แสดงรายการเก่าสุด/จำนวนล้มเหลว/last_error + บันทึก retry_count/last_error ใน outbox เมื่อ push ล้ม ; ทดสอบ hub ล่ม → กู้คืนด้วย push ซ้ำ | **นโยบาย conflict ของ master data ยังต้องมีมติเจ้าของ** (LWW vs versioned merge) และยังไม่ได้ทดสอบ conflict จริง |
+| P3 (ทำแล้วบางส่วน 2026-12-17) | status UI: แสดงรายการเก่าสุด/จำนวนล้มเหลว/last_error + บันทึก retry_count/last_error ใน outbox เมื่อ push ล้ม ; ทดสอบ hub ล่ม → กู้คืนด้วย push ซ้ำ | **conflict policy: เจ้าของเลือก versioned merge แล้ว** และ implement ใน hub + branch emit ; ทดสอบ SQL ผ่าน ; ยังไม่ได้ทดสอบ conflict จริง end-to-end |
 | P4 | หลายสาขา + token/mTLS จริง + monitoring | ใช้งานจริงสาขานำร่อง |
 | P5 | Pilot acceptance จริง (WAN cut, restart, power loss, conflict, on-site UX) | ปิด T-03 ได้ด้วยหลักฐาน |
 
