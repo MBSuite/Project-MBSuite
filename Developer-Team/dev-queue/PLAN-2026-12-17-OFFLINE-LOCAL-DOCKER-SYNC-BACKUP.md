@@ -1,6 +1,6 @@
 # PLAN 2026-12-17 — Offline Local (Docker) + Sync กับ Neon + Backup
 
-- สถานะ: **ยังไม่เริ่ม (วางแผนเท่านั้น)** · เจ้าของสั่ง 2026-12-17: "ยังไม่ต้องแก้ตอนนี้ แต่เขียนแผนไว้"
+- สถานะ: **P1 บางส่วน (2026-12-17)** · เจ้าของอนุมัติ P1 แล้ว: ปุ่ม push ด้วยมือ + สถานะ sync + push ตอนปิดวัน (ทำในเครื่อง ยังไม่แตะ Neon จริง) ; backup/restore (P2) ยังไม่เริ่ม
 - ที่มา: ระหว่างตรวจ UX/UI deployed (2026-12-16/17) เจ้าของตั้งคำถามว่า **ถ้าเน็ตตัด พนักงานว่างงานเลยหรือ? ต้องทำงานต่อได้**
 - เอกสารที่เกี่ยวข้อง: `2026-12-13-PLAN-KIRO-Offline-Backup-Mode.md`, `เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/OFFLINE-PILOT-ACCEPTANCE-TEST.md`, skill `mbsuite-ux-skill`
 
@@ -64,6 +64,7 @@ Docker: PostgreSQL (local, ข้อมูลจริงของสาขา) 
 | Phase | งาน | ผลลัพธ์ |
 |---|---|---|
 | P1 | พิสูจน์แนวคิด 1 สาขา: Docker Postgres local + app ชี้ local + sync agent push/pull | เดโม offline→online ได้ |
+| P1 (ทำแล้วบางส่วน) | การ์ด sync + ปุ่ม push + push ตอนปิดวัน ในแอป FNB (commit 2026-12-17) | กด push จากหน้าแคชเชียร์/ปิดวันได้ ; รอทดสอบกับ hub จริง |
 | P2 | Backup/restore local + runbook | กู้คืนได้จริง 1 เคส |
 | P3 | Conflict handling สำหรับ master data + status UI (offline indicator) | ไม่มีข้อมูลหายเงียบ |
 | P4 | หลายสาขา + token/mTLS จริง + monitoring | ใช้งานจริงสาขานำร่อง |
