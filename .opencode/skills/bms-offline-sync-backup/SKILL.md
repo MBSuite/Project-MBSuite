@@ -110,26 +110,29 @@ psql -d restore_check -c "select count(*) from mbs_fnb_orders"
 - T-03 offline pilot ยัง **NO EVIDENCE** จนกว่าจะทดสอบจริงครบ
 - ข้อมูลทดสอบในระบบลบ/แก้ได้ทั้งหมด แต่ข้อมูล Neon จริงห้ามแตะโดยไม่มีอนุมัติ + TOTP
 
-## 7. License ในโหมดออฟไลน์ (แบบที่ทุกโมดูลต้องทำเหมือนกัน)
+## 7. License ในโหมดออฟไลน์ (มติเจ้าของ 2026-12-17: ทำแบบยาวครั้งเดียว)
 
 > ข้อเท็จจริงจาก FNB 2026-12-17: key เก็บใน DB local (`store_settings` key `licenseKey`) แต่การตรวจยิง MBA ผ่าน HTTP (`MBA_LICENSE_VERIFY_URL`, timeout 8 วิ, cache 60 วิ) ; ถ้าเน็ตขาดแล้วตรวจไม่ได้ โค้ดตั้ง `unverified` → `isLicenseReadOnly()` = true → **อ่านอย่างเดียว ขายไม่ได้** ซึ่งขัดกับ offline mode
+>
+> **มติเจ้าของ:** จะแก้ด้วย **signed license key** ครั้งเดียวให้จบ ไม่ทำแบบชั่วคราว (cache + grace) แล้วมาทำใหม่ 2 รอบ ; ยังไม่ลงมือตอนนี้ — วางแผนต่อหลังประชุมวันนี้ รายละเอียดใน `Developer-Team/dev-queue/PLAN-2026-12-17-LICENSE-OFFLINE-SIGNED-KEY.md`
 
-**ห้าม:** คัดลอกตรรกะเซ็น/ตรวจ license key ของ MBA ไปไว้ในโมดูล (MBA เป็น authority เดียว)
+**ห้าม:** คัดลอกตรรกะเซ็น/ตรวจ license key ของ MBA ไปไว้ในโมดูล (MBA เป็น authority เดียว) ; **hash ธรรมดาที่แอปคำนวณเองไม่ใช่หลักฐาน** ว่า key ซื้อจริง (ถ้าแอปคำนวณได้ คนอื่นก็ปลอมได้)
 
-**ต้องทำ (pattern):**
-1. หลังตรวจ MBA สำเร็จ เก็บผลล่าสุดลง DB local ของโมดูล: `valid`, `license_type`, `expires_at`, `max_users`, `checked_at`
-2. ถ้าตรวจ MBA ไม่ได้ (timeout/network/5xx): ใช้ผลล่าสุด **เฉพาะเมื่อ** `valid=true` และยังไม่เลย `expires_at` และอยู่ใน grace ที่เจ้าของกำหนด → อนุญาตให้ขาย/เขียนต่อ + แสดงแถบเตือน "ตรวจ license ไม่ได้ กำลังใช้สถานะล่าสุด (ตรวจเมื่อ …)"
-3. ถ้าไม่มีผลล่าสุด / หมดอายุ / เกิน grace → read-only ตามเดิม
-4. ถ้า MBA ตอบชัดเจนว่า `valid:false` (ออนไลน์) → read-only ทันที ห้ามใช้ cache มาฝืน
-5. UI ต้องแสดงสถานะ license + เวลาตรวจล่าสุดเสมอ ไม่กลืนเงียบ
+**แนวทางที่เลือก (ยังไม่ implement):**
+1. MBA ออก key ที่ **เซ็นด้วย private key** (private key อยู่ใน MBA เท่านั้น) ; โมดูลฝังแค่ **public key** เพื่อตรวจ offline
+2. payload ควรมี: `licenseId`, `shopCode`, `type` (trial/paid/permanent), `issuedAt`, `expiresAt` (หรือ null = ถาวร), `maxUsers`, `features[]`, `activatedAt?`
+3. key 14 วัน: ถ้า MBA เซ็น `expiresAt` เป็นวันที่แน่นอนตั้งแต่ตอนออก key → ตรวจ offline ได้ทันที ; ถ้าจะนับจากวันเปิดใช้ ต้องเก็บ `activatedAt` และกันการย้อนนาฬิกา
+4. offline = ตรวจ signature + วันหมดอายุในเครื่อง ; เรียก MBA เฉพาะเมื่อออนไลน์ เพื่อ revoke/ต่ออายุ/อัปเดต
+5. ข้อจำกัดที่ยอมรับ: offline จะไม่เห็นการ revoke จนกว่าจะออนไลน์
+6. UI ต้องแสดงสถานะ license + เวลาตรวจล่าสุดเสมอ ไม่กลืนเงียบ
 
-**ยังต้องตัดสิน:** grace กี่วัน (เจ้าของกำหนด) · จะเก็บผลล่าสุดใน `store_settings` หรือตารางเฉพาะ
-
-**Acceptance:**
-- [ ] ออนไลน์ valid → ตัดเน็ต → ยังขายได้ภายใน grace + มีแถบเตือน
-- [ ] หมดอายุ/เกิน grace → read-only
-- [ ] MBA ตอบ invalid ตอนออนไลน์ → read-only ทันที
-- [ ] เน็ตกลับ → สถานะอัปเดตและแถบเตือนหาย
+**Acceptance (เมื่อลงมือ):**
+- [ ] key valid → ตัดเน็ต → ยังขายได้จนถึงวันหมดอายุ (ไม่ขึ้นกับเน็ต)
+- [ ] key หมดอายุ → read-only แม้ไม่มีเน็ต
+- [ ] key ถาวร → ใช้ได้ตลอด
+- [ ] แก้ payload ใน key → ตรวจไม่ผ่าน
+- [ ] MBA ตอบ invalid/revoked ตอนออนไลน์ → read-only
+- [ ] เน็ตกลับ → สถานะอัปเดต
 
 ## 8. ประวัติหลักฐาน
 
