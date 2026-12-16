@@ -33,6 +33,14 @@
   เพราะ constraint จาก raw SQL migrations ไม่ได้ถูก apply ด้วย db push (ไม่ใช่หลักฐานว่าระบบพัง)
   ต้องมี disposable DB ที่ apply migrations ครบก่อนจึงสรุปได้
 
+## ตรวจเพิ่มหลังอ่าน commit ของ session ร่วม (9710155, c3998cb)
+- Redeploy production ชุด dep-fix + MBSuite.Dev rewrite: บันทึกว่า 2026-12-16 18:22 (TOTP)
+  - ตรวจเองซ้ำได้: MBSuite.Dev `/documents|/guide|/brochure|/articles` = 200 (rewrite มีผลจริงบน deployed)
+  - ตรวจเองซ้ำได้: Admin `POST /api/mcp` = 401 (endpoint MCP deployed แล้ว)
+- Case 2 load-failure (Rental): มี `CASE=load-failure` ใน `g0-4/playwright.forced-state.mjs` (rental only) + deployed alias PASS ด้วย client-side intercept
+- INTL local mTLS E2E (disposable): 7/7 PASS ตาม `tasks/INTL-LOCAL-MTLS-E2E-2026-12-16.md` + log ใน Genesis/offline-check-logs (ไม่ใช่ pilot acceptance)
+- push ยังค้าง: Suite `1eba6af`, MBSuite.Dev `bd377fb`
+
 ## ยังคง NO EVIDENCE (อย่าถือว่าปิด)
 - INTL T-03 pilot: WAN cut, restart/power-loss, conflict, branch CA จริง, deployed E2E
 - G0-3 Case 2 real load-failure automation · flows นอก `/staff/users` · runner รวม/E2E เต็ม

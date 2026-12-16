@@ -13,7 +13,7 @@
    - หลักฐาน: `vercel inspect` target=production, status=Ready (ตรวจทุกตัว)
 
 2. **INTL local full-stack mTLS E2E (transport/control-plane, disposable only)** — 2026-12-16
-   - Task card: `_archive/2026-12-16_closed/tasks/INTL-LOCAL-MTLS-E2E-2026-12-16.md`
+   - Task card: `_archive/2026-12-16-closed-work/tasks/INTL-LOCAL-MTLS-E2E-2026-12-16.md`
    - Evidence: `เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs/intl-e2e-20261216-183408.md`
    - PASS: no-cert reject, wrong-cert reject, push OK, poll-queue lease+ACK+last_acked_seq, rotate/confirm/old-token-rejected, revoke immediate reject, replay idempotent
    - Scope: **local/disposable only**

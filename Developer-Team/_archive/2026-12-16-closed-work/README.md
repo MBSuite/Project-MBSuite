@@ -10,6 +10,8 @@
 - `PLAN-2026-12-13.snapshot-before-archive.md` — ฉบับเต็มของ PLAN ก่อนลดเหลือเฉพาะงานเปิด
 - `STATUS-2026-12-14.snapshot-before-archive.md` — ฉบับเต็มของ STATUS (ประวัติทั้งหมด)
 - `VERIFIED-FACTS-2026-12-16.md` — ข้อเท็จจริงที่ตรวจจากโค้ด/รันจริง/คลิกเว็บจริง (หลักฐานว่าแต่ละงานปิดด้วยอะไร)
+- `CLOSED-NOTES.md` — สรุปงานที่ปิด/ไม่ปิด พร้อมหลักฐาน (จากรอบ redeploy + INTL local E2E)
+- `tasks/` — task card ที่ปิดแล้ว (MCP P0, INTL local mTLS E2E)
 - `qa-evidence/` — ภาพหน้าจอจาก deployed QA 2026-12-16 (9 แอป)
 
 ## งานที่ปิดในรอบนี้ (สรุป)

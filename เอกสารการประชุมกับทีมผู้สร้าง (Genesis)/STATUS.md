@@ -4,7 +4,7 @@
 
 ## งาน active ตอนนี้
 - **ไม่มีงาน Genesis/MCP ค้างฝั่ง implementation/review ใน repo นี้** — MCP Phase 0 POC + Phase 1 + Phase 1.3 ปิดแล้ว (รีวิวอิสระ อัล/ธาร + live E2E + gates ผ่าน, commit push แล้ว). ดูหลักฐานรวม: `Developer-Team/dev-queue/STATUS-2026-12-14.md`
-- **ค้างฝั่งปฏิบัติการ (ต้องพี่ฆังทำ/ตัดสินใจ):** deploy Admin MCP ที่ push แล้ว (`cc94e2a`) เมื่อพร้อม; งานเทคนิคที่ยังเปิดจริงอยู่ที่ dev-queue (ไม่ใช่ Genesis MCP)
+- **ค้างฝั่งปฏิบัติการ (ต้องพี่ฆังทำ/ตัดสินใจ):** MCP Admin deploy แล้ว (`/api/mcp` = 401 auth) และ redeploy production ชุด dep-fix ทำแล้ว 2026-12-16 18:22 — คงเหลือ push commit ค้าง 2 ตัว (Suite `1eba6af`, MBSuite.Dev `bd377fb`); งานเทคนิคที่ยังเปิดจริงอยู่ที่ dev-queue (ไม่ใช่ Genesis MCP)
 
 ## สิ่งที่ปิด/มีมติแล้ว (อย่าเปิดทำซ้ำ)
 - MCP Phase 0.1 discovery + ประชุม/มติปิด: `discuss.md`, `Developer-Team/reports/DISCOVERY-MCP-P0-Admin.md`

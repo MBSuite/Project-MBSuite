@@ -13,16 +13,17 @@
 ## งานที่ยังเปิด (active)
 | งาน | เจ้าของ | สถานะ | อ้างอิง |
 |---|---|---|---|
-| Deploy/redeploy: push Suite `1eba6af` + MBSuite.Dev `bd377fb`, redeploy dep-fix, deploy MCP Admin `cc94e2a` | พี่ฆัง (TOTP) | **ค้าง (owner action)** | `dev-queue/PLAN-2026-12-13.md` §A |
-| G0-3 / G0-4: Case 2 load-failure automation, flows นอก `/staff/users`, runner รวม/E2E เต็ม, deployed confirm เคสที่เหลือ | ชุด 1/2 ตาม roster | **ค้าง** | `dev-queue/PLAN-2026-12-13.md` §B, `dev-queue/g0-4/` |
+| Push commit ค้าง: Suite `1eba6af` + MBSuite.Dev `bd377fb` | พี่ฆัง | **ค้าง (owner action)** | `dev-queue/PLAN-2026-12-13.md` §A |
+| G0-4 ขอบเขตขยาย: flows นอก `/staff/users`, runner รวม/E2E เต็ม | ชุด 1/2 ตาม roster | **ค้าง** | `dev-queue/PLAN-2026-12-13.md` §B, `dev-queue/g0-4/` |
 | INTL Offline: T-03 pilot (NO EVIDENCE), env/mTLS/DB role/deploy gated, domain-apply event อื่น | **ธาร** | **ค้าง** | `dev-queue/PLAN-2026-12-13.md` §C, `OFFLINE-PILOT-ACCEPTANCE-TEST.md` |
 | Tenant-isolation check บน disposable DB ที่ apply migrations ครบ | SubQ | **ค้าง** | `dev-queue/PLAN-2026-12-13.md` §D |
 
 ## ปิดแล้ว 2026-12-16 (ห้ามเปิดทำซ้ำ)
-- Deploy prod 9 แอป + post-login QA deployed 8 แอปผ่าน + MBSuite.Dev static OK
+- Deploy prod 9 แอป + redeploy ชุด dep-fix/MBSuite.Dev rewrite (18:22) + post-login QA deployed 8 แอปผ่าน + MBSuite.Dev static OK
 - Dep fixes ทุก repo + `pnpm audit --prod` clean ทั้ง 10 repos
-- MCP Admin Phase 0/1/1.3 (โค้ด+รีวิว+เทสต์ 58/58)
-- G0-3 Case 1/3 local automation + F-01 Rental (normal path deployed / load-failure local) + G0-4 regression 62/62
+- MCP Admin Phase 0/1/1.3 (โค้ด+รีวิว+เทสต์ 58/58) + deployed แล้ว
+- G0-3 Case 1/3 local automation + F-01 Rental load-failure (automation + deployed alias) + G0-4 regression 62/62
+- INTL local mTLS E2E (disposable) 7/7 — ไม่ใช่ pilot acceptance
 - รายละเอียด/หลักฐาน: `Developer-Team/_archive/2026-12-16-closed-work/`
 
 ## ที่เก็บหลักฐาน/ประวัติ
