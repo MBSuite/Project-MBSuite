@@ -19,6 +19,8 @@ description: BMS offline-first operations skill (local Docker Postgres, outbox p
    - hub ตอบ `ackedSeq` → สาขา mark `acked` เฉพาะ seq ที่ประมวลผลสำเร็จ
 4. **ส่งไม่สำเร็จ = ข้อมูลต้องไม่หาย** : แถวค้าง `pending` แล้วลองใหม่ ไม่ลบ
 5. **Apply ฝั่ง hub ที่ผ่านการอนุมัติมีแค่ `order.paid`** (ผ่าน Bridge เดิม) ; event อื่นอยู่ใน inbox/projection จนกว่าจะมี mapping และมติ
+   - master-data projection ฝั่ง hub ใช้ seq-guarded upsert (seq ใหม่ทับ seq เก่า) = last-write-wins ตามลำดับที่รับ ; **นโยบาย conflict อย่างเป็นทางการยังต้องมีมติเจ้าของ** (LWW vs versioned merge) และต้องไม่กลืนเงียบ
+   - ฝั่งสาขาบันทึกความล้มเหลวลง outbox (`retry_count`, `last_error`, `last_retry_at`) และแสดงในการ์ด sync ไม่ลบข้อมูลทิ้ง
 6. **ห้ามถือว่า offline ผ่าน** จนกว่าจะมีหลักฐานตัดเน็ตจริงครบ (WAN cut, restart, power loss, conflict) ตาม `PLAN-2026-12-17-OFFLINE-LOCAL-DOCKER-SYNC-BACKUP.md`
 7. ทุกงานที่มีผลภายนอก (Neon จริง, deploy, push, ตั้ง cron ระบบ) ต้องมีคำสั่งเจ้าของ + TOTP
 
@@ -110,4 +112,5 @@ psql -d restore_check -c "select count(*) from mbs_fnb_orders"
 
 ## 7. ประวัติหลักฐาน
 
+- 2026-12-17: P3 (app-side) ผ่านในเครื่อง: push ตอน hub ล่ม → แถวยัง `pending` + `last_error`/`retry_count` ถูกบันทึก และการ์ดขึ้น "ส่งไม่สำเร็จ 1 รายการ · …"; เปิด hub แล้ว push ซ้ำ → acked (seq 2) และข้อความล้มเหลวหาย ; สถานะแสดงรายการเก่าสุดที่ยังไม่ส่งด้วย
 - 2026-12-17: P1 push/status (mock hub) ผ่านในเครื่อง: pending 1 → acked 1, UI แสดง "ส่งแล้ว 1 รายการ (ถึง seq 1)" ; P2 backup+restore ผ่านบน disposable DB (`restore_check`) โดยนับแถวตรงกัน (orders 57, products 25, shops 27, users 83, payments 33)
