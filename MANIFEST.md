@@ -1,7 +1,7 @@
-# MANIFEST — บัญชีทรัพย์สิน BMSuite
+# MANIFEST — บัญชีทรัพย์สิน MBSuite
 
 > วันที่จัดทำ: **2026-12-09** · โดย ฌอน (ผู้แทนพี่ฆัง)
-> การย้าย: `services/next/00-MAIN-WEB/<project>` → `services/next/BMSuite/00-PRODUCTS/<project>`
+> การย้าย: `services/next/00-MAIN-WEB/<project>` → `services/next/MBSuite/00-PRODUCTS/<project>`
 > วิธี: `mv` บน filesystem เดียวกัน (atomic) — **ไม่มีการคัดลอกซ้ำ ไม่มีการลบข้อมูล**
 
 ---
@@ -47,7 +47,7 @@
 | ตรวจ integrity | `ok` |
 | Sessions ทั้งหมด | 163 |
 | Messages ทั้งหมด | 31,604 |
-| Sessions ที่เกี่ยวกับ BMSuite | 124 (จาก keyword + directory scan) |
+| Sessions ที่เกี่ยวกับ MBSuite | 124 (จาก keyword + directory scan) |
 | Transcript | 123 ไฟล์ `.md` ใน `transcripts/` |
 | สิทธิ์ไฟล์ | `700` โฟลเดอร์ / `600` ไฟล์ |
 
@@ -66,7 +66,7 @@
 `mbs-system-knowledge.backup-pre-pathupdate-2026-12-09/` — สำเนา skill **ก่อน**แก้ path (เก็บไว้ย้อนกลับได้, 11 ไฟล์)
 
 ### อัปเดต path ใน skill (2026-12-09)
-- แก้ `00-MAIN-WEB` → `BMSuite/00-PRODUCTS` ใน 5 ไฟล์: `SKILL.md`, `references/01-system-map.md`, `02-canonical-sources.md`, `07-micro-admin.md`, `08-verification-playbook.md`
+- แก้ `00-MAIN-WEB` → `MBSuite/00-PRODUCTS` ใน 5 ไฟล์: `SKILL.md`, `references/01-system-map.md`, `02-canonical-sources.md`, `07-micro-admin.md`, `08-verification-playbook.md`
 - ตรวจแล้วเปลี่ยนเฉพาะ path ไม่แตะเนื้อหาอื่น (diff ยืนยัน)
 - ทุก path ใหม่ชี้โฟลเดอร์จริงได้ 10/10 โปรเจกต์
 - Skill live: `~/.config/opencode/skills/mbs-system-knowledge/` · description ในระบบอัปเดตแล้ว
@@ -79,16 +79,16 @@
 
 | Path เก่า | Path ใหม่ |
 |---|---|
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-FNB` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Hotel` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Pharmacy` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Rental` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Rental` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Retail` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Retail` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Service` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Admin` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Contracts` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Contracts` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev` | `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/MBSuite.Dev` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-FNB` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Hotel` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Pharmacy` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Rental` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Rental` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Retail` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Retail` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Service` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Admin` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Contracts` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Contracts` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/MBSuite.Dev` |
 
 ---
 
@@ -96,7 +96,7 @@
 
 | ไฟล์ | การแก้ |
 |---|---|
-| `00-MAIN-WEB/microtronic.biz/microtronic.biz.code-workspace` | เปลี่ยน `../MBSuite.Dev` → `../../BMSuite/00-PRODUCTS/MBSuite.Dev` และ `../Micro-Business-Suite` → `../../BMSuite/00-PRODUCTS/Micro-Business-Suite` |
+| `00-MAIN-WEB/microtronic.biz/microtronic.biz.code-workspace` | เปลี่ยน `../MBSuite.Dev` → `../../MBSuite/00-PRODUCTS/MBSuite.Dev` และ `../Micro-Business-Suite` → `../../MBSuite/00-PRODUCTS/Micro-Business-Suite` |
 
 สำรองก่อนแก้: `/tmp/opencode/microtronic.biz.code-workspace.bak-<timestamp>`
 
@@ -105,7 +105,7 @@
 
 ---
 
-## 7) สิ่งที่เหลือใน `00-MAIN-WEB` (ไม่ใช่ BMSuite)
+## 7) สิ่งที่เหลือใน `00-MAIN-WEB` (ไม่ใช่ MBSuite)
 
 `Micro-Badged-Tags`, `Micro-Free-Service`, `Micro-Gallery`, `Micro-Gallery-security-upgrade`, `microtronic-automation`, `microtronic.biz`, `microtronic.dev`
 
@@ -127,8 +127,8 @@
 
 1. ตรวจสอบว่า dev server / IDE ที่เปิดค้างชี้ path เก่า — ให้เปิดใหม่จาก path ใหม่
 2. ตรวจ `git -C <project> status` ทุกตัวอีกครั้งก่อนเริ่มงานแก้โค้ดรอบใหม่
-3. ถ้าต้องการ archive โครงการที่ไม่ใช่ BMSuite ด้วย → ขยาย `00-PRODUCTS` หรือสร้างหมวดใหม่
-4. ~~อัปเดต `mbs-system-knowledge` skill ให้ชี้ path ใหม่ (`00-MAIN-WEB` → `BMSuite/00-PRODUCTS`)~~ — **✅ ทำแล้ว 2026-12-09** (ดูหมวด 4)
+3. ถ้าต้องการ archive โครงการที่ไม่ใช่ MBSuite ด้วย → ขยาย `00-PRODUCTS` หรือสร้างหมวดใหม่
+4. ~~อัปเดต `mbs-system-knowledge` skill ให้ชี้ path ใหม่ (`00-MAIN-WEB` → `MBSuite/00-PRODUCTS`)~~ — **✅ ทำแล้ว 2026-12-09** (ดูหมวด 4)
 
 ---
 

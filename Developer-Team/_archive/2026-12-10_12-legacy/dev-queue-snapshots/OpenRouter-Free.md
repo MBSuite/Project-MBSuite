@@ -30,7 +30,7 @@
 
 ## Prompt สั้นสำหรับส่งเข้าแต่ละโมเดล
 ```text
-อ่าน /home/neon13/workspace/services/next/BMSuite/Developer-Team/dev-queue/README.md และไฟล์คิวที่เกี่ยวข้องก่อน
+อ่าน /home/neon13/workspace/services/next/MBSuite/Developer-Team/dev-queue/README.md และไฟล์คิวที่เกี่ยวข้องก่อน
 ทำงานเฉพาะคิวที่ได้รับ
 ห้าม push/deploy/แตะ prod DB/แตะ .env*
 ถ้าแก้โค้ด: รัน typecheck/lint/build ของ repo ที่แก้ แล้วรายงานผล

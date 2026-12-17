@@ -18,7 +18,7 @@
 - ทุกข้อที่เป็นกฎ/ตัวเลขภาษีของประเทศปลายทางถูกระบุเป็น “ต้องยืนยัน” / Unknown ก่อน implement (No Guessing)
 
 ## Files Created / Changed
-- สร้างใหม่: `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-004-tax-profile-spec.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
+- สร้างใหม่: `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-004-tax-profile-spec.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
 
 ## What Was Checked (คำสั่ง / การตรวจที่รัน)
 - อ่าน task card `TASK-DEV-004-tax-profile-spec.md` + `DEV-REPORT-TEMPLATE.md`, `ASSIGNMENT-BOARD.md`, `SCOPE.md`

@@ -38,7 +38,7 @@
 
 ### 2.1 โครงสร้างระบบ (multi-app)
 
-- BMSuite มี Next.js **8 repos/apps**: `Micro-Business-Admin`, `Micro-Business-Suite` (Core), `Micro-Business-FNB`, `Micro-Business-Hotel`, `Micro-Business-Pharmacy`, `Micro-Business-Rental`, `Micro-Business-Retail`, `Micro-Business-Service`
+- MBSuite มี Next.js **8 repos/apps**: `Micro-Business-Admin`, `Micro-Business-Suite` (Core), `Micro-Business-FNB`, `Micro-Business-Hotel`, `Micro-Business-Pharmacy`, `Micro-Business-Rental`, `Micro-Business-Retail`, `Micro-Business-Service`
 - `Micro-Business-Contracts` **ไม่ใช่ Next.js** (ไม่ mount MCP route แบบเดียวกันได้ตรง ๆ)
 - `MBSuite.Dev` เป็นส่วนแยก (ต้องพิจารณา scope แยก)
 - ทุกแอปใช้ Neon DB เดียว แต่ **schema แยก** (`users/groups` เป็น Core-owned; โมดูลใช้ `mbs_<module>_*`) และ cross-module ทำผ่าน bridge API (`/api/bridge/sync`, `/api/bridge/link`) — **ห้ามเข้า DB ข้ามโมดูลตรง ๆ โดยไม่ผ่านสัญญาที่กำหนด**
@@ -59,7 +59,7 @@
 
 ### 2.4 ข้อจำกัดปฏิบัติการ/ความปลอดภัย
 
-- ตอนร่างแผน Kiro: ยังไม่พบ `mcp-handler` ใน workspace BMSuite (ต้องตรวจซ้ำก่อนเริ่ม Phase 0)
+- ตอนร่างแผน Kiro: ยังไม่พบ `mcp-handler` ใน workspace MBSuite (ต้องตรวจซ้ำก่อนเริ่ม Phase 0)
 - **Pharmacy มี uncommitted changes หลายไฟล์** — ห้ามแตะ/ห้ามรวมงาน MCP เข้า worktree ที่ dirty นี้
 - การ deploy บน Vercel / งานที่มีผลภายนอกถาวร ต้องผ่าน TOTP และกฎความปลอดภัยของ workspace (ห้าม push/deploy โดยพลการ)
 - ห้ามแก้ prod DB/schema/data โดยพลการ; migration/ALTER/DELETE จริงต้องขออนุมัติตามกฎ

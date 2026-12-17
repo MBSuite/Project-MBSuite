@@ -5,7 +5,7 @@ description: BMS offline-first operations skill (local Docker Postgres, outbox p
 
 # BMS Offline-first + Sync + Backup (ต้นแบบ)
 
-> ต้นแบบสำหรับทุกโมดูลใน BMSuite (FNB เป็นโมดูลแรกที่ทำจริง)
+> ต้นแบบสำหรับทุกโมดูลใน MBSuite (FNB เป็นโมดูลแรกที่ทำจริง)
 > กฎเหล็ก: **ขาย/ทำงานในเครื่องได้เสมอ** · เน็ตเป็นเรื่องของ "การส่งต่อ" ไม่ใช่เรื่องของ "การขาย"
 > อัปเดต: 2026-12-17 · หลักฐาน: P1 ทดสอบกับ mock hub ในเครื่อง, P2 ทดสอบ restore จริงบน disposable DB
 

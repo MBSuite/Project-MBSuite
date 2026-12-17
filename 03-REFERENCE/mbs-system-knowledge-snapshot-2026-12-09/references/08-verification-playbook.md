@@ -3,7 +3,7 @@
 ## A. Baseline 8 repo (ก่อนเริ่ม / ก่อนสรุป — P0.5 → P6.6)
 
 ```bash
-base=/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS
+base=/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS
 repos='Micro-Business-Suite Micro-Business-Contracts Micro-Business-FNB \
 Micro-Business-Hotel Micro-Business-Pharmacy Micro-Business-Rental \
 Micro-Business-Retail Micro-Business-Service'
@@ -20,7 +20,7 @@ done
 ## B. ตรวจ canonical adherence
 
 ```bash
-base=/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS
+base=/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS
 
 # ทุก repo ต้องอ้าง LICENSE_STANDARD
 grep -rn "LICENSE_STANDARD.md" "$base"/Micro-Business-*/AGENTS.md "$base"/Micro-Business-*/README.md

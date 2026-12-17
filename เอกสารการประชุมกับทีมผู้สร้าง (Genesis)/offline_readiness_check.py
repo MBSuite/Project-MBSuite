@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Offline readiness checker for BMSuite (stdlib only).
+"""Offline readiness checker for MBSuite (stdlib only).
 
 Run this when internet is unavailable to collect local evidence.
 It does NOT modify source code, does NOT install packages, and does NOT call network APIs.
 
 Usage:
-  cd /home/neon13/workspace/services/next/BMSuite
+  cd /home/neon13/workspace/services/next/MBSuite
   python3 "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py"
 
 Optional:
@@ -161,7 +161,7 @@ def repo_report(root: Path, name: str, run_safe: bool, run_builds: bool, max_cmd
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=None, help="BMSuite root (default: auto)")
+    ap.add_argument("--root", default=None, help="MBSuite root (default: auto)")
     ap.add_argument("--run-safe-commands", action="store_true")
     ap.add_argument("--run-builds", action="store_true")
     ap.add_argument("--max-command-seconds", type=int, default=180)

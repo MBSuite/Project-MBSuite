@@ -4,11 +4,11 @@
 - **Assignee:** Muse Ember 1.1 Free
 - **PM / Reviewer:** ฌอน (PM) + อัล
 - **วันที่ตรวจ:** 2026-12-10
-- **Repo ที่ตรวจ:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`
+- **Repo ที่ตรวจ:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`
   - ทุก path ในรายงานนี้อ้างแบบ relative จาก repo นี้ เว้นแต่ระบุเต็ม
 - **สถานะงานนี้:** แผนอย่างเดียว — **ไม่ได้แก้โค้ดจริง ไม่ได้รัน migration/build/deploy**
 - **ไฟล์ที่เขียนในงานนี้:** ไฟล์นี้ไฟล์เดียว
-  (`/home/neon13/workspace/services/next/BMSuite/Developer-Team/reports/TASK-EVAL-003-muse-ember.md`)
+  (`/home/neon13/workspace/services/next/MBSuite/Developer-Team/reports/TASK-EVAL-003-muse-ember.md`)
 
 ## วิธีตรวจ (อ่านอย่างเดียว)
 

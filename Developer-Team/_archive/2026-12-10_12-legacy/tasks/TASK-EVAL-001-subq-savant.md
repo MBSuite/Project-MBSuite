@@ -12,9 +12,9 @@
 ประเมินความสามารถจริงตามที่โมเดลประกาศตัวเองว่าเก่ง: **อ่านบริบทขนาดใหญ่ + ตอบพร้อมหลักฐาน (ไฟล์/บรรทัด/ข้อความจริง) + ตรวจ drift ระหว่างเอกสารกับโค้ด**
 
 ## Scope (อนุญาต)
-- อ่านได้: `~/workspace/services/next/BMSuite/` ทั้งหมด (ยกเว้น `05-SECRETS/` และไฟล์ `.env*` ที่มีค่าจริง)
+- อ่านได้: `~/workspace/services/next/MBSuite/` ทั้งหมด (ยกเว้น `05-SECRETS/` และไฟล์ `.env*` ที่มีค่าจริง)
 - เขียนได้ **ไฟล์เดียวเท่านั้น**:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-EVAL-001-subq-savant.md`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-EVAL-001-subq-savant.md`
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามแก้โค้ด/ไฟล์อื่นใดนอกไฟล์รายงานที่ระบุ

@@ -13,11 +13,11 @@
 
 ## Scope (อนุญาต)
 - โฟลเดอร์ที่อนุญาตให้อ่าน:
-  - `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
+  - `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
 - โฟลเดอร์ที่อนุญาตให้เขียน:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/`
 - ไฟล์ที่อนุญาตให้แก้/สร้าง (ระบุรายไฟล์):
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-001-discovery-question-pack.md` (สร้างใหม่เท่านั้น)
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-001-discovery-question-pack.md` (สร้างใหม่เท่านั้น)
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามแก้/สร้างไฟล์นอกโฟลเดอร์ `Developer-Team/reports/`
@@ -27,9 +27,9 @@
 - ห้ามเดาคำตอบแทนลูกค้า (ให้ทำเป็นคำถาม + ช่องข้อมูลที่ต้องเก็บ)
 
 ## Inputs / References
-- `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-สรุปประชุม-เตรียม-NotebookLM-ปรับพรีเซนต์.md`
-- `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-แผนปรับโครงสร้าง-MBSuite-INTL-Offline-Data-Separation.md`
-- `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-PM-มอบหมายงาน-Dev-Team.md`
+- `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-สรุปประชุม-เตรียม-NotebookLM-ปรับพรีเซนต์.md`
+- `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-แผนปรับโครงสร้าง-MBSuite-INTL-Offline-Data-Separation.md`
+- `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/2026-12-10-PM-มอบหมายงาน-Dev-Team.md`
 
 ## Deliverables
 ไฟล์รายงานเดียว: `reports/TASK-DEV-001-discovery-question-pack.md` ที่มีหัวข้อดังนี้

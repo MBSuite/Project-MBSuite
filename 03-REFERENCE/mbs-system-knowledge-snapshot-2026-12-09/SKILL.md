@@ -1,6 +1,6 @@
 ---
 name: mbs-system-knowledge
-description: ความรู้ทั้งระบบ MBSuite (Core + 6 modules + Contracts + micro-admin) — ใช้เมื่อต้องทำงานกับโปรเจกต์ใดใน /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS, ก่อนแตะ auth/license/DB/migration, หรือเมื่อต้องฟื้นความจำหลัง context หมด อ่านพร้อม references/ เพื่อเป็นผู้เชี่ยวชาญทั้งระบบก่อนลงมือ
+description: ความรู้ทั้งระบบ MBSuite (Core + 6 modules + Contracts + micro-admin) — ใช้เมื่อต้องทำงานกับโปรเจกต์ใดใน /home/neon13/workspace/services/next/MBSuite/00-PRODUCTS, ก่อนแตะ auth/license/DB/migration, หรือเมื่อต้องฟื้นความจำหลัง context หมด อ่านพร้อม references/ เพื่อเป็นผู้เชี่ยวชาญทั้งระบบก่อนลงมือ
 ---
 
 # MBS System Knowledge — สมองร่วมของทั้งระบบ
@@ -10,7 +10,7 @@ description: ความรู้ทั้งระบบ MBSuite (Core + 6 mod
 > **กฎเหล็ก: เอกสารนี้เป็น "ดัชนี + สิ่งที่ต้องจำให้ขึ้นใจ" รายละเอียดอยู่ใน `references/` — ถ้าขัดกับ canonical source จริง ให้เชื่อ canonical source + ตรวจโค้ด/DB จริงเสมอ (Zero Guessing)**
 > **📛 RENAME 2026-11-21 (อ่านก่อน):** คำว่า `micro-admin` / `Micro-Admin-MBSuite` ในเอกสารนี้
 > คือแอปเดียวกับ **Micro-Business-Admin** — path ใหม่
-> `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin`
+> `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin`
 > (package `micro-business-admin`) · **ใช้เองภายใน ไม่ได้ขาย** (ศูนย์ควบคุม shops/users/signin/license
 > ของโปรเจกต์ที่เหลือ) — ให้แปลคำว่า "micro-admin" ใน `references/` เป็นชื่อใหม่นี้เสมอ
 
@@ -18,7 +18,7 @@ description: ความรู้ทั้งระบบ MBSuite (Core + 6 mod
 
 ## 1. เมื่อไหร่ต้องโหลด skill นี้
 
-- ก่อนแก้โค้ด/license/auth/DB/migration ใน **repo ใดก็ตาม** ใต้ `BMSuite/00-PRODUCTS`
+- ก่อนแก้โค้ด/license/auth/DB/migration ใน **repo ใดก็ตาม** ใต้ `MBSuite/00-PRODUCTS`
 - ก่อนตัดสินใจว่าจะแตะ repo อื่นนอกเหนือจากที่พี่ฆังอนุญาต
 - เมื่อเริ่ม session ใหม่หลัง context หมด / ต้องทำงานต่อจากแผนเดิม
 - เมื่อมีคำถามว่า "ใครเป็นเจ้าของตาราง/endpoint นี้", "standard ไหนเป็นแหล่งความจริง", "ทำไมห้ามทำแบบนี้"
@@ -65,7 +65,7 @@ description: ความรู้ทั้งระบบ MBSuite (Core + 6 mod
 
 ```bash
 # 1) ยืนยันตัวตน/ที่อยู่/branch ของทุก repo (ห้ามเดา)
-base=/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS
+base=/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS
 for r in Micro-Business-Suite Micro-Business-Contracts Micro-Business-FNB \
   Micro-Business-Hotel Micro-Business-Pharmacy Micro-Business-Rental \
   Micro-Business-Retail Micro-Business-Service Micro-Business-Admin; do

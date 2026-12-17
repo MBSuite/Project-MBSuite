@@ -13,13 +13,13 @@
 
 ## Scope (อนุญาต)
 - โฟลเดอร์ที่อนุญาตให้อ่าน:
-  - `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/` (อ่านอย่างเดียว)
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/app/` (อ่านอย่างเดียว เฉพาะจุดที่เกี่ยวกับ tax/report ถ้าจำเป็น)
+  - `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/` (อ่านอย่างเดียว)
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/app/` (อ่านอย่างเดียว เฉพาะจุดที่เกี่ยวกับ tax/report ถ้าจำเป็น)
 - โฟลเดอร์ที่อนุญาตให้เขียน:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/`
 - ไฟล์ที่อนุญาตให้แก้/สร้าง (ระบุรายไฟล์):
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-004-tax-profile-spec.md` (สร้างใหม่เท่านั้น)
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-004-tax-profile-spec.md` (สร้างใหม่เท่านั้น)
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามแก้โค้ด/แก้ logic ภาษีจริงใน `00-PRODUCTS/`

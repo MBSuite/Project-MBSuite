@@ -4,7 +4,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { chromium } from "playwright";
 
-const ROOT = "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS";
+const ROOT = "/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS";
 function envFile(path) {
   const out = {};
   if (!existsSync(path)) return out;

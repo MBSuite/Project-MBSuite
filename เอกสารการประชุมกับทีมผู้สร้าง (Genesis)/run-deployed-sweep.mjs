@@ -5,7 +5,7 @@
  *   cd /home/neon13/.npm/_npx/e41f203b7505f1fb && \
  *   PW_EXECUTABLE_PATH=/home/neon13/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell \
  *   ONLY=core,hotel,fnb,retail,service,rental,pharmacy \
- *   node "/home/neon13/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/run-deployed-sweep.mjs"
+ *   node "/home/neon13/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/run-deployed-sweep.mjs"
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -23,8 +23,8 @@ try {
   }
 }
 
-const ROOT = "/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS";
-const outDir = "/home/neon13/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs";
+const ROOT = "/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS";
+const outDir = "/home/neon13/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs";
 mkdirSync(outDir, { recursive: true });
 const ts = new Date().toISOString().replace(/[-:]/g,'').replace(/\..+/,'').replace('T','-');
 

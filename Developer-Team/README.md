@@ -1,6 +1,6 @@
 # Developer Team Workspace
 
-โฟลเดอร์กลางสำหรับงานทีม Dev (BMSuite) — ใช้ร่วมกับโฟลเดอร์ประชุม Genesis
+โฟลเดอร์กลางสำหรับงานทีม Dev (MBSuite) — ใช้ร่วมกับโฟลเดอร์ประชุม Genesis
 
 ## อ่านก่อน (ลำดับ)
 1. `Developer-Team/dev-queue/STATUS-2026-12-14.md` — สถานะล่าสุด

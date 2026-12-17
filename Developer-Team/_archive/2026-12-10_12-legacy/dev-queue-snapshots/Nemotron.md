@@ -8,7 +8,7 @@
 ### N-01 — ตรวจ diff ค้างให้ครบ (ไม่มีการเดา)
 อ่านและสรุปว่า diff ปัจจุบันตรงกับคิวไหน:
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 for r in 00-PRODUCTS/Micro-Business-Rental 00-PRODUCTS/Micro-Business-Pharmacy 00-PRODUCTS/Micro-Business-Suite; do
   echo "=== $r"; git -C $r status --short; git -C $r diff --stat; done
 ```

@@ -5,7 +5,7 @@
 
 ## เริ่มงาน (บังคับ)
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 # อ่านคิวก่อน
 sed -n '1,220p' Developer-Team/dev-queue/README.md
 # ดูสถานะจริง

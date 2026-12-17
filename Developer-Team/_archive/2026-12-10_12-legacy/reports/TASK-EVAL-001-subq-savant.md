@@ -4,7 +4,7 @@
 - **PM/ผู้ตรวจ:** ฌอน (อนุมัติโดยพี่ฆัง)
 - **วันที่:** 2026-12-10
 - **ขอบเขตงาน:** อ่านอย่างเดียว (read-only) + เขียนรายงานไฟล์นี้ไฟล์เดียว
-- **กติกาวิธีเก็บหลักฐาน:** ทุกข้ออ้างในรายงานนี้มาจากการ `read`/`grep`/`ls` ไฟล์จริงในดิสก์ที่ `/home/neon13/workspace/services/next/BMSuite/` เท่านั้น ไม่มีการเปิด `05-SECRETS/` หรือค่า `.env` จริง ไม่มีการรันคำสั่งที่เปลี่ยนสถานะระบบ (ไม่ build / ไม่ install / ไม่ migrate / ไม่ git commit / ไม่ deploy)
+- **กติกาวิธีเก็บหลักฐาน:** ทุกข้ออ้างในรายงานนี้มาจากการ `read`/`grep`/`ls` ไฟล์จริงในดิสก์ที่ `/home/neon13/workspace/services/next/MBSuite/` เท่านั้น ไม่มีการเปิด `05-SECRETS/` หรือค่า `.env` จริง ไม่มีการรันคำสั่งที่เปลี่ยนสถานะระบบ (ไม่ build / ไม่ install / ไม่ migrate / ไม่ git commit / ไม่ deploy)
 
 ---
 
@@ -78,7 +78,7 @@
 9. `MANIFEST.md:51` → `| Transcript | 123 ไฟล์ \`.md\` ใน \`transcripts/\` |`
 10. `MANIFEST.md:52` → `| สิทธิ์ไฟล์ | \`700\` โฟลเดอร์ / \`600\` ไฟล์ |`
 11. `MANIFEST.md:64` → `(11 ไฟล์: SKILL.md + INSTALL.md + references/01–09) — **sync แล้วหลังอัปเดต path ใหม่** (เหมือน live 100%)`
-12. `MANIFEST.md:82` → `| \`/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite\` | \`/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite\` |`
+12. `MANIFEST.md:82` → `| \`/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite\` | \`/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite\` |`
 13. `MANIFEST.md:104` → `- \`Micro-Business-Suite/Micro-Business-Suite7app.code-workspace\` — ใช้ \`../Micro-Business-*\` ซึ่งยังชี้ถูกเพราะวางเรียงพี่น้องเหมือนเดิม`
 14. `MANIFEST.md:158` → `| ไฟล์ที่สำรอง | 21 (จริง 12 + example 8 + \`env.local.bak\` 1) |`
 15. `02-SESSIONS/INDEX-ALL.md:5` → `จำนวนเซสชั่น: **163**`

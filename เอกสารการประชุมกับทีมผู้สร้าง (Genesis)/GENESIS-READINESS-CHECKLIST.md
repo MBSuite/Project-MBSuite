@@ -1,4 +1,4 @@
-# GENESIS Readiness Checklist (ขาย/ส่งมอบ BMSuite)
+# GENESIS Readiness Checklist (ขาย/ส่งมอบ MBSuite)
 
 > อัปเดต: 2026-12-16 (ตรวจโค้ดจริงเทียบเอกสาร)  
 > เจ้าของ: พี่ฆัง (ตัวแทนจัดทำ: ฌอน)  

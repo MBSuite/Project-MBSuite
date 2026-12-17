@@ -13,14 +13,14 @@
 
 ## Scope (อนุญาต)
 - โฟลเดอร์ที่อนุญาตให้อ่าน:
-  - `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/` (อ่านอย่างเดียว เฉพาะเพื่ออ้างอิงข้อเท็จจริง)
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/db/` (ถ้ามี, อ่านอย่างเดียว)
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/` (อ่านอย่างเดียว)
+  - `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/` (อ่านอย่างเดียว เฉพาะเพื่ออ้างอิงข้อเท็จจริง)
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/db/` (ถ้ามี, อ่านอย่างเดียว)
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/` (อ่านอย่างเดียว)
 - โฟลเดอร์ที่อนุญาตให้เขียน:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/`
 - ไฟล์ที่อนุญาตให้แก้/สร้าง (ระบุรายไฟล์):
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-003-sync-spec-intl.md` (สร้างใหม่เท่านั้น)
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-003-sync-spec-intl.md` (สร้างใหม่เท่านั้น)
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามแก้โค้ด/เพิ่มโค้ด/แก้ schema/แก้ migration/แก้ config ใน `00-PRODUCTS/`

@@ -21,15 +21,15 @@
 ### 1) Guard ตรวจ URL ตัวเดียวกับที่ connection ใช้จริง
 - ผล: **PASS**
 - โค้ดจริง:
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:72) กำหนด `connectionString = process.env.DATABASE_URL`
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79) เรียก guard และ [บรรทัด 81](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:81) ส่ง `databaseUrl: process.env.DATABASE_URL`
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:85) สร้าง `new Client({ connectionString })` ด้วยตัวแปรเดียวกัน
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:41) กำหนด `connectionString = process.env.DATABASE_URL`
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48) เรียก guard และ [บรรทัด 50](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:50) ส่ง `databaseUrl: process.env.DATABASE_URL`
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:72) สร้าง `new Client({ connectionString })` ด้วยตัวแปรเดียวกัน
-  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) เรียก `assertSafeWriteTarget()` โดยไม่ส่ง URL ชัดเจน
-  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:66) ใช้ `process.env.POSTGRES_URL || process.env.DATABASE_URL` เมื่อไม่ได้ส่ง `databaseUrl`
-  - [lib/db.ts](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) ใช้ `process.env.POSTGRES_URL || process.env.DATABASE_URL` และ [บรรทัด 27](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:27) ส่ง URL นี้เข้า `new Pool({ connectionString })`
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:72) กำหนด `connectionString = process.env.DATABASE_URL`
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79) เรียก guard และ [บรรทัด 81](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:81) ส่ง `databaseUrl: process.env.DATABASE_URL`
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:85) สร้าง `new Client({ connectionString })` ด้วยตัวแปรเดียวกัน
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:41) กำหนด `connectionString = process.env.DATABASE_URL`
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48) เรียก guard และ [บรรทัด 50](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:50) ส่ง `databaseUrl: process.env.DATABASE_URL`
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:72) สร้าง `new Client({ connectionString })` ด้วยตัวแปรเดียวกัน
+  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) เรียก `assertSafeWriteTarget()` โดยไม่ส่ง URL ชัดเจน
+  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:66) ใช้ `process.env.POSTGRES_URL || process.env.DATABASE_URL` เมื่อไม่ได้ส่ง `databaseUrl`
+  - [lib/db.ts](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) ใช้ `process.env.POSTGRES_URL || process.env.DATABASE_URL` และ [บรรทัด 27](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:27) ส่ง URL นี้เข้า `new Pool({ connectionString })`
 - สรุปการเทียบ:
   - `bootstrap-init-db.mjs`: guard URL = `DATABASE_URL`; connection URL = `DATABASE_URL`
   - `apply-column-type-fix.mjs`: guard URL = `DATABASE_URL`; connection URL = `DATABASE_URL`

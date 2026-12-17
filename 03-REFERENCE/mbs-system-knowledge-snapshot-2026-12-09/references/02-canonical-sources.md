@@ -23,7 +23,7 @@
 |---|---|
 | `~/.config/opencode/AGENTS.md` | Global rules: priority hierarchy, อัตลักษณ์ผู้แทนพี่ฆัง, Zero Guessing, ห้าม push/Vercel/prod DB, DoD, Next.js rules, 9 สมาชิกครอบครัว |
 | `/home/neon13/workspace/AGENTS.md` | Workspace rules + ชี้ skills ที่ `.opencode/skills/`, Self-Documenting Pipeline, Zero Interruption |
-| `.../BMSuite/00-PRODUCTS/Micro-Business-Suite/AGENTS.md` | Product boundaries, owner sample companies, AI handoff (Kiro/OpenCode), DB safety, module migration runbook, standing authorization, deployed URLs |
+| `.../MBSuite/00-PRODUCTS/Micro-Business-Suite/AGENTS.md` | Product boundaries, owner sample companies, AI handoff (Kiro/OpenCode), DB safety, module migration runbook, standing authorization, deployed URLs |
 | `.../Micro-Business-Suite/CORE_RULES.md` | Single Standard Policy, forbidden/protected ops, roles Lowercase, RBAC groups, schema finalized |
 | `.../Micro-Business-Suite/docs/DECISIONS.md` | ประวัติการตัดสินใจจริง (Gate 2/3, 2FA, license, hardening 2026-11-21) |
 | `.../Micro-Business-Suite/docs/HANDOFF.md` | Vision, business model, Bridge pattern, standalone requirements |
@@ -70,7 +70,7 @@
 ## กฎการใช้ canonical docs
 
 1. **อ่านด้วย absolute path** — ห้ามอ้างความทรงจำหรือ path ที่ไม่มีจริง (Core AGENTS.md:42 ระบุ path ผิดที่เคยใช้: `DESK/NOW.md`, `MEMORY/DECISIONS.md`, `KNOWLEDGE/MBSUITE/` — **ไม่มีจริง**)
-2. งาน dev อยู่ที่ `BMSuite/00-PRODUCTS/Micro-Business-Suite` — **ไม่ใช่** `01-PRODUCTS-BUSINESS/Micro-Business-Suite` (ไม่มีจริง; มีแค่ `Micro-Business-Suite-full`)
+2. งาน dev อยู่ที่ `MBSuite/00-PRODUCTS/Micro-Business-Suite` — **ไม่ใช่** `01-PRODUCTS-BUSINESS/Micro-Business-Suite` (ไม่มีจริง; มีแค่ `Micro-Business-Suite-full`)
 3. หลังแก้โค้ด → อัปเดต docs ใน repo ที่แก้ให้ตรง 100% (Anti-Drift)
 4. ถ้าเอกสารใน repo ขัดกับ canonical → หยุด + ถามพี่ฆัง (โดยเฉพาะ `LICENSE_STANDARD.md` §0.2)
 5. อย่าเชื่อ doc ว่าเป็นตัวตัดสินความเป็น production — ตรวจจาก live system (`DECISIONS.md` Gate 3)

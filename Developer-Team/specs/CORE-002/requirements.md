@@ -1,6 +1,6 @@
 # CORE-002 — ข้อกำหนด (Requirements)
 
-**Repo:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`  
+**Repo:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
 **อ้างอิง:** `lib/license.ts:38` `getSigningSalt()`, `lib/license.ts:52` `hmacSignature()`, `lib/license.ts:145` `verifyLicenseKey()`, `.env.example:126`, `docs/LICENSE_STANDARD.md:N1`, `tests/license-authority.test.mjs`
 
 ---

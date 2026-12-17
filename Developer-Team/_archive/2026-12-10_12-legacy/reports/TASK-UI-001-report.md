@@ -117,7 +117,7 @@ ffmpeg -i <src> -q:v 3 -map_metadata -1 <dst>
 
 ### 6.5 ภาพหลักฐาน
 
-`/home/neon13/workspace/services/next/BMSuite/.playwright-mcp/v-<repo>-<desktop|mobile>.png`
+`/home/neon13/workspace/services/next/MBSuite/.playwright-mcp/v-<repo>-<desktop|mobile>.png`
 
 ### 6.6 หมายเหตุ: `next dev` แก้ AGENTS.md เอง
 

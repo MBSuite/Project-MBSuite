@@ -1,6 +1,6 @@
 # NEMOTRON-002 — CORE-002 Spec Claim Check (EN)
 
-Repo: `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`
+Repo: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`
 Specs checked: `Developer-Team/specs/CORE-002/requirements.md`, `Developer-Team/specs/CORE-002/design.md`
 Rule: every path:line claim opened in the real file; verified = exists and matches, wrong = exists but differs, not found = missing file or line.
 

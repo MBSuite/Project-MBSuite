@@ -11,7 +11,7 @@
 ## 2) In Scope (สิ่งที่ทำได้ใน Developer-Team)
 - งานเอกสาร/spec/review/checklist ตาม task card
 - งานเขียน/แก้โค้ดเฉพาะ **task card ที่พี่ฆังอนุมัติแล้ว** (แยก Track A: Core Serial / Track B: UI 6 โมดูล Parallel)
-- อ่านข้อมูลอ้างอิงจาก BMSuite เพื่อทำรายงาน
+- อ่านข้อมูลอ้างอิงจาก MBSuite เพื่อทำรายงาน
 - สร้างไฟล์รายงานใน `Developer-Team/reports/` ตาม task card
 
 > **เป้าหมายส่งมอบ 17/12/2026:** งานโค้ดและ UI ต้องเสร็จภายใน **14–15/12/2026** เพื่อให้ **อัล** ทำ Browser E2E Review (กรอกข้อมูล + คลิกจริง) วันที่ **15–16/12/2026** และเผื่อเวลาแก้ไขก่อนส่งมอบ (**สงวนโควต้าอัล** ช่วง 10–14/12)
@@ -27,7 +27,7 @@
 
 ## 4) Write Boundary (ขอบเขตเขียนไฟล์)
 **Dev เขียนได้เฉพาะ:**
-- `~/workspace/services/next/BMSuite/Developer-Team/reports/*` (ตามไฟล์ที่ task card ระบุ)
+- `~/workspace/services/next/MBSuite/Developer-Team/reports/*` (ตามไฟล์ที่ task card ระบุ)
 
 **นอกนั้นห้ามเขียน**
 

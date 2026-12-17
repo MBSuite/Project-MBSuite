@@ -1,4 +1,4 @@
-# Term Sheet / Deal Scope Template (BMSuite <> Genesis)
+# Term Sheet / Deal Scope Template (MBSuite <> Genesis)
 
 > สถานะ: TEMPLATE (ร่างเพื่อคุย) — ต้องพี่ฆังตรวจ/อนุมัติก่อนใช้  
 > วันที่ร่าง: 2026-12-15  

@@ -1,4 +1,4 @@
-# PLAN-KIRO: ระบบ Offline/Local Docker Compose Mode + Server Pull Sync (BMSuite INTL Track)
+# PLAN-KIRO: ระบบ Offline/Local Docker Compose Mode + Server Pull Sync (MBSuite INTL Track)
 
 > **ผู้เขียนเดิม:** Kiro · **ปรับปรุงตามมติที่ประชุมและสถาปัตยกรรมจริงโดย:** อัล (พี่สี่)  
 > **วันที่:** 2026-12-13  

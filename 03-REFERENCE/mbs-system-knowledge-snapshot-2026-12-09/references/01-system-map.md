@@ -3,7 +3,7 @@
 ## Base path
 
 ```
-/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/
+/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/
 ```
 
 ## Repos ทั้งหมดที่เกี่ยวข้อง

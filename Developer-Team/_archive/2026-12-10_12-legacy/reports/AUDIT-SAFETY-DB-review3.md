@@ -20,12 +20,12 @@
 ### 1) assertSafeWriteTarget ตรวจ URL ตัวเดียวกับ connection จริง
 - ผล: **PASS**
 - หลักฐาน:
-  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:62) มี default precedence `POSTGRES_URL || DATABASE_URL`
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:72) กำหนด `connectionString` จาก `DATABASE_URL` เท่านั้น
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79) ส่ง `DATABASE_URL` ให้ guard และ [บรรทัด 85](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:85) ใช้ URL เดียวกันต่อ `new Client`
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:41) กำหนด `connectionString` จาก `DATABASE_URL` เท่านั้น
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48) ส่ง `DATABASE_URL` ให้ guard และ [บรรทัด 72](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:72) ใช้ URL เดียวกันต่อ `new Client`
-  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) ไม่ส่ง URL ชัดเจน จึงใช้ precedence ของ helper; [lib/db.ts](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) ใช้ `POSTGRES_URL || DATABASE_URL` จึงตรงกัน
+  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:62) มี default precedence `POSTGRES_URL || DATABASE_URL`
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:72) กำหนด `connectionString` จาก `DATABASE_URL` เท่านั้น
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79) ส่ง `DATABASE_URL` ให้ guard และ [บรรทัด 85](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:85) ใช้ URL เดียวกันต่อ `new Client`
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:41) กำหนด `connectionString` จาก `DATABASE_URL` เท่านั้น
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48) ส่ง `DATABASE_URL` ให้ guard และ [บรรทัด 72](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:72) ใช้ URL เดียวกันต่อ `new Client`
+  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) ไม่ส่ง URL ชัดเจน จึงใช้ precedence ของ helper; [lib/db.ts](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) ใช้ `POSTGRES_URL || DATABASE_URL` จึงตรงกัน
 - ข้อสรุป: เกณฑ์นี้ตรวจว่า guard ตรวจ URL ที่ connection ใช้จริง ไม่ได้บังคับให้ทุกสคริปต์ใช้ env ชื่อเดียวกัน; สคริปต์ direct-client ส่ง `DATABASE_URL` ทั้งสองฝั่ง ส่วน `bootstrap-seed-admin` ใช้ default precedence ที่ตรงกับ `lib/db.ts`
 - สคริปต์ write ทั้งหมดใน `scripts/` ที่พบ:
   - `bootstrap-init-db.mjs` — guard และ connection ใช้ `DATABASE_URL` เดียวกัน
@@ -39,12 +39,12 @@
 ### 2) Per-ALTER migration validator และ backup/rollback
 - ผล: **PASS**
 - หลักฐาน:
-  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:23) สร้าง `expenses_bak_20261210 AS TABLE expenses` ก่อน [ALTER](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:25)
-  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:35) สร้าง `invoices_bak_20261210 AS TABLE invoices` ก่อน [ALTER](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:37)
-  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:47) สร้าง `payment_vouchers_bak_20261210 AS TABLE payment_vouchers` ก่อน [ALTER](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:49)
+  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:23) สร้าง `expenses_bak_20261210 AS TABLE expenses` ก่อน [ALTER](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:25)
+  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:35) สร้าง `invoices_bak_20261210 AS TABLE invoices` ก่อน [ALTER](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:37)
+  - [migrations/manual/fix_column_types.sql](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:47) สร้าง `payment_vouchers_bak_20261210 AS TABLE payment_vouchers` ก่อน [ALTER](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types.sql:49)
   - `CREATE TABLE ... AS TABLE` คัดลอกทุกคอลัมน์ของตาราง จึง 1 backup ต่อตารางเพียงพอ
-  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:137) หา backup ต่อตารางและ [บรรทัด 141](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:141) ตรวจ rollback แบบอ้าง backup + table + column สำหรับแต่ละ ALTER
-  - [migrations/manual/fix_column_types_rollback.sql](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:20) ระบุ backup/table/column แยกแต่ละรายการ และ [บรรทัด 43](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:43) คืนค่าต่อคอลัมน์
+  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:137) หา backup ต่อตารางและ [บรรทัด 141](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:141) ตรวจ rollback แบบอ้าง backup + table + column สำหรับแต่ละ ALTER
+  - [migrations/manual/fix_column_types_rollback.sql](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:20) ระบุ backup/table/column แยกแต่ละรายการ และ [บรรทัด 43](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:43) คืนค่าต่อคอลัมน์
 - Fixture จำลองหลาย ALTER ในตารางเดียว:
   - มี backup เดียวสำหรับ `expenses`
   - `expense_date` มี rollback
@@ -54,8 +54,8 @@
 ### 3) บังคับลำดับ backup ก่อน ALTER
 - ผล: **FAIL**
 - หลักฐาน:
-  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:123) parse ALTER และหา evidence โดยไม่ตรวจตำแหน่ง/ลำดับ
-  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:137) ใช้ backup name ต่อตาราง แต่ [บรรทัด 141](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:141) ตรวจเฉพาะการอ้าง rollback ไม่ตรวจว่า backup statement อยู่ก่อน ALTER
+  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:123) parse ALTER และหา evidence โดยไม่ตรวจตำแหน่ง/ลำดับ
+  - [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:137) ใช้ backup name ต่อตาราง แต่ [บรรทัด 141](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:141) ตรวจเฉพาะการอ้าง rollback ไม่ตรวจว่า backup statement อยู่ก่อน ALTER
 - ผล fixture: SQL ที่มี `ALTER TABLE ... TYPE` ก่อน `CREATE TABLE ... AS TABLE` ยังคงได้ violations `[]`
 - คำแนะนำ: **ควรปิด** เพราะไม่ปิดลำดับนี้ validator จะอนุมัติ migration ที่สร้าง backup หลัง ALTER แล้วทำให้ไม่มีจุดกู้คืนเมื่อ ALTER ล้มเหลว; การตรวจควรเป็น per-ALTER/per-table และยืนยันตำแหน่ง backup ก่อน ALTER ภายใน guard block เดียวกัน
 

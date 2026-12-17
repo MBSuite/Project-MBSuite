@@ -4,7 +4,7 @@
 > อัปเดตล่าสุด: 2026-12-15 (อัปเดตจากการคุย + ทดสอบวันนี้ สำหรับรีวิว 16/12/2569 และคุย Genesis 17/12/2569)  
 > ผู้จัดทำ: ฌอน (อ้างอิงไฟล์ใน workspace จริง)  
 > วัตถุประสงค์: ส่งให้ทีม Genesis/NotebookLM ใช้ทำเอกสารต่อ โดยรวมข้อมูล 4 หัวข้อที่ร้องขอ  
-> ขอบเขตข้อมูล: อ้างอิงจาก source/docs/artifacts ใน `/home/neon13/workspace/services/next/BMSuite` ณ วันที่จัดทำ  
+> ขอบเขตข้อมูล: อ้างอิงจาก source/docs/artifacts ใน `/home/neon13/workspace/services/next/MBSuite` ณ วันที่จัดทำ  
 > **ข้อจำกัดสำคัญ:** เอกสารนี้ **ไม่เปิดเผยค่า secret** (รหัสผ่าน, token, key, connection string จริง, license key จริง) และ **ไม่ใช่ผลตรวจ production สด** เว้นแต่ระบุว่าเป็นหลักฐานที่มีอยู่เดิมใน repo
 
 ---
@@ -38,7 +38,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 | Contracts | `00-PRODUCTS/Micro-Business-Contracts` | สัญญากลาง Bridge/License/Events + examples + validate script | `@mbs/contracts@0.3.0` (Node package) | source of truth สำหรับ payload/response schema |
 | Docs/Marketing site | `00-PRODUCTS/MBSuite.Dev` | เว็บเอกสาร/โบชัว/โปรโมชัน | Vite + React `^19.3.1`, TS `~7.0.2` | แยกจาก Next apps; ไม่ deploy เป็นส่วนเดียวกับ Core |
 
-**อ้างอิง:** `BMSuite/MANIFEST.md`, `BMSuite/README.md`, `03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/01-system-map.md`, `package.json` แต่ละโปรเจกต์
+**อ้างอิง:** `MBSuite/MANIFEST.md`, `MBSuite/README.md`, `03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/01-system-map.md`, `package.json` แต่ละโปรเจกต์
 
 ### 1.2 แผนผังความสัมพันธ์ (Logical System Map)
 
@@ -319,7 +319,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 - รายงาน: `Developer-Team/reports/MCP-P1.3-MUTATION-ADMIN-TOOLS.md`
 - ขอบเขต: เฉพาะ `Micro-Business-Admin`
 - ผลที่รายงานในเอกสาร: `typecheck/lint/test 56/56/build ผ่าน` + E2E บน disposable DB (`mbs_admin_e2e`, 127.0.0.1:54329)
-- ข้อจำกัด: เป็นรายงานงานย่อยของ Admin/MCP ไม่ได้ครอบคลุมระบบ BMSuite ทั้งหมด
+- ข้อจำกัด: เป็นรายงานงานย่อยของ Admin/MCP ไม่ได้ครอบคลุมระบบ MBSuite ทั้งหมด
 
 #### 4.2.5 Deployed Pre-flight Sweep (Read-only)
 - สคริปต์: `Developer-Team/dev-queue/g0-4/deployed-sweep.mjs`
@@ -346,7 +346,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 | Schema doc drift (`backup.sql` ไม่ใช่ live truth) | migration/โค้ดพังจากสมมติฐานผิด | `03-REFERENCE/.../05-database.md` | ตรวจ `information_schema` + constraints ก่อนแตะ schema เสมอ |
 | บางระบบ deploy/login sweep ไม่ครบเพราะ credential ไม่พร้อม | ไม่รู้สถานะใช้งานจริงครบทุกระบบ | g0-4 README | จัด test accounts/owner-confirmed demo credentials แยกชุด preflight |
 | Service bridge producer ยังไม่ครบ (ตาม contracts README) | integration กับ Core ไม่ครบเท่าช่องทางขาย | `Micro-Business-Contracts/README.md` | ระบุชัดในสัญญาว่าโมดูลไหนส่ง event อะไรได้จริง |
-| Log/build artifact คละกัน (มีไฟล์ build.log ไม่ใช่ BMSuite) | ตีความหลักฐานผิด | `04-ARTIFACTS/logs-2026-12/build.log` | ทำ index หลักฐานพร้อม timestamp/โปรเจกต์/คำสั่งที่รัน |
+| Log/build artifact คละกัน (มีไฟล์ build.log ไม่ใช่ MBSuite) | ตีความหลักฐานผิด | `04-ARTIFACTS/logs-2026-12/build.log` | ทำ index หลักฐานพร้อม timestamp/โปรเจกต์/คำสั่งที่รัน |
 
 ### 4.5 Verification Playbook (ขั้นตอนตรวจมาตรฐานเมื่อได้รับอนุมัติ)
 
@@ -437,7 +437,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 - วิธีใช้/คำสั่ง/วิธีอ่าน log เมื่อเน็ตกลับ: **`OFFLINE-CHECK-README.md`**
 - คำสั่งหลัก:
   ```bash
-  cd /home/neon13/workspace/services/next/BMSuite
+  cd /home/neon13/workspace/services/next/MBSuite
   python3 "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py" --run-safe-commands
   ```
 - ผลเขียนลงที่ `offline-check-logs/offline-check-YYYYMMDD-HHMMSS.md` + `.json`; พอออนไลน์ผมอ่านไฟล์นั้นแล้วสรุปเข้า `EVIDENCE-PLAN-AND-LOG.md`
@@ -508,8 +508,8 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 - `03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/08-verification-playbook.md`
 
 ### โครงสร้าง/นโยบายระบบ
-- `BMSuite/README.md`
-- `BMSuite/MANIFEST.md`
+- `MBSuite/README.md`
+- `MBSuite/MANIFEST.md`
 - `00-PRODUCTS/Micro-Business-Suite/AGENTS.md`
 - `00-PRODUCTS/Micro-Business-Suite/docs/LICENSE_STANDARD.md`
 - `00-PRODUCTS/Micro-Business-Suite/docs/MODULE_MIGRATION_RUNBOOK.md` (อ้างอิงใน reference)

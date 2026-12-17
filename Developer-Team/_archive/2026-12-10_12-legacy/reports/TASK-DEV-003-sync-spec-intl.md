@@ -17,7 +17,7 @@
 - สรุปจาก draft spec ของ Architecture/Review (อัล) (`sync-spec-intl.md`, DRAFT, จัดทำโดยอัล, 2026-12-10) + task inputs (`00-PRODUCTS/Micro-Business-Suite/lib/db.ts`, `lib/company-gate.ts`, `docker-compose.yml`, Genesis plan ข้อ 6,13,14) + Genesis brief
 
 ## Files Created / Changed
-- สร้างใหม่: `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-003-sync-spec-intl.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
+- สร้างใหม่: `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-003-sync-spec-intl.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
 
 ## What Was Checked (คำสั่ง / การตรวจที่รัน)
 - อ่าน task card `TASK-DEV-003-sync-spec-intl.md` + `DEV-REPORT-TEMPLATE.md`, `ASSIGNMENT-BOARD.md`, `SCOPE.md`

@@ -1,4 +1,4 @@
-# BMSuite Data Room Index (Genesis)
+# MBSuite Data Room Index (Genesis)
 
 > อัปเดต: 2026-12-15  
 > จุดประสงค์: ให้ Genesis/NotebookLM เปิดอ่านเป็นชุดเดียว โดยรู้ว่าไฟล์ไหนคือหลักฐานอะไร และระดับความเชื่อถือใด
@@ -46,7 +46,7 @@
 | G0-4 evidence screenshots | `Developer-Team/dev-queue/g0-4/evidence-*.png` | LOCAL screenshots |
 | MCP Admin report | `Developer-Team/reports/MCP-P1.3-MUTATION-ADMIN-TOOLS.md` | LOCAL implementation report |
 | Canonical system knowledge snapshot | `03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/*.md` | เอกสารอ้างอิง |
-| BMSuite manifest/readme | `BMSuite/MANIFEST.md`, `BMSuite/README.md` | โครงสร้าง/การรวมศูนย์ |
+| MBSuite manifest/readme | `MBSuite/MANIFEST.md`, `MBSuite/README.md` | โครงสร้าง/การรวมศูนย์ |
 
 ## ป้ายระดับความเชื่อถือ (ใช้เหมือนกันทั้งชุด)
 

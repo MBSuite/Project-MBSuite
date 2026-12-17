@@ -13,13 +13,13 @@
 
 ## Scope (อนุญาต)
 - โฟลเดอร์ที่อนุญาตให้อ่าน:
-  - `~/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
-  - `~/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/` (อ่านอย่างเดียว: .env.example, backup scripts, docker-compose)
-  - `~/workspace/services/next/BMSuite/05-SECRETS/` (อ่านได้เฉพาะชื่อไฟล์/README/LOCATIONS/MANIFEST/INVENTORY; **ห้ามเปิดค่า env จริง**)
+  - `~/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/`
+  - `~/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/` (อ่านอย่างเดียว: .env.example, backup scripts, docker-compose)
+  - `~/workspace/services/next/MBSuite/05-SECRETS/` (อ่านได้เฉพาะชื่อไฟล์/README/LOCATIONS/MANIFEST/INVENTORY; **ห้ามเปิดค่า env จริง**)
 - โฟลเดอร์ที่อนุญาตให้เขียน:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/`
 - ไฟล์ที่อนุญาตให้แก้/สร้าง (ระบุรายไฟล์):
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-006-data-separation-checklist.md` (สร้างใหม่เท่านั้น)
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-006-data-separation-checklist.md` (สร้างใหม่เท่านั้น)
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามเปิด/คัดลอกค่าในไฟล์ env จริง (`.env`, `.env.local`, backup env files)

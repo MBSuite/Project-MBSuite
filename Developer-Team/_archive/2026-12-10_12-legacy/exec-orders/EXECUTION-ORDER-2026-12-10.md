@@ -42,7 +42,7 @@
 ```
 ธารครับ งาน read-only audit ก่อนปิด license ฝั่ง Core
 
-ตรวจใน /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/
+ตรวจใน /home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/
 1) มีที่ไหนนอกจาก Micro-Business-Suite/app/api/admin/customers/[id]/license/route.ts
    และ app/api/bridge/admin-license/route.ts ที่เรียก createLicenseKey / เซ็น license key
 2) มีโค้ดใดใน 8 repo ที่พึ่ง Core ในเรื่อง "ออก/ต่อ license" (ไม่ใช่ verify)

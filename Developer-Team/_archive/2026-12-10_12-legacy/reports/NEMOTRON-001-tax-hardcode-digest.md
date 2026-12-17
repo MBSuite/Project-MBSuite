@@ -1,6 +1,6 @@
 # NEMOTRON-001 — Tax Hardcode Digest (EN)
 
-Repo: `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`
+Repo: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`
 Scope: whole repo excluding `node_modules`, `.next`, `.git`, `_archives`.
 Patterns grepped: `0.07`, `1.07`, `7 / 107`, `vat_rate=7`, `vatRate: 7`, `VAT 7%`, `VAT (7%)`, `1.03`, `0.03`, `0.05`, `THB`.
 Result: no `1.07`, `1.03`, `0.05`, or `VAT (7%)` hits found. `0.07` / `7 / 107` appear only in test fixtures (class b).

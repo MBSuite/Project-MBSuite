@@ -1,7 +1,7 @@
 # SEAGLASS-003 regression check
 
 Commits reviewed: `139ac35`, `efbbe4c`  
-Repo: `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`  
+Repo: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
 Read-only code review; this report is the only repository write.
 
 ## No finding — WHT50 with missing `company_settings` row or null fields

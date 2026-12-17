@@ -1,7 +1,7 @@
 # 07 — Micro-Admin: สถานะปัจจุบัน & แผนที่ล็อกแล้ว
 
 > **📛 RENAME 2026-11-21 (อ่านก่อน):**  ชื่อเดิม `Micro-Admin-MBSuite` / `micro-admin` =
-> **Micro-Business-Admin** (path ใหม่ `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin`,
+> **Micro-Business-Admin** (path ใหม่ `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin`,
 > package `micro-business-admin`) — **ใช้เองภายใน ไม่ได้ขาย** ตัวนี้มีหน้าที่คุมโครงการที่เหลือ
 
 > ## ✅ STATUS UPDATE 2026-11-21 (อ่านก่อน — แทนที่ข้อมูลด้านล่างที่ขัดกัน)
@@ -37,7 +37,7 @@
 ## Path & stack (historical — ก่อน hardening)
 
 ```
-/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Admin
+/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin
 ```
 
 | รายการ | ค่า |

@@ -17,7 +17,7 @@
 - ครบตาม Deliverables ครบ **10 หมวด** ของ task card (ข้อมูลธุรกิจ/สาขา → รายการต้องยืนยันก่อน implement) พร้อมทุกหมวดระบุ “ทำไมต้องถาม” สั้น ๆ และไม่มีการเดาคำตอบ/ระบบตัวเลข SLA/RTO/RPO/กฎภาษีเป็นข้อสรุป
 
 ## Files Created / Changed
-- สร้างใหม่: `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-DEV-001-discovery-question-pack.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
+- สร้างใหม่: `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-DEV-001-discovery-question-pack.md` (ไฟล์เดียวที่ Dev เขียนได้ในรอบนี้ ตาม Write Boundary ของ SCOPE.md)
 
 ## What Was Checked (คำสั่ง / การตรวจที่รัน)
 - ตรวจโครงสร้าง `Developer-Team/`: `ASSIGNMENT-BOARD.md`, `SCOPE.md`, `README.md`, `tasks/`, `templates/`, `reports/`

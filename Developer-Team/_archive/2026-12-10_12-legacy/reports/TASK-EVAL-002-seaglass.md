@@ -1,7 +1,7 @@
 # TASK-EVAL-002 — ตรวจข้อเท็จจริงและข้อขัดแย้งเอกสาร: `Micro-Business-Suite`
 
 > **ขอบเขต:** read-only · ตรวจ source/docs ใน repo เท่านั้น · ไม่ได้รัน test/build/lint, ไม่ได้เชื่อมฐานข้อมูล, ไม่ได้ตรวจ production/deployed environment  
-> **Product root:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`  
+> **Product root:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
 > **Path references:** เส้นทางในรายงานเป็น path สั้น relative to Product root; `path:line` ทุกข้ออ้างบรรทัดจริงในไฟล์ และ quote เป็นข้อความ verbatim (อาจตัดหลายบรรทัดออก แต่ไม่ได้แก้คำในบรรทัดที่ยกมา)  
 > **การตีความ:** ข้อเท็จจริงแยกจากข้อสรุป; สิ่งที่ไม่ได้ตรวจหรือไม่พบให้เขียนในหมวด 4 ไม่สรุปแทน
 

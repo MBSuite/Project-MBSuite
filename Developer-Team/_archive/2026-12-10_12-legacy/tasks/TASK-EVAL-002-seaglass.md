@@ -12,9 +12,9 @@
 ประเมินความสามารถจริงตามที่โมเดลประกาศ: **อ่านโค้ด/เอกสาร + อ้างอิง verbatim + ตรวจ drift + แยกข้อเท็จจริงออกจากสมมติฐาน**
 
 ## Scope (อนุญาต)
-- อ่านได้: `~/workspace/services/next/BMSuite/00-PRODUCTS/` และ `01-DOCS/` และ `README.md`, `MANIFEST.md`
+- อ่านได้: `~/workspace/services/next/MBSuite/00-PRODUCTS/` และ `01-DOCS/` และ `README.md`, `MANIFEST.md`
 - เขียนได้ **ไฟล์เดียวเท่านั้น**:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-EVAL-002-seaglass.md`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-EVAL-002-seaglass.md`
 
 ## Out of Scope (ห้ามทำ)
 - ห้ามแก้โค้ด/ไฟล์อื่นใด

@@ -310,14 +310,14 @@ pg_isready
 export DATABASE_TEST_URL="postgresql://testuser:testpass@localhost:5432/mbs_test?schema=public"
 
 # รัน migration บน test DB เท่านั้น (ห้ามแตะ prod)
-cd /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Pharmacy
+cd /home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy
 npx prisma migrate deploy --schema prisma/schema.prisma  # หรือเทียบตาม repo
 ```
 
 ### 8.2 รัน typecheck / lint / build ต่อ repo ที่แตะ (DoD กลาง)
 
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 
 # Pharmacy
 cd 00-PRODUCTS/Micro-Business-Pharmacy && pnpm typecheck && pnpm lint && pnpm build

@@ -1,14 +1,14 @@
-# BMSuite — ศูนย์รวมแหล่งความจริงเดียว (Single Source of Truth)
+# MBSuite — ศูนย์รวมแหล่งความจริงเดียว (Single Source of Truth)
 
 > สร้าง: 2026-12-09 · เจ้าของ: พี่ฆัง · ผู้ดูแล: ฌอน
-> เป้าหมาย: **รวมทุกอย่างเกี่ยวกับ BMSuite ไว้ที่เดียว** เพื่อสืบค้น/อ้างอิงโดยไม่ต้องเดา และไม่ตัดข้อมูลใดทิ้ง
+> เป้าหมาย: **รวมทุกอย่างเกี่ยวกับ MBSuite ไว้ที่เดียว** เพื่อสืบค้น/อ้างอิงโดยไม่ต้องเดา และไม่ตัดข้อมูลใดทิ้ง
 
 ---
 
 ## โครงสร้าง
 
 ```
-~/workspace/services/next/BMSuite/
+~/workspace/services/next/MBSuite/
 ├── 00-PRODUCTS/     10 โปรเจกต์จริง (git repo เดิม พร้อม .git/history)
 ├── 01-DOCS/         เอกสารขาย/พรีเซนท์ที่ทำล่าสุด
 ├── 02-SESSIONS/     ประวัติเซสชั่น OpenCode (snapshot + transcript ที่ค้นได้)
@@ -32,7 +32,7 @@
 **หมายเหตุสำคัญ:**
 - ทุกโฟลเดอร์เป็น **git repo เดิม** — remote, branch, commit history ครบ ไม่ได้สร้างใหม่
 - วางเรียงเป็นพี่น้องกันเหมือนเดิม → `Micro-Business-Suite7app.code-workspace` (`../Micro-Business-*`) **ยังใช้ได้**
-- `microtronic.biz.code-workspace` ถูกแก้ path ให้ชี้ `../../BMSuite/00-PRODUCTS/...` แล้ว (สำรองอยู่ที่ `/tmp/opencode/`)
+- `microtronic.biz.code-workspace` ถูกแก้ path ให้ชี้ `../../MBSuite/00-PRODUCTS/...` แล้ว (สำรองอยู่ที่ `/tmp/opencode/`)
 
 ---
 
@@ -51,14 +51,14 @@
 |---|---|
 | `opencode.db.snapshot-20261209.db` | snapshot ฐานข้อมูล session ทั้งหมด (163 sessions, ~31.6k messages) — lossless |
 | `INDEX-ALL.md` | ดัชนีทุก session |
-| `BMSUITE-SESSION-INDEX.md` | ดัชนีเฉพาะ session ที่เกี่ยวกับ BMSuite |
+| `BMSUITE-SESSION-INDEX.md` | ดัชนีเฉพาะ session ที่เกี่ยวกับ MBSuite |
 | `sessions.jsonl` | metadata แบบ machine-readable |
-| `transcripts/*.md` | transcript อ่านได้ของ session ที่เกี่ยวกับ BMSuite |
+| `transcripts/*.md` | transcript อ่านได้ของ session ที่เกี่ยวกับ MBSuite |
 
 ### วิธีค้นหา
 
 ```bash
-cd ~/workspace/services/next/BMSuite
+cd ~/workspace/services/next/MBSuite
 
 # 1) ค้นใน transcript (เร็ว อ่านง่าย)
 grep -rin "license authority" 02-SESSIONS/transcripts
@@ -88,7 +88,7 @@ PY
 
 `mbs-system-knowledge.backup-pre-pathupdate-2026-12-09/` = สำเนาก่อนแก้ path (เก็บไว้ย้อนกลับได้)
 
-> skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `BMSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
+> skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `MBSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
 
 ---
 
@@ -115,7 +115,7 @@ PY
 | `README.md` | วิธีตรวจ/กู้คืน/rotate key/สำรองนอกเครื่อง |
 
 **สำเนา 3 ชั้น (ทุกชั้น checksum ผ่าน, 21 ไฟล์เท่ากัน):**
-1. `BMSuite/05-SECRETS/env-backup-2026-12-09/` (primary)
+1. `MBSuite/05-SECRETS/env-backup-2026-12-09/` (primary)
 2. `~/.local/share/bmsuite-env-backup-2026-12-09/` (secondary)
 3. `~/Documents/bmsuite-env-backup-2026-12-09/` (tertiary)
 
@@ -128,15 +128,15 @@ PY
 1. **แหล่งความจริงตามลำดับ:** โค้ดจริง → `03-REFERENCE/02-canonical-sources.md` → เอกสารในโปรเจกต์ → transcript (ประวัติ)
 2. **Transcript เก่ามี path เก่า:** ข้อความในอดีตจะยังอ้าง `00-MAIN-WEB/...` — ให้ใช้ตาราง mapping ใน `MANIFEST.md`
 3. **ห้ามลบ/ย้ายออกโดยไม่บันทึก:** ถ้าต้องย้ายอีก ให้เพิ่มบันทึกใน `MANIFEST.md` ก่อน
-4. **ไม่แตะ production โดยพลการ:** งาน BMSuite ทั้งหมดยังอยู่ภายใต้กฎ original (ห้าม push/deploy/แตะ prod DB/login Vercel โดยไม่มีคำสั่ง)
+4. **ไม่แตะ production โดยพลการ:** งาน MBSuite ทั้งหมดยังอยู่ภายใต้กฎ original (ห้าม push/deploy/แตะ prod DB/login Vercel โดยไม่มีคำสั่ง)
 5. **ข้อมูลส่วนตัว:** `02-SESSIONS/` และ `05-SECRETS/` ตั้งสิทธิ์จำกัดแล้ว ห้ามคัดลอกออกนอกเครื่อง
 6. **ENV คือจุดตายของระบบ:** git ไม่ track `.env.*` → ทุกครั้งที่แก้ env ต้องรัน `05-SECRETS/backup-envs.sh` และตรวจ `sha256sum -c` ทันที
 
 ---
 
-## สิ่งที่ไม่ได้ย้าย (ไม่ใช่ BMSuite)
+## สิ่งที่ไม่ได้ย้าย (ไม่ใช่ MBSuite)
 
 ยังอยู่ที่ `~/workspace/services/next/00-MAIN-WEB/`:
 `Micro-Badged-Tags`, `Micro-Free-Service`, `Micro-Gallery`, `Micro-Gallery-security-upgrade`, `microtronic-automation`, `microtronic.biz`, `microtronic.dev`
 
-> ถ้าพี่ฆังต้องการรวมโครงการเหล่านี้ด้วย บอกได้ครับ — แต่ยังไม่อยู่ในขอบเขต BMSuite
+> ถ้าพี่ฆังต้องการรวมโครงการเหล่านี้ด้วย บอกได้ครับ — แต่ยังไม่อยู่ในขอบเขต MBSuite

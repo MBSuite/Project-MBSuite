@@ -21,20 +21,20 @@
 ### 1) Guard production ครอบทุกสคริปต์ write
 - ผล: **FAIL**
 - หลักฐาน:
-  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:62) ตรวจเฉพาะ `process.env.DATABASE_URL`
-  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:22) เรียก guard ก่อน import DB layer
-  - [lib/db.ts](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) เลือก `POSTGRES_URL || DATABASE_URL`
+  - [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:62) ตรวจเฉพาะ `process.env.DATABASE_URL`
+  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:22) เรียก guard ก่อน import DB layer
+  - [lib/db.ts](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/lib/db.ts:10) เลือก `POSTGRES_URL || DATABASE_URL`
 - ผลกระทบ: ถ้า `DATABASE_URL` ชี้ DB ที่ไม่ใช่ production แต่ `POSTGRES_URL` ชี้ production, guard จะผ่านและ `lib/db.ts` จะเชื่อม production จริง
 - สคริปต์ write ที่ครอบตรงกัน:
-  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79)
-  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48)
-  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) — มี guard แต่ใช้ URL ไม่ตรงกับ connection
+  - [scripts/bootstrap-init-db.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-init-db.mjs:79)
+  - [scripts/apply-column-type-fix.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/apply-column-type-fix.mjs:48)
+  - [scripts/bootstrap-seed-admin.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/bootstrap-seed-admin.mjs:23) — มี guard แต่ใช้ URL ไม่ตรงกับ connection
 - สคริปต์ read-only ที่ใช้ target display: `audit-company-mappings.mjs`, `check-column-types.mjs`, `google-auth.mjs`, `backup-prod.mjs`
 - `auto-backup.mjs` และ `dashboard-sheet.mjs` ใช้ `dbPool()` จาก `google-auth.mjs` ซึ่งเป็น read-only query
 
 ### 2) Error/log ไม่มี password/credential หลุด
 - ผล: **PASS**
-- [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:29) สร้าง label จาก username/host/database โดยไม่ใส่ password
+- [scripts/_lib/db-target-guard.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/scripts/_lib/db-target-guard.mjs:29) สร้าง label จาก username/host/database โดยไม่ใส่ password
 - Error ของ guard แสดงเฉพาะ masked label และคำแนะนำ
 - Unit test `log/label output never contains password` ตรวจค่าปลอม `supersecret` ไม่อยู่ใน label/error
 - สคริปต์ write ไม่พิมพ์ `connectionString` หรือ password โดยตรง
@@ -42,7 +42,7 @@
 ### 3) Migration-safety test จับ ALTER ที่ไม่มี backup จริง
 - ผล: **FAIL**
 - Negative fixture สำหรับไม่มี backup และ wrong-column ผ่านและคืน violation
-- แต่ validator [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:58) เลือก backup name แรกของแต่ละตาราง แล้ว [ใช้ชื่อเดียวกันกับทุก ALTER ของตารางนั้น](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:139)
+- แต่ validator [tests/migration-safety.test.mjs](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:58) เลือก backup name แรกของแต่ละตาราง แล้ว [ใช้ชื่อเดียวกันกับทุก ALTER ของตารางนั้น](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/tests/migration-safety.test.mjs:139)
 - Fixture จำลองที่มี:
   - `expenses.expense_date` มี backup/rollback ที่ถูกต้อง
   - `expenses.amount` มี guard/ALTER แต่ไม่มี backup/rollback ของตัวเอง
@@ -51,8 +51,8 @@
 
 ### 4) Rollback คืน varchar length/typmod
 - ผล: **PASS**
-- [fix_column_types_rollback.sql](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:28) อ่าน type จาก backup table ด้วย `format_type(a.atttypid, a.atttypmod)`
-- [บรรทัด 39](/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:39) ใช้ full type ที่ได้ใน `ALTER TABLE ... TYPE ... USING ...`
+- [fix_column_types_rollback.sql](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:28) อ่าน type จาก backup table ด้วย `format_type(a.atttypid, a.atttypmod)`
+- [บรรทัด 39](/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/migrations/manual/fix_column_types_rollback.sql:39) ใช้ full type ที่ได้ใน `ALTER TABLE ... TYPE ... USING ...`
 - ดังนั้น `varchar(50)` จะคืนเป็น `character varying(50)` ไม่ใช่ `character varying` แบบไม่มี length
 - ไม่รัน SQL กับ DB ตามข้อจำกัดของ task
 

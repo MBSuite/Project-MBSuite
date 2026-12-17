@@ -56,7 +56,7 @@ Commit 2 — feat(tax): phase 1b profile-driven VAT at call sites
 
 ```text
 Read-only task. Output in English. Do not chat in Thai, do not modify files.
-Repo: /home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite
+Repo: /home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite
 
 1. Grep the whole repo (exclude node_modules, .next, .git, _archives) for VAT/withholding
    hardcodes still present after phase 1b: 0.07, 1.07, "* 7 / 107", vat_rate=7, vatRate: 7,

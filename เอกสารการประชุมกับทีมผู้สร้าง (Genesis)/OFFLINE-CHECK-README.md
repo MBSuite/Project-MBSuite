@@ -9,7 +9,7 @@
 ## 1) คำสั่งที่ให้รันตอนเน็ตตัด (copy ทั้งบล็อก)
 
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 python3 "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py" --run-safe-commands
 ```
 
@@ -18,14 +18,14 @@ python3 "เอกสารการประชุมกับทีมผู�
 ถ้าต้องการหลักฐาน build ด้วย (ช้ากว่า และบาง build อาจดึง font/asset จากเน็ต → อาจ FAIL ตอน offline ซึ่งเป็นเรื่องคาดการณ์ได้ ไม่ใช่บั๊กสินค้า):
 
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 python3 "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py" --run-safe-commands --run-builds
 ```
 
 ตรวจเฉพาะไฟล์/โครงสร้างอย่างเดียว (เร็วสุด ไม่รันคำสั่งใด ๆ):
 
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 python3 "เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline_readiness_check.py"
 ```
 
@@ -44,7 +44,7 @@ python3 "เอกสารการประชุมกับทีมผู�
 ดูไฟล์ล่าสุดได้ด้วยคำสั่งนี้ (รันตอนเน็ตกลับมาแล้วก็ได้):
 
 ```bash
-cd "/home/neon13/workspace/services/next/BMSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs"
+cd "/home/neon13/workspace/services/next/MBSuite/เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/offline-check-logs"
 ls -1t offline-check-*.md | head -1 | xargs -r cat
 ```
 
@@ -108,7 +108,7 @@ ls -1t offline-check-*.md | head -1 | xargs -r cat
 > ช่วยเก็บหลักฐานซ้ำได้ แต่ **ไม่แทน** OFF-01..08 บนเครื่องสาขาจริง (ไฟดับ/เปิดใหม่/local DB durable/sync ไม่ซ้ำไม่ชน)
 
 ```bash
-cd /home/neon13/workspace/services/next/BMSuite
+cd /home/neon13/workspace/services/next/MBSuite
 # เปิด local app ก่อน (ตัวอย่าง retail จาก g0-4 disposable DB) แล้วรัน:
 NODE_PATH=/home/neon13/.npm/_npx/e41f203b7505f1fb/node_modules \
 PW_EXECUTABLE_PATH=/home/neon13/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell \

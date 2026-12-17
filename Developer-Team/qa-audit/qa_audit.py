@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BMSuite QA Audit CLI — เครื่องมือช่วยตรวจรับ UX ทั้ง 9 แอปแบบประหยัดโควตา AI
+MBSuite QA Audit CLI — เครื่องมือช่วยตรวจรับ UX ทั้ง 9 แอปแบบประหยัดโควตา AI
 ใช้ Python standard library ล้วน เพื่อจัดการสถานะการตรวจ เช็คลิสต์ และรายงานผล
 โดยไม่แตะโค้ดแอป, env, หรือ DB (เขียนเฉพาะใน Developer-Team/qa-audit/)
 """
@@ -306,7 +306,7 @@ def cmd_next(_args: argparse.Namespace) -> None:
 def generate_outputs(state: dict[str, Any]) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     lines: list[str] = [
-        "# 📋 Master QA Audit Checklist — BMSuite (9 เว็บแอปพลิเคชัน)",
+        "# 📋 Master QA Audit Checklist — MBSuite (9 เว็บแอปพลิเคชัน)",
         "",
         f"> **อัปเดตล่าสุด:** {state.get('updated_at', '-')}",
         "> **วิธีใช้เมื่อโควตาอัลหมด:** ดูตารางสรุปด้านล่างว่าแอปไหน/หน้าไหนยังเป็น `⬜` หรือ `🔄` แล้วรัน `python3 Developer-Team/qa-audit/qa_audit.py next` เพื่อทำต่อจากจุดเดิมโดยไม่ซ้ำซ้อน",
@@ -412,7 +412,7 @@ def write_app_report(cfg: dict[str, str], app: dict[str, Any], out_path: pathlib
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="BMSuite QA Audit Tracker CLI")
+    parser = argparse.ArgumentParser(description="MBSuite QA Audit Tracker CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("scan", help="สแกนหน้าเว็บทั้ง 9 แอปและสร้าง/อัปเดตเช็คลิสต์")

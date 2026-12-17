@@ -1,4 +1,4 @@
-# PLAN-KIRO: Enforce User Quota + Core-Child Linking Audit (BMSuite)
+# PLAN-KIRO: Enforce User Quota + Core-Child Linking Audit (MBSuite)
 
 > **ผู้เขียนเดิม:** Kiro · **ปรับปรุงให้ตรงโค้ดจริงโดย:** อัล (พี่สี่)  
 > **วันที่:** 2026-12-13  

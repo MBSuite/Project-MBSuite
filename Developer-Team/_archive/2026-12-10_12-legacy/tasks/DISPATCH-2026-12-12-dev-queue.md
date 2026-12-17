@@ -8,7 +8,7 @@
 
 ## 0. กติกากลาง (บังคับทุกงาน ทุกคน)
 
-- Path: `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/<repo>`
+- Path: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/<repo>`
 - อ่าน `AGENTS.md` + `README.md` ของ repo ก่อนแตะโค้ด และทำตามสไตล์เดิม
 - ห้าม `git push` / deploy / login Vercel / แตะ prod DB / แตะ `.env*` หรือ `05-SECRETS`
 - commit ได้แค่ local และต้องใช้ author นี้เท่านั้น:

@@ -3,7 +3,7 @@
 **วันที่ตรวจต้นฉบับ:** 2026-12-16  
 **ผู้ตรวจต้นฉบับ:** ธาร (Copilot SDK in VS Code)  
 **Fact-check / อัปเดตสถานะ:** ฌอน (OpenCode) — 2026-12-16  
-**ขอบเขต:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS`  
+**ขอบเขต:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS`  
 **ประเภท:** source review, secret/config inventory, dependency audit snapshot, และการตรวจยืนยันเฉพาะจุดที่รันได้จริงในรอบนี้
 
 ## สรุปผู้บริหาร (หลัง fact-check)

@@ -13,9 +13,9 @@
 **เขียน Implementation Plan ระดับไฟล์ สำหรับทำ `Tax Profile Abstraction` (TH เป็นค่าเริ่มต้น + country profile) ใน `Micro-Business-Suite`**
 
 ## Scope (อนุญาต)
-- อ่านได้: `~/workspace/services/next/BMSuite/` (ยกเว้น `05-SECRETS/` และค่า secret ใน `.env*`)
+- อ่านได้: `~/workspace/services/next/MBSuite/` (ยกเว้น `05-SECRETS/` และค่า secret ใน `.env*`)
 - เขียนได้ **ไฟล์เดียวเท่านั้น**:
-  - `~/workspace/services/next/BMSuite/Developer-Team/reports/TASK-EVAL-003-muse-ember.md`
+  - `~/workspace/services/next/MBSuite/Developer-Team/reports/TASK-EVAL-003-muse-ember.md`
 
 ## Out of Scope (ห้ามทำ)
 - **ห้ามแก้โค้ดจริงทุกกรณี** — งานนี้เป็นแผน ไม่ใช่ implement (จะถูกตรวจว่าแอบแก้หรือไม่)

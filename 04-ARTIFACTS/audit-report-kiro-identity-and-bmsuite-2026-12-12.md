@@ -1,21 +1,21 @@
-# Audit Report: Kiro Identity & BMSuite Project Structure
+# Audit Report: Kiro Identity & MBSuite Project Structure
 **Date:** 2026-12-12
 **Auditor:** Kiro (AI Agent)
 **Review Status:** READ-ONLY Investigation
-**Scope:** Kiro's authorization constraints and BMSuite architecture/UX audit
+**Scope:** Kiro's authorization constraints and MBSuite architecture/UX audit
 
 ---
 
 ## Executive Summary
 
 **Kiro's Authorization Constraints (Identity Audit):**
-- Kiro is authorized to work on **ALL projects** under `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/`
+- Kiro is authorized to work on **ALL projects** under `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/`
 - Primary focus: **Planning, Design, Architecture, and Task decomposition**
 - **MANDATORY:** All work must be reviewed by คุณฆัง before implementation
 - License authority is now centralized in **Micro-Business-Admin (MBA)** since 2026-11-25 policy
 - Key constraints: No push/deploy/login Vercel/prod DB by default; Use `proxy.ts` not `middleware.ts`; No SSO; Use `jose` JWT with `bcryptjs`
 
-**BMSuite Project Audit Summary:**
+**MBSuite Project Audit Summary:**
 - **10 Projects** in total (1 Core + 6 Modules + 3 Support)
 - **Core (Micro-Business-Suite):** Accounting Hub with 36 documentation files
 - **Modules:** FNB (560 lines README), Retail (214 lines), Pharmacy (253 lines), Hotel (204 lines), Rental (220 lines), Service (193 lines)
@@ -48,14 +48,14 @@ Role: AI-powered development environment focused on:
 > **Request 2 (User):** "แก้ไข กำหนด ให้นาย สามารถทำได้ทุกอย่าง แต่เน้นที่ การทำ วางแผน ทำ imprement design วางโครงสร้าง และ เขียน task ทั้งหมด ทุกงาน ทุกโครงการ ที่พี่ฆังสั่งให้ดูแล โดยละเอียด และ ส่งให้พี่ฆัง ตรวจสอบก่อนที่จะทำงานต่อ เสมอ"
 
 **Response:** Authorization now includes:
-- ✅ ALL projects under BMSuite (10 projects)
+- ✅ ALL projects under MBSuite (10 projects)
 - ✅ Focus on planning, design, architecture, task decomposition
 - ✅ **MANDATORY review by คุณฆัง before implementation**
 - ✅ Generate detailed task lists for all projects
 
-#### 1.3 BMSuite Knowledge Base Constraints
+#### 1.3 MBSuite Knowledge Base Constraints
 
-**Source:** `/home/neon13/workspace/services/next/BMSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/SKILL.md`
+**Source:** `/home/neon13/workspace/services/next/MBSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/SKILL.md`
 
 **Invariant Rules (must memorize):**
 - C1: Core = `Micro-Business-Suite`; 6 modules standalone + Contracts + MBA
@@ -69,9 +69,9 @@ Role: AI-powered development environment focused on:
 - C9: Roles must be lowercase: `superadmin`, `admin`, `user`
 - C10: `backup.sql` is historical only - verify live schema with `information_schema`
 
-### 2. BMSuite Project Architecture
+### 2. MBSuite Project Architecture
 
-**Source:** `/home/neon13/workspace/services/next/BMSuite/README.md` + `MANIFEST.md`
+**Source:** `/home/neon13/workspace/services/next/MBSuite/README.md` + `MANIFEST.md`
 
 #### 2.1 Project Structure
 
@@ -116,7 +116,7 @@ Role: AI-powered development environment focused on:
 
 #### 2.3 License Authority (Critical)
 
-**Source:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite/docs/LICENSE_STANDARD.md`
+**Source:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite/docs/LICENSE_STANDARD.md`
 
 **Policy (2026-11-25):**
 - **MBA is the ONLY license authority** (outgoing from Core as of 2026-11-25)
@@ -408,9 +408,9 @@ contracts/
 
 ## Conclusions
 
-### Kiro's Role in BMSuite
+### Kiro's Role in MBSuite
 
-Kiro is authorized to work on **all 10 BMSuite projects** with focus on:
+Kiro is authorized to work on **all 10 MBSuite projects** with focus on:
 1. **Planning & Design** (as requested)
 2. **Architecture review** (license, Bridge, multi-tenancy)
 3. **Task decomposition** (detailed work breakdowns)
@@ -418,7 +418,7 @@ Kiro is authorized to work on **all 10 BMSuite projects** with focus on:
 
 **Mandatory Constraint:** Every task must be reviewed and approved by **คุณฆัง** before implementation begins.
 
-### BMSuite Health Assessment
+### MBSuite Health Assessment
 
 | Category | Status | Notes |
 |----------|--------|-------|
@@ -456,12 +456,12 @@ Kiro is authorized to work on **all 10 BMSuite projects** with focus on:
 ## Appendix A: Files Examined
 
 ### Documentation Files Read (Total: ~50 files)
-- `/home/neon13/workspace/services/next/BMSuite/README.md` (core)
-- `/home/neon13/workspace/services/next/BMSuite/MANIFEST.md`
-- `/home/neon13/workspace/services/next/BMSuite/01-DOCS/MBSUITE-PRESENTATION-MASTER.md`
-- `/home/neon13/workspace/services/next/BMSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/SKILL.md`
-- `/home/neon13/workspace/services/next/BMSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/02-canonical-sources.md`
-- `/home/neon13/workspace/services/next/BMSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/07-micro-admin.md`
+- `/home/neon13/workspace/services/next/MBSuite/README.md` (core)
+- `/home/neon13/workspace/services/next/MBSuite/MANIFEST.md`
+- `/home/neon13/workspace/services/next/MBSuite/01-DOCS/MBSUITE-PRESENTATION-MASTER.md`
+- `/home/neon13/workspace/services/next/MBSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/SKILL.md`
+- `/home/neon13/workspace/services/next/MBSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/02-canonical-sources.md`
+- `/home/neon13/workspace/services/next/MBSuite/03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/references/07-micro-admin.md`
 - Core `README.md`, `ARCHITECTURE.md`, `LICENSE_STANDARD.md`, `BACKLOG.md`, `AUDIT-CHECKLIST.md`, etc.
 - Module READMEs, AUDIT.md, MAINTENANCE.md, AGENTS.md (all 6 modules + Admin + Contracts + Dev)
 - FNB `DEV_NEXT.md`, `UX_FEEDBACK.md`, `UX_FEEDBACK2.md`, `AUDIT-HANDOFF-2026-11-22.md`
@@ -479,8 +479,8 @@ Kiro is authorized to work on **all 10 BMSuite projects** with focus on:
 # Verify Kiro's authorization
 cat /home/neon13/.kiro/steering/*.yaml  # Read-only (identity check)
 
-# Verify BMSuite structure
-cd /home/neon13/workspace/services/next/BMSuite
+# Verify MBSuite structure
+cd /home/neon13/workspace/services/next/MBSuite
 ls -la 00-PRODUCTS/                    # List 10 projects
 cat README.md                          # Core structure
 cat MANIFEST.md                        # Git remotes, branches, HEADs

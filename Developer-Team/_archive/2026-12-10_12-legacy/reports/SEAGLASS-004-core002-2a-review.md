@@ -1,6 +1,6 @@
 # SEAGLASS-004 — CORE-002 phase 2a review
 
-Commit `2024db9` · repo `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS/Micro-Business-Suite`  
+Commit `2024db9` · repo `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
 Criteria: `Developer-Team/tasks/TASK-CORE-002-asymmetric-license-signing.md` §6; `Developer-Team/specs/CORE-002/DECISIONS-S1-S5.md`.  
 Verdict: **findings F1–F3; checks not listed as findings passed; read-only source review.** Citations inside `lib/`, `app/`, `tests/`, `scripts/` are repo-relative; `Developer-Team/` is BMSuite-root-relative.
 

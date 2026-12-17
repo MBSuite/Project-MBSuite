@@ -2,7 +2,7 @@
 
 **ผู้ตรวจ:** ธาร (Tharn)  
 **วันที่ตรวจ:** 2026-12-12  
-**ขอบเขต:** `/home/neon13/workspace/services/next/BMSuite/00-PRODUCTS`  
+**ขอบเขต:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS`  
 **รูปแบบ:** Static source review และตรวจสัญญา/เอกสารที่มีอยู่ ไม่ได้ทดสอบเจาะระบบหรือเชื่อมฐานข้อมูลจริง
 
 ## 1. ขอบเขตและวิธีตรวจ
