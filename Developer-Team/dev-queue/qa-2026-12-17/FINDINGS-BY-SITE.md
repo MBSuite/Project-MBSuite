@@ -12,7 +12,7 @@
 ---
 
 ## Core (Micro-Business-Suite)
-- **CORE-D01** 🟠 `OPEN` · มี Dockerfile/docker-compose แต่ compose บังคับ `DATABASE_URL` เป็น Neon pooled → ไม่สามารถใช้งาน offline ได้ (เน็ตตัด = ใช้ไม่ได้)
+- **CORE-D01** 🟠 `OPEN` · มี Dockerfile/docker-compose แต่ compose บังคับ `DATABASE_URL` เป็น Neon pooled → ไม่สามารถใช้งาน offline ได้ (เน็ตตัด = ใช้ไม่ได้) ; **หมายเหตุ 2026-12-17:** Core เป็น HQ app ไม่ใช่แอปสาขา — offline ที่สาขาใช้ local DB ของโมดูล ไม่ต้องรัน Core (Core AGENTS ห้ามเพิ่ม local Postgres เว้นเจ้าของเปลี่ยนสถาปัตยกรรม)
 
 ## FNB
 - **FNB-01** 🟠 `VERIFIED` (deployed 2026-12-17: ไม่มีปุ่มพิมพ์/ตัวเลือกกระดาษก่อนชำระ, ป้ายเป็น "ดูบิล") · ใบเสร็จ/พิมพ์ได้ก่อนชำระเงิน (ผู้ใช้ไม่ใช่สมาชิก ไม่ได้ล็อกอิน)
@@ -65,25 +65,25 @@
   - expected: บังคับ/เตือนให้ใส่สูตรก่อนเปิดขาย (หรือมีสถานะ draft จนกว่าจะมีสูตร) ไม่ควรขายได้แบบไม่มีสูตร
 
 ## Retail
-- **RETAIL-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **RETAIL-D01** 🟠 `FIXED (รอรีเทส)` · มี `docker-compose.yml` (Postgres 16 local) + `run-local.py` แล้ว · ทดสอบเปิดแอปกับ DB local ผ่าน ; รอฌอนรีเทส
 
 ## Hotel
-- **HOTEL-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **HOTEL-D01** 🟠 `FIXED (รอรีเทส)` · มี `docker-compose.yml` (Postgres 16 local) + `run-local.py` แล้ว · ทดสอบเปิดแอปกับ DB local ผ่าน ; รอฌอนรีเทส
 
 ## Service
-- **SERVICE-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **SERVICE-D01** 🟠 `FIXED (รอรีเทส)` · มี `docker-compose.yml` (Postgres 16 local) + `run-local.py` แล้ว · ทดสอบเปิดแอปกับ DB local ผ่าน ; รอฌอนรีเทส
 
 ## Rental
-- **RENTAL-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **RENTAL-D01** 🟠 `FIXED (รอรีเทส)` · มี `docker-compose.yml` (Postgres 16 local) + `run-local.py` แล้ว · ทดสอบเปิดแอปกับ DB local ผ่าน ; รอฌอนรีเทส
 
 ## Pharmacy
-- **PHARMACY-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **PHARMACY-D01** 🟠 `FIXED (รอรีเทส)` · มี `docker-compose.yml` (Postgres 16 local) + `run-local.py` แล้ว · ทดสอบเปิดแอปกับ DB local ผ่าน ; รอฌอนรีเทส
 
 ## Admin (Micro-Business-Admin)
-- **ADMIN-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **ADMIN-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง) ; **หมายเหตุ 2026-12-17:** Admin ไม่มีตารางของตัวเอง ใช้ DB ร่วมของ Core → ต้องมี Core local DB ก่อนจึงจะรัน offline ได้
 
 ## MBSuite.Dev
-- **MBSUITE.DEV-D01** 🟠 `OPEN` · ไม่มี Dockerfile/docker-compose ของตัวเอง → รันหน้าร้านแบบ offline ไม่ได้ ต้องพึ่ง Neon ผ่านอินเทอร์เน็ต (เจ้าของสั่ง 2026-12-17: ทุกเว็บต้องมี compose ของตัวเอง)
+- **MBSUITE.DEV-D01** 🟢 `CLOSED` · เว็บเอกสาร/คอนเทนต์ ไม่ใช้ฐานข้อมูล → ไม่ต้องมี DB docker (ตรวจโค้ดแล้ว)
 
 ## มติเจ้าของ 2026-12-17 (FNB-03/12)
 - **ไม่รวมบิลข้ามแท็บ/ข้าม sessionStorage**: 1 ครั้งที่ส่ง = 1 บิล

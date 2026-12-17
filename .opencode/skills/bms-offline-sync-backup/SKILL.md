@@ -91,6 +91,13 @@ psql -d restore_check -c "select count(*) from mbs_fnb_orders"
 - `restore.sh` ปฏิเสธถ้าไม่มี `RESTORE_CONFIRM=yes` และตรวจ sha256 ก่อน
 - **ห้าม restore ทับ DB ที่สาขากำลังใช้งานอยู่** เว้นแต่มีขั้นตอนปิดแอปและมีเจ้าของสั่ง
 
+### 4.6 เปิดโมดูลแบบ local (สคริปต์มาตรฐาน)
+- ทุกโมดูลมี `docker-compose.yml` (Postgres ของตัวเอง) + `run-local.py`:
+  `python3 run-local.py` เปิด DB+แอป+browser (Ctrl+C = down), `--keep-db`, `--stop`, `--no-open`
+- คลิกขวา → Run as a Program ได้ (เปิด terminal ให้เองถ้ามี DISPLAY)
+- พอร์ต DB local: FNB 54336 · Hotel 54331 · Retail 54332 · Service 54333 · Rental 54334 · Pharmacy 54335
+- เปิดทีละโมดูล แล้ว down ก่อนเปิดตัวถัดไป (RAM)
+
 ## 5. เกณฑ์ตรวจรับ (acceptance)
 
 - [ ] ตัดเน็ตระหว่างขาย → ขายต่อได้, ไม่มีหน้า 500, มีป้าย "ออฟไลน์"
