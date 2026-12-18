@@ -87,3 +87,12 @@
 - ตรวจ prod: `supplier_cost numeric default 0`, `markup_rate numeric default 0` มีจริง
 - ทดสอบซ้ำบน deployed `/inventory/new`: สร้างสินค้า `QA-FLOW Product 2026-12-18-15-59-46` → alert "เพิ่มสินค้าใหม่เข้าคลังเรียบร้อยแล้ว", ไป `/inventory` และเห็นในรายการ ✅ → ลบผ่านปุ่มลบ (confirm) และหายจากรายการ ✅
 - หมายเหตุ: contact ทดสอบ `QA-FLOW Contact 2026-12-18-11-30-57` (id 3, company 1) ยังคงอยู่ในระบบตามข้อมูลทดสอบ
+
+## Create flow (Retail, deployed) — 2026-12-18
+
+- Login: `micro-business-retail.vercel.app` ด้วยบัญชี QA owner (`TEST_QA_*` ใน `.env.local`) → `/staff/dashboard` ✅
+- สร้างหมวดหมู่ที่ `/staff/settings` → ขึ้นในรายการ ✅ (`QA-FLOW Cat 2026-12-18-16-05-25`)
+- สร้างสินค้าที่ `/staff/products` → modal → บันทึก → `POST /api/products 201`, modal ปิด, รายการรีเฟรช ✅ (`QA-FLOW Debug Product`, ราคา 199)
+- หมายเหตุ: การตรวจครั้งแรกรายงาน false เพราะเช็คก่อนรายการรีเฟรชเสร็จ; ตรวจซ้ำพร้อม network log แล้วผ่าน
+- ข้อมูลทดสอบที่สร้าง: หมวดหมู่ + สินค้าข้างต้น (เก็บไว้ใน reusable test shop `RGA9978`)
+- ยังไม่ทดสอบ: POS ขายจริง/checkout, stock adjustment, promotions, users
