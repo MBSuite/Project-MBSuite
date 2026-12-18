@@ -53,6 +53,14 @@
 - ตรวจ browser local (Suite 3007): computed sidebar width = **270px** ✅
 - typecheck ผ่าน; ยังไม่ deploy
 
+## 8) รอบ 4: 270px + Geist ครบทุกแอป (คำสั่งพี่ฆัง)
+- ความกว้าง desktop: **270px** ทุกแอป (6 โมดูล + Core + MBA) รวม FNB/Pharmacy ที่ยังเป็น 240px
+- ฟอนต์ sidebar: **Geist** (`Geist, "Geist Fallback", Arial, Helvetica, sans-serif`) ทุกแอป (ก่อนหน้า Admin = Arial, Suite = Inter)
+- FNB/Pharmacy: เปลี่ยน mobile rail → drawer `min(280px,86vw)` + row menu 16px เหมือนโมดูลอื่น
+- ตรวจ browser local (Suite 3007): width **270px**, sidebar font **Geist**, เมนู 16px ✅
+- typecheck ผ่านทั้ง 8 repo
+- สถานะที่วัดจาก deployed (ก่อน deploy รอบนี้): Suite 250px/Inter/header 96px · Admin 240px/Arial/header 58px · Pharmacy 240px/Geist/header 62px · Hotel 240px/Geist/header 62px · Retail/Rental/Service 250px/Geist/header 71px
+
 ## Verification
 - `npx tsc --noEmit` ผ่าน: Suite, Rental, Retail, Service, Hotel, Pharmacy
 - browser: Suite modal + sidebar + AUTONOMOUS spacing (local dev)
