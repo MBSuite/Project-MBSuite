@@ -1,0 +1,154 @@
+G0-4 combined run 2026-12-18T05:03:32.979Z quick=true
+
+❌ regressions — Result: 61 passed, 1 failed
+✅ Core signup creates owner as admin
+✅ Core signup comment indicates owner/admin
+✅ FNB order modal checks response.ok for menu/tables
+✅ FNB order modal surfaces API error
+✅ FNB order modal has auth hint
+✅ Retail payment uses transaction
+✅ Retail payment has receipt-sequence fallback
+✅ Retail batch has receipt-sequence fallback
+✅ Retail products block add when no category
+✅ Retail products show category guidance
+✅ Pharmacy products guard no category
+✅ Service products guard no category
+✅ Rental rents separates contractsError/createError
+✅ Rental rents shows retry only for contractsError
+✅ Rental rents shows no-contract CTA
+✅ Core invoice delete has quota guard
+✅ Core payments/[id] has quota guard
+✅ Core support messages has quota guard
+✅ FNB rbac blocks writes on invalid license
+✅ FNB cached license check + read-only helper
+✅ FNB proxy tags write methods only
+✅ FNB proxy strips client-supplied header
+✅ FNB license/auth APIs exempt from read-only block
+✅ Hotel rbac blocks writes on invalid license
+✅ Hotel cached license check + read-only helper
+✅ Hotel proxy tags write methods only
+✅ Hotel proxy strips client-supplied header
+✅ Hotel license/auth APIs exempt from read-only block
+✅ Rental rbac blocks writes on invalid license
+✅ Rental cached license check + read-only helper
+✅ Rental proxy tags write methods only
+✅ Rental proxy strips client-supplied header
+✅ Rental license/auth APIs exempt from read-only block
+✅ Retail rbac blocks writes on invalid license
+✅ Retail cached license check + read-only helper
+✅ Retail proxy tags write methods only
+✅ Retail proxy strips client-supplied header
+✅ Retail license/auth APIs exempt from read-only block
+✅ Service rbac blocks writes on invalid license
+✅ Service cached license check + read-only helper
+✅ Service proxy tags write methods only
+✅ Service proxy strips client-supplied header
+✅ Service license/auth APIs exempt from read-only block
+✅ Pharmacy rbac blocks writes on invalid license
+✅ Pharmacy cached license check + read-only helper
+✅ Pharmacy proxy tags write methods only
+✅ Pharmacy proxy strips client-supplied header
+✅ Pharmacy license/auth APIs exempt from read-only block
+✅ Retail API returns Thai message for license_read_only
+✅ Retail no raw guard.error leak in API
+✅ Hotel API returns Thai message for license_read_only
+✅ Hotel no raw guard.error leak in API
+✅ Pharmacy API returns Thai message for license_read_only
+✅ Pharmacy no raw guard.error leak in API
+✅ Rental API returns Thai message for license_read_only
+✅ Rental no raw guard.error leak in API
+✅ Service API returns Thai message for license_read_only
+✅ Service no raw guard.error leak in API
+✅ FNB API returns Thai message for license_read_only
+✅ FNB no raw guard.error leak in API
+✅ Disposable postgres reachable (127.0.0.1:54329)
+❌ INTL PoC outbox table exists in test DB
+
+Result: 61 passed, 1 failed
+
+❌ pharmacy banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "pharmacy_g03_test" does not exist'] | PREP FAILED
+
+--- pharmacy banner-check ---
+=== pharmacy banner-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "pharmacy_g03_test" does not exist']
+PREP FAILED
+
+❌ retail banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "retail_g03_test" does not exist'] | PREP FAILED
+
+--- retail banner-check ---
+=== retail banner-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "retail_g03_test" does not exist']
+PREP FAILED
+
+❌ hotel banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "hotel_g03_test" does not exist'] | PREP FAILED
+
+--- hotel banner-check ---
+=== hotel banner-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "hotel_g03_test" does not exist']
+PREP FAILED
+
+❌ service banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "service_g03_test" does not exist'] | PREP FAILED
+
+--- service banner-check ---
+=== service banner-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "service_g03_test" does not exist']
+PREP FAILED
+
+❌ rental banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "rental_g03_test" does not exist'] | PREP FAILED
+
+--- rental banner-check ---
+=== rental banner-check key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "rental_g03_test" does not exist']
+PREP FAILED
+
+❌ fnb banner-check (outside /staff/users) — ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "fnb_test" does not exist'] | PREP FAILED
+
+--- fnb banner-check ---
+=== fnb banner-check key=TEST-EXPIRED-LABEL db=fnb_test port=4332 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "fnb_test" does not exist']
+PREP FAILED
+
+❌ pharmacy action-check (outside /staff/users) — === pharmacy action-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "pharmacy_g03_test" does not exist'] | PREP FAILED
+
+--- pharmacy action-check ---
+=== pharmacy action-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "pharmacy_g03_test" does not exist']
+PREP FAILED
+
+❌ retail action-check (outside /staff/users) — === retail action-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "retail_g03_test" does not exist'] | PREP FAILED
+
+--- retail action-check ---
+=== retail action-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "retail_g03_test" does not exist']
+PREP FAILED
+
+❌ hotel action-check (outside /staff/users) — === hotel action-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "hotel_g03_test" does not exist'] | PREP FAILED
+
+--- hotel action-check ---
+=== hotel action-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "hotel_g03_test" does not exist']
+PREP FAILED
+
+❌ service action-check (outside /staff/users) — === service action-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "service_g03_test" does not exist'] | PREP FAILED
+
+--- service action-check ---
+=== service action-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "service_g03_test" does not exist']
+PREP FAILED
+
+❌ rental action-check (outside /staff/users) — === rental action-check key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "rental_g03_test" does not exist'] | PREP FAILED
+
+--- rental action-check ---
+=== rental action-check key=TEST-EXPIRED-LABEL db=rental_g03_test port=4330 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "rental_g03_test" does not exist']
+PREP FAILED
+
+❌ fnb action-check (outside /staff/users) — === fnb action-check key=TEST-EXPIRED-LABEL db=fnb_test port=4332 === | ['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "fnb_test" does not exist'] | PREP FAILED
+
+--- fnb action-check ---
+=== fnb action-check key=TEST-EXPIRED-LABEL db=fnb_test port=4332 ===
+['psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "fnb_test" does not exist']
+PREP FAILED
+
+
+SUMMARY: 0 passed, 13 failed, 13 total

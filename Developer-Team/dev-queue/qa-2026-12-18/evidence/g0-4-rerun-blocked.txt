@@ -1,0 +1,14 @@
+timestamp=2026-12-18T12:06:xx+07:00 (local)
+action=attempted rerun g0-4 quick
+command=node Developer-Team/dev-queue/g0-4/run-g0-4-all.mjs --quick
+log=Developer-Team/dev-queue/g0-4/run-all-1797570212979.log
+
+result=BLOCKED (environment not prepared), not a product-code regression proof
+- regressions: 61 passed, 1 failed
+  - only fail: "INTL PoC outbox table exists in test DB" (docker exec mbs-integration-pg ... mbs_test missing mbs_fnb_sync_outbox)
+  - 61 static/code checks passed
+- banner-check/action-check (6 modules): PREP FAILED because disposable DBs missing: pharmacy_g03_test, retail_g03_test, hotel_g03_test, service_g03_test, rental_g03_test, fnb_test (mbs-integration-pg currently has only mbs_test/postgres/template DBs)
+- harness deps present: /tmp/opencode/*-g03 dirs exist, mock-mba listening 127.0.0.1:5999, playwright chromium cache present, mbs-integration-pg container Up (healthy) on 127.0.0.1:54329
+
+existing evidence (not rerun this round):
+- Full matrix PASS 32/32: Developer-Team/dev-queue/g0-4/run-all-1797425822420.log (2026-12-16)

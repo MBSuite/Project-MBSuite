@@ -1,0 +1,13 @@
+timestamp=2026-12-18T12:06:11+07:00
+200 https://micro-business-suite.vercel.app
+200 https://micro-business-admin.vercel.app
+200 https://micro-business-fnb.vercel.app
+200 https://micro-business-hotel.vercel.app
+200 https://micro-business-pharmacy.vercel.app
+200 https://micro-business-rental.vercel.app
+200 https://micro-business-retail.vercel.app
+200 https://micro-business-service.vercel.app
+mcp=401
+mcp_body={"status":"error","data":null,"message":"Unauthorized"}
+mbsuite_dev_alias=302
+mbsuite_dev_note=mb-suite-dev.vercel.app returns 302 to Vercel SSO (deployment-protected); mbsuite-dev.vercel.app 404; public prod URL not confirmed in this probe

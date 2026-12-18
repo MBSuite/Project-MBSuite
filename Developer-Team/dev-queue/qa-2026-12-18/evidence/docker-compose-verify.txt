@@ -1,0 +1,43 @@
+timestamp=2026-12-18T12:06:11+07:00
+host=workspace
+===
+--- Micro-Business-FNB
+compose_file=yes
+run_local=yes
+config=ok
+mbs-fnb-compose-pg healthy Up 9 hours (healthy)
+--- Micro-Business-Hotel
+compose_file=yes
+run_local=yes
+config=ok
+mbs-hotel-dev-pg healthy Up 8 hours (healthy)
+--- Micro-Business-Pharmacy
+compose_file=yes
+run_local=yes
+config=ok
+mbs-pharmacy-dev-pg healthy Up 8 hours (healthy)
+--- Micro-Business-Rental
+compose_file=yes
+run_local=yes
+config=ok
+mbs-rental-dev-pg healthy Up 8 hours (healthy)
+--- Micro-Business-Retail
+compose_file=yes
+run_local=yes
+config=ok
+mbs-retail-dev-pg healthy Up 8 hours (healthy)
+--- Micro-Business-Service
+compose_file=yes
+run_local=yes
+config=ok
+mbs-service-dev-pg healthy Up 8 hours (healthy)
+===
+all_containers:
+mbs-service-dev-pg	Up 8 hours (healthy)
+mbs-retail-dev-pg	Up 8 hours (healthy)
+mbs-rental-dev-pg	Up 8 hours (healthy)
+mbs-pharmacy-dev-pg	Up 8 hours (healthy)
+mbs-hotel-dev-pg	Up 8 hours (healthy)
+mbs-fnb-compose-pg	Up 9 hours (healthy)
+mbs-integration-pg	Up 9 hours (healthy)
+---
