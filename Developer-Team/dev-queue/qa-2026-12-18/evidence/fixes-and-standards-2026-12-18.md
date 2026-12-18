@@ -47,11 +47,11 @@
 - typecheck ผ่าน: Suite, Rental, Retail, Service, Hotel
 - ยังไม่ deploy การแก้รอบนี้ (AI ไม่ deploy)
 
-## 7) รอบ 3: ความกว้าง desktop = 250px (คำสั่งพี่ฆัง)
-- เปลี่ยน `lg:w-60` (240px) → `lg:w-[250px]` ใน Suite, Rental, Retail, Service, Hotel และ Admin
-- อัปเดตมาตรฐานใน skill `mbsuite-ux-skill` (240px → 250px) ให้ตรงกัน
-- ตรวจ browser local (Suite 3007): computed sidebar width = **250px** ✅
-- typecheck ผ่าน 6 repo; ยังไม่ deploy
+## 7) รอบ 3: ความกว้าง desktop = 270px (คำสั่งพี่ฆัง; ปรับจาก 240 → 250 → 270)
+- เปลี่ยน `lg:w-60` (240px) → `lg:w-[250px]` → `lg:w-[270px]` ใน Suite, Rental, Retail, Service, Hotel และ Admin
+- อัปเดตมาตรฐานใน skill `mbsuite-ux-skill` ให้ตรงกัน (270px)
+- ตรวจ browser local (Suite 3007): computed sidebar width = **270px** ✅
+- typecheck ผ่าน; ยังไม่ deploy
 
 ## Verification
 - `npx tsc --noEmit` ผ่าน: Suite, Rental, Retail, Service, Hotel, Pharmacy
