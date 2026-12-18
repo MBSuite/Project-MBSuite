@@ -1,0 +1,128 @@
+G0-4 combined run 2026-12-18T05:41:48.097Z quick=true
+
+✅ regressions — Result: 62 passed, 0 failed
+✅ Core signup creates owner as admin
+✅ Core signup comment indicates owner/admin
+✅ FNB order modal checks response.ok for menu/tables
+✅ FNB order modal surfaces API error
+✅ FNB order modal has auth hint
+✅ Retail payment uses transaction
+✅ Retail payment has receipt-sequence fallback
+✅ Retail batch has receipt-sequence fallback
+✅ Retail products block add when no category
+✅ Retail products show category guidance
+✅ Pharmacy products guard no category
+✅ Service products guard no category
+✅ Rental rents separates contractsError/createError
+✅ Rental rents shows retry only for contractsError
+✅ Rental rents shows no-contract CTA
+✅ Core invoice delete has quota guard
+✅ Core payments/[id] has quota guard
+✅ Core support messages has quota guard
+✅ FNB rbac blocks writes on invalid license
+✅ FNB cached license check + read-only helper
+✅ FNB proxy tags write methods only
+✅ FNB proxy strips client-supplied header
+✅ FNB license/auth APIs exempt from read-only block
+✅ Hotel rbac blocks writes on invalid license
+✅ Hotel cached license check + read-only helper
+✅ Hotel proxy tags write methods only
+✅ Hotel proxy strips client-supplied header
+✅ Hotel license/auth APIs exempt from read-only block
+✅ Rental rbac blocks writes on invalid license
+✅ Rental cached license check + read-only helper
+✅ Rental proxy tags write methods only
+✅ Rental proxy strips client-supplied header
+✅ Rental license/auth APIs exempt from read-only block
+✅ Retail rbac blocks writes on invalid license
+✅ Retail cached license check + read-only helper
+✅ Retail proxy tags write methods only
+✅ Retail proxy strips client-supplied header
+✅ Retail license/auth APIs exempt from read-only block
+✅ Service rbac blocks writes on invalid license
+✅ Service cached license check + read-only helper
+✅ Service proxy tags write methods only
+✅ Service proxy strips client-supplied header
+✅ Service license/auth APIs exempt from read-only block
+✅ Pharmacy rbac blocks writes on invalid license
+✅ Pharmacy cached license check + read-only helper
+✅ Pharmacy proxy tags write methods only
+✅ Pharmacy proxy strips client-supplied header
+✅ Pharmacy license/auth APIs exempt from read-only block
+✅ Retail API returns Thai message for license_read_only
+✅ Retail no raw guard.error leak in API
+✅ Hotel API returns Thai message for license_read_only
+✅ Hotel no raw guard.error leak in API
+✅ Pharmacy API returns Thai message for license_read_only
+✅ Pharmacy no raw guard.error leak in API
+✅ Rental API returns Thai message for license_read_only
+✅ Rental no raw guard.error leak in API
+✅ Service API returns Thai message for license_read_only
+✅ Service no raw guard.error leak in API
+✅ FNB API returns Thai message for license_read_only
+✅ FNB no raw guard.error leak in API
+✅ Disposable postgres reachable (127.0.0.1:54329)
+✅ INTL PoC outbox table exists in test DB
+
+Result: 62 passed, 0 failed
+
+❌ pharmacy banner-check (outside /staff/users) — Node.js v26.13.1 | RESULT pharmacy banner-check: exit=1
+
+--- pharmacy banner-check ---
+=== pharmacy banner-check key=TEST-EXPIRED-LABEL db=pharmacy_g03_test port=4328 ===
+['------------------', '                0', '(1 row)']
+file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68
+  if (page.url().includes('/login')) throw new Error('login failed: still on login page');
+                                           ^
+
+Error: login failed: still on login page
+    at file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68:44
+
+Node.js v26.13.1
+RESULT pharmacy banner-check: exit=1
+
+❌ retail banner-check (outside /staff/users) — Node.js v26.13.1 | RESULT retail banner-check: exit=1
+
+--- retail banner-check ---
+=== retail banner-check key=TEST-EXPIRED-LABEL db=retail_g03_test port=4326 ===
+['------------------', '                0', '(1 row)']
+file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68
+  if (page.url().includes('/login')) throw new Error('login failed: still on login page');
+                                           ^
+
+Error: login failed: still on login page
+    at file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68:44
+
+Node.js v26.13.1
+RESULT retail banner-check: exit=1
+
+❌ hotel banner-check (outside /staff/users) — Node.js v26.13.1 | RESULT hotel banner-check: exit=1
+
+--- hotel banner-check ---
+=== hotel banner-check key=TEST-EXPIRED-LABEL db=hotel_g03_test port=4327 ===
+['------------------', '                0', '(1 row)']
+file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68
+  if (page.url().includes('/login')) throw new Error('login failed: still on login page');
+                                           ^
+
+Error: login failed: still on login page
+    at file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68:44
+
+Node.js v26.13.1
+RESULT hotel banner-check: exit=1
+
+❌ service banner-check (outside /staff/users) — Node.js v26.13.1 | RESULT service banner-check: exit=1
+
+--- service banner-check ---
+=== service banner-check key=TEST-EXPIRED-LABEL db=service_g03_test port=4329 ===
+['------------------', '                0', '(1 row)']
+file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68
+  if (page.url().includes('/login')) throw new Error('login failed: still on login page');
+                                           ^
+
+Error: login failed: still on login page
+    at file:///home/neon13/.npm/_npx/9833c18b2d85bc59/_g04_forced.mjs:68:44
+
+Node.js v26.13.1
+RESULT service banner-check: exit=1
+

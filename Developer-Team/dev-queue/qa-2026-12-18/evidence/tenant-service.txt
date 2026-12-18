@@ -1,0 +1,14 @@
+
+[1] Seed two companies
+  PASS  two companies seeded (categories, products, users)
+
+[2] Database constraints
+  PASS  normal email is globally unique (duplicate across shops rejected)
+  PASS  shared test email cannot repeat inside the same shop
+  PASS  outbox idempotency key is unique
+  PASS  shop code is unique
+  PASS  shop code format is enforced by the database
+
+[3] HTTP checks skipped (BASE_URL not set)
+
+Result: 6 passed, 0 failed

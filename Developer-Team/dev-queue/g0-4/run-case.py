@@ -99,7 +99,8 @@ def main():
         lock = os.path.join(cfg["dir"], ".next/dev/lock")
         if os.path.exists(lock):
             os.remove(lock)
-    dburl = f"postgresql://postgres:mbs-test-only-local@127.0.0.1:54329/{cfg['db']}?sslmode=disable"
+    pgpass = os.environ.get('G04_PGPASSWORD', 'postgres')  # matches g0-4/docker-compose.yml
+    dburl = f"postgresql://postgres:{pgpass}@127.0.0.1:54329/{cfg['db']}?sslmode=disable"
     env = dict(os.environ)
     env.update({
         "PORT": str(cfg["port"]),

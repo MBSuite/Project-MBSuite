@@ -1,0 +1,25 @@
+timestamp=2026-12-18 (local)
+command=G04_PGPASSWORD=postgres node Developer-Team/dev-queue/g0-4/run-g0-4-all.mjs --quick
+log=Developer-Team/dev-queue/g0-4/run-all-1797573356042.log
+result=PASS (13 passed, 0 failed, 13 total)
+
+details:
+- regressions: 62 passed, 0 failed
+- banner-check (outside /staff/users): pharmacy/retail/hotel/service/rental/fnb PASS
+- action-check (outside /staff/users): pharmacy/retail/hotel/service/rental/fnb PASS
+
+prep done this round (disposable local only, 127.0.0.1:54329 mbs-integration-pg):
+- created DBs: pharmacy_g03_test, retail_g03_test, hotel_g03_test, service_g03_test, rental_g03_test, fnb_test (were missing)
+- applied schema SQL generated via `prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script` per module
+- seeded minimal shop/users/store_settings(licenseKey=TEST-EXPIRED-LABEL) for run-case harness
+- ensured mbs_test has mbs_fnb_sync_outbox table (regression check)
+
+harness fixes (local code, no push/deploy):
+- Developer-Team/dev-queue/g0-4/run-case.py: DB password default aligned to docker-compose (`postgres`) with G04_PGPASSWORD override
+- Developer-Team/dev-queue/g0-4/seed-force-state.mjs: password default aligned + bcrypt hash fixed to match Test1234!
+- /tmp/opencode/*-g03 node_modules symlinks repointed from /BMSuite/... to /MBSuite/...
+
+not covered by this quick pass:
+- full Playwright matrix beyond quick banner/action/regressions (previous full 32/32 log exists: run-all-1797425822420.log)
+- manual click UX across all pages/modals/buttons/roles on deployed env
+- T-03 on-site pilot

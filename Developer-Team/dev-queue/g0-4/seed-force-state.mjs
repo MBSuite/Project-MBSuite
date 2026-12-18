@@ -2,7 +2,7 @@
 /**
  * Seed forced-state test data into DISPOSABLE local DB only.
  * Run from a dir where 'pg' resolves, e.g.:
- *   cd 00-PRODUCTS/Micro-Business-Suite && DATABASE_URL='postgresql://postgres:mbs-test-only-local@127.0.0.1:54329/fnb_test?sslmode=disable' node ../../Developer-Team/dev-queue/g0-4/seed-force-state.mjs
+ *   cd 00-PRODUCTS/Micro-Business-Suite && DATABASE_URL='postgresql://postgres:postgres@127.0.0.1:54329/fnb_test?sslmode=disable' node ../../Developer-Team/dev-queue/g0-4/seed-force-state.mjs
  * NEVER point this at prod.
  */
 import { createRequire } from 'module';
@@ -11,7 +11,7 @@ let Client;
 try { ({ Client } = require('pg')); }
 catch { ({ Client } = createRequire(process.cwd() + '/')('pg')); }
 
-const DB = process.env.DATABASE_URL || 'postgresql://postgres:mbs-test-only-local@127.0.0.1:54329/fnb_test?sslmode=disable';
+const DB = process.env.DATABASE_URL || 'postgresql://postgres:postgres@127.0.0.1:54329/fnb_test?sslmode=disable';
 if (!DB.includes('127.0.0.1:54329') && !DB.includes('localhost:54329')) {
   console.error('Refusing: DATABASE_URL is not the disposable local DB (127.0.0.1:54329).');
   process.exit(2);
@@ -22,7 +22,7 @@ await db.connect();
 
 const shopCode = process.env.SHOP_CODE || '900001';
 // bcrypt hash for test password "Test1234!" (disposable local DB only)
-const passwordHash = '$2b$10$x/whBW3kWpzCugw4WbS2LOSrtWom57bS5ETO8pv3lcOR0DrqmsuvW';
+const passwordHash = '$2b$10$fCjJWqU2j1ur.Eu/cvBXzOkhAEcKTfBsn9A5oK54sZu6ftIhS5Buq'; // bcrypt hash for Test1234!
 
 await db.query(`INSERT INTO mbs_fnb_shops (code,name,owner_name,owner_email,shop_type,plan,subscription_status,created_at,updated_at)
 VALUES ($1,'G0-3 Test Shop','Tester','g03@test.local','rice','free','active',now(),now())
