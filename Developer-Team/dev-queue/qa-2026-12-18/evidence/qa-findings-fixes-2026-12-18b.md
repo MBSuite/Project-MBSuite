@@ -1,0 +1,58 @@
+# QA findings fixes (F-01, F-03, F-05..F-07, F-09, F-13) — 2026-12-18 (รอบ 2)
+
+> ทำต่อจาก `HANDOFF-2026-12-18.md` ข้อ 4 · ตรวจด้วย browser จริง (Playwright, Chromium headless) บน dev server ในเครื่อง
+> ไม่มี deploy / push / login Vercel · commit local เท่านั้น
+
+## Commit
+
+| Repo | Commit | เรื่อง |
+|---|---|---|
+| `Micro-Business-Suite` | `64c95ae` | F-01, F-03, F-05 (partial), F-06, F-07 |
+| `Micro-Business-Rental` | `7916a43` | F-09 `/staff/login` |
+| `MBSuite.Dev` | `583f179` | F-13 rewrite `/marketplace` (ต้อง deploy ถึงจะมีผลบนเว็บ) |
+
+## สิ่งที่แก้
+
+### F-01 🟠 `/admin/company` บันทึกแล้วเด้งไปหน้า JSON ดิบ
+- สาเหตุ: form เป็น `action="/api/company/update" method="POST"` (native navigation ไปที่ response JSON)
+- แก้: แยก `app/admin/company/CompanyForm.tsx` (client) ส่ง `fetch POST` แล้วแสดง toast; อยู่หน้าเดิม
+- ตรวจจริง: ล็อกอิน admin → `/admin/company` → กรอกชื่อบริษัท → กดบันทึก → toast "บันทึกข้อมูลบริษัทเรียบร้อยแล้ว", URL ยังเป็น `/admin/company` ✅
+
+### F-03 🟡 แจ้งผลบันทึกไม่เหมือนกัน
+- `components/SettingsClient.tsx`: เปลี่ยน `alert()` (บันทึก / บันทึกพลาด / ยกเลิก Google Drive) เป็น toast กลาง
+- `/admin/company` = toast (จาก F-01) · `/contacts/new` = toast อยู่แล้ว
+- ตรวจจริง: `/settings` กดบันทึก → toast, ไม่มี native dialog จัดขึ้น (`dialogs=0`) ✅
+
+### F-05 🟡 `/admin/plugins` โหลดช้า 8–11 วิ
+- แก้ที่ชัดเจนได้: `isAdmin()` เคย query role ซ้ำ 2 รอบ (เรียก `isSuperAdmin()` แล้ว `getUserRole()` อีกครั้ง) → เหลือรอบเดียว; API `GET/POST /api/admin/plugins` รัน `isAdmin` กับ `getUserCompanyId` พร้อมกัน (`Promise.all`)
+- วัดในเครื่องหลังแก้: `/admin/plugins` ถึง networkidle = **2,136 ms** (deployed 8–11 วิ เดิมยังไม่ได้วัดซ้ำ เพราะ deploy เป็นของพี่ฆัง) → ถือว่า **บรรเทา ไม่ยืนยันปิด**; ถ้ายังช้าบน deployed ให้ profile latency ของ Neon/cold start ต่อ
+
+### F-06 🟡 LAST BACKUP ยัง NEVER
+- หลังดาวน์โหลด backup สำเร็จ บันทึกเวลาไว้ `localStorage` (`mbs:lastBackupAt`) และแสดงวันที่; เปลี่ยนข้อความ "Never" → "ยังไม่มี (ในเครื่องนี้)" เพื่อไม่หลอกว่าเป็นประวัติจากเซิร์ฟเวอร์
+- หมายเหตุ: เป็นประวัติระดับเบราว์เซอร์ (ไม่มีตาราง log ฝั่ง server) — ถ้าต้องการประวัติรวมทุกเครื่องต้องมีตาราง backup log (งานแยก)
+- ตรวจจริง: ก่อน `LAST BACKUP: ยังไม่มี (ในเครื่องนี้)` → ดาวน์โหลด JSON → `LAST BACKUP: 18 ธ.ค. 2569 16:26` ✅
+
+### F-07 🟡 คลิกบันทึกครั้งแรกไม่ทำงานก่อน hydrate
+- `/contacts/new`: เพิ่ม `hydrated` state; ปุ่ม disabled + label "กำลังเตรียมฟอร์ม..." จน hydrated แล้วจึงกดได้ (กันคลิกเงียบ)
+- ตรวจจริง: หลังโหลด ปุ่ม enabled label "บันทึกฐานข้อมูล" ✅
+
+### F-09 ℹ️ Rental ไม่มี `/staff/login` (404)
+- เพิ่ม `app/staff/login/page.tsx` ใช้ `LoginForm` ตัวเดียวกับ `/login`
+- ตรวจจริง (dev 3214): `/staff/login` = 200 → redirect ไป `/login?next=%2Fstaff%2Flogin` แสดงฟอร์ม email/password ✅ (ไม่ใช่ 404)
+
+### F-13 🟡 MBSuite.Dev `/marketplace` = 404
+- เพิ่ม rewrite `{ "source": "/marketplace", "destination": "/index.html" }` ใน `vercel.json`
+- ตรวจจริง (vite 5199): `/marketplace` = 200 และ `.marketplace-section` แสดงจริง ✅
+- ⚠️ ต้อง deploy MBSuite.Dev ถึงจะมีผลบนเว็บจริง (AI ไม่ deploy)
+
+## ยังไม่ปิด
+
+- **F-04 🟡 `/custom-forms` หน้าเปล่า ไม่มี form builder** — เป็นฟีเจอร์ใหม่ (ต้องออกแบบ schema/ตาราง/API/UI) ยังไม่มีตาราง custom fields ในระบบ → ต้องขอขอบเขตจากเจ้าของก่อนทำ
+- **F-05 deployed** ยังไม่ได้วัดซ้ำหลัง deploy
+- **F-01/F-03/F-06/F-07/F-09/F-13 บน deployed** ยังต้องยืนยันซ้ำหลัง deploy (รอบนี้ยืนยันในเครื่อง)
+
+## วิธีตรวจซ้ำ
+
+- Core dev: `cd 00-PRODUCTS/Micro-Business-Suite && npx next dev -p 3213` แล้วเปิด browser
+- สคริปต์ที่ใช้: `/tmp/opencode/ux-recheck-2026-12-18.mjs` (อ่าน credential จาก `.env.local` เอง ไม่พิมพ์ค่าออก)
+- ผ่าน typecheck Core/Rental และ `next build` Core
