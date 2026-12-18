@@ -61,6 +61,11 @@
 - typecheck ผ่านทั้ง 8 repo
 - สถานะที่วัดจาก deployed (ก่อน deploy รอบนี้): Suite 250px/Inter/header 96px · Admin 240px/Arial/header 58px · Pharmacy 240px/Geist/header 62px · Hotel 240px/Geist/header 62px · Retail/Rental/Service 250px/Geist/header 71px
 
+## 9) รอบ 5: header ใน sidebar = 96px มาตรฐานเดียวทุกแอป
+- เจ้าของกำหนดค่ามาตรฐาน: width 270px · font Geist · menu 16px · AUTONOMOUS 12px/2.4px · **header 96px (`h-24`)**
+- แก้ header เป็น `h-24` ใน Rental, Retail, Service, Hotel, Pharmacy, FNB, Admin (Suite เป็น `h-24` อยู่แล้ว)
+- typecheck ผ่านทั้ง 7 repo; ยังไม่ deploy
+
 ## Verification
 - `npx tsc --noEmit` ผ่าน: Suite, Rental, Retail, Service, Hotel, Pharmacy
 - browser: Suite modal + sidebar + AUTONOMOUS spacing (local dev)
