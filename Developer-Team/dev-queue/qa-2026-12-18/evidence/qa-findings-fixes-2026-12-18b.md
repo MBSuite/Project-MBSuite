@@ -80,3 +80,10 @@
   - ผลกระทบ: สร้างสินค้าไม่ได้เลยทุกครั้งบน production (ไม่ใช่เฉพาะเมื่อกรอกต้นทุน)
   - แก้: `migrations/add_products_cost_columns.sql` (เพิ่มใน bootstrap runner) · ทดสอบบน disposable DB `core_f04_test` ผ่าน (`supplier_cost`, `markup_rate` = numeric) · **รอ TOTP ก่อน apply กับ production**
   - Rollback: `ALTER TABLE products DROP COLUMN supplier_cost, DROP COLUMN markup_rate;`
+
+## แก้บั๊ก products columns (หลังเจ้าของให้ TOTP)
+
+- เจ้าของยืนยัน TOTP (`OK`) → apply `migrations/add_products_cost_columns.sql` กับ production Neon แล้ว
+- ตรวจ prod: `supplier_cost numeric default 0`, `markup_rate numeric default 0` มีจริง
+- ทดสอบซ้ำบน deployed `/inventory/new`: สร้างสินค้า `QA-FLOW Product 2026-12-18-15-59-46` → alert "เพิ่มสินค้าใหม่เข้าคลังเรียบร้อยแล้ว", ไป `/inventory` และเห็นในรายการ ✅ → ลบผ่านปุ่มลบ (confirm) และหายจากรายการ ✅
+- หมายเหตุ: contact ทดสอบ `QA-FLOW Contact 2026-12-18-11-30-57` (id 3, company 1) ยังคงอยู่ในระบบตามข้อมูลทดสอบ
