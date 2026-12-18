@@ -56,3 +56,15 @@
 - Core dev: `cd 00-PRODUCTS/Micro-Business-Suite && npx next dev -p 3213` แล้วเปิด browser
 - สคริปต์ที่ใช้: `/tmp/opencode/ux-recheck-2026-12-18.mjs` (อ่าน credential จาก `.env.local` เอง ไม่พิมพ์ค่าออก)
 - ผ่าน typecheck Core/Rental และ `next build` Core
+
+## ตรวจซ้ำบน deployed (หลังพี่ฆัง push/deploy, 2026-12-18)
+
+- Core `micro-business-suite.vercel.app` (browser จริง, บัญชีทดสอบใน `.env.local`):
+  - F-01 ✅ ฟอร์ม client ใหม่, กดบันทึก (ค่าเดิมไม่เปลี่ยน) → toast และ URL ยัง `/admin/company`
+  - F-03 ✅ toast, ไม่มี native dialog
+  - F-04 ✅ `/custom-forms` แสดง builder
+  - F-06 ✅ ดาวน์โหลด JSON → LAST BACKUP เปลี่ยนเป็นเวลา
+  - F-07 ✅ ปุ่ม enabled หลัง hydrate
+  - F-05 ❌ ยังช้า **7,834 ms** → ยืนยันว่าเป็น latency ของ Neon/cold start ไม่ใช่ logic ที่ query ซ้ำ; งานที่เหลือคือ optimize query/index/caching (งานแยก)
+- Rental `micro-business-rental.vercel.app/staff/login` = 200 → redirect `/login?next=%2Fstaff%2Flogin` มีฟอร์ม email/password ✅
+- MBSuite.Dev `mb-suite-dev-pi.vercel.app/marketplace` = 200 และ `.marketplace-section` แสดง ✅
