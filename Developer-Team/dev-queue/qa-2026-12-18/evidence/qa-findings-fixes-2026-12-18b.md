@@ -68,3 +68,15 @@
   - F-05 ❌ ยังช้า **7,834 ms** → ยืนยันว่าเป็น latency ของ Neon/cold start ไม่ใช่ logic ที่ query ซ้ำ; งานที่เหลือคือ optimize query/index/caching (งานแยก)
 - Rental `micro-business-rental.vercel.app/staff/login` = 200 → redirect `/login?next=%2Fstaff%2Flogin` มีฟอร์ม email/password ✅
 - MBSuite.Dev `mb-suite-dev-pi.vercel.app/marketplace` = 200 และ `.marketplace-section` แสดง ✅
+
+## Create flow (Core, deployed) — 2026-12-18
+
+- `/contacts/new`:
+  - validation: กดบันทึกตอนชื่อว่าง → อยู่หน้าเดิมและ required บล็อก ✅
+  - create: กรอกชื่อ + อีเมล → ไป `/contacts` และรายการขึ้นจริง (ตรวจซ้ำหลังรอโหลด: `QA-FLOW CONTACT ...` อยู่บนหน้า) ✅
+  - ข้อมูลทดสอบที่สร้าง: contact `QA-FLOW Contact 2026-12-18-11-30-57` (id 3, company_id 1)
+- `/inventory/new`: **🔴 BUG ที่พบ** กดสร้างสินค้า → `alert: เกิดข้อผิดพลาดในการบันทึกข้อมูล: column "supplier_cost" of relation "products" does not exist`
+  - สาเหตุ: `app/actions/products.ts` INSERT คอลัมน์ `supplier_cost`/`markup_rate` แต่ไม่มี migration สร้างคอลัมน์ใน DB จริง (มีแค่ `tests/integration/schema.sql`)
+  - ผลกระทบ: สร้างสินค้าไม่ได้เลยทุกครั้งบน production (ไม่ใช่เฉพาะเมื่อกรอกต้นทุน)
+  - แก้: `migrations/add_products_cost_columns.sql` (เพิ่มใน bootstrap runner) · ทดสอบบน disposable DB `core_f04_test` ผ่าน (`supplier_cost`, `markup_rate` = numeric) · **รอ TOTP ก่อน apply กับ production**
+  - Rollback: `ALTER TABLE products DROP COLUMN supplier_cost, DROP COLUMN markup_rate;`
