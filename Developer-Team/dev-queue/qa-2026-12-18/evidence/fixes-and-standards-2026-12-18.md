@@ -39,7 +39,15 @@
 - ตรวจ local ของโมดูลไม่ได้รอบนี้: dev server ที่รันอยู่ (`3003/3005/3006`) ตอบ login "เกิดข้อผิดพลาด" (ปัญหา server/env เดิม ไม่ใช่โค้ดที่แก้) → ไม่มี click evidence ของ 3 shell; การแก้เป็นคลาส Tailwind ตรงไปตรงมา + typecheck ผ่านทุก repo
 - ยังไม่ deploy: การเปลี่ยนแปลงจะมีผลบนเว็บจริงหลังพี่ฆัง deploy (AI ไม่ deploy)
 
+## 6) รอบ 2 (หลังพี่ฆังตรวจ deployed): drawer + row layout ทุกโมดูล
+- ข้อสังเกตจริง: ที่ viewport < 1024px โมดูลแสดง rail 72px แบบ icon+label ซ้อนกันตัวเล็ก ส่วน Hotel/Admin/Suite ที่พี่ฆังอ้างเป็นมาตรฐานแสดงเมนูแบบ row
+- แก้: Rental, Retail, Service, Hotel เปลี่ยน <1024px จาก rail ถาวรเป็น **mobile top bar + drawer** `min(280px,86vw)` (ปิดค่าเริ่มต้น, มี overlay, aria-label เปิด/ปิด), ภายในเป็น row layout icon+label **16px** ทุกความกว้าง, เมนูสูง ≥44px, ส่วนผู้ใช้/ออกจากระบบเป็น 12–16px
+- แก้ Suite: ระยะห่างตัวอักษร AUTONOMOUS `tracking-[0.4em]` → `tracking-[0.2em]` (ตรวจ browser: 12px / letter-spacing 2.4px)
+- ตรวจ local browser ได้เฉพาะ Suite; dev server ของโมดูลตอบ 500 ที่ `/api/auth/login` ในเครื่องนี้ (ปัญหา env/DB ของ dev server เดิม) → โมดูลยืนยันด้วย typecheck เท่านั้น ยังไม่มี click evidence ในรอบนี้
+- typecheck ผ่าน: Suite, Rental, Retail, Service, Hotel
+- ยังไม่ deploy การแก้รอบนี้ (AI ไม่ deploy)
+
 ## Verification
-- `npx tsc --noEmit` ผ่าน: Suite, Rental, Retail, Service, Pharmacy
-- browser: Suite modal + sidebar (local dev)
+- `npx tsc --noEmit` ผ่าน: Suite, Rental, Retail, Service, Hotel, Pharmacy
+- browser: Suite modal + sidebar + AUTONOMOUS spacing (local dev)
 - ไม่มี push/deploy/Vercel login/แตะ prod DB ในงานนี้
