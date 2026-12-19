@@ -105,3 +105,15 @@
 - **Users create ⛔ by design**: เพิ่มพนักงานถูกปฏิเสธ `403 SEAT_LIMIT` "จำนวนผู้ใช้ครบตามสิทธิ์แล้ว (2 บัญชี...)" — เป็นพฤติกรรมที่ถูกต้องตามโควต้า ไม่ใช่บั๊ก; ไม่มีปุ่มลบผู้ใช้ (มีแค่ปิดใช้งาน)
 - **Promotions page ✅ โหลดได้** (ยังไม่มี CRUD ตามที่ AGENTS ระบุ — ไม่ได้อ้างว่ามี)
 - ยังไม่ทดสอบ: stock adjustment แบบติดลบ/ตัดจำหน่าย, returns, shifts/cash drawer, receipt printer
+
+## Create flows เพิ่มเติม 2026-12-19
+
+### Hotel `/staff/bookings` — 🔴 พบบั๊ก
+- Login QA owner ผ่าน → ฟอร์มสร้างการจองแสดง (มี 3 ห้อง)
+- กรอกแขก/วันที่/ยอด แล้วกด "สร้างการจอง" → `POST /api/bookings` = **500 (body ว่าง)** ไม่มี error message ในหน้า
+- ตรวจ schema prod (`mbs_hotel_bookings`) แล้วมีคอลัมน์ตรงกับ Prisma model → ไม่ใช่ schema drift
+- ยังไม่ทราบ root cause (ต้องดู server log หรือ reproduce ใน dev กับ DB เดียวกัน); ยังไม่ได้แก้
+
+### Rental `rent.receipt` E2E จาก deployed — ⛔ ติด
+- Vercel env ของ `micro-business-rental` มี `MBS_HUB_URL` แต่ **ไม่มี `MBS_BRIDGE_TOKEN`** → `syncOrderPaid/syncRentReceipt` จะ skip
+- ต้องตั้ง `MBS_BRIDGE_TOKEN` (Vercel, ต้อง TOTP) และผูกร้านกับ Core company (`shops.core_company_id`, prod DB, ต้อง TOTP)
