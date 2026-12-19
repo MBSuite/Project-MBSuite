@@ -126,3 +126,8 @@
   1. Core deployment ยังไม่มี env ใหม่ → outbox `401 Unauthorized` (dead) → deploy Core ใหม่แล้ว replay
   2. prod `payments` ไม่มีคอลัมน์ `contact_id` (schema drift) → Bridge apply `500` → migration `add_payments_contact_id.sql` + apply prod (TOTP) → replay สำเร็จ
 - ผลสุดท้าย: `bridge_sync_log` = `rent.receipt|success` (total 1200, invoice 4) · `invoices` INV001 1,200 paid · `payments` `BRG-RENT-4` 1,200 completed ✅
+
+## Hotel status transitions (deployed, 2026-12-19)
+- คลิกจริง: เช็กอิน → เช็กเอาต์ → ยกเลิก (มี confirm)
+- ตรวจ DB ยืนยัน: `QA-FLOW Deployed Guest` = `checked_out`, `QA-FLOW Guest 891757` = `cancelled` ✅
+- หมายเหตุ: ข้อความบนตาราง refresh ช้ากว่าที่สคริปต์อ่าน จึงยืนยันจาก DB แทน
