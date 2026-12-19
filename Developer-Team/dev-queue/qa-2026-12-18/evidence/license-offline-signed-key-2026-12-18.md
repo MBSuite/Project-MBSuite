@@ -24,3 +24,10 @@
 - โมดูลอื่น (Rental/Retail/Hotel/Service/Pharmacy) ยังใช้ online-only
 - กันการย้อนนาฬิกา (last-seen timestamp) ยังไม่ทำ
 - ยังไม่ deploy / ไม่ push
+
+## อัปเดต 2026-12-19: ตรงกับ MBA v2 จริง
+- MBA มี signed key v2 อยู่แล้ว: `MBS2.<payloadB64>.<Ed25519 sig>` ใน `Micro-Business-Admin/lib/license-authority.ts` (private key จาก `LICENSE_PRIVATE_KEY`, public จาก `LICENSE_PUBLIC_KEY`)
+- ปรับ FNB `lib/license-key.mjs` ให้ตรวจรูปแบบนี้ (verify signature บน bytes ของ payloadB64, หมดอายุตาม `expires_at`, ไม่บังคับ shopCode ถ้า payload ไม่มี)
+- Cross-repo test: เซ็นด้วย `createLicenseKeyV2()` จริงของ MBA (keypair ทดสอบที่สร้างชั่วคราว) → FNB verifier ตอบ `valid`, type STANDARD, maxUsers 3, expiresAt 2027-06-30; ตรวจหลังวันหมดอายุ = `expired` ✅
+- FNB unit tests 9/9 · `tsc` ผ่าน · commits FNB `1102450`→`c69e46b`
+- ยังเหลือ: ตั้ง `LICENSE_PRIVATE_KEY`/`LICENSE_PUBLIC_KEY` บน MBA จริง, แจก public key ให้ deployment ของโมดูล, ต่อโมดูลอื่นให้ตรวจแบบเดียวกัน
