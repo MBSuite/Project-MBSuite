@@ -147,3 +147,7 @@
 ## FNB ingredients retest 2026-12-19
 - ปรับสต็อกผ่าน UI ซ้ำด้วย selector ที่แม่น (แถว `tr` ของวัตถุดิบ): `น้ำมันพืช` POST 200 → `stockQty 100` ✅ (ข้อสรุปก่อนหน้าว่าปรับไม่ได้ เกิดจาก automation เลือกแถวผิด ไม่ใช่บั๊กแอป)
 - **บั๊กจริง:** สร้างวัตถุดิบชื่อซ้ำได้ (ไม่มี guard) → แก้แล้วใน API create/rename (409 "มีวัตถุดิบชื่อนี้อยู่แล้ว", case-insensitive) · `tsc` ผ่าน · ยังไม่ deploy
+
+## FNB duplicate guard ยืนยันบน deployed (headed browser, 2026-12-19)
+- เปิด Chromium แบบมีหน้าต่างจริง (DISPLAY :0) ด้วย persistent profile `~/.config/mbs-browser-profile` เพื่อให้พี่ฆังเห็นการคลิก และไม่ต้องล็อกอินซ้ำทุกครั้ง
+- Deploy FNB ใหม่ (มี guard `86de540`) แล้วทดลองสร้างวัตถุดิบชื่อซ้ำ "ไข่ไก่" → แอปแสดง "มีวัตถุดิบชื่อนี้อยู่แล้ว" ✅
