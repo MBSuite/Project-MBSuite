@@ -96,3 +96,12 @@
 - หมายเหตุ: การตรวจครั้งแรกรายงาน false เพราะเช็คก่อนรายการรีเฟรชเสร็จ; ตรวจซ้ำพร้อม network log แล้วผ่าน
 - ข้อมูลทดสอบที่สร้าง: หมวดหมู่ + สินค้าข้างต้น (เก็บไว้ใน reusable test shop `RGA9978`)
 - ยังไม่ทดสอบ: POS ขายจริง/checkout, stock adjustment, promotions, users
+
+## Retail flows เพิ่มเติม (deployed) — 2026-12-19
+
+- **POS checkout ✅**: เพิ่ม `QA UX Product` ลงตะกร้า → เลือกเงินสด → ชำระเงิน → `POST /api/orders 201` + `POST /api/payments 200` → order `paid`, ใบเสร็จ `INV-20261219-0004`, ยอด ฿99 (ข้อมูลทดสอบในร้าน `RGA9978`)
+  - รอบแรกไม่สำเร็จเพราะรอไม่พอ (Neon cold start >15 วิ); รอ 45 วิ แล้วผ่าน
+- **Stock receive ✅**: `/staff/stock` → บันทึกการเคลื่อนไหว (รับเข้า 5) → `POST /api/stock 201` → onHand ของสินค้าทดสอบ 10 → 15
+- **Users create ⛔ by design**: เพิ่มพนักงานถูกปฏิเสธ `403 SEAT_LIMIT` "จำนวนผู้ใช้ครบตามสิทธิ์แล้ว (2 บัญชี...)" — เป็นพฤติกรรมที่ถูกต้องตามโควต้า ไม่ใช่บั๊ก; ไม่มีปุ่มลบผู้ใช้ (มีแค่ปิดใช้งาน)
+- **Promotions page ✅ โหลดได้** (ยังไม่มี CRUD ตามที่ AGENTS ระบุ — ไม่ได้อ้างว่ามี)
+- ยังไม่ทดสอบ: stock adjustment แบบติดลบ/ตัดจำหน่าย, returns, shifts/cash drawer, receipt printer
