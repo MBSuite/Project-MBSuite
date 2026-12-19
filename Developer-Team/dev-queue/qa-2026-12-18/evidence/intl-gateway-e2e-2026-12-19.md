@@ -27,3 +27,8 @@
 - หยุด: `docker compose down`
 - ออก cert สาขาใหม่: `./issue-branch-cert.sh <branch_id>`
 - เพิกถอน: `./revoke-branch-cert.sh <branch_id>`
+
+## จำลอง WAN cut (Docker, 2026-12-19)
+- `docker compose stop` (ตัดการเชื่อมต่อ) → push ด้วย cert สาขา = `000` (เชื่อมไม่ได้)
+- `docker compose start` → คำขอเดิมถึง Core และได้ `409 queue_not_leased` (แปลว่า mTLS/auth ผ่านและระบบกลับมาทำงาน)
+- ยืนยันว่า local Docker ใช้จำลอง offline/online ได้ตามที่เจ้าของอธิบาย ไม่ต้องรอ host จริง
