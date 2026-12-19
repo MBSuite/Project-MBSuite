@@ -31,3 +31,13 @@
 - Cross-repo test: เซ็นด้วย `createLicenseKeyV2()` จริงของ MBA (keypair ทดสอบที่สร้างชั่วคราว) → FNB verifier ตอบ `valid`, type STANDARD, maxUsers 3, expiresAt 2027-06-30; ตรวจหลังวันหมดอายุ = `expired` ✅
 - FNB unit tests 9/9 · `tsc` ผ่าน · commits FNB `1102450`→`c69e46b`
 - ยังเหลือ: ตั้ง `LICENSE_PRIVATE_KEY`/`LICENSE_PUBLIC_KEY` บน MBA จริง, แจก public key ให้ deployment ของโมดูล, ต่อโมดูลอื่นให้ตรวจแบบเดียวกัน
+
+## อัปเดต 2026-12-19: ตั้ง key จริงบน Vercel + deploy
+- เจ้าของอนุมัติ + TOTP (`OK`) → สร้าง Ed25519 keypair ใหม่สำหรับ MBA
+  - private key: `~/.config/mbs-pki/mba-license/license-private-key.b64` (0600, นอก repo)
+  - public key: `~/.config/mbs-pki/mba-license/license-public-key.b64`
+- ตั้ง Vercel Production env:
+  - `micro-business-admin`: `LICENSE_PRIVATE_KEY`, `LICENSE_PUBLIC_KEY`
+  - `micro-business-fnb`: `MBA_LICENSE_PUBLIC_KEY` (public key เดียวกัน)
+- Deploy Production ทั้งสองโปรเจกต์ด้วย Vercel CLI: `micro-business-admin` = 200, `micro-business-fnb` = 200
+- ข้อควรระวัง: private key ต้องสำรองแบบ offline และห้ามหลุด; ถ้าหายจะออก license v2 ใหม่ไม่ได้
