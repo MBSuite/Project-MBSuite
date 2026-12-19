@@ -24,3 +24,11 @@
 
 ## ข้อสังเกต
 - การ POST ครั้งแรกบน Neon ใช้เวลา ~12.5 วิ (cold start/connection timeout) ครั้งถัดไป ~4 วิ → สอดคล้องกับ F-05 ที่เป็น latency ของ Neon ไม่ใช่ logic
+
+## อัปเดต 2026-12-19: เก็บค่าฟิลด์แล้ว (จบ F-04)
+- เพิ่มตาราง `custom_field_values` (company_id, field_id → custom_field_defs ON DELETE CASCADE, entity_type, entity_id, value, unique ต่อ field+entity) — migration `migrations/mbs_core_custom_field_values.sql`
+- Apply บน prod Neon แล้ว (เจ้าของอนุมัติ + TOTP `OK`) และทดสอบบน disposable ก่อน
+- API `GET/POST /api/custom-field-values` (auth + admin + company scope + ตรวจว่า field เป็นของบริษัทนั้น)
+- `/contacts/new`: โหลดฟิลด์ของ module contact, แสดง input ตามชนิด (text/textarea/number/date/select/checkbox), บันทึกค่าหลังสร้าง contact สำเร็จ
+- ทดสอบ browser จริง (prod DB): สร้างฟิลด์ `qa_cf_155200` → ฟอร์ม contact แสดงฟิลด์ → สร้าง contact + กรอก `CT-2026-001` → ตรวจ DB ได้ค่า `qa_cf_155200|contact|CT-2026-001` ✅ → ลบข้อมูลทดสอบแล้ว (field id 3, contact id 4)
+- `tsc` ผ่าน · `next build` ผ่าน · commit Core `ac67e07`
