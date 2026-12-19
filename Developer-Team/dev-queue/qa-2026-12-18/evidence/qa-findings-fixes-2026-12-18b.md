@@ -117,3 +117,12 @@
 ### Rental `rent.receipt` E2E จาก deployed — ⛔ ติด
 - Vercel env ของ `micro-business-rental` มี `MBS_HUB_URL` แต่ **ไม่มี `MBS_BRIDGE_TOKEN`** → `syncOrderPaid/syncRentReceipt` จะ skip
 - ต้องตั้ง `MBS_BRIDGE_TOKEN` (Vercel, ต้อง TOTP) และผูกร้านกับ Core company (`shops.core_company_id`, prod DB, ต้อง TOTP)
+
+## Rental → Core rent.receipt E2E (deployed, 2026-12-19)
+- ตั้ง Vercel env: Core `MBS_BRIDGE_TOKEN` + `MBS_BRIDGE_TOKEN_MAP` (tenant map → company 1, module rental), Rental `MBS_BRIDGE_TOKEN` (token เดียวกัน; เก็บที่ `~/.config/mbs-pki/bridge/rental.token` 0600) · deploy Core + Rental ใหม่
+- ผูกร้าน `R895BC4` กับ Core company 1 (`shops.core_company_id`)
+- UI จริง: สร้างสัญญา → สร้างงวดค่าเช่า 1,200 → ยืนยันการชำระ
+- พบ 2 ปัญหาจริงระหว่างทาง:
+  1. Core deployment ยังไม่มี env ใหม่ → outbox `401 Unauthorized` (dead) → deploy Core ใหม่แล้ว replay
+  2. prod `payments` ไม่มีคอลัมน์ `contact_id` (schema drift) → Bridge apply `500` → migration `add_payments_contact_id.sql` + apply prod (TOTP) → replay สำเร็จ
+- ผลสุดท้าย: `bridge_sync_log` = `rent.receipt|success` (total 1200, invoice 4) · `invoices` INV001 1,200 paid · `payments` `BRG-RENT-4` 1,200 completed ✅
