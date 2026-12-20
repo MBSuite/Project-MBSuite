@@ -27,3 +27,11 @@
 | Pharmacy | 200 | 400 |
 
 หมายเหตุ: ตอนนี้ company 1 มีร้านผูกหลายร้านพร้อมกัน (Service 2 + โมดูลละ 1) = ยืนยันว่าไม่จำกัดสาขาจริง
+
+## E2E ลงบัญชีต่อโมดูล (เริ่ม 2026-12-21)
+
+### Pharmacy (ผ่านครบวง)
+- ร้าน RHRPFA2 (ผูก company 1, มีคีย์ต่อร้าน) → เพิ่มยา QA E2E Paracetamol ฿25 + ล็อต 10 → ขายผ่าน POS UI → "ชำระเงินสำเร็จ ฿25.00"
+- outbox `pharmacy.sale.paid` = success (attempts 1, company RHRPFA2) → Core `bridge_sync_log` success `INV007` ฿25
+- **บั๊กจริงที่เจอและแก้**: `void syncOrderPaid(...)` หลังตอบ response ถูก serverless freeze → ไม่มี outbox row เลย. แก้เป็น `after(() => ...)` (commit Pharmacy `f61d4a7`) แล้วทดสอบซ้ำผ่าน
+- ยังไม่ทำ E2E ของ FNB/Retail/Rental/Hotel (ต้องเตรียมสินค้า/สต็อก/การขายของแต่ละโมดูล)
