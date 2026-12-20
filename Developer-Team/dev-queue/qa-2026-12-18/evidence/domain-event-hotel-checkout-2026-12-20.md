@@ -29,6 +29,7 @@
 |---|---|---|
 | Hotel | `0ff80dd` | `lib/bridge-sync.ts` (เพิ่ม `syncBookingCheckedOut`, outbox + retry), `app/api/bookings/[id]/route.ts` (ยิง event หลังเช็กเอาต์สำเร็จ; ล้มเหลวไม่บล็อกการเช็กเอาต์) |
 | Core | `6973f29` | `lib/bridge-sync-validation.mjs` (`validateHotelBookingCheckoutData`), `lib/bridge-apply.ts` (apply), `app/api/bridge/sync/route.ts` (dispatch) |
+| Core | `9800942` | `app/api/bridge/sync/route.ts` เพิ่ม `hotel.booking.checked_out` ใน allowlist (เจอระหว่าง E2E) |
 
 ## ผลตรวจ
 
@@ -44,4 +45,6 @@
 
 ## ยังไม่ทำ (ตามจริง)
 
-- **E2E ขั้นสุดท้าย**: ยังไม่ได้เช็กเอาต์ใน Hotel แล้วตรวจ `bridge_sync_log` + invoice/payment/journal ที่ Core
+- ~~E2E ขั้นสุดท้าย~~ → **ผ่านแล้ว 2026-12-20**: เช็กเอาต์ `qa-e2e-checkout-6` (฿1,500) → Hotel outbox `success` (attempts 1) → Core `bridge_sync_log` `success`: invoice `INV003` (id 6), payment `BRG-HOTEL-6`, net 1500, ห้อง 101
+- ระหว่างทางเจอและแก้: Core allowlist ขาดชื่อ event (`9800942`) และหลัง rotate token ต้องอัปเดต `MBS_BRIDGE_TOKEN_MAP` (`{token: 1}`) ที่ Core ด้วย
+- ยังไม่ได้ทำ: test เต็มวงบน disposable DB
