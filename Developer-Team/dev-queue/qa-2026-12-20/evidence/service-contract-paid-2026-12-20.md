@@ -52,3 +52,11 @@ data: { contract_id, amount, vat_amount, paid_at, payment_method, customer_name,
 - ยังไม่ได้ทดสอบที่ 320/390/768/1280 px แยกกันในรอบแรก — **ตามมาแล้ว**: ใช้ playwright MCP (`browser_resize`) เปิดไดอะล็อกชำระที่ 320/390/768/1280 px ปิดด้วย Esc ได้ทุกขนาด ภาพ: `service-contract-dialog-{320,390,768,1280}.png` (320 ปุ่มเรียงแนวตั้ง, ≥390 เคียงข้าง); ตารางเอกสารมี horizontal scroll ที่จอแคบ
 - ยังไม่มีปุ่มสั่ง retry event ที่ `dead` (replay เกิดอัตโนมัติเฉพาะตอนผูก Core)
 - ข้อมูลทดสอบทั้งหมดใน disposable DB (ลบได้)
+
+## เพิ่มเติม: ปุ่ม retry event ที่ค้าง (2026-12-20)
+
+- ปุ่ม "ส่งข้อมูลบัญชีที่ค้างซ้ำ" ใน `/staff/contracts` → `POST /api/bridge-sync/retry` → `retryFailedEvents` (เฉพาะ `dead`/`awaiting_link` ของร้านตัวเอง)
+- ทดสอบ: ใส่ event `dead` (attempts 3) ของร้าน `1` → คลิกปุ่ม → จอแสดง "ส่งซ้ำสำเร็จ 1 รายการ" · outbox เปลี่ยนเป็น **success** attempts 1 · Core `bridge_sync_log` ได้ `INV004` ฿300
+- คลิกซ้ำเมื่อไม่มีรายการค้าง → "ไม่มีรายการค้างส่ง"
+- ภาพ: `service-contract-retry-success-2026-12-20.png`
+- Commit: Service `2e1bb58`
