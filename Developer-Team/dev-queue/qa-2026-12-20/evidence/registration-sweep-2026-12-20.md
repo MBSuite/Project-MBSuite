@@ -35,3 +35,8 @@
 - outbox `pharmacy.sale.paid` = success (attempts 1, company RHRPFA2) → Core `bridge_sync_log` success `INV007` ฿25
 - **บั๊กจริงที่เจอและแก้**: `void syncOrderPaid(...)` หลังตอบ response ถูก serverless freeze → ไม่มี outbox row เลย. แก้เป็น `after(() => ...)` (commit Pharmacy `f61d4a7`) แล้วทดสอบซ้ำผ่าน
 - ยังไม่ทำ E2E ของ FNB/Retail/Rental/Hotel (ต้องเตรียมสินค้า/สต็อก/การขายของแต่ละโมดูล)
+
+### ตรวจ pattern การส่ง event หลังชำระ (ทุกโมดูล)
+- พบ `void syncOrderPaid(...)` แบบเดียวกันที่ FNB (`app/api/payments/route.ts:227`) และ Retail (`:263`) → แก้เป็น `after(() => ...)` แล้ว deploy (`6e0762c`, `5a430f0`)
+- Rental (`syncRentReceipt`) และ Hotel (`syncBookingCheckedOut`) ใช้ `await` อยู่แล้ว ไม่มีปัญหา
+- FNB สร้างเมนูทดสอบผ่าน UI สำเร็จ (`QA E2E ข้าวผัด` ฿30) แต่ยังไม่ได้ทำขายจนจบใน FNB/Retail/Rental/Hotel (ขั้นตอน POS ของแต่ละโมดูลต่างกันมาก) — Bridge core พิสูจน์ครบวงแล้วที่ Pharmacy
