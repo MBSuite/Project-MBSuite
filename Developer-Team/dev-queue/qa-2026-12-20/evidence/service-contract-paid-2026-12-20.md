@@ -49,6 +49,6 @@ data: { contract_id, amount, vat_amount, paid_at, payment_method, customer_name,
 ## ยังไม่ทำ / ข้อจำกัด
 
 - **ยังไม่ deploy** — ไม่มี push/deploy ในงานนี้; E2E นี้เป็น local ต่อ disposable DB ไม่ใช่ deployed
-- ยังไม่ได้ทดสอบที่ 320/390/768/1280 px แยกกัน (เบราว์เซอร์ในแอปไม่สามารถเปลี่ยนขนาด viewport ได้ในเซสชันนี้); ตารางเอกสารมี horizontal scroll ที่จอแคบ
+- ยังไม่ได้ทดสอบที่ 320/390/768/1280 px แยกกันในรอบแรก — **ตามมาแล้ว**: ใช้ playwright MCP (`browser_resize`) เปิดไดอะล็อกชำระที่ 320/390/768/1280 px ปิดด้วย Esc ได้ทุกขนาด ภาพ: `service-contract-dialog-{320,390,768,1280}.png` (320 ปุ่มเรียงแนวตั้ง, ≥390 เคียงข้าง); ตารางเอกสารมี horizontal scroll ที่จอแคบ
 - ยังไม่มีปุ่มสั่ง retry event ที่ `dead` (replay เกิดอัตโนมัติเฉพาะตอนผูก Core)
 - ข้อมูลทดสอบทั้งหมดใน disposable DB (ลบได้)
