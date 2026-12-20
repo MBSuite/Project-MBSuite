@@ -22,3 +22,11 @@
 - ยังไม่มี `pharmacy.sale.paid` ใน `bridge_sync_log` เพราะ deployment ยังไม่เสร็จ/ Core ต้องเป็น commit ที่มี `5bf8873`
 - โค้ดที่เกี่ยวข้อง: Core `5bf8873` · Pharmacy `f880823` (event) และ `3d4dee9` (หน้า POS)
 - หน้า POS local ยืนยันเต็มวงแล้ว (ดู `pharmacy-pos-page-2026-12-20.md`)
+
+## ปิดงาน E2E (สำเร็จ)
+
+- ร้าน `RYTZ5YJ` ผูกกับ Core company 1 ผ่านหน้า `/staff/settings` ด้วยรหัสลิงก์ (module_links = active)
+- ขายจริงบน deployed: "ชำระเงินสำเร็จ ฿15.00 · ใบเสร็จ INV-20261220-0003"
+- outbox: `pharmacy.sale.paid` = **success** (attempts 1)
+- `bridge_sync_log`: **success** → `invoice_number INV005` (id 8), `payment_no BRG-PHARM-8`, total 15, order `7615973b`
+- หมายเหตุ: รหัสลิงก์เป็นแบบใช้ครั้งเดียวและหมดอายุ 15 นาที (ไม่บันทึกค่าในเอกสาร)
