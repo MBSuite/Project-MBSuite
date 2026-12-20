@@ -55,3 +55,15 @@
   2. Core ตอบ 500 `invalid input syntax for type integer: "<uuid>"` เพราะโมดูลส่ง product UUID ไปใส่ `invoice_items.product_id` (INTEGER) → แก้ Core ให้เก็บ null ถ้าไม่ใช่เลข (`75be0ac`) แล้ว replay สำเร็จ `INV008` ฿32.10
 - outbox `order.paid` = success (attempts 1) · bridge_sync_log success
 - ข้อสังเกตค้าง: การ์ด "ซิงก์ขึ้นสำนักงานใหญ่" ใน FNB ยังอ่านสถานะจาก env จึงขึ้น "ยังไม่ได้ตั้งค่าการเชื่อมต่อ" ทั้งที่ใช้คีย์ต่อร้านได้
+
+## สรุป E2E ลงบัญชี 5 โมดูล (2026-12-21)
+
+| โมดูล | 流程ที่คลิกจริง | ผล Core | บั๊กที่เจอ |
+|---|---|---|---|
+| Pharmacy | เพิ่มยา+ล็อต → POS ขาย → ชำระ | `pharmacy.sale.paid` → INV007 ฿25 | `void sync...` ถูก freeze → แก้เป็น `after()` |
+| FNB | เมนู+วัตถุดิบ+สูตร → สั่ง → ครัว → เสิร์ฟ → เก็บเงิน | `order.paid` → INV008 ฿32.10 | (1) `after()` (2) Core 500 เพราะ product UUID ใส่ integer → แก้ Core |
+| Rental | ทรัพย์สิน → สัญญา → งวดค่าเช่า → บันทึกชำระ | `rent.receipt` → INV009 ฿5,000 | ไม่พบ |
+| Retail | หมวด → สินค้า → รับสต็อก → POS ขาย QR | `order.paid` → INV010 ฿42.80 | ไม่พบ (ใช้ `after()` ที่แก้แล้ว) |
+| Hotel | ห้อง → จอง → เช็กอิน → เช็กเอาต์ | `hotel.booking.checked_out` → INV011 ฿1,500 | ไม่พบ |
+
+ทุกใบลงบัญชีที่ company 1 แยกตาม idempotency key ของแต่ละโมดูล ไม่ชนกัน
