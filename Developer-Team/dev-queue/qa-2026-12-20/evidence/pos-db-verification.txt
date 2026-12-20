@@ -1,0 +1,34 @@
+# POS E2E DB verification (local Docker Postgres 127.0.0.1:54335, 2026-12-20)
+
+## Stock lots after 2 sales (FEFO: LOT-NEAR first)
+ batch_no | qty | expiry_date 
+----------+-----+-------------
+ LOT-NEAR |   4 | 2027-06-30
+ LOT-FAR  |  90 | 2027-12-31
+(2 rows)
+
+## Orders / payments
+  receipt_number   |  status   |  total  | method | amount 
+-------------------+-----------+---------+--------+--------
+ INV-20261220-0001 | paid      |   20.00 | cash   |  20.00
+ INV-20261220-0002 | paid      |  100.00 | qr     | 100.00
+                   | cancelled | 1980.00 |        |       
+(3 rows)
+
+## Dispense movements tied to orders
+   type   | qty |  batch_no  | has_order |                           reason                            
+----------+-----+------------+-----------+-------------------------------------------------------------
+ dispense | -10 | LOT-QA-001 | f         | จ่ายยาจากใบสั่งยา e3cdcd1a-9b6d-4222-99a5-a1dcb1f9d20c
+ dispense |  -1 | LOT-NEAR   | t         | ขายหน้าร้าน (POS) คำสั่งซื้อ 60b69d2a-4286-4601-8c13-f24d74ddbce4
+ dispense |  -5 | LOT-NEAR   | t         | ขายหน้าร้าน (POS) คำสั่งซื้อ db55aafe-8e19-444c-bedb-55bc47e98685
+(3 rows)
+
+## Bridge outbox
+       event        | status  | attempts 
+--------------------+---------+----------
+ pharmacy.sale.paid | success |        1
+ pharmacy.sale.paid | success |        1
+(2 rows)
+
+## Mock hub received
+2
