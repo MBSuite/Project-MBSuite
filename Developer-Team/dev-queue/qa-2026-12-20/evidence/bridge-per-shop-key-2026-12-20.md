@@ -53,3 +53,13 @@ Decision: `Developer-Team/dev-queue/BRIDGE-PER-SHOP-KEY-DECISION-2026-12-20.md`
   1. `uq_module_links_active_company` + check ใน claim ห้ามบริษัทเดียวมีหลายสาขา → ลบ index บน production และแก้ code (`cf8413c`, ยังรอ deploy)
   2. `invoices.invoice_number` unique ทั้งระบบ → drop global unique, เพิ่ม unique `(company_id, invoice_number)` บน production (`36eaa35`) เพราะบริษัท 2 สร้าง invoice ไม่ได้เลย
 - ยังค้าง: ผูกอีก 2 ร้านกาแฟหลัง deploy `cf8413c`
+
+## ปิดผล deployed (2026-12-20 ดึก)
+
+- 4 ร้านลูกข่ายผูกสำเร็จ (2 ร้านต่อบริษัท): RS5KYYE, R2XTFTZ → บริษัท 1 · R8JUC3U, RBSC562 → บริษัท 2 · 3 ร้าน standalone ไม่ผูก/ไม่มีคีย์
+- ระหว่างทางพบ 3 ข้อจำกัดที่ขัดกับโมเดล "ไม่จำกัดสาขา" และแก้แล้ว:
+  1. `uq_module_links_active_company` (Core) → drop บน production
+  2. check ใน `claimLinkCode` (Core) → ลบ (`cf8413c`)
+  3. `mbs_service_shops.core_company_id` unique (Service) → drop index บน production (`1127a6c`, `a71bcae`)
+- กันคีย์ข้ามบริษัทตอนบันทึก: ร้านที่ผูก บ.1 เอา key ของ บ.2 มากรอก → **400 "คีย์นี้ไม่ได้เป็นของบริษัทที่ร้านนี้เชื่อมอยู่"** (`cde5807`); key ของ บ.1 → 200
+- ลงบัญชีแยกบริษัท: บ.1 `INV006` · บ.2 `INV001` (คนละ sequence ไม่ชนกันหลัง `36eaa35`)
