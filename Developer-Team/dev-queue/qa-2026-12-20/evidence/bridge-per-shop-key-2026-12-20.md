@@ -41,3 +41,15 @@ Decision: `Developer-Team/dev-queue/BRIDGE-PER-SHOP-KEY-DECISION-2026-12-20.md`
 - migrate ตาราง `bridge_credentials` / คอลัมน์ `bridge_key_enc` บน production (ต้องอนุมัติแยก)
 - โมดูลอื่น (Pharmacy/Rental/Hotel/Retail/FNB) ยังใช้ env token แบบ legacy
 - ยังไม่มีหน้าให้เจ้าของกิจการออกคีย์ให้ "สาขา" แยกจากบริษัท (ตอนนี้คือต่อ company)
+
+## Deployed verification (2026-12-20, production Neon) 
+
+- สร้าง 7 ร้านผ่าน UI จริงของ deployed Service: 4 ร้านลูกข่าย + 3 ร้าน standalone (standalone ไม่มีคีย์)
+- ออกคีย์แยกบริษัท 1 และ 2 จากหน้า admin ของ Core (คีย์ต่างกัน)
+- ผูกผ่าน UI สำเร็จ: RS5KYYE→company 1, R8JUC3U→company 2
+- Cross-company (deployed): คีย์ บ.1 + body บ.2 → **403**; คีย์ บ.2 + body บ.1 → **403**; ไม่มีคีย์/คีย์ปลอม → **401**
+- ลงบัญชีแยกบริษัท: บ.1 → INV006, บ.2 → INV001 (เลขรันแยกกัน ไม่ชน)
+- บั๊กที่เจอจากการทดสอบนี้:
+  1. `uq_module_links_active_company` + check ใน claim ห้ามบริษัทเดียวมีหลายสาขา → ลบ index บน production และแก้ code (`cf8413c`, ยังรอ deploy)
+  2. `invoices.invoice_number` unique ทั้งระบบ → drop global unique, เพิ่ม unique `(company_id, invoice_number)` บน production (`36eaa35`) เพราะบริษัท 2 สร้าง invoice ไม่ได้เลย
+- ยังค้าง: ผูกอีก 2 ร้านกาแฟหลัง deploy `cf8413c`
