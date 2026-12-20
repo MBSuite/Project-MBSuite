@@ -35,7 +35,13 @@
 - `npx tsc --noEmit` ผ่านทั้ง Hotel และ Core
 - validator: payload ถูกต้องผ่าน (`bookingId`, `amount`, `vatAmount`, `paidDate`, `paymentMethod`, `guestName`, `roomNumber`, `checkOut`), ไม่มี booking_id / vat เกิน amount / amount 0 ถูกปฏิเสธ
 
+## ความคืบหน้า 2026-12-20 (หลังอนุมัติเจ้าของ + TOTP)
+
+- Apply migration `add_module_links.sql` บน Neon → มีตาราง `bridge_link_codes` + `module_links` แล้ว
+- แก้บั๊กหน้า Core ที่โชว์ "รหัสนี้จะหมดอายุ Invalid Date" (อ่าน `expires_at` ไม่ตรงชื่อฟิลด์) — Core `c812516`
+- Rotate `MBS_BRIDGE_TOKEN` (ค่าใหม่) ที่ Core/Rental/Hotel และ redeploy 3 แอป → ทั้งหมด HTTP 200
+- ผูก Hotel เข้ากับ Core ผ่าน UI `/staff/settings` → "เชื่อมต่อ Core" ด้วยรหัสลิงก์ → **"✓ เชื่อมต่อแล้ว"**
+
 ## ยังไม่ทำ (ตามจริง)
 
-- ยังไม่มี E2E ข้ามแอป: local ไม่ตั้ง `MBS_HUB_URL` (ไม่เขียน outbox) และร้านทดสอบยังไม่ผูก Core company → event จะถูก queue แบบ `awaiting_link` จนกว่าจะผูก
-- ยังไม่ได้รันกับ disposable DB เต็มวง (test bridge apply)
+- **E2E ขั้นสุดท้าย**: ยังไม่ได้เช็กเอาต์ใน Hotel แล้วตรวจ `bridge_sync_log` + invoice/payment/journal ที่ Core
