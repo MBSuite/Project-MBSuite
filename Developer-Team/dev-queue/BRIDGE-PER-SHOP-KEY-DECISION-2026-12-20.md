@@ -50,3 +50,11 @@
 
 - `service.contract.paid` producer/consumer + ปุ่มชำระ + retry (local E2E ผ่าน) — commit Service `eea8dce`, `2e1bb58`; Core `78dd5eb`
 - ไม่มีการ rotate token และไม่มีการแก้ Vercel ของลูกค้าในงานนี้
+
+## ความคืบหน้า (2026-12-21)
+
+- พอร์ตโค้ดเข้า 5 โมดูลแล้ว (subagent ทำ ตรวจ typecheck/lint/test ผ่าน): FNB `72b252d` · Retail `2a3e488` · Rental `e6755c3` · Hotel `9f72052` · Pharmacy `763e033`
+- Production Neon: เพิ่ม `bridge_key_enc` และ drop unique `core_company_id` ครบทั้ง 5 โมดูล (apply ด้วย role `mbs_*_migrator` + บันทึก ledger แล้ว)
+- Deploy ขึ้น Vercel Production ทั้ง 5 โมดูล และตรวจว่า `/api/core-link/credential` ตอบ 401 (มี route จริง) ทุกโมดูล
+- UI click-through: ตรวจหน้า "เชื่อมต่อ Core" ของ Pharmacy บน deployed เห็นช่องคีย์ + สถานะถูกต้อง
+- ยังเหลือ: ผูก/ทดสอบ cross-company ต่อโมดูล (ต้องมีร้านลูกข่ายจริงต่อโมดูล), push commits (เจ้าของ)
