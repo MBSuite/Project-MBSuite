@@ -1,0 +1,43 @@
+# Bridge key ต่อร้าน (ไม่ใช่ env) — E2E 2026-12-20
+
+ผู้ทำ: SubQ Savant (opencode) · เจ้าของ: พี่ฆัง
+Decision: `Developer-Team/dev-queue/BRIDGE-PER-SHOP-KEY-DECISION-2026-12-20.md`
+
+## สิ่งที่สร้าง
+
+### Core (`Micro-Business-Suite`)
+- `migrations/add_bridge_credentials.sql` → ตาราง `bridge_credentials` (company_id, key_hash sha256 unique, label, created_by, revoked_at) + register ใน bootstrap runner
+- `lib/bridge-credentials.ts` → hash/generate/resolve จาก Bearer, issue/list/revoke แบบ scope ตาม company
+- `app/api/bridge/credentials/route.ts` (GET/POST) และ `[id]/route.ts` (DELETE) — admin เท่านั้น, plaintext แสดงครั้งเดียว
+- `/admin/bridge-link-management` → การ์ดออกคีย์/รายการคีย์/ยกเลิก
+- `app/api/bridge/{sync,link/claim,link/status,link/revoke}` → รับคีย์ต่อบริษัทก่อน env token เดิม; claim ตรวจว่าคีย์เป็นของบริษัทเจ้าของรหัส
+- `.env.example` + `docs/DECISIONS.md` อัปเดต
+
+### Service (`Micro-Business-Service`)
+- `prisma/schema.prisma` `Shop.bridgeKeyEnc` + migration `mbs_service_add_bridge_key`
+- `lib/bridge-credential.mjs` → AES-256-GCM (scrypt จาก SESSION_SECRET, salt/iv ต่อ record) + test 5 เคส
+- `lib/bridge-key.ts` → อ่าน/ถอดคีย์ของร้าน
+- `app/api/core-link/credential/route.ts` → GET (has_key), POST (บันทึก), DELETE (ลบ)
+- `/staff/settings` แท็บ "เชื่อมต่อ Core" → ช่องกรอกคีย์ (password), บันทึก/ลบ, แสดงสถานะ
+- `lib/bridge-sync.ts` / `lib/core-link.ts` → ใช้คีย์ของร้านก่อน; env token เป็น legacy
+- README / AGENTS / `.env.example` ปรับถ้อยคำตาม decision
+
+## ผลทดสอบ (local, disposable DB)
+
+- Service unit: `pnpm test` → 19/19 pass (เดิม 14 + crypto 5)
+- Core `pnpm typecheck` ผ่าน · Service `pnpm typecheck` ผ่าน · Service lint 0 error
+- E2E (Core รันโดย **ไม่มี** `MBS_BRIDGE_TOKEN` เลย เพื่อพิสูจน์ว่าใช้คีย์จาก DB):
+  1. ร้าน `1` กรอกคีย์ในหน้า settings จริง → "มีคีย์เชื่อมต่ออยู่"
+  2. สร้างสัญญา ฿880 → กดชำระ → "ส่งข้อมูลบัญชีให้ Core แล้ว"
+  3. outbox success · Core `bridge_sync_log` success `INV005` ฿880 · invoice paid · payment/journal ครบ
+- Isolation:
+  - คีย์ของ company 1 แต่ body `company_id: 2` → **403** (`company_id does not match bridge key`)
+  - คีย์ปลอม → **401**
+  - revoke คีย์แล้วยิงซ้ำ → **401**
+- คีย์ไม่เคยถูกส่งกลับหลังบันทึก (GET คืนแค่ `has_key`)
+
+## ยังไม่ทำ
+
+- migrate ตาราง `bridge_credentials` / คอลัมน์ `bridge_key_enc` บน production (ต้องอนุมัติแยก)
+- โมดูลอื่น (Pharmacy/Rental/Hotel/Retail/FNB) ยังใช้ env token แบบ legacy
+- ยังไม่มีหน้าให้เจ้าของกิจการออกคีย์ให้ "สาขา" แยกจากบริษัท (ตอนนี้คือต่อ company)
