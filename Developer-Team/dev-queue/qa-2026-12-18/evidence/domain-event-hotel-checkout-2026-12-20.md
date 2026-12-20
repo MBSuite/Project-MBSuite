@@ -30,6 +30,7 @@
 | Hotel | `0ff80dd` | `lib/bridge-sync.ts` (เพิ่ม `syncBookingCheckedOut`, outbox + retry), `app/api/bookings/[id]/route.ts` (ยิง event หลังเช็กเอาต์สำเร็จ; ล้มเหลวไม่บล็อกการเช็กเอาต์) |
 | Core | `6973f29` | `lib/bridge-sync-validation.mjs` (`validateHotelBookingCheckoutData`), `lib/bridge-apply.ts` (apply), `app/api/bridge/sync/route.ts` (dispatch) |
 | Core | `9800942` | `app/api/bridge/sync/route.ts` เพิ่ม `hotel.booking.checked_out` ใน allowlist (เจอระหว่าง E2E) |
+| Core | `c812516` | หน้า link แสดงวันหมดอายุผิด (อ่าน `expires_at`) — แก้ระหว่าง flow ผูก Core |
 
 ## ผลตรวจ
 
@@ -40,11 +41,25 @@
 
 - Apply migration `add_module_links.sql` บน Neon → มีตาราง `bridge_link_codes` + `module_links` แล้ว
 - แก้บั๊กหน้า Core ที่โชว์ "รหัสนี้จะหมดอายุ Invalid Date" (อ่าน `expires_at` ไม่ตรงชื่อฟิลด์) — Core `c812516`
-- Rotate `MBS_BRIDGE_TOKEN` (ค่าใหม่) ที่ Core/Rental/Hotel และ redeploy 3 แอป → ทั้งหมด HTTP 200
-- ผูก Hotel เข้ากับ Core ผ่าน UI `/staff/settings` → "เชื่อมต่อ Core" ด้วยรหัสลิงก์ → **"✓ เชื่อมต่อแล้ว"**
+- Rotate `MBS_BRIDGE_TOKEN` + ตั้ง `MBS_BRIDGE_TOKEN_MAP` + redeploy Core/Rental/Hotel → HTTP 200
+- ผูก Hotel ↔ Core ผ่าน UI `/staff/settings` → **"✓ เชื่อมต่อแล้ว"**
 
-## ยังไม่ทำ (ตามจริง)
+## ผล E2E สำเร็จ (พี่ฆังรายงาน 2026-12-20)
 
-- ~~E2E ขั้นสุดท้าย~~ → **ผ่านแล้ว 2026-12-20**: เช็กเอาต์ `qa-e2e-checkout-6` (฿1,500) → Hotel outbox `success` (attempts 1) → Core `bridge_sync_log` `success`: invoice `INV003` (id 6), payment `BRG-HOTEL-6`, net 1500, ห้อง 101
-- ระหว่างทางเจอและแก้: Core allowlist ขาดชื่อ event (`9800942`) และหลัง rotate token ต้องอัปเดต `MBS_BRIDGE_TOKEN_MAP` (`{token: 1}`) ที่ Core ด้วย
-- ยังไม่ได้ทำ: test เต็มวงบน disposable DB
+- เช็กเอาต์ booking `qa-e2e-checkout-6`: **HTTP 200**
+- Hotel outbox: **success** (attempts 1)
+- Core `bridge_sync_log`: **success**
+  - `invoice_id 6`, `invoice_number INV003`, `net_amount 1500`
+  - `payment_no BRG-HOTEL-6`, `total 1500`, `room_number 101`, `booking_id qa-e2e-checkout-6`
+
+> บันทึกตามรายงานพี่ฆังหลังเช็กเอาต์จริง (รอบบันทึกนี้ไม่ได้ query DB สดซ้ำ). ยืนยันโค้ดจาก commit table/git log ด้านบน.
+
+## อุปสรรคระหว่างทาง (แก้แล้ว)
+
+- Core allowlist ขาด `hotel.booking.checked_out` → แก้ Core `9800942` แล้ว redeploy
+- หลัง rotate token พบ `MBS_BRIDGE_TOKEN`/`MBS_BRIDGE_TOKEN_MAP` ไม่ตรงกัน → พี่ฆังแก้ env/redeploy (นอก repo นี้)
+
+## สถานะ
+
+- Chain Hotel → Core สำหรับ `hotel.booking.checked_out`: **ปิด E2E สำเร็จ ✅** (2026-12-20)
+- งานค้างคนละเรื่อง: test เต็มวงบน disposable DB (ยังไม่ได้ทำ)
