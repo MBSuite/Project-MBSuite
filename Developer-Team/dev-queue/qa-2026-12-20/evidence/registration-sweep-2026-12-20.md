@@ -70,3 +70,8 @@
 
 ## แก้ไขข้อสังเกต (2026-12-21)
 - "ฟอร์มค้างหลังบันทึก" ของหน้าเอกสาร Service **ไม่ใช่บั๊ก**: ทดสอบซ้ำพร้อม network evidence → `POST /api/service-contracts` = **201** และ dialog ปิดเอง ครั้งก่อนที่เห็นฟอร์มค้างคือตอน request ยังไม่เสร็จ
+
+## Consent evidence + UI ปิดท้าย (2026-12-21)
+- Consent ถูกบังคับฝั่ง server และบันทึก `terms_accepted_at`/`terms_version` ครบ 7 แอป: Service `c63f506` · Core `9e769bd` · FNB `0815830` · Retail `57350c8` · Rental `1fad720` · Hotel `392de2b` · Pharmacy `993fb35`
+- FNB UI click-through (ปิดข้อจำกัด HMR loop ด้วยการ restart dev server): checkbox เป็น `required`, ฟอร์ม invalid เมื่อไม่ติ๊ก, ติ๊กแล้ว submit สร้างร้านสำเร็จ (`RDDJKTF`)
+- หมายเหตุ: migration consent ยัง apply เฉพาะ local disposable DB
