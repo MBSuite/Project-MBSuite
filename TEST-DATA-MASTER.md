@@ -69,7 +69,7 @@
 | F02 | `RFABDE` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบคิว/QR หลายสาขา |
 | F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ bill merge หลายโต๊ะ |
 | F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ shop_type=coffee + เครื่องดื่ม |
-| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี 경험 | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | trial / active | ทดสอบหมดอายุ trial |
+| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | trial / active | ทดสอบหมดอายุ trial |
 | H01 | `RHABAA` | EXB Stay โรงแรมสี่Šík | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
 | H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ booking ทับกัน |
 | H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ housekeeping |
@@ -284,7 +284,7 @@
 | F02 | `RFABDE` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | `9-9100-00000-02-1` | `9910000000021` |
 | F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | `9-9100-00000-03-1` | `9910000000031` |
 | F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | `9-9100-00000-04-0` | `9910000000040` |
-| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี เกิด | `EX-CO-01` | `9-9100-00000-05-9` | `9910000000059` |
+| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | `9-9100-00000-05-9` | `9910000000059` |
 | H01 | `RHABAA` | EXB Stay โรงแรมสี่Šík | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
 | H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | `9-9100-00000-07-7` | `9910000000077` |
 | H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | `9-9100-00000-08-6` | `9910000000086` |
