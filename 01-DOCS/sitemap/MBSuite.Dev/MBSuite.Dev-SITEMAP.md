@@ -21,6 +21,33 @@
 - เปิดจริงครบทั้ง 20 หน้า · ✅ โหลดได้ทุกหน้า · 🟠 พบปัญหา UX 3 เรื่อง (ด้านล่าง)
 - ❌ **ไม่พบหน้า Terms / Privacy / Support-Help เลยแม้แต่หน้าเดียว และเว็บนี้ไม่มี sidebar** (ดูหัวข้อ "เช็ค 3 หน้าที่ต้องมี")
 
+## ดัชนี 20 path → 20 ภาพ (1 path ต่อ 1 ภาพ)
+
+| # | Path | ภาพ |
+|---|---|---|
+| 1 | `/` | [home.png](./screenshots/home.png) |
+| 2 | `/marketplace` | [marketplace.png](./screenshots/marketplace.png) |
+| 3 | `/documents` | [documents.png](./screenshots/documents.png) |
+| 4 | `/documents/products` | [documents__products.png](./screenshots/documents__products.png) |
+| 5 | `/documents/products/micro-business-suite` | [documents__products__micro-business-suite.png](./screenshots/documents__products__micro-business-suite.png) |
+| 6 | `/documents/products/micro-business-hotel` | [documents__products__micro-business-hotel.png](./screenshots/documents__products__micro-business-hotel.png) |
+| 7 | `/documents/products/micro-business-pharmacy` | [documents__products__micro-business-pharmacy.png](./screenshots/documents__products__micro-business-pharmacy.png) |
+| 8 | `/documents/products/micro-business-rental` | [documents__products__micro-business-rental.png](./screenshots/documents__products__micro-business-rental.png) |
+| 9 | `/documents/products/micro-business-service` | [documents__products__micro-business-service.png](./screenshots/documents__products__micro-business-service.png) |
+| 10 | `/documents/products/micro-business-retail` | [documents__products__micro-business-retail.png](./screenshots/documents__products__micro-business-retail.png) |
+| 11 | `/documents/products/micro-business-fnb` | [documents__products__micro-business-fnb.png](./screenshots/documents__products__micro-business-fnb.png) |
+| 12 | `/guide` | [guide.png](./screenshots/guide.png) |
+| 13 | `/brochure` | [brochure.png](./screenshots/brochure.png) |
+| 14 | `/articles` | [articles.png](./screenshots/articles.png) |
+| 15 | `/articles/repair-job-profit-costs` | [articles__repair-job-profit-costs.png](./screenshots/articles__repair-job-profit-costs.png) |
+| 16 | `/articles/construction-project-cost-control` | [articles__construction-project-cost-control.png](./screenshots/articles__construction-project-cost-control.png) |
+| 17 | `/articles/payroll-month-end-checklist` | [articles__payroll-month-end-checklist.png](./screenshots/articles__payroll-month-end-checklist.png) |
+| 18 | `/articles/purchase-request-to-order-workflow` | [articles__purchase-request-to-order-workflow.png](./screenshots/articles__purchase-request-to-order-workflow.png) |
+| 19 | `/articles/sales-quotation-follow-up` | [articles__sales-quotation-follow-up.png](./screenshots/articles__sales-quotation-follow-up.png) |
+| 20 | `/articles/inventory-item-codes-units` | [articles__inventory-item-codes-units.png](./screenshots/articles__inventory-item-codes-units.png) |
+
+> ตรวจแล้ว: 20 path · 20 ไฟล์ภาพ · ลิงก์ไม่ซ้ำกันและทุกไฟล์มีลิงก์ (ไม่มีลิงก์เสีย ไม่มีภาพตกค้าง)
+
 ## Findings (พบจริงวันนี้)
 
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ |
