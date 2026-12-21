@@ -108,3 +108,57 @@
 - ❌ ลองชุดใน `TEST-DATA-MASTER.md` ด้วย: U15 `owner.pharm@exc.example.test` (ร้าน RPCDAA, portal owner) และ U16 `pharmacist@exc.example.test` (portal staff) ต่างได้ 401 บน deployment นี้ → ชุด master data ยังไม่ถูก seed ลง production ของ Pharmacy; ชุดที่ใช้งานได้ตอนนี้คือร้านที่สมัครใหม่ RLC626H
 - ⚠️ Owner dashboard ยังไม่มี sidebar: ลิงก์ 3 หน้าอยู่แบบ inline ใต้หัวเรื่อง ถ้าต้องการ "อยู่ใน sidebar" จริง ๆ ต้องเพิ่ม owner sidebar
 - ⚠️ ยังค้างเดิม: prescriptions/reports latency 4–5 วิ · rate limit แบบ in-memory · reports toolbar ถูกตัดบนมือถือ · drawer/ตาราง a11y · Terms ขาดหัวข้อ IP/คืนเงิน · Privacy ยังมี placeholder + ไม่มีช่องทางติดต่อ DPO · Help ยังไม่มีอีเมลสนับสนุนตรง
+
+## 9) สรุปสถานะล่าสุด — 2026-12-21 (ผลล็อกอิน + ตรวจข้อมูล + สิ่งที่ Dev ยังไม่ได้แก้)
+
+### 9.1 ผลการล็อกอิน (ทดสอบจริงบน deployed)
+| บัญชี / ร้าน | ชุดข้อมูล | ผล |
+|---|---|---|
+| `qa.test.pharm...` / `RYTZ5YJ` | QA Owner เดิม | ❌ 401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง" |
+| `qa.test.pharm2...` / `RLJ8Z49` | QA Owner เดิม | ❌ 401 |
+| `owner.pharm@exc.example.test` / `RPCDAA` (portal owner) | TEST-DATA-MASTER U15 | ❌ 401 |
+| `pharmacist@exc.example.test` / `RPCDAA` (portal staff) | TEST-DATA-MASTER U16 | ❌ 401 |
+| `qa.recheck.20261221@example.com` / `RLC626H` | สมัครใหม่ผ่าน `/register` | ✅ ล็อกอินสำเร็จ (owner) |
+
+> ไม่ได้แก้ credential ใด ๆ; ชุด master data ยังไม่ถูก seed ลง production ของ Pharmacy
+
+### 9.2 ตรวจข้อมูลในร้าน RLC626H (ผ่าน API ด้วย session จริง)
+| ข้อมูล | ผล |
+|---|---|
+| users | 1 (admin) |
+| products | 0 |
+| orders | 0 |
+| stock-batches | 0 |
+| prescriptions | 0 |
+| license | ไม่ได้ตั้งค่า (standalone) |
+| API ที่เรียก | `/api/products` `/api/orders` `/api/users` `/api/settings` `/api/license/status` `/api/stock-batches` `/api/prescriptions` → 200 ทุกตัว และตอบเฉพาะข้อมูลของร้านนี้ |
+
+### 9.3 แก้แล้ว (ยืนยันจริง)
+- ✅ Terms / Privacy / Help อยู่ใน staff sidebar และมีลิงก์บน owner dashboard
+- ✅ `/staff/reports` อยู่ใน staff sidebar
+- ✅ Upload: จำกัด 4MB + ตรวจ magic bytes (ทดสอบสด 400/413/400)
+
+### 9.4 ยังไม่ได้แก้ (คงค้าง)
+**UX / Accessibility**
+1. `/staff/reports` toolbar ถูกตัดบนมือถือ (ปุ่ม CSV right=442 ที่จอ 375) — S2
+2. Contrast ข้อความรองต่ำกว่า AA (3.77–4.14) — S2
+3. ตาราง dashboard scroll ได้แต่ไม่มี `tabindex/role/aria-label` — S2
+4. Drawer เมนู: ไม่มี Escape/focus trap/`aria-expanded` และ Tab เข้าเมนูที่ปิดอยู่ได้ — S2
+5. Touch target <44px และ input font 14px (iOS zoom)
+6. `min-h-screen` (ไม่ใช่ `dvh`) และไม่มี safe-area
+7. Owner dashboard ไม่มี sidebar จริง (ลิงก์เป็น inline)
+8. `/staff/prescriptions` และ `/staff/reports` โหลด 4–5 วินาที (Dev ระบุเป็น latency Vercel/Neon)
+
+**Security**
+9. Rate limit ยังเป็น in-memory ต่อ instance (ต้อง shared store)
+10. License key เก็บ plaintext ใน DB
+11. `SESSION_SECRET` ใช้ร่วมกันระหว่าง JWT และเข้ารหัส bridge key
+12. Session JWT อายุ 7 วัน ไม่มี revocation
+13. `/api/images/*` อ่าน blob namespace product-images ได้โดยไม่ต้องล็อกอิน
+14. ไม่มี CSP header
+15. Login timing อาจบอกได้ว่าอีเมลมีจริง
+
+**Content / Legal**
+16. Terms ยังขาดหัวข้อทรัพย์สินทางปัญญา และนโยบายคืนเงิน/เปลี่ยนสินค้า
+17. Privacy ยังมี placeholder `[ชื่อนิติบุคคล] [ที่อยู่] [อีเมลติดต่อ] [X วัน] [X ปี]` และไม่มีช่องทางติดต่อ DPO
+18. Help มี FAQ 3 ข้อ และช่องทางติดต่อยังไม่มีอีเมลสนับสนุนตรง
