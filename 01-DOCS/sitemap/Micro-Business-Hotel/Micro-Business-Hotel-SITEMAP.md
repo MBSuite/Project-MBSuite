@@ -153,28 +153,35 @@
 - ไม่ได้ทดสอบ behavior runtime เช่น rate-limit จริง หรือ multi-instance (สมมติฐานจากโค้ด)
 - การประเมิน contrast/UX อยู่ในหัวข้อ 6–7 ไม่ใช่ส่วนความปลอดภัย
 
-## 9) Retest หลัง dev แก้ (2026-12-21) — MODE: TESTER-RETEST
+## 9) ตรวจซ้ำหลัง dev แก้ (2026-12-21 รอบ 2)
 
-> ตรวจใหม่บน deployed + โค้ดหลัง commit `08e9d25`, `412b20d` (Hotel repo) · เอกสาร `a19c963` · ✅ ผ่าน · 🟠 ผ่านบางส่วน · ❌ ยังไม่ผ่าน · ⏸ ยังไม่ได้ตรวจซ้ำ
-> **หมายเหตุ:** บัญชีทดสอบเดิม `qa.test.hotel.*` ถูก retire (ตาม `Developer-Team/README.md`) → ล็อกอินได้ 401 ไม่ใช่บั๊ก จึงตรวจหน้า staff ซ้ำบน deployed รอบนี้ไม่ได้
+> MODE: TESTER (อ่านอย่างเดียว ไม่แก้โค้ด) · ตรวจ deployed https://micro-business-hotel.vercel.app · หลักฐานภาพใหม่: `screenshots-retest/` (12 รูป) · commits ที่ตรวจ: `08e9d25`, `412b20d`, `ed3a4cf`, `a49a8db`, `6af85b3`, `6c21c70`
 
-| เรื่องที่ dev แจ้ง | สถานะ | หลักฐานที่ตรวจใหม่ |
+**ข้อจำกัดสำคัญ:** บัญชีทดสอบ Hotel (`qa.test.hotel.*`) ถูกทำเครื่องหมาย **retired** ใน `Developer-Team/README.md` → ล็อกอิน deployed ไม่ได้ ("อีเมลหรือรหัสผ่านไม่ถูกต้อง") จึง **ตรวจหน้า staff (/staff/*) บน deployed ซ้ำไม่ได้** ในรอบนี้ · ตรวจได้เฉพาะหน้า public + header + source diff; รายการที่ต้องล็อกอินจะระบุว่า "รอตรวจ deployed"
+
+| เรื่อง | ผลตรวจซ้ำ | หลักฐาน |
 |---|---|---|
-| Login ไม่มี rate limit | ❌ ยังไม่ผ่านจริง | มีโค้ดใน `08e9d25` แต่ตัวนับเป็น in-memory ต่อ serverless instance; dev ยิงผิด 12 ครั้งได้ 401 ทุกครั้ง — ผมไม่ทดสอบซ้ำเองเพราะเป็นการ brute-force |
-| CSP / กันฝัง iframe | ✅ | header จาก deployed: `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'` + `x-frame-options: DENY` (หมายเหตุ: CSP ยังไม่มี `default-src`/`script-src`) |
-| Image proxy สะท้อน content-type อะไรก็ได้ | ✅ (ตรวจโค้ด) | allowlist เฉพาะ raster image + `nosniff` + `Cache-Control: private`; ยังทดสอบสดไม่ได้เพราะไม่มี pathname ของ blob |
-| รหัสผ่านพนักงานขั้นต่ำ 6 → 8 | ✅ | diff `app/api/users/route.ts` และ `users/[id]/route.ts` เป็น `min(8)` |
-| ปุ่ม/ช่องกรอก ≥44px บน touch | ✅ หน้า public | วัดจริงที่ 390px touch: `pointer: coarse` = true และ control มี `min-height: 44px` (ลิงก์ในประโยคที่เหลือเล็กกว่าเป็นข้อยกเว้น) · หน้า staff ⏸ |
-| Input ไม่มี label (settings) | 🟠 ผ่านบางส่วน | เพิ่ม aria-label 3 จุดใหม่ + 2 จุดเดิมมีแล้ว แต่ input แก้ชื่อหมวดหมู่ (`app/staff/settings/page.tsx` บรรทัด ~170 แสดงตอนกดแก้ไข) ยังไม่มี label/aria-label |
-| Terms ขาด IP / คืนเงิน | ✅ | หน้า deployed มีคำว่า "ทรัพย์สินทางปัญญา" และ "คืนเงิน" แล้ว |
-| Company data | 🟠 ผ่านบางส่วน | `/privacy` ไม่มี placeholder และมี DPO แล้ว · `/legal` ยังเหลือ `[เบอร์โทร]` |
-| Terms/Privacy ลิงก์ใน sidebar | ✅ (ตรวจโค้ด) | `components/staff/shell.tsx` มีเมนู ข้อกำหนด + ความเป็นส่วนตัว (role admin) หลัง `ed3a4cf` · ยืนยันบนจอไม่ได้เพราะล็อกอินไม่ได้ |
-| Contrast ข้อความรอง | ❌ ยังไม่ผ่าน | วัดใหม่: `/` 10 จุด (ratio 2.92–3.82) · `/login` 5 จุด (3.99) · `/terms` ผ่าน 0 จุด |
-| LCP ~2.5s | ⏸ หน้า staff | หน้า public วัดใหม่ 148–884ms ผ่าน · หน้า staff ตรวจซ้ำไม่ได้ |
-| Revoke JWT ตอน logout | ❌ ยังไม่แก้ | `lib/auth/session.ts` ยังลบแค่ cookie |
-| Upload magic bytes | ❌ ยังไม่แก้ | `app/api/upload/route.ts` ยังตรวจแค่นามสกุล |
-| PWA manifest / service worker | ❌ ยังไม่แก้ | `public/` ยังไม่มี manifest/service worker |
+| Terms: ทรัพย์สินทางปัญญา + คืนเงิน/ยกเลิก | ✅ **แก้แล้วจริง** — เพิ่มข้อ 10 (IP) และ 11 (คืนเงิน/ยกเลิก, 30 วัน, อีเมล) + ชื่อบริษัทจริง | `/terms` deployed (screenshots-retest/terms.png) |
+| Privacy: ชื่อบริษัท/ที่อยู่/อีเมล/ระยะเก็บ/DPO | ✅ **แก้แล้ว** — ระบุบริษัทจริง, เก็บ 90 วัน/ภาษี 5 ปี, หัวข้อ 10 DPO + อีเมล PDPA | `/privacy` deployed |
+| Legal: ข้อมูลบริษัท | 🟠 **บางส่วน** — ชื่อ/ที่อยู่/เลขผู้เสียภาษี/อีเมลจริงแล้ว แต่ยังเหลือ `[เบอร์โทร]` | `/legal` deployed |
+| Help: ช่องทางติดต่อ | ✅ **แก้แล้ว** — มี `mailto:grids@microtronic.biz` + ฟอร์มส่งข้อความ (1 ฟอร์ม) | `/help` deployed (screenshots-retest/help.png) |
+| Sidebar: ลิงก์ Terms/Privacy | 🟠 **แก้ในซอร์สแล้ว** (`components/staff/shell.tsx` มี `/terms`,`/privacy`) แต่ **รอตรวจ deployed** (ล็อกอินไม่ได้) | commit `ed3a4cf` |
+| Settings: input ไม่มี label | 🟠 **แก้ในซอร์สแล้ว** (aria-label ในหน้า settings) แต่ **รอตรวจ deployed** | commit `08e9d25` |
+| เป้ากดบนจอสัมผัส ≥44px | ✅ **เห็นผลบนหน้า public** — checkbox สมัครสูง 44px (เดิม 16), ลิงก์ในประโยคได้รับการยกเว้น | วัดที่ 390px touch |
+| Register checkbox 40px | ✅ แก้แล้ว (สูง 44px) | วัดจริง |
+| Contrast ข้อความรอง | ❌ **ยังไม่แก้** — วัดได้ 10 จุดที่ `/` และ 5 จุดที่ `/login` ต่ำกว่า 4.5:1 | สคริปต์คำนวณ WCAG ratio |
+| LCP ~2.5s | ❌ ยังไม่แก้ (dev ระบุเอง) | — |
+| PWA / ติดตั้งเป็นแอป | ❌ **ยังไม่มี** — `/manifest.webmanifest` = 404 | request deployed |
+| Login rate limit | 🟠 **มีโค้ดแล้วแต่ยังไม่ทำงานจริง** — 30/IP และ 10/อีเมล ต่อ 5 นาที แต่เป็น in-memory ต่อ instance (dev ยิงผิด 12 ครั้งได้ 401 ทุกครั้ง; ผมไม่ทดสอบ brute-force บนระบบจริง) | `app/api/auth/login/route.ts` (diff) |
+| Rate limiter shared store | ❌ ยังไม่ทำ (root cause ของข้อบน) | `lib/rate-limit.ts` |
+| Image proxy: content-type สะท้อนอะไรก็ได้ | ✅ **แก้แล้ว** — allowlist raster + `nosniff` + `Cache-Control: private` | commit `08e9d25` |
+| Image proxy: ไม่ตรวจสิทธิ์/tenant | ❌ **ยังไม่แก้** — ยังไม่มี `requireRole`/ตรวจ pathname ว่าเป็นของร้านใน session (SEC-21-02 ส่วนหลัก) | โค้ด route ปัจจุบัน |
+| CSP / กันฝัง iframe | 🟠 **บางส่วน** — deployed มี `frame-ancestors 'none'`, `X-Frame-Options: DENY` ✅ แต่ CSP ไม่มี `default-src`/`script-src` จึงกัน XSS ได้จำกัด | curl header + `next.config.ts` |
+| รหัสผ่านพนักงานขั้นต่ำ 8 | ✅ **แก้แล้ว** ทั้ง create และ update | `app/api/users/route.ts:63`, `[id]/route.ts:13` |
+| Revoke JWT ตอน logout | ❌ ยังไม่แก้ | — |
+| Upload ตรวจ magic bytes | ❌ ยังไม่แก้ | — |
+| แจ้งอีเมลซ้ำ (enumeration) | ❌ ยังไม่แก้ | — |
 
-**เพิ่มเติมจากรอบรีเทส:** มี endpoint ใหม่ `/api/support/message` (ส่งคำขอถึง Core Support Inbox) — ตรวจโค้ดแล้วต้องเป็น admin, จำกัดความยาว field, ปลายทางมาจาก env (ไม่ใช่ input ผู้ใช้) จึงไม่พบประเด็นใหม่ · ใน `/legal` ยังต้องเติมเบอร์โทรจริง
+**สรุปให้พี่ฆัง:** dev แก้จริง 6 เรื่อง (Terms, Privacy, Help, content-type ของ image proxy, รหัสผ่าน 8, เป้ากด 44px/checkbox) และแก้บางส่วน 4 เรื่อง · **ยังไม่ผ่าน 6 เรื่อง** (contrast, LCP, PWA manifest, login rate limit จริง, image proxy สิทธิ์, revoke JWT, upload magic bytes) · และมี 3 เรื่องที่ **ตรวจ deployed ซ้ำไม่ได้เพราะบัญชีทดสอบถูก retire** (sidebar, settings label, หน้าตาราง staff ต่าง ๆ) — ถ้าพี่ฆังมีบัญชี Hotel ใหม่ส่งมา ผมจะคลิกตรวจต่อให้ครบครับ
 
-**สรุปให้พี่ฆัง:** งานที่ปิดได้จริงรอบนี้ = CSP/framing, image content-type, รหัสผ่าน 8 ตัว, touch target หน้า public, Terms IP/คืนเงิน, sidebar Terms/Privacy · ที่ยังค้าง = rate limit จริงบน deployed, contrast, label ที่เหลือ, เบอร์โทรใน legal, revoke JWT, upload magic bytes, PWA · ส่วน LCP/หน้า staff ต้องรอข้อมูลบัญชีทดสอบใหม่จึงตรวจซ้ำได้
+**หมายเหตุภาพ:** `screenshots-retest/` มีเฉพาะหน้า public ที่เปิดได้โดยไม่ล็อกอิน (home, login, register, terms, privacy, legal, help + mobile 5 หน้า)
