@@ -63,3 +63,8 @@ Decision: `Developer-Team/dev-queue/BRIDGE-PER-SHOP-KEY-DECISION-2026-12-20.md`
   3. `mbs_service_shops.core_company_id` unique (Service) → drop index บน production (`1127a6c`, `a71bcae`)
 - กันคีย์ข้ามบริษัทตอนบันทึก: ร้านที่ผูก บ.1 เอา key ของ บ.2 มากรอก → **400 "คีย์นี้ไม่ได้เป็นของบริษัทที่ร้านนี้เชื่อมอยู่"** (`cde5807`); key ของ บ.1 → 200
 - ลงบัญชีแยกบริษัท: บ.1 `INV006` · บ.2 `INV001` (คนละ sequence ไม่ชนกันหลัง `36eaa35`)
+
+## ปิดรายการ token env legacy (2026-12-21)
+- ตรวจร้าน RARZPSC (company 14): user 1, orders 0, outbox 0, module_links 0, bridge_sync_log 0 → ไม่มีข้อมูลกำลังส่งผ่าน token
+- ลบ `MBS_BRIDGE_TOKEN` ออกจาก Vercel Production ของ Rental, Hotel, Pharmacy (TOTP ยืนยัน) และ redeploy ครบ 3 แอป
+- ตอนนี้ทุกโมดูล (Service, FNB, Retail, Rental, Hotel, Pharmacy) ไม่มี token ร่วมเหลือ ใช้คีย์ต่อร้านจาก DB เท่านั้น
