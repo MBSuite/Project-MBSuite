@@ -23,14 +23,16 @@
 - **Recommended fix:** ใช้ shared store (Redis/Upstash/Postgres) หรือ rate limit ของ platform; เพิ่มตัวนับต่อบัญชีและ backoff
 - **Safe verification:** unit test จำลอง 2 limiter instance แชร์ store เดียวกันใน local; ตรวจว่าเกิน limit แล้วได้ 429
 
-### [Medium] Upload รับไฟล์ไม่จำกัดขนาดและตรวจเฉพาะนามสกุล ไม่ตรวจเนื้อหาไฟล์ — Confirmed
+### [Medium] Upload รับไฟล์ไม่จำกัดขนาดและตรวจเฉพาะนามสกุล ไม่ตรวจเนื้อหาไฟล์ — Fixed (รีเทสต์ 2026-12-21)
+- **สถานะ:** ✅ แก้แล้วในโค้ดปัจจุบัน (`app/api/upload/route.ts:45-60`): จำกัด 4 MB, ตรวจ magic bytes ของ jpg/png/gif/webp/avif และอ่านเป็น bytes ก่อน `put`
+- **หลักฐานรีเทสต์สดบน deployed (2026-12-21, ไม่มีการเขียนไฟล์ลง blob):** ไฟล์ปลอม `.png` → `400 ไฟล์ไม่ใช่รูปภาพจริง` · ไฟล์ >4MB → `413 ไฟล์ใหญ่เกิน 4MB` · นามสกุล `.html` → `400 ไฟล์ไม่ใช่รูปภาพที่รองรับ`
+- **ยังเหลือ:** ไม่ได้ทดสอบอัปโหลดรูปจริง (positive path) และยังไม่มี rate limit เฉพาะ upload
 - **Location:** `app/api/upload/route.ts:5` (`ALLOWED_EXT`), `:25`, `:32`, `:45` (`put(name, request.body)`)
 - **Evidence:** stream body ลง Vercel Blob โดยไม่มีขนาดสูงสุด/Content-Length check และไม่ตรวจ magic bytes หรือ content-type; การตรวจสิทธิ์ (admin/pharmacist), private blob และ path แยก tenant (`product-images/<shopCode>/...`) ทำถูกแล้ว
 - **Preconditions and impact:** ผู้ใช้ที่ล็อกอินเป็น admin/pharmacist; อัปโหลดไฟล์ใหญ่จนหมด quota/ค่าใช้จ่าย, หรือไฟล์ที่ไม่ใช่รูปจริงแต่นามสกุล .png แล้วถูกเสิร์ฟผ่าน `/api/images/*` ด้วย `contentType` ของ blob + `nosniff` (เสี่ยง stored content ต่ำแต่ควรปิด)
 - **Existing controls checked:** private access, tenant namespace, path sanitize, `nosniff` ตอนเสิร์ฟ
 - **Recommended fix:** จำกัดขนาด (เช่น 5 MB), sniff magic bytes (`file-type`/`sharp`), กำหนด `contentType` เป็น image ที่อนุญาตตอน `put`, เพิ่ม rate limit
 - **Safe verification:** อัปโหลดไฟล์เกินขนาดและไฟล์ text ที่เปลี่ยนชื่อเป็น .png ใน local → ต้องได้ 400
-- **Update 2026-12-21:** dev แจ้งแก้ใน commit `8771175` แล้ว — ตรวจโค้ดพบ `MAX_BYTES = 4MB` + ตรวจ magic bytes ของ JPEG/PNG/GIF/WEBP/AVIF จริง (`app/api/upload/route.ts`) · ยังไม่ได้ทดสอบอัปโหลดบน deployed (ต้องล็อกอิน) จึงคงสถานะรอตรวจซ้ำ
 
 ### [Low] License key ถูกเก็บแบบ plaintext ในฐานข้อมูล — Confirmed
 - **Location:** `lib/license.ts:34-53` (`saveLicenseKey` → `storeSetting.value = licenseKey`)
