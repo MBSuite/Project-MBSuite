@@ -28,7 +28,7 @@
 | 4 | ** Login contract (6 module)** | `POST /api/auth/login` แบบ **JSON** `{"email":"...","password":"...","shopCode":"..."}` · shared email (`admin@menu.local` ฯลฯ) **บังคับใส่ `shopCode`** ไม่งั้น `400 SHOP_CODE_REQUIRED` · ส่ง form-encoded แล้วได้ `{"error":"ข้อมูลไม่ถูกต้อง"}` ให้เช็กรูปแบบ request ก่อนสรุปว่า password ผิด |
 | 5 | **Pharmacy ต้องส่ง `portal`** | `"portal":"owner"` สำหรับ role `admin`, `"portal":"staff"` สำหรับ `pharmacist`/`cashier` — ไม่ใส่ได้ 400 (ดู `lib/auth/login-portal.ts`) |
 | 6 | **FNB ต้องมีสูตรก่อนขาย** | เมนูทุกตัวในข้อ 6.1/6.2 **ต้องมี recipe** ก่อนปรากฏใน QR/cashier และก่อนสร้าง order; ไม่มีสูตร = ต้นทุน 0 + ไม่ตัดสต็อก = กำไรผิด (คำสั่งพี่ฆัง 2026-12-17 ห้าม bypass) |
-| 7 | **Waiter role มี drift** | repo FNB มี migration `mbs_fnb_add_waiter_role` แต่ prod DB (ตรวจ 2026-11-22) ยังเป็น `admin,kitchen,cashier` — ใช้ user U07 ได้เฉพาะหลัง apply migration + GRANT แล้ว; ถ้า enum ขาดให้ข้าม role นี้ก่อน (โค้ด `lib/staff-accounts.ts` มี guard อยู่แล้ว) |
+| 7 | **Waiter role พร้อมใช้งานแล้ว** | migration `mbs_fnb_add_waiter_role` ถูก apply ใน DB ที่ตรวจ 2026-12-13/16 (`mbs_fnb_role` = `admin,kitchen,cashier,waiter`) — ใช้ U07 ได้ปกติ; ถ้าเป็น DB ใหม่ที่ยังไม่ apply ให้ apply migration ก่อน (โค้ด `lib/staff-accounts.ts` มี guard ข้าม role ถ้า enum ขาด) |
 | 8 | **ห้ามเขียนลง DB จริง/retained** | งาน seed แบบเขียนให้ใช้ isolated disposable test DB · ห้ามคัดลอกชุดนี้เข้า production database โดยไม่มีคำสั่งเจ้าของ |
 | 9 | **20 user ถาวร vs 5 signup** | ข้อ 4 = credential ถาวรสำหรับพรีเซนต์/QA **ห้ามลบ** · ข้อ 5 = account สำหรับทดสอบสมัครสมาชิก **ลบทิ้งได้เลยหลังเทสต์** ห้ามนำมาปนกับ 20 ตัวแรก |
 | 10 | **เลขผู้เสียภาษี (TIN)** | ดูข้อ 8 — เลขจำลอง 13 หลักผ่าน checksum สำหรับ 3 บริษัท + 15 เฟรนชาย + 10 standalone · ใช้ทดสอบใบกำกับภาษี/VAT 7%/ภ.ง.ด. 53; **ไม่ใช่เลขจริง** |
@@ -70,7 +70,7 @@
 | F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ bill merge หลายโต๊ะ |
 | F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ shop_type=coffee + เครื่องดื่ม |
 | F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | trial / active | ทดสอบหมดอายุ trial |
-| H01 | `RHABAA` | EXB Stay โรงแรมสี่Šík | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
+| H01 | `RHABAA` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
 | H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ booking ทับกัน |
 | H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ housekeeping |
 | R01 | `RRBCAA` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบสัญญา/ค่าเช่า/ซ่อม |
@@ -81,7 +81,7 @@
 | P01 | `RPCDAA` | EXC ยาดี สาขาโรงพยาบาล | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบ GPP/ล็อตยา/ใบสั่ง |
 | P02 | `RPCDBB` | EXC ยาดี สาขาชุมชน | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบยาใกล้หมดอายุ |
 
-> หมายเหตุ: ชื่อร้านบางตัวมีอักขระพิเศษ/สลับภาษาเพื่อให้ทดสอบ Unicode + input validation ได้ด้วย ตั้งใจให้เป็นข้อมูลทดสอบ ไม่ใช่ typo
+> หมายเหตุ: ชื่อร้านทุกตัวใช้ภาษาไทย/อักษรโรมันธรรมดา (บางชื่อมีตัวเลขเพื่อทดสอบ input) — ไม่มีอักขระภาษาอื่นหรืออักขระแปลกปลอม
 
 ---
 
@@ -117,7 +117,7 @@
 | U04 | `owner.fnb@exa.example.test` | `Test@EX2604` | เจ้าของร้าน EXA | FNB | `admin` | `EX-CO-01` | `RFAABC` | ตั้งค่าเมนู+สูตร โต๊ะ VAT ปิดวัน ดูกำไรขั้นต้น/รายงาน |
 | U05 | `kitchen.fnb@exa.example.test` | `Test@EX2605` | พนักงานครัว EXA | FNB | `kitchen` | `EX-CO-01` | `RFAABC` | หน้าครัว/KOT: รับออเดอร์ → preparing → ready → served |
 | U06 | `cashier.fnb@exa.example.test` | `Test@EX2606` | แคชเชียร์ EXA | FNB | `cashier` | `EX-CO-01` | `RFAABC` | รับ order หน้าร้าน/takeaway รับเงิน cash/card/qr ออกใบเสร็จ |
-| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABC` | สร้างออเดอร์หน้าโต๊ะ/QR ย้ายโต๊ะ ⚠️ ต้อง apply migration waiter ก่อนใช้จริง (ข้อ 0.7) |
+| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABC` | สร้างออเดอร์หน้าโต๊ะ/QR ย้ายโต๊ะ · role พร้อมใช้งาน (migration apply 13/16 ธ.ค. ตามข้อ 0.7) |
 | U08 | `owner.hotel@exb.example.test` | `Test@EX2608` | เจ้าของโรงแรม EXB | Hotel | `admin` | `EX-CO-02` | `RHABAA` | จัดการห้อง/ราคา/การจอง/check-in-out/รายงาน |
 | U09 | `kitchen.hotel@exb.example.test` | `Test@EX2609` | ครัว/เตรียมบริการ EXB | Hotel | `kitchen` | `EX-CO-02` | `RHABAA` | รับงานครัวของโรงแรม (role จริง `kitchen` ตาม enum) |
 | U10 | `cashier.hotel@exb.example.test` | `Test@EX2610` | พนักงานต้อนรับ/แคชเชียร์ | Hotel | `cashier` | `EX-CO-02` | `RHABAA` | check-in/out รับชำระ อัปเดต housekeeping |
@@ -136,7 +136,7 @@
 
 - 20 บัญชีนี้คือ **บัญชีกลาง** ใช้ได้กับทุกโมดูลที่ role ตรงกัน (ไม่มี SSO → ต้อง login แยกแต่ละแอป)
 - ถ้าต้องการทดสอบ role ที่ไม่มีอยู่ (เช่น housekeeping) ให้ใช้ role ใกล้เคียงที่ enum รองรับ แล้วระบุบริบทใน record แทนการเพิ่ม role ใหม่เอง
--  credentials ชุดเดิมใน `Developer-Team/README.md` ยังใช้ได้ตามที่ระบุไว้ที่นั่น — **ไฟล์นี้เป็นชุดกลางใหม่ที่ใช้คู่กันได้ ไม่ไปลบ/แก้ของเดิม**
+- credentials ชุดเดิมใน `Developer-Team/README.md` **ถูกยกเลิกทั้งหมด ห้ามใช้** — เหลือเฉพาะรายชื่อ email เพื่อ cleanup; ใช้ชุดกลางในข้อ 4 เท่านั้น
 
 ---
 
@@ -257,6 +257,7 @@
 - [ ] Pharmacy ส่ง `portal` ทุกครั้ง; FNB ใส่ recipe ทุกเมนูก่อนขาย
 - [ ] 20 user = ถาวร (พรีเซนต์) · 5 signup = ลบทิ้งได้ อย่าปนกัน
 - [ ] หลังสร้าง/ลบข้อมูลจริงใน isolated test DB → บันทึกผลลง `Developer-Team/dev-queue/qa-<วันที่>/` ตามกฎ MBSuite
+- [ ] ทุก record/payload ตัวอย่าง (สูตร ออเดอร์ ห้อง ใบสั่ง ค่าเช่า ใบแจ้งหนี้ Bridge JSON) **มีอยู่แล้วในข้อ 9–17** — ห้ามแต่งชื่อ/เลขที่/ยอดเงินเอง
 - [ ] ถ้าแก้โค้ด/route/schema ต้องอัปเดตไฟล์นี้ให้ตรงกันด้วย (Anti-Drift) แล้ว `git commit` local (ห้าม push)
 
 ---
@@ -285,7 +286,7 @@
 | F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | `9-9100-00000-03-1` | `9910000000031` |
 | F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | `9-9100-00000-04-0` | `9910000000040` |
 | F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | `9-9100-00000-05-9` | `9910000000059` |
-| H01 | `RHABAA` | EXB Stay โรงแรมสี่Šík | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
+| H01 | `RHABAA` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
 | H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | `9-9100-00000-07-7` | `9910000000077` |
 | H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | `9-9100-00000-08-6` | `9910000000086` |
 | R01 | `RRBCAA` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | `9-9100-00000-09-5` | `9910000000095` |
@@ -321,10 +322,346 @@
 
 ---
 
-## 9. ประวัติการเปลี่ยนแปลง
+## 9. ข้อมูลปฏิบัติการ (Operational Records) — อ่านก่อนสร้าง record ใด ๆ
+
+> **ห้าม Dev สร้างตัวอย่างเอง:** ข้อ 9–17 คือชุด record ที่ใช้ทดสอบ workflow จริง (สั่งอาหาร จองห้อง จ่ายยา เช่า ชำระเงิน ออกใบแจ้งหนี้ ส่ง Bridge) — ถ้าต้องการ record ประเภทใหม่ ให้แจ้ง ฌอนเพิ่มในไฟล์นี้ก่อนเสมอ
+> ทุก ID ในข้อ 9–17 เป็น **reference ID ในเอกสาร** (ระบบจะสร้าง id จริงตอน seed) · วันที่อ้างอิงทั้งหมดคือ **2026-12-21** · ราคาเป็น THB · ข้อมูลทั้งหมดเป็นการทดสอบ 100%
+> ตัวอย่างเหล่านี้คือ **specification** — ต้อง seed ลง isolated disposable test DB แล้ว verify ว่าการใช้งานจริงผ่านก่อนใช้พรีเซนต์ (ห้ามเขียนลง prod ตามข้อ 0.8)
+
+### 9.1 FNB — วัตถุดิบ (Ingredient) สำหรับทำสูตร
+
+| ID | วัตถุดิบ | หน่วย | stockQty | costPerUnit | minStock |
+|---|---|---|---|---|---|
+| `ING-EX-001` | น้ำมันพืช | ml | 5,000 | 0.03 | 500 |
+| `ING-EX-002` | ข้าวสวย | g | 20,000 | 0.05 | 2,000 |
+| `ING-EX-003` | กุ้งสด | g | 3,000 | 0.90 | 500 |
+| `ING-EX-004` | ไข่ไก่ | ฟอง | 120 | 5.00 | 24 |
+| `ING-EX-005` | ไก่สับ | g | 8,000 | 0.18 | 1,000 |
+| `ING-EX-006` | ผงแกงเขียวหวาน | g | 1,000 | 0.25 | 100 |
+| `ING-EX-007` | กะทิ | ml | 4,000 | 0.08 | 400 |
+| `ING-EX-008` | หมูสับ | g | 6,000 | 0.22 | 800 |
+| `ING-EX-009` | เป็ดย่าง | g | 3,000 | 0.45 | 300 |
+| `ING-EX-010` | ปลาดุก | g | 4,000 | 0.30 | 400 |
+| `ING-EX-011` | ผักจิก | g | 2,000 | 0.12 | 200 |
+| `ING-EX-012` | ถั่วงอก | g | 3,000 | 0.05 | 300 |
+| `ING-EX-013` | เส้นผัดไทย | g | 4,000 | 0.06 | 400 |
+| `ING-EX-014` | ถั่วลิสง | g | 2,000 | 0.15 | 200 |
+| `ING-EX-015` | เมล็ดกาแฟ | g | 5,000 | 0.60 | 500 |
+| `ING-EX-016` | นมสด | ml | 6,000 | 0.05 | 600 |
+| `ING-EX-017` | ผงมัจฉะ | g | 500 | 1.20 | 50 |
+| `ING-EX-018` | ใบชา | g | 800 | 0.30 | 80 |
+| `ING-EX-019` | นมข้นหวาน | ml | 3,000 | 0.06 | 300 |
+| `ING-EX-020` | ส้มสด | g | 5,000 | 0.08 | 500 |
+| `ING-EX-021` | แป้งเค้ก | g | 3,000 | 0.07 | 300 |
+| `ING-EX-022` | ช็อกโกแลต | g | 1,500 | 0.35 | 150 |
+| `ING-EX-023` | น้ำตาล | g | 5,000 | 0.02 | 500 |
+| `ING-EX-024` | น้ำเปล่า | ml | 10,000 | 0.01 | 1,000 |
+| `ING-EX-025` | ผงต้มยำ | g | 1,000 | 0.40 | 100 |
+
+### 9.2 FNB — สูตร (Recipe + RecipeItem) ครบ 18 เมนู
+
+> `yieldQty = 1` ทุกสูตร · ปริมาณด้านล่างคือ `RecipeItem.qty` หน่วยตามตาราง 9.1 · **เมนูในข้อ 6.1/6.2 ทุกตัวต้องมีสูตรก่อนขาย** (ข้อ 0.6) · ต้นทุนคำนวณจาก `costPerUnit` ห้ามปล่อย 0
+
+| Recipe ID | SKU | เมนู | ส่วนผสม ( ingredient ID × qty ) |
+|---|---|---|---|
+| `REC-EX-R001` | `EX-FNB-R-001` | ข้าวผัดไข่ | 002×250g · 004×2ฟอง · 001×20ml · 012×50g |
+| `REC-EX-R002` | `EX-FNB-R-002` | ข้าวหมกไก่ | 002×250g · 005×150g · 006×30g · 001×15ml |
+| `REC-EX-R003` | `EX-FNB-R-003` | ผัดไทยไข่ | 013×200g · 004×1ฟอง · 012×50g · 014×20g · 001×15ml |
+| `REC-EX-R004` | `EX-FNB-R-004` | ข้าวแกงเขียวหวานไก่ | 005×150g · 007×150ml · 006×25g · 002×250g |
+| `REC-EX-R005` | `EX-FNB-R-005` | ข้าวต้มหมู | 002×200g · 008×100g · 024×300ml |
+| `REC-EX-R006` | `EX-FNB-R-006` | ผัดพริกแกงหมู | 008×150g · 006×25g · 001×20ml · 002×250g |
+| `REC-EX-R007` | `EX-FNB-R-007` | ข้าวหน้าเป็ด | 009×150g · 002×250g · 001×10ml |
+| `REC-EX-R008` | `EX-FNB-R-008` | ต้มยำกุ้งข้าวสวย | 003×80g · 024×300ml · 025×15g · 002×200g |
+| `REC-EX-R009` | `EX-FNB-R-009` | ข้าวผัดอเมริกัน | 002×250g · 004×1ฟอง · 008×80g · 001×15ml |
+| `REC-EX-R010` | `EX-FNB-R-010` | แกงจิกปลาดุก | 010×150g · 011×150g · 007×100ml · 024×200ml |
+| `REC-EX-C001` | `EX-FNB-C-001` | เอสเพรสโซ่ | 015×18g |
+| `REC-EX-C002` | `EX-FNB-C-002` | อเมริกาโน | 015×18g · 024×150ml |
+| `REC-EX-C003` | `EX-FNB-C-003` | ลาเต้ | 015×18g · 016×180ml |
+| `REC-EX-C004` | `EX-FNB-C-004` | คาปูชิโน | 015×22g · 016×120ml |
+| `REC-EX-C005` | `EX-FNB-C-005` | มัจฉะลาเต้ | 017×10g · 016×180ml |
+| `REC-EX-C006` | `EX-FNB-C-006` | ชาไทย | 018×15g · 019×30ml · 016×100ml |
+| `REC-EX-C007` | `EX-FNB-C-007` | น้ำส้มคั้นสด | 020×200g |
+| `REC-EX-C008` | `EX-FNB-C-008` | เค้กช็อกโกแลต | 021×100g · 022×50g · 004×1ฟอง · 016×50ml · 023×20g |
+
+### 9.3 FNB — โต๊ะ/QR + ออเดอร์ + ชำระเงิน (ร้าน `RFAABC`)
+
+| ประเภท | ID / ค่า | รายละเอียด |
+|---|---|---|
+| โต๊ะ | `A1` / `A2` / `B1` | `qrToken` ตัวอย่าง `EXQR-RFAABC-A1`, `EXQR-RFAABC-A2`, `EXQR-RFAABC-B1` (ต้องไม่ซ้ำกัน) |
+| Order (paid, dine_in) | `EX-ORD-FNB-0001` | โต๊ะ A1 · source `staff` · items `EX-FNB-R-001`×1 @55 + `EX-FNB-C-006`×1 @45 · subtotal 100 · VAT 7 · serviceCharge 0 · total 107 · receipt `RFAABC-20261221-0001` · queue 1 · paidAt `2026-12-21T10:30:00+07:00` · stockDeducted true |
+| Payment | `EX-PAY-FNB-0001` | order `EX-ORD-FNB-0001` · method `cash` · amount 107 · paidAt เดียวกับ order |
+| Order (paid, online_pickup) | `EX-ORD-FNB-0002` | customer `CUS-EX-001` · pickupTime `16:30` · pickupCode `3681D0` · items `EX-FNB-R-001`×1 @55 + `EX-FNB-C-006`×1 @45 · total 107 |
+| Order (pending, dine_in) | `EX-ORD-FNB-0003` | โต๊ะ A2 · source `self` (QR) · items `EX-FNB-R-004`×2 @79 · status `pending` → ใช้ทดสอบ KOT `preparing → ready → served` |
+| Order (cancelled) | `EX-ORD-FNB-0004` | items `EX-FNB-R-001`×1 · status `cancelled` · stockDeducted true → ใช้ทดสอบคืนสต็อก (restore) |
+
+> enum จริง: `OrderStatus = pending|preparing|ready|served|paid|cancelled` · `OrderChannel = dine_in|takeaway|online_pickup` · `PaymentMethod = cash|card|qr` · `ItemStatus = pending|preparing|done`
+
+### 9.4 FNB — สต็อก/ค่าใช้จ่าย/ปิดวัน (ร้าน `RFAABC`)
+
+| ประเภท | ตัวอย่าง | รายละเอียด |
+|---|---|---|
+| IngredientUsage (deduct) | `EX-USE-FNB-0001` | order `EX-ORD-FNB-0001`: 002 −250g @0.05 · 004 −2ฟอง @5.00 · 001 −20ml @0.03 · 012 −50g @0.05 · 018 −15g @0.30 · 019 −30ml @0.06 · 016 −100ml @0.05 · รวมต้นทุน 36.90 |
+| IngredientUsage (restore) | `EX-USE-FNB-0002` | order `EX-ORD-FNB-0004` type `restore` · คืนตามสูตร R-001 ครบ 4 รายการ: 002 +250g · 004 +2ฟอง · 001 +20ml · 012 +50g |
+| Expense | `EX-EXP-FNB-001` | วันที่ 2026-12-21 · category `วัตถุดิบ` · amount 850 · note `ซื้อกุ้ง/ไข่ ตลาดสด` |
+| DailyClose | `EX-CLOSE-FNB-20261221-v1` | businessDate 2026-12-21 · version 1 · totalRevenue 107 · totalCost 36.90 · grossProfit 70.10 · orderCount 1 |
+
+### 9.5 FNB — ลูกค้า (Customer)
+
+| ID | ชื่อ | โทรศัพท์ | points | ใช้ทดสอบ |
+|---|---|---|---|---|
+| `CUS-EX-001` | ลูกค้าทดสอบ FNB | `0900000001` | 10 | สั่ง online_pickup ผ่าน `EX-ORD-FNB-0002` · ถ้าต้องทดสอบ customer login ให้ตั้ง hash ตอน seed จาก password `Cust@EX2601` (ห้ามเก็บ hash ใน master) |
+
+---
+
+## 10. Hotel — ห้อง / การจอง / Housekeeping (ร้าน `RHABAA`)
+
+> `room.status` และ `booking.status` เป็น **String** (ไม่ใช่ enum) — ค่าที่ UI ใช้จริง: `available`, `occupied`, `cleaning` / `reserved`, `checked_in`, `checked_out`, `cancelled`
+> ราคาห้องในข้อ 6.5 เป็น **net** · `booking.total` ในตารางด้านล่างเป็น **ยอดรวม VAT 7%** (ตรงกับ Bridge ข้อ 16.4)
+
+| ประเภท | ID / ห้อง | รายละเอียด |
+|---|---|---|
+| Room | `101` | `EX-HT-001` Standard · 1,200/คืน · status `occupied` |
+| Room | `102` | Standard · 1,200 · status `available` |
+| Room | `201` | `EX-HT-002` Deluxe · 1,800 · status `occupied` |
+| Room | `202` | Deluxe · 1,800 · status `available` |
+| Room | `301` | `EX-HT-003` Suite · 3,200 · status `available` |
+| Room | `401` | `EX-HT-004` Family · 2,400 · status `cleaning` |
+| Booking | `BK-EX-0001` | ห้อง 101 · guest `นายทดสอบ เข้าพัก` · checkIn `2026-12-21T14:00:00+07:00` · checkOut `2026-12-22T12:00:00+07:00` · status `reserved` · total 1,284 (net 1,200 + VAT 84) |
+| Booking | `BK-EX-0002` | ห้อง 201 · guest `นางทดสอบ พักอยู่` · status `checked_in` · total 1,926 (net 1,800 + VAT 126) |
+| Booking | `BK-EX-0003` | ห้อง 102 · guest `คุณทดสอบ เช็กเอาต์แล้ว` · status `checked_out` · total 1,284 (net 1,200 + VAT 84) · ใช้ทดสอบ Bridge `hotel.booking.checked_out` (ข้อ 16.4) |
+| Booking (edge) | `BK-EX-0004` | ห้อง 101 ช่วงเดียวกับ `BK-EX-0001` → ต้องถูกปฏิเสธ (จองทับกัน) |
+| Housekeeping | `HK-EX-0001` | ห้อง 101 · status `pending` · note `เปลี่ยนผ้าเช็ดตัว` |
+| Housekeeping | `HK-EX-0002` | ห้อง 401 · status `cleaning` · note `ทำความสะอาดหลังเช็กเอาต์` |
+
+> บริการเพิ่มในข้อ 6.5 (`EX-HT-005` อาหารเช้า 250/คน · `EX-HT-006` ทำความสะอาดเพิ่ม 300/ครั้ง) ให้ใช้เป็น order/item เพิ่มใน booking ตัวอย่างข้างบน
+
+---
+
+## 11. Pharmacy — ล็อตยา / คนไข้ / ใบสั่ง / อุณหภูมิ (ร้าน `RPCDAA`)
+
+> `DrugClass` enum จริง: `general_preparation|packaged|dangerous|controlled|psychotropic|non_medicine` · `StockMovementType`: `receive|dispense|adjustment|expiry_writeoff|return` · `OrderStatus`: `pending|paid|cancelled`
+
+### 11.1 StockBatch (ล็อต/วันหมดอายุ)
+
+| ID | SKU | batchNo | qty | expiryDate | ใช้ทดสอบ |
+|---|---|---|---|---|---|
+| `EX-BAT-PH-001` | `EX-PH-001` พาราเซตามอล | `PARA-EX-LOT01` | 120 | 2027-03-06 (+75 วัน) | ใกล้หมดอายุ → แจ้งเตือนระดับ six_to_eight_months |
+| `EX-BAT-PH-002` | `EX-PH-006` Metformin (dangerous) | `MET-EX-LOT01` | 60 | 2027-07-19 (+210 วัน) | ยาอันตราย → ต้องเภสัชกรจ่าย |
+| `EX-BAT-PH-003` | `EX-PH-007` ชุดตรวจ ATK | `ATK-EX-LOT00` | 10 | 2026-12-11 (−10 วัน) | หมดอายุแล้ว → expiry_writeoff |
+| `EX-BAT-PH-004` | `EX-PH-008` ยาหยอดตา | `EYE-EX-LOT01` | 24 | 2027-05-20 (+150 วัน) | ต้องบันทึกอุณหภูมิ/label |
+
+### 11.2 StockMovement
+
+| ID | batch | type | qty | reason / order |
+|---|---|---|---|---|
+| `EX-MOV-PH-001` | `EX-BAT-PH-001` | `receive` | +120 | รับเข้าคลังวันที่ 2026-12-01 |
+| `EX-MOV-PH-002` | `EX-BAT-PH-001` | `dispense` | −10 | order `EX-ORD-PH-0001` (จ่ายตามใบสั่ง `RX-EX-0001`) |
+| `EX-MOV-PH-003` | `EX-BAT-PH-001` | `adjustment` | −2 | นับสต็อกจริงขาด 2 เม็ด |
+| `EX-MOV-PH-004` | `EX-BAT-PH-003` | `expiry_writeoff` | −10 | หมดอายุ 2026-12-11 |
+| `EX-MOV-PH-005` | `EX-BAT-PH-004` | `return` | +1 | ลูกค้าคืนสินค้า |
+
+### 11.3 คนไข้ / ใบสั่ง / อุณหภูมิ / ป้ายยา
+
+| ประเภท | ID | รายละเอียด |
+|---|---|---|
+| Patient | `P-EX-0001` | patientCode `P0001` · `นายทดสอบ ระบบ` · โทร `0900000002` · เกิด 1990-01-15 · active true |
+| PatientAllergy | `EX-ALL-PH-001` | patient `P-EX-0001` · substance `Penicillin` · reaction `ผื่นแดง` · severity `high` |
+| Prescription | `RX-EX-0001` | customerName `นายทดสอบ ระบบ` · doctorName `นพ.ทดสอบ ตัวอย่าง` · patient `P-EX-0001` · status `dispensed` |
+| PrescriptionItem | `EX-RXI-PH-001` | prescription `RX-EX-0001` · SKU `EX-PH-001` ×10 @20 |
+| Order | `EX-ORD-PH-0001` | status `paid` · source `staff` · items `EX-PH-001` ×10 @20 · subtotal 200 · VAT 14 · total 214 · payment `cash` 214 · ใช้ทดสอบ Bridge `pharmacy.sale.paid` (ข้อ 16.4) |
+| TemperatureLog | `EX-TEMP-PH-001` | 2026-12-21T08:00:00+07:00 · อุณหภูมิ 5.0°C · ความชื้น 55 · note `ตู้เย็นยาปกติ` |
+| LabelTemplate | `EX-LABEL-PH-001` | name `EX มาตรฐาน` · pharmacyName `EXC ยาดี สาขาโรงพยาบาล` · address `123 ถนนตัวอย่าง แขวงทดสอบ เขตตัวอย่าง กรุงเทพฯ` · phone `02-000-0000` · licenseNo `EX-LICENSE-TEST` (เลขจำลอง) · warningText `อ่านฉลากก่อนใช้ยา` · active true |
+
+---
+
+## 12. Rental — ทรัพย์สิน / สัญญา / ค่าเช่า / ซ่อม (ร้าน `RRBCAA`)
+
+> `asset.status`, `contract.status`, `rent.status`, `maintenance.status` เป็น **String** — ค่าที่ UI ใช้: `available|rented` / `active|expired|cancelled` / `pending|paid|overdue` / `pending|in_progress|done` (priority `normal|high`)
+> `contract.rentAmount` เป็น **net** · `rent.amount` ในตารางด้านล่างเป็น **ยอดรวม VAT 7%** (ตรงกับ Bridge ข้อ 16.4)
+
+| ประเภท | ID | รายละเอียด |
+|---|---|---|
+| Asset | `AST-EX-001` | `EX-RN-003` เครื่องโปรเจคเตอร์ · assetType `equipment` · price 500/วัน · status `rented` |
+| Asset | `AST-EX-002` | `EX-RN-004` จักรยานให้เช่า · assetType `equipment` · price 200/วัน · status `available` |
+| Contract | `CTR-EX-001` | asset `AST-EX-001` · tenant `บริษัท ผู้เช่าทดสอบ จำกัด` · 2026-12-01 → 2027-01-01 · rentAmount 15,000 (30 วัน × 500) · status `active` |
+| Rent | `RENT-EX-001` | contract `CTR-EX-001` · amount 16,050 (net 15,000 + VAT 1,050) · dueDate 2026-12-31 · status `pending` |
+| Rent | `RENT-EX-002` | contract `CTR-EX-001` · amount 16,050 (net 15,000 + VAT 1,050) · paidAt 2026-11-30 · status `paid` (ใช้ทดสอบ Bridge `rent.receipt`) |
+| Maintenance | `MNT-EX-001` | asset `AST-EX-002` · description `เปลี่ยนยางในล้อหน้า` · cost 300 · status `pending` · priority `normal` |
+
+> `EX-RN-001` โต๊ะทำงาน 150/วัน · `EX-RN-002` ห้องประชุม 300/ชม. · `EX-RN-005` พื้นที่จัดงาน 2,500/วัน — ใช้สร้าง asset/contract เพิ่มได้จากตารางนี้ **โดยไม่ต้องตั้งชื่อเอง**
+
+---
+
+## 13. Retail — โปรโมชัน / สต็อก / ออเดอร์ (ร้าน `RTCCAA`)
+
+> `StockMovementType` enum จริง: `receive|sale|adjust|damage|return` · `OrderStatus`: `pending|paid|cancelled` · `PaymentMethod`: `cash|card|qr`
+
+| ประเภท | ID | รายละเอียด |
+|---|---|---|
+| Promotion | `PROMO-EX-001` | name `ลด 10 บาท น้ำดื่ม 500 มล.` · promoType `fixed` · value 10 · 2026-12-01 → 2026-12-31 · active true |
+| Order | `EX-ORD-RT-0001` | status `paid` · items `EX-RT-001`×2 @10 + `EX-RT-006`×1 @35 · total 55 · payment `cash` 55 |
+| StockMovement | `EX-MOV-RT-001` | `EX-RT-001` type `receive` +120 · unitCost 6 · note `สต็อกเปิด` |
+| StockMovement | `EX-MOV-RT-002` | `EX-RT-001` type `sale` −2 · order `EX-ORD-RT-0001` |
+| StockMovement | `EX-MOV-RT-003` | `EX-RT-004` type `adjust` −1 · note `นับสต็อกจริงขาด 1` |
+| StockMovement | `EX-MOV-RT-004` | `EX-RT-003` type `damage` −1 · note `กระป๋องบุบ` |
+| StockMovement | `EX-MOV-RT-005` | `EX-RT-007` type `return` +1 · note `ลูกค้าคืนสินค้า` |
+
+---
+
+## 14. Service — งานบริการ / สัญญา (ร้าน `RSUAAA`)
+
+> `Booking.status` / `ServiceContract.status` เป็น **String** — ค่าที่ UI ใช้: `pending|confirmed|in_progress|done|cancelled` / `active|completed|cancelled`
+
+| ประเภท | ID | รายละเอียด |
+|---|---|---|
+| Booking | `SVBK-EX-0001` | customer `คุณลูกค้า ทดสอบ` · service `EX-SV-001` ทำความสะอาดบ้าน · start `2026-12-22T10:00:00+07:00` · end `12:00` · status `pending` · note `ทำความสะอาด 3 ห้อง` |
+| Booking | `SVBK-EX-0002` | customer `คุณลูกค้า ทดสอบ` · service `EX-SV-002` ซ่อมแอร์ · start 2026-12-20 · status `done` |
+| Booking | `SVBK-EX-0003` | service `EX-SV-005` รับส่งเอกสาร · status `cancelled` · statusBeforeCancel `pending` |
+| ServiceContract | `SVCT-EX-0001` | customer `บริษัท สำนักงานทดสอบ จำกัด` · service `EX-SV-001` · start 2026-12-01 · end 2026-12-31 · amount 3,424 (4 ครั้ง × 800 = net 3,200 + VAT 224) · status `active` · ใช้ทดสอบ Bridge `service.contract.paid` (ข้อ 16.4) |
+
+> บริการ `EX-SV-003` สอนพิเศษ 400/ชม. และ `EX-SV-004` ตัดเย็บ 350/ชิ้น ให้ใช้เป็น serviceId ใน booking เพิ่มได้ ไม่ต้องตั้งชื่อใหม่
+
+---
+
+## 15. Core (Accounting Hub) — group / เอกสารการเงิน / บัญชี
+
+### 15.1 Group & membership (RBAC)
+
+> ระบบมี group พื้นฐานอยู่แล้ว: id `1 = Superadmin` (is_system true) · `2 = Admin` (true) · `3 = User` (false) — `users.role` คือสิ่งให้สิทธิ์หลัก (C9) group ใช้สำหรับ permission matrix เพิ่มเติม
+
+| user | email | group | ใช้ทดสอบ |
+|---|---|---|---|
+| U01 | `superadmin@exa.example.test` | `1 Superadmin` | เห็น `/admin` จัดการ group/permission/license |
+| U02 | `admin.core@exa.example.test` | `2 Admin` | เห็นหน้าบริษัทตัวเอง ถูกปฏิเสธหน้า superadmin |
+| U03 | `user.core@exa.example.test` | `3 User` | เข้า `/admin` ได้ 403 |
+
+| ตาราง | ตัวอย่าง seed | หมายเหตุ |
+|---|---|---|
+| `user_groups` | U01→group `1` · U02→group `2` · U03→group `3` | membership ตามตาราง user ด้านบน (1 user ต่อ 1 group ในชุดนี้) |
+| `group_permissions` | group `1` = `settings:write`, `support:read`, `support:reply` · group `2` = `support:read`, `support:reply` · group `3` = ไม่มี (`read-only`) | ใช้ทดสอบ permission matrix; `users.role` ยังเป็นสิทธิ์หลักตาม C9 |
+
+> ตัวอย่าง permission: `settings:write` เฉพาะ Superadmin · `support:read` / `support:reply` สำหรับ Admin · User อ่านอย่างเดียว — **ห้ามเพิ่ม role ใหม่เอง** ให้ใช้ lowercase `superadmin|admin|user` ตาม C9
+
+### 15.2 company_settings (บริษัท `EX-CO-01`)
+
+| ฟิลด์ | ค่าตัวอย่าง |
+|---|---|
+| `company_name` | `Example Food & Beverage Group Co., Ltd.` |
+| `tax_id` | `9900000000015` (ข้อ 8.1) |
+| `address` | `123 ถนนตัวอย่าง แขวงทดสอบ เขตตัวอย่าง กรุงเทพฯ 10110` |
+| `phone` / `email` / `website` | `02-000-0000` / `contact@exa.example.test` / `https://exa.example.test` |
+| `vat_rate` / `withholding_tax_rate` | `7.00` / `3.00` |
+| `is_vat_registered` / `currency` | `true` / `THB` |
+| prefix | invoice `INV` · quotation `QT` · receipt `REC` · journal `GJ` |
+| `bank_*` | `ธนาคารตัวอย่าง` / `บัญชีทดสอบ MBSuite` / `000-0-00000-0` / `สาขาตัวอย่าง` (เลขจำลองทั้งหมด) |
+
+### 15.3 เอกสารการเงิน (บริษัท `EX-CO-01`)
+
+| ตาราง | ID / เลขที่ | รายละเอียด |
+|---|---|---|
+| `contacts` | `CT-EX-001` | `บริษัท ลูกค้าทดสอบ จำกัด` · `buyer@exc.example.test` · `0900000003` · tax_id `9900000000024` (ใช้ TIN บริษัทอื่นเป็นคู่ค้า ตามข้อ 8.4) |
+| `invoices` | `INV-EX-202612-0001` | issue 2026-12-21 · due 2026-12-28 · contact `CT-EX-001` · net 1,000 · VAT 70 · total 1,070 · discount 0 · status `sent` |
+| `invoice_items` | `EX-INVI-001` | invoice ข้างบน · description `ค่าบริการอาหารทดสอบ` · qty 1 · unit_price 1,000 · total 1,000 |
+| `payments` (AR) | `PM-EX-202612-0001` | invoice ข้างบน · amount 1,070 · date 2026-12-21 · method `bank_transfer` · status `completed` · wht 0 |
+| `quotations` | `QT-EX-202612-0001` | status `draft` |
+| `expenses` | `EXP-EX-202612-0001` | title `ค่าแก๊สร้าน` · amount 500 · date 2026-12-20 · status `paid` · contact `CT-EX-001` |
+| `payment_vouchers` | `PV-EX-202612-0001` | issue 2026-12-20 · amount 500 · status `issued` |
+| `services` (catalog) | `SVC-EX-001` | service_code `SVC-EX-001` · name `ค่าบริการอาหารทดสอบ` · service_type `service` · unit_price 1,000 · is_wht_applicable `true` |
+| `chart_of_accounts` | `1121` ลูกหนี้การค้า · `4110` รายได้จากการขาย · `2121` ภาษีขาย · `1111` เงินสด | ใช้รหัสจริงจาก `lib/journaling.ts` (COA_ACCOUNTS) ห้ามตั้งเลขบัญชีเอง |
+| `journal_entries` | `GJ-EX-202612-0001` | 2026-12-21 · อ้าง invoice `INV-EX-202612-0001` · debit `1121` 1,070 · credit `4110` 1,000 + `2121` 70 · VAT 70 |
+
+### 15.4 หมายเหตุภาษีที่ต้องใช้กับเอกสารข้างบน
+
+- VAT 7% ของ net 1,000 = 70 · total 1,070 (ไม่หัก ณ ที่จ่าย) — ตรงกับ `TH_TAX_PROFILE`
+- ถ้าทดสอบ WHT 3% ให้ตั้ง `wht_amount = 30` ใน `payments` และเพิ่ม journal debit `1142` / credit `1121` 30 ตาม COA_ACCOUNTS
+- `company_id` ในทุกตารางต้องเป็น **numeric id ที่ seed ให้** ไม่ใช่ `EX-CO-01` (ข้อ 0.1)
+
+---
+
+## 16. ตัวอย่าง JSON สำหรับเรียก API (ต้องส่งแบบนี้ อย่าเดาเอง)
+
+### 16.1 Login (6 module + Core)
+
+```json
+{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABC"}
+```
+
+Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}` (ไม่ส่ง `shopCode`) · Pharmacy เพิ่ม `"portal":"owner"` หรือ `"portal":"staff"` (ข้อ 0.4–0.5)
+
+### 16.2 Register
+
+```json
+{"name":"ฌอน ทดสอบ","email":"signup.happy@signup.example.test","password":"Signup@EX2601","confirmPassword":"Signup@EX2601","companyName":"Example Signup Shop","acceptTerms":true,"businessType":"restaurant"}
+```
+
+```json
+{"shopName":"ร้านสมัครใหม่ ทดสอบ","ownerName":"ฌอน ทดสอบ","email":"signup.happy@signup.example.test","password":"Signup@EX2601","shopType":"rice","acceptTerms":true}
+```
+
+> ตัวอย่างแรก = Core `/api/register` · ตัวอย่างที่สอง = FNB `/api/register` (`shopType` ได้ `rice|coffee`) · `acceptTerms` ต้องเป็น `true` · ใช้ SG01–SG05 ในข้อ 5 เป็นชุดทดสอบ
+
+### 16.3 Bridge envelope — `order.paid` (FNB → Core)
+
+```json
+{
+  "event": "order.paid",
+  "event_version": 1,
+  "idempotency_key": "fnb:order.paid:EX-ORD-FNB-0001",
+  "company_id": 1,
+  "shop_code": null,
+  "source_app": "fnb",
+  "source_id": "EX-ORD-FNB-0001",
+  "occurred_at": "2026-12-21T10:30:00+07:00",
+  "correlation_id": "fnb:order.paid:EX-ORD-FNB-0001",
+  "data": {
+    "order_id": "EX-ORD-FNB-0001",
+    "table_number": "A1",
+    "items": [
+      {"product_id": null, "product_name": "ข้าวผัดไข่", "qty": 1, "price": 55},
+      {"product_id": null, "product_name": "ชาไทย", "qty": 1, "price": 45}
+    ],
+    "total": 107,
+    "payment_method": "cash",
+    "paid_at": "2026-12-21T10:30:00+07:00",
+    "currency": "THB"
+  }
+}
+```
+
+> `company_id: 1` หมายถึง **numeric `companies.id` ที่ seed ให้** (แทน `EX-CO-01`) · ต้องตรงกับ bridge key ของ tenant มิเช่นนั้น 403 `company_id does not match bridge key` (SEC-02) · ร้าน standalone ที่ยังไม่ linked ให้ส่ง `company_id: null` + `shop_code` → ถูกเก็บใน outbox สถานะ `awaiting_link` และ **ไม่ส่งเข้า Core** (ห้ามแก้เป็น company id เอง)
+
+### 16.4 data สำหรับ event อื่น (ใส่ใน envelope เดียวกันเปลี่ยน `event`/`idempotency_key`)
+
+| event | `data` ตัวอย่าง (ฟิลด์ที่ validation ต้องการ) |
+|---|---|
+| `rent.receipt` | `{"receipt_id":"RENT-EX-002","amount":16050,"vat_amount":1050,"wht_amount":0,"paid_at":"2026-11-30T09:00:00+07:00","payment_method":"bank_transfer","contract_id":"CTR-EX-001","tenant_name":"บริษัท ผู้เช่าทดสอบ จำกัด","period":"2026-12"}` |
+| `hotel.booking.checked_out` | `{"booking_id":"BK-EX-0003","amount":1284,"vat_amount":84,"paid_at":"2026-12-21T12:00:00+07:00","payment_method":"card","guest_name":"คุณทดสอบ เช็กเอาต์แล้ว","room_number":"102","check_out":"2026-12-21T12:00:00+07:00"}` |
+| `pharmacy.sale.paid` | `{"order_id":"EX-ORD-PH-0001","amount":214,"vat_amount":14,"paid_at":"2026-12-21T11:00:00+07:00","payment_method":"cash"}` |
+| `service.contract.paid` | `{"contract_id":"SVCT-EX-0001","amount":3424,"vat_amount":224,"paid_at":"2026-12-21T15:00:00+07:00","payment_method":"bank_transfer","customer_name":"บริษัท สำนักงานทดสอบ จำกัด"}` |
+| `payment.received` | ใช้ `data` รูปแบบเดียวกับ `order.paid` ได้ (ต้องมี `order_id` หรือ `id`) |
+
+> field ที่ใช้ได้: `receipt_id` หรือ `rent_id`/`id` · `booking_id` หรือ `id` · `order_id` หรือ `id` · `contract_id` หรือ `id` · `amount` หรือ `total` (`amount > 0` ทุก event) · `vat_amount` ต้อง ≤ `amount` · `paid_at` ต้องเป็นวันที่ valid · `company_id` ถ้าส่งต้องตรงกับ tenant ของ bridge key
+
+---
+
+## 17. การเชื่อมโยงข้ามโมดูล (ไม่มี SSO · อย่าสับสน)
+
+| ร้าน | `core_company_id` | Bridge | หมายเหตุ |
+|---|---|---|---|
+| Core `shops` (ตารางกลาง) | ใช้ `shop_code` ตามข้อ 2/3 · `company_id` = numeric id หรือ `null` | — | เก็บ mapping กับร้านของแต่ละโมดูล; **ห้าม**ใช้ `#id` เป็น shop code |
+| `RFAABC` และเฟรนชายอื่น ๆ (ข้อ 2) | numeric id ของ `EX-CO-01`/`02`/`03` ตามบริษัท | configured (key ตั้งตอน seed) | ส่ง event เข้า Core ได้ |
+| `RFUAAA`, `RFUBBB`, `RFUCCC`, `RTUAAA`, `RTUBBB`, `RPUAAA`, `RHUAAA`, `RRUAAA`, `RSUAAA`, `RSUBBB` (standalone ข้อ 3) | `null` | ยังไม่ configured / `awaiting_link` | หลัง seed อย่าเดา company id ให้ร้านเหล่านี้ — ต้อง link โดยเจ้าของก่อน |
+| ทุก user | `core_user_id` เป็น reference อย่างเดียว | — | ล็อกอินแยกทุกแอป (C2) · อีเมลซ้ำกันได้คนละ role/คนละร้าน |
+| Bridge key / secret | **ห้าม**เก็บในไฟล์นี้ | เก็บใน isolated test env เท่านั้น | ไฟล์นี้เก็บแค่ state `configured|not configured` |
+
+---
+
+## 18. ประวัติการเปลี่ยนแปลง
 
 | วันที่ | ผู้ทำ | การเปลี่ยนแปลง |
 |---|---|---|
 | 2026-12-21 | ฌอน | สร้างไฟล์ชุดข้อมูลตัวอย่างกลางครั้งแรก: บริษัท 3 · แฟรนชาย 15 · standalone 10 · user ถาวร 20 · signup 5 · สินค้า 50 (รวม 1 ไฟล์) |
 | 2026-12-21 | ฌอน | เพิ่มเลขผู้เสียภาษี (TIN) จำลอง 13 หลักผ่าน checksum: บริษัท 3 · เฟรนชาย 15 · standalone 10 (ข้อ 8) |
 | 2026-12-21 | ฌอน | `Developer-Team/README.md` เปลี่ยนเป็นประกาศแจ้ง Dev ทุกคน: ยกเลิกชุดเดิม + ใช้ไฟล์นี้เป็นแหล่งความจริงเดียว (ชุดเก่าลบจาก DB ได้เลยตามคำสั่งเจ้าของ) |
+| 2026-12-21 | ฌอน | เพิ่มข้อ 9–17: วัตถุดิบ/สูตร/โต๊ะ/ออเดอร์/สต็อก/ปิดวัน FNB · ห้อง/การจอง/housekeeping · ล็อตยา/คนไข้/ใบสั่ง/อุณหภูมิ · ทรัพย์สิน/สัญญา/ค่าเช่า · โปรโมชัน/สต็อก retail · booking/sัญญาบริการ · group/เอกสารการเงิน/Core · JSON login/register/Bridge · cross-module map — ห้าม Dev แต่ง record/payload เอง |
+| 2026-12-21 | ฌอน | แก้ Anti-Drift รอบตรวจความครบ: ชื่อร้าน H01 เป็นภาษาไทยล้วน · credential เก่าถูกยกเลิก (เหลือ email เพื่อ cleanup) · waiter role พร้อมใช้งาน (migration apply 13/16 ธ.ค.) · ปรับยอด VAT ใน hotel/pharmacy/rental/service ให้ตรงกับ payload Bridge · แก้ต้นทุน DailyClose เป็น 36.90 |
