@@ -1,0 +1,22 @@
+# แก้ตามรายงาน Site Map Core (2026-12-21)
+
+อ้างอิงรายงาน: 80 routes, พบ 7 หน้า UX มีปัญหา
+
+| ID | หน้า | ผลตรวจซ้ำ | การแก้ |
+|---|---|---|---|
+| CORE-21-01 | `/admin/groups`, `/admin/members` | หน้ามี spinner อยู่แล้ว ใช้เวลา ~4 วิ (cold start + auth/queries) | ไม่ใช่หน้าค้าง; วัดเวลาและบันทึก (การ optimize API แยกงาน) |
+| CORE-21-02 | `/payments/edit/1`, `/payments/print/1` | ไม่ค้างตลอด: หลัง API 404 (~4 วิ) ขึ้น "ไม่พบข้อมูล" | จำกัดเวลาการเรียก API ด้วย `AbortSignal.timeout(15000)` |
+| CORE-21-03 | `/invoices/edit/19` | id ที่มีอยู่แสดงฟอร์มปกติ; id ที่ไม่มีเดิมไม่แสดงอะไรเลย | แทน `notFound()` ด้วยข้อความ "ไม่พบใบแจ้งหนี้" + ปุ่มกลับรายการ (ทดสอบ `999999` แล้ว) |
+| CORE-21-04 | `/expenses/1/wht53`, `/inventory/edit/1` | 404 ถูกต้องตาม id ที่ไม่มี; รายการจริงมีลิงก์แก้ไขของแถวที่มีอยู่ | ยืนยันว่าเป็นพฤติกรรมถูกต้อง ไม่แก้โค้ด |
+| CORE-21-05 | Terms/Privacy/Help ไม่มีลิงก์ใน sidebar | — | เพิ่ม "ข้อกำหนด · ความเป็นส่วนตัว · ช่วยเหลือ" ที่ด้านล่าง sidebar (`2fdb9f3`) |
+| เพิ่ม | Terms ขาด IP/refund, Privacy ขาด DPO | — | เพิ่มหัวข้อทรัพย์สินทางปัญญา, คืนเงิน/ยกเลิก, DPO/PDPC contact (`01e5c0b`) |
+
+## หลักฐาน (deployed หลัง deploy)
+- sidebar มีครบ: `ข้อกำหนด`, `ความเป็นส่วนตัว`, `ช่วยเหลือ`
+- `/payments/edit/1`: `loading:false, notFound:true`
+- `/invoices/edit/999999`: `hasMsg:true, hasBack:true`
+- `/terms`: มี "ทรัพย์สินทางปัญญา" และ "การคืนเงิน"
+- `/privacy`: มี "DPO" และ "สคส"
+
+## Commit (Core)
+`2fdb9f3` sidebar/not-found/abort · `01e5c0b` legal content
