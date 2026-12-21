@@ -238,3 +238,25 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 
 ### 9.5 Limitations
 ไม่มีการทดสอบ live/penetration testing, ไม่ได้อ่านค่า secret, ไม่ได้ตรวจ Vercel/database/Core infrastructure, dependency audit อาศัย database ภายนอก ณ วันนี้, ไม่ได้ตรวจ supply chain ของ build scripts
+
+## 10) ยืนยันการแก้ของ Dev (commit `85d399e`)
+
+> ตรวจเมื่อ 2026-12-21 · ไม่ได้แก้ code · หลักฐาน = git 85d399e ในเครื่อง + HTTP headers/CSS/HTML จาก production จริง `https://micro-business-rental.vercel.app` (ไม่ต้องล็อกอิน) · การทดสอบที่ต้องล็อกอินยังไม่ได้ทำ
+
+| สิ่งที่ Dev บอกว่าแก้ | หลักฐานที่ตรวจได้ | ผล |
+|---|---|---|
+| ชื่อแบรนด์ FIELDNOTE → Rental Suite / MBSuite | `app/page.tsx` ใน 85d399e เปลี่ยนแล้ว · HTML production ไม่มี `FIELDNOTE` เหลือ พบ `Rental Suite` + `MBSuite` | ✅ จริง (ยืนยัน production) |
+| CSP + X-Frame-Options DENY | `next.config.ts` เพิ่ม CSP · production header: `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'` และ `x-frame-options: DENY` | ✅ จริง (ยืนยัน production) |
+| Image proxy: raster allowlist + nosniff + cache private | `app/api/images/[...pathname]/route.ts` เพิ่ม allowlist png/jpeg/webp/gif/avif + `nosniff` + `private, max-age=86400` | ✅ จริงบางส่วน — ยัง **ไม่มีการตรวจสิทธิ์** (SEC-01 ยังเปิดอยู่) ใครมี pathname ยังอ่านภาพได้ |
+| Focus indicator ทุกปุ่ม | `app/globals.css` เพิ่ม `:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }` · CSS production มีจริง | 🟡 จริงบางส่วน — outline สี `currentColor` บนพื้นครีมอาจกลืนกับปุ่มตัวอักษรสีขาว ยังไม่ได้ตรวจด้วยตา |
+| Touch target ≥44px | CSS production: `@media(pointer:coarse){button,[role=button],input,select,textarea{min-height:44px}}` | ✅ จริง (code + production CSS) · ยังไม่ได้ทดสอบบนอุปกรณ์สัมผัสจริง |
+| Safe area | `layout.tsx` มี `viewportFit: "cover"` · CSS production มี `safe-area-inset-left/right` เท่านั้น | 🟡 จริงบางส่วน — ไม่มี `safe-area-inset-top/bottom` ให้ fixed top bar/drawer |
+| Contrast (RENTAL-21-08) | ไม่มี commit นี้แตะสีข้อความ | ❌ ยังไม่แก้ (ตรงกับที่ Dev แจ้ง) |
+| `/staff/login` ฟอร์มซ้อน | ไม่มี commit นี้แตะ | ❌ ยังไม่แก้ |
+| `/legal` ไม่มีใน sidebar | sidebar มี Terms/Privacy (5d46f65) แต่ไม่มี `/legal` | ❌ ยังไม่แก้ |
+| Rate limit in-memory / revoke JWT | ไม่มี commit นี้แตะ | ❌ ยังไม่แก้ |
+
+**Notes:**
+- Commit `85d399e` มีจริงใน Rental repo แต่ local branch (`master`) ยังนำหน้า `origin/master` 8 commits → ยืนยันไม่ได้ว่า Vercel deploy จาก hash นี้ตรง ๆ (ไม่มีสิทธิ์ Vercel) แต่พฤติกรรมบน production ตรงกับ diff ของ 85d399e
+- `d827e91` เป็น commit เอกสารใน repo MBSuite (เพิ่ม `Developer-Team/dev-queue/qa-2026-12-20/RENTAL-SITEMAP-FIXES-2026-12-21.md`) ไม่ใช่ commit code ของ Rental
+- RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) แต่ยังไม่ได้ทดสอบ live หลังล็อกอิน
