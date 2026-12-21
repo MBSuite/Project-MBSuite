@@ -152,3 +152,29 @@
 - ไม่ได้อ่านค่าความลับใน `.env*` ตามนโยบาย
 - ไม่ได้ทดสอบ behavior runtime เช่น rate-limit จริง หรือ multi-instance (สมมติฐานจากโค้ด)
 - การประเมิน contrast/UX อยู่ในหัวข้อ 6–7 ไม่ใช่ส่วนความปลอดภัย
+
+## 9) Retest หลัง dev แก้ (2026-12-21) — MODE: TESTER-RETEST
+
+> ตรวจใหม่บน deployed + โค้ดหลัง commit `08e9d25`, `412b20d` (Hotel repo) · เอกสาร `a19c963` · ✅ ผ่าน · 🟠 ผ่านบางส่วน · ❌ ยังไม่ผ่าน · ⏸ ยังไม่ได้ตรวจซ้ำ
+> **หมายเหตุ:** บัญชีทดสอบเดิม `qa.test.hotel.*` ถูก retire (ตาม `Developer-Team/README.md`) → ล็อกอินได้ 401 ไม่ใช่บั๊ก จึงตรวจหน้า staff ซ้ำบน deployed รอบนี้ไม่ได้
+
+| เรื่องที่ dev แจ้ง | สถานะ | หลักฐานที่ตรวจใหม่ |
+|---|---|---|
+| Login ไม่มี rate limit | ❌ ยังไม่ผ่านจริง | มีโค้ดใน `08e9d25` แต่ตัวนับเป็น in-memory ต่อ serverless instance; dev ยิงผิด 12 ครั้งได้ 401 ทุกครั้ง — ผมไม่ทดสอบซ้ำเองเพราะเป็นการ brute-force |
+| CSP / กันฝัง iframe | ✅ | header จาก deployed: `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'` + `x-frame-options: DENY` (หมายเหตุ: CSP ยังไม่มี `default-src`/`script-src`) |
+| Image proxy สะท้อน content-type อะไรก็ได้ | ✅ (ตรวจโค้ด) | allowlist เฉพาะ raster image + `nosniff` + `Cache-Control: private`; ยังทดสอบสดไม่ได้เพราะไม่มี pathname ของ blob |
+| รหัสผ่านพนักงานขั้นต่ำ 6 → 8 | ✅ | diff `app/api/users/route.ts` และ `users/[id]/route.ts` เป็น `min(8)` |
+| ปุ่ม/ช่องกรอก ≥44px บน touch | ✅ หน้า public | วัดจริงที่ 390px touch: `pointer: coarse` = true และ control มี `min-height: 44px` (ลิงก์ในประโยคที่เหลือเล็กกว่าเป็นข้อยกเว้น) · หน้า staff ⏸ |
+| Input ไม่มี label (settings) | 🟠 ผ่านบางส่วน | เพิ่ม aria-label 3 จุดใหม่ + 2 จุดเดิมมีแล้ว แต่ input แก้ชื่อหมวดหมู่ (`app/staff/settings/page.tsx` บรรทัด ~170 แสดงตอนกดแก้ไข) ยังไม่มี label/aria-label |
+| Terms ขาด IP / คืนเงิน | ✅ | หน้า deployed มีคำว่า "ทรัพย์สินทางปัญญา" และ "คืนเงิน" แล้ว |
+| Company data | 🟠 ผ่านบางส่วน | `/privacy` ไม่มี placeholder และมี DPO แล้ว · `/legal` ยังเหลือ `[เบอร์โทร]` |
+| Terms/Privacy ลิงก์ใน sidebar | ✅ (ตรวจโค้ด) | `components/staff/shell.tsx` มีเมนู ข้อกำหนด + ความเป็นส่วนตัว (role admin) หลัง `ed3a4cf` · ยืนยันบนจอไม่ได้เพราะล็อกอินไม่ได้ |
+| Contrast ข้อความรอง | ❌ ยังไม่ผ่าน | วัดใหม่: `/` 10 จุด (ratio 2.92–3.82) · `/login` 5 จุด (3.99) · `/terms` ผ่าน 0 จุด |
+| LCP ~2.5s | ⏸ หน้า staff | หน้า public วัดใหม่ 148–884ms ผ่าน · หน้า staff ตรวจซ้ำไม่ได้ |
+| Revoke JWT ตอน logout | ❌ ยังไม่แก้ | `lib/auth/session.ts` ยังลบแค่ cookie |
+| Upload magic bytes | ❌ ยังไม่แก้ | `app/api/upload/route.ts` ยังตรวจแค่นามสกุล |
+| PWA manifest / service worker | ❌ ยังไม่แก้ | `public/` ยังไม่มี manifest/service worker |
+
+**เพิ่มเติมจากรอบรีเทส:** มี endpoint ใหม่ `/api/support/message` (ส่งคำขอถึง Core Support Inbox) — ตรวจโค้ดแล้วต้องเป็น admin, จำกัดความยาว field, ปลายทางมาจาก env (ไม่ใช่ input ผู้ใช้) จึงไม่พบประเด็นใหม่ · ใน `/legal` ยังต้องเติมเบอร์โทรจริง
+
+**สรุปให้พี่ฆัง:** งานที่ปิดได้จริงรอบนี้ = CSP/framing, image content-type, รหัสผ่าน 8 ตัว, touch target หน้า public, Terms IP/คืนเงิน, sidebar Terms/Privacy · ที่ยังค้าง = rate limit จริงบน deployed, contrast, label ที่เหลือ, เบอร์โทรใน legal, revoke JWT, upload magic bytes, PWA · ส่วน LCP/หน้า staff ต้องรอข้อมูลบัญชีทดสอบใหม่จึงตรวจซ้ำได้
