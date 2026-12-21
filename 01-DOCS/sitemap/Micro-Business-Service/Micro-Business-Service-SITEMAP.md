@@ -80,7 +80,17 @@
 
 **ยังไม่ได้ตรวจ:** contrast จริง · tab order ทั้งหน้า · screen reader · zoom 200% · Safari/iOS จริง · ตารางข้อมูลจริงบนมือถือ (ใน headless ข้อมูลยังไม่ขึ้นตอนวัด)
 
-## 7) หมายเหตุ
+## 7) Security Review
+
+> รายงานเต็ม: [`Micro-Business-Service-SECURITY-REVIEW.md`](Micro-Business-Service-SECURITY-REVIEW.md) · static source review + live header check 2026-12-21
+
+- **ไม่พบ Critical/High ที่ยืนยันได้** · Medium 3 · Low 5 · Informational หลายข้อ
+- **ผ่าน:** ทุก API ธุรกิจใช้ `requireRole()` + tenant จาก session · query มี `companyId` ทุกจุด · parameterized SQL ทั้งหมด · อัปโหลดตรวจ magic bytes + private blob + เสิร์ฟเฉพาะรูปของร้าน · ไม่มี secret ใน git · `pnpm audit --prod` ไม่พบช่องโหว่ที่รู้จัก · headers (nosniff, frame DENY, HSTS, referrer, permissions) ถูกส่งจริง
+- **ควรแก้ (Medium):** ไม่มี CSP · register rate limit เป็น in-memory ต่อ instance · สมัครแล้วไม่ยืนยันอีเมลและไม่มี flow รีเซ็ตรหัสผ่าน
+- **ควรพิจารณา (Low):** JWT 7 วันไม่ถูก revoke เมื่อเปลี่ยนรหัสผ่าน/ logout ฝั่ง server · `X-Forwarded-For` ค่าแรกอาจปลอมได้ · ไม่มี CSRF token (พึ่ง SameSite=Lax) · API ตอบ `Cache-Control: public` · bridge key ใช้ `SESSION_SECRET` ร่วมกับ JWT · ฟิลด์ข้อความบางจุดไม่จำกัดความยาว
+- **ยังไม่ได้ตรวจ:** pentest/dynamic exploit, MBS Core/Admin, cookie flags จาก Set-Cookie จริง, XFF spoofing บน Vercel
+
+## 8) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
 - ภาพทั้งหมดถ่ายที่ viewport เดียวกันด้วย browser จริง ไม่ได้ตัดสินจากโค้ดหรือความจำ
