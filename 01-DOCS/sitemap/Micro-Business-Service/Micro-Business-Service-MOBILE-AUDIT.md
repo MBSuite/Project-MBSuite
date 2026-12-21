@@ -80,7 +80,7 @@
 |---|---|---|
 | SVC-M-01 เป้ากด ≥44px | ❌ ยังไม่แก้ | ยังพบ 2–7 จุด/หน้า: เปิดเมนู 40×40, ปิด 36×36, ปุ่มหลัก 34–38, แท็บ 32–34 |
 | SVC-M-02 ตาราง scroll wrapper | ❌ ยังไม่แก้ | `overflow-x-auto` ไม่มี `tabindex`/`role`/`aria-label` |
-| SVC-M-03 ESC ปิด drawer | ❌ ยังไม่แก้ | ไม่มี keydown/Escape handler ใน `components/staff/shell.tsx` |
+| SVC-M-03 ESC ปิด drawer | ❌ ยังไม่แก้ | ยืนยันซ้ำบนร้านทดสอบใหม่ `R57D3F8`: เปิด/ปิดด้วยปุ่มได้ แต่ ESC ไม่ปิด |
 | SVC-M-04 PWA | ❌ ยังไม่แก้ | `manifest = false` ทุกหน้า |
 | SVC-M-05..08 | ❌ ยังไม่แก้ | ไม่พบ safe-area/dvh/motion-reduce/text-wrap ในโค้ด |
 | SVC-M-10 Terms/Privacy sidebar | ✅ แก้แล้ว | ทุกหน้า staff มีลิงก์ครบ 3 (commit `9eb5868`) |

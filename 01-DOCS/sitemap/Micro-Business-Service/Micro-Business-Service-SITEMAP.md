@@ -7,7 +7,7 @@
 
 - **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
 - เปิดคลิกจริงครบทั้ง 14 route (2026-12-21) ด้วยบัญชี QA Owner
-- ✅ ใช้งานได้ปกติ 11 · 🟠 มีปัญหา 3 ข้อ (โหลดช้า 1 · ลิงก์ sidebar ไม่ครบ 1 · เอกสารกฎหมายมี placeholder 1)
+- ✅ ใช้งานได้ปกติ 11 · 🟠 มีปัญหา 3 ข้อ → รีเทสต์ 2026-12-21: แก้แล้ว 2 (sidebar, placeholder) · ยังเหลือโหลดช้า 1 · 🔴 พบใหม่ 1 Blocker (สมัครผ่านหน้าเว็บไม่ได้)
 - มี API routes อีกหลายตัวใต้ `app/api/**` (auth, bookings, contracts, products, users, settings, upload, bridge-sync ฯลฯ) — ไม่นับเป็นหน้าเว็บ จึงไม่อยู่ใน sitemap นี้
 - ⚠️ **1 หน้าที่เงื่อนไขกำหนดว่าต้องมีใน sidebar แต่ไม่มี: Terms และ Privacy** (Help มีแล้ว) — ดูหัวข้อ 5
 
@@ -19,6 +19,7 @@
 | SERVICE-21-02 | ทั่วทั้งแอป | Terms และ Privacy ไม่มีลิงก์ใน sidebar (Help มี) — มีเฉพาะที่ `/login`, `/register`, `/legal` | 🟠 Friction | ต้องมีลิงก์ Terms/Privacy/Help ใน sidebar ครบ 3 | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — sidebar มีครบ 3) |
 | SERVICE-21-03 | `/terms`, `/privacy`, `/legal` | เอกสารกฎหมายยังมี placeholder ที่ไม่ได้กรอกจริง: `[ชื่อนิติบุคคล]`, `[ที่อยู่]`, `[อีเมลติดต่อ]`, `[X วัน]`, `[X ปี]` | 🟠 Friction | เอกสารที่ผู้ใช้เห็นจริงต้องไม่มี placeholder ค้าง | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — ไม่พบ placeholder) |
 | SERVICE-21-04 | `/login` | เมื่อล็อกอินอยู่แล้วเปิด `/login` จะถูกพาไป `/staff/dashboard` ทันที | ℹ️ ปกติ | พฤติกรรมตามการออกแบบ | ✅ ปกติ |
+| SERVICE-21-05 | `/register` | กรอกฟอร์มครบ + ติ๊กยอมรับข้อกำหนดแล้ว กด "สมัครเปิดร้าน" ยังได้ error "ต้องยอมรับข้อกำหนด..." ตลอด (หน้าส่งแค่ shopName/ownerName/email/password ไม่ได้ส่ง acceptTerms แต่ API บังคับ) | 🔴 Blocker | สมัครด้วยฟอร์มจริงต้องสำเร็จเมื่อกรอกครบและติ๊กยอมรับ | ❌ ยังไม่แก้ (ยืนยัน 2026-12-21) |
 
 ## 1) หน้าหลัก (Public)
 
@@ -99,6 +100,7 @@
 |---|---|---|---|
 | SERVICE-21-02 | Terms/Privacy ไม่อยู่ใน sidebar | ✅ **แก้แล้ว** | deployed staff ทุกหน้า: `nav a[href="/terms"]`, `[href="/privacy"]`, `[href="/help"]` = true · commit `9eb5868` |
 | SERVICE-21-03 | Placeholder ในเอกสารกฎหมาย | ✅ **แก้แล้ว** | `/terms`, `/privacy`, `/legal` ไม่พบ `[ชื่อ...]`, `[อีเมล...]`, `[X วัน]` · commits `44618e4`, `e37ce20`, `9903399`, `12830ba`, `4c83b2a` |
+| SERVICE-21-05 | สมัครผ่านหน้า `/register` ไม่ได้ (TERMS_REQUIRED) | ❌ **ยังไม่แก้ (Blocker)** | คลิกจริง 2026-12-21: กรอกครบ + ติ๊กยอมรับ → alert "ต้องยอมรับข้อกำหนด..." · หน้าส่ง `acceptTerms` ไม่ครบแต่ API บังคับ |
 | SERVICE-21-01 | หน้า staff โหลดช้า | ❌ **ยังไม่แก้** | ไม่มี commit เรื่องความเร็ว; headless ที่ 2 วิยังขึ้น "กำลังโหลด..." |
 | SVC-M-01 | เป้ากด < 44px | ❌ **ยังไม่แก้** | 390px ยังพบ 2–7 จุด/หน้า (เมนู 40×40, ปิด 36×36, ปุ่มหลัก 34–38, แท็บ 32–34) |
 | SVC-M-02 | ตาราง scroll wrapper โฟกัสไม่ได้ | ❌ **ยังไม่แก้** | `overflow-x-auto` ยังไม่มี `tabindex`/`role`/`aria-label` |
@@ -108,7 +110,19 @@
 | SEC Medium | CSP · register limiter · email verification | ❌ **ยังไม่แก้** | `next.config.ts` ไม่มี CSP · register ยังใช้ in-memory · ยังไม่มี email verification/reset |
 | SEC Low | Session revocation · CSRF · cache-control · bridge secret · max length | ❌ **ยังไม่แก้** | ตรวจโค้ดเดิมไม่เปลี่ยน (ดู SECURITY-REVIEW) |
 
-**สรุปให้พี่ฆัง:** dev แก้แล้ว 2 เรื่อง (sidebar 3 ลิงก์, placeholder เอกสารกฎหมาย) — **ยังเหลืออีก 8 กลุ่ม**ตามตาราง
+### ผลล็อกอิน & ตรวจข้อมูล (2026-12-21)
+
+| บัญชี / วิธี | ผล | หมายเหตุ |
+|---|---|---|
+| U18 `owner.service@exu.example.test` (TEST-DATA-MASTER) | ❌ เข้าไม่ได้บน deployed | ค้างที่ `/login` — บัญชีนี้อยู่ในชุดข้อมูล/local แต่ไม่พบใน DB ของ deployed |
+| QA Owner เดิม (Developer-Team) | ⚠️ ใช้ได้บาง session | ยังล็อกอินได้แต่ไม่มีในชุดข้อมูลใหม่ (ถูกยกเลิกใน README ชุดใหม่) |
+| **สมัครผ่านหน้า `/register`** | ❌ **Blocker** | SERVICE-21-05 — ติ๊กยอมรับแล้วยังขึ้น TERMS_REQUIRED |
+| สมัครผ่าน API `/api/register` | ✅ `201` ได้รหัสร้าน `R57D3F8` | ใช้สร้างข้อมูลทดสอบชุดใหม่ (ข้อมูลทดสอบ 100%) |
+| ล็อกอินด้วยร้าน `R57D3F8` | ✅ ไป `/staff/dashboard` | sidebar/drawer/หน้าต่าง staff เปิดได้ครบ |
+| ตรวจข้อมูลร้านใหม่ | ✅ บริการ 0 · นัดหมาย 0 · เอกสาร 0 · แจ้งเตือน 0 · ที่นั่ง 1/2 | ไม่มีข้อมูลข้าม tenant และตัวเลขตรงกับ empty state |
+| Drawer (ร้านใหม่) | ✅ เปิด/ปิดได้ · ❌ ESC ไม่ปิด | ยืนยันซ้ำ: x -280 → 0 → ยัง 0 หลัง ESC |
+
+**สรุปให้พี่ฆัง:** dev แก้แล้ว 2 เรื่อง (sidebar 3 ลิงก์, placeholder เอกสารกฎหมาย) — **ยังเหลืออีก 9 กลุ่ม** รวม **Blocker ใหม่ 1 ข้อ (สมัครผ่านหน้าเว็บไม่ได้)**
 
 ## 9) หมายเหตุ
 
