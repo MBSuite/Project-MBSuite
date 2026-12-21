@@ -142,3 +142,11 @@ PY
 `Micro-Badged-Tags`, `Micro-Free-Service`, `Micro-Gallery`, `Micro-Gallery-security-upgrade`, `microtronic-automation`, `microtronic.biz`, `microtronic.dev`
 
 > ถ้าพี่ฆังต้องการรวมโครงการเหล่านี้ด้วย บอกได้ครับ — แต่ยังไม่อยู่ในขอบเขต MBSuite
+
+## ข้อมูลนิติบุคคล (Legal entity)
+
+- **ชื่อ:** บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด · MICROTRONIC (THAILAND) CO., LTD.
+- **ที่อยู่:** 136/34 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400
+- **เลขประจำตัวผู้เสียภาษีอากร:** 0105561182888
+
+> ใช้เป็นข้อมูลผู้ให้บริการในหน้า Terms / Privacy / Legal ของทุกแอป (`lib/legal-content.ts` ของแต่ละ repo)
