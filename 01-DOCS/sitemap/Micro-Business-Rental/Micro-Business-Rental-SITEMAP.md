@@ -282,3 +282,23 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 | SEC-03 rate limit / SEC-04 revoke JWT | ❌ ยังไม่แก้ | ไฟล์ไม่เปลี่ยนตั้งแต่ `a967d70` |
 
 **สรุปรอบ 3:** Dev แก้เพิ่มจริง 3 เรื่อง (legal nav, manifest, phone) แต่ **production ยังไม่ได้รับ `ab83f83`** (ยืนยันจาก manifest 404 + CSS hash เดิม) และ touch target ตามที่ commit message อ้างยังไม่มีการเปลี่ยนแปลงจริง
+
+### 10.2 ผลการล็อกอินและตรวจข้อมูล (2026-12-21)
+
+> ทดสอบบน dev server ที่ HEAD = `ab83f83` (`http://localhost:3108`, DB `mbs-rental-dev-pg:54334`) ด้วยบัญชีทดสอบที่สมัครผ่าน UI: ร้าน `RWUR3VK` / `qa.master.rental.1797863138409@example.com` · ภาพ: [`screenshots-live/login-data-check.png`](screenshots-live/login-data-check.png)
+
+**ผลล็อกอิน:** ✅ สำเร็จ (กรอกอีเมล + รหัสผ่าน + รหัสร้าน) → redirect ไป `/staff/dashboard`
+
+| หน้า | ผล | ข้อมูลที่เห็น | เทียบกับ DB |
+|---|---|---|---|
+| `/staff/dashboard` | ✅ | ทรัพย์สินพร้อมเช่า 0 · สัญญา active 0 · ค่าเช่ารอรับ 0 · ยังไม่มีรายการ | ตรงกัน |
+| `/staff/assets` | ✅ | "ยังไม่มีทรัพย์สินในระบบ" | `mbs_rental_assets` = 0 |
+| `/staff/contracts` | ✅ | "ยังไม่มีสัญญาเช่า" | `mbs_rental_contracts` = 0 |
+| `/staff/rents` | ✅ | "ยังไม่มีงวดค่าเช่า" + ปุ่มสร้าง | `mbs_rental_rents` = 0 |
+| `/staff/maintenance` | ✅ | "ยังไม่มีงานบำรุงรักษา" | `mbs_rental_maintenance` = 0 |
+| `/staff/users` | ✅ | ใช้ 1/2 บัญชี · QA Master (admin) | users = 1 (ตัวเลข 2 คือ seat limit ไม่ใช่จำนวนบัญชี) |
+| `/staff/settings` | ✅ | ยังไม่มีหมวดหมู่ · แก้ "เพิ่ม" ได้ | ตรงกัน |
+
+**Tenant isolation:** ร้านใหม่ `RWUR3VK` เห็นข้อมูลเป็น 0 ทั้งหมด ขณะที่ร้าน `1` ใน DB เดียวกันมี 3 users · 1 asset · 1 contract · 1 rent → ไม่มีข้อมูลข้ามร้านรั่วใน UI
+
+**Manifest:** บน dev (HEAD `ab83f83`) `/manifest.webmanifest` = 200 และมี `<link rel="manifest">` · บน production ยัง 404 → ยืนยันว่า `ab83f83` ยังไม่ deploy
