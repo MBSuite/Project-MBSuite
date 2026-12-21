@@ -73,6 +73,7 @@
 | DEV-21-03 | `/nope`, `/documents/products/nope` | เดิมตกไปหน้าหลัก/หน้าคู่มือ — ตอนนี้ขึ้น 404 "ไม่พบหน้านี้" | 🟠 Friction | ✅ แก้แล้ว |
 | DEV-21-04 | `/marketplace`, `/guide`, `/brochure`, `/documents/*`, `/terms`, `/privacy`, `/help` | เนื้อหายาวเป็นพืด ไม่มี card/หัวข้อ/ระยะห่างที่อ่านง่าย | 🟠 Friction | 🟠 ค้าง |
 | DEV-21-05 | `/articles/nope` | ขึ้น "ไม่พบบทความที่ต้องการ" (ไม่ใช้หน้า 404 กลาง) | 🟢 Delight | ✅ ใช้งานได้ (ข้อความต่างจาก 404 กลางเท่านั้น) |
+| DEV-21-06 | ทุกหน้า ≤768px | เดิมไม่มีเมนูนำทางเลยบนมือถือ (ทั้ง `.header-nav` และปุ่ม ☰ ถูก `display:none`) | 🔴 Blocker | ✅ แก้แล้ว — ปุ่ม ☰ 44×44 เปิดเมนู 9 ลิงก์ (ทดสอบคลิกจริงที่ 375px) |
 
 ## 1) หน้าหลัก
 
@@ -135,6 +136,21 @@
 | `/privacy` | นโยบายความเป็นส่วนตัว | ✅ | ❌ | [ภาพ](./screenshots/privacy.png) |
 | `/help` | ช่วยเหลือและสนับสนุน (ช่องทางติดต่อ) | ✅ | ❌ | [ภาพ](./screenshots/help.png) |
 | `/nope` (ตัวอย่าง path ที่ไม่มี) | 404 "ไม่พบหน้านี้" | — | — | [ภาพ](./screenshots/not-found.png) |
+
+## 7) Mobile check (375px + 320px) — MWG `form-factor-adaptation` / `responsive-design` / `navbar`
+
+ภาพ mobile ทุกหน้า: `screenshots/mobile/` (24 หน้า + `menu-open.png`)
+
+| เกณฑ์ (Modern Web Guidance) | ผล | หลักฐาน |
+|---|---|---|
+| ไม่มี horizontal overflow ที่ 375px (ทุกหน้า) | ✅ 24/24 | `screenshots/mobile/*.png` |
+| Reflow ได้ที่ 320px (WCAG 1.4.10) | ✅ 24/24 ไม่มี overflow | วัด `scrollWidth <= innerWidth` |
+| เมนูบนมือถือเปิดได้ | 🔴 เดิมพัง → ✅ แก้แล้ว | เดิมปุ่ม ☰ ถูกซ่อนด้วย `display:none` พร้อม `.header-nav` ทำให้มือถือไม่มีเมนูเลย — แก้ใน `src/App.css` แล้ว ทดสอบคลิกจริง: ปุ่ม 44×44 เปิดได้ 9 ลิงก์ (รวม Terms/Privacy/Help) สูง 44px ทุกอัน |
+| Tap target ≥ 44px บนจอสัมผัส | 🟠 ดีขึ้นมาก | nav/footer/ปุ่มหลักผ่านแล้ว · ยังเหลือลิงก์ในเนื้อหา/Catalog/TOC ขนาดสูง 18–26px (ส่วนใหญ่เป็นลิงก์ในประโยคที่ WCAG ยกเว้น) |
+| Viewport meta | ✅ มี `width=device-width, initial-scale=1.0` | `index.html` (ไม่มี `viewport-fit=cover` — ยังไม่จำเป็นเพราะไม่ได้วาดขอบจอ) |
+| ติดตั้งเป็น mobile app (PWA) ได้ | ❌ ไม่มี | ไม่มี `manifest.webmanifest`, service worker หรือ `theme-color` — เว็บนี้เป็น responsive website ไม่ใช่แอปที่ติดตั้งได้ |
+
+> สรุป: ทุกหน้าแสดงบนมือถือได้ (ไม่มี overflow, เมนูใช้งานได้หลังแก้) แต่ยังไม่ใช่ "mobile app" แบบติดตั้งได้ และลิงก์เล็ก ๆ ในเนื้อหายังเตี้ยกว่า 44px
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
