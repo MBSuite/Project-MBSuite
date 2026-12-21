@@ -22,7 +22,7 @@
 
 | # | กติกา | เหตุผล / หมายเหตุ |
 |---|---|---|
-| 1 | **Company ID ≠ รหัสร้าน** | `EX-CO-01` คือ reference ID ในเอกสารนี้ (ระบบจะกำหนด `companies.id` จริงตอนสร้าง) · รหัสร้านคือ `mbs_*_shops.code` เช่น `RFAABC` · **ห้ามใช้ `users.company_id` หรือ `#id` เป็นรหัสร้าน** |
+| 1 | **Company ID ≠ รหัสร้าน** | `EX-CO-01` คือ reference ID ในเอกสารนี้ (ระบบจะกำหนด `companies.id` จริงตอนสร้าง) · รหัสร้านคือ `mbs_*_shops.code` เช่น `RFAABCX` · **ห้ามใช้ `users.company_id` หรือ `#id` เป็นรหัสร้าน** |
 | 2 | **ไม่มี SSO** | ทุกแอปล็อกอินเอง/out session เอง; อีเมลเดียวกันสามารถมี user คนละ role คนละร้านในคนละโมดูลได้ · `core_user_id` เป็นข้อมูลอ้างอิงเท่านั้น |
 | 3 | **รูปแบบรหัสร้านจริง** | `R` + 6 ตัว จาก `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (ไม่มี `I O 0 1`) — โค้ดในตารางคือตัวอย่างตามรูปแบบจริง; ระบบสุ่มให้ตอนสมัคร ใช้เป็น reference ตอน seed/test ได้ |
 | 4 | ** Login contract (6 module)** | `POST /api/auth/login` แบบ **JSON** `{"email":"...","password":"...","shopCode":"..."}` · shared email (`admin@menu.local` ฯลฯ) **บังคับใส่ `shopCode`** ไม่งั้น `400 SHOP_CODE_REQUIRED` · ส่ง form-encoded แล้วได้ `{"error":"ข้อมูลไม่ถูกต้อง"}` ให้เช็กรูปแบบ request ก่อนสรุปว่า password ผิด |
@@ -65,21 +65,21 @@
 
 | # | shop_code | ชื่อร้าน | บริษัท | โมดูล | ประเภทธุรกิจ | shop_type (FNB) | owner_email | plan / status | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| F01 | `RFAABC` | EXA ข้าวดี สาขาลาดพร้าว | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ร้านหลัก ทดสอบ KOT + สูตร + ปิดวัน |
-| F02 | `RFABDE` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบคิว/QR หลายสาขา |
-| F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ bill merge หลายโต๊ะ |
-| F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ shop_type=coffee + เครื่องดื่ม |
-| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | trial / active | ทดสอบหมดอายุ trial |
-| H01 | `RHABAA` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
-| H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ booking ทับกัน |
-| H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ housekeeping |
-| R01 | `RRBCAA` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบสัญญา/ค่าเช่า/ซ่อม |
-| R02 | `RRBCBB` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบใบแจ้งค่าเช่า |
-| T01 | `RTCCAA` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบ POS + ตัดสต็อก |
-| T02 | `RTCCBB` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบโปรโมชัน |
-| T03 | `RTCCDD` | EXC มินิมาร์ท สาขามหาวิทยาลัย | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบคืนสินค้า |
-| P01 | `RPCDAA` | EXC ยาดี สาขาโรงพยาบาล | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบ GPP/ล็อตยา/ใบสั่ง |
-| P02 | `RPCDBB` | EXC ยาดี สาขาชุมชน | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบยาใกล้หมดอายุ |
+| F01 | `RFAABCX` | EXA ข้าวดี สาขาลาดพร้าว | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ร้านหลัก ทดสอบ KOT + สูตร + ปิดวัน |
+| F02 | `RFABDEX` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบคิว/QR หลายสาขา |
+| F03 | `RFACFGX` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | FNB | ร้านอาหารข้าว | `rice` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ bill merge หลายโต๊ะ |
+| F04 | `RFADHJX` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | pro / active | ทดสอบ shop_type=coffee + เครื่องดื่ม |
+| F05 | `RFAEKMX` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | FNB | คาเฟ่ | `coffee` | `owner.fnb@exa.example.test` | trial / active | ทดสอบหมดอายุ trial |
+| H01 | `RHABAAX` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
+| H02 | `RHABBBX` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ booking ทับกัน |
+| H03 | `RHABCCX` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ housekeeping |
+| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบสัญญา/ค่าเช่า/ซ่อม |
+| R02 | `RRBCBBX` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบใบแจ้งค่าเช่า |
+| T01 | `RTCCAAX` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบ POS + ตัดสต็อก |
+| T02 | `RTCCBBX` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบโปรโมชัน |
+| T03 | `RTCCDDX` | EXC มินิมาร์ท สาขามหาวิทยาลัย | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบคืนสินค้า |
+| P01 | `RPCDAAX` | EXC ยาดี สาขาโรงพยาบาล | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบ GPP/ล็อตยา/ใบสั่ง |
+| P02 | `RPCDBBX` | EXC ยาดี สาขาชุมชน | `EX-CO-03` | Pharmacy | ร้านยา | — | `owner.pharm@exc.example.test` | pro / active | ทดสอบยาใกล้หมดอายุ |
 
 > หมายเหตุ: ชื่อร้านทุกตัวใช้ภาษาไทย/อักษรโรมันธรรมดา (บางชื่อมีตัวเลขเพื่อทดสอบ input) — ไม่มีอักขระภาษาอื่นหรืออักขระแปลกปลอม
 
@@ -91,16 +91,16 @@
 
 | # | shop_code | ชื่อร้าน | โมดูล | ประเภทธุรกิจ | ซ้ำ/ไม่ซ้ำกับแฟรนชาย | owner_email | status | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|
-| S01 | `RFUAAA` | ร้านข้าวป้าสมัย standalone | FNB | ร้านอาหารข้าว (`rice`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | active | ทดสอบ registration ใหม่ + license แยก |
-| S02 | `RFUBBB` | กาแฟวันใหม่ standalone | FNB | คาเฟ่ (`coffee`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | active | ทดสอบ coffee type แบบไม่ผูกบริษัท |
-| S03 | `RFUCCC` | ร้านอาหารสามัญ standalone | FNB | ร้านอาหารข้าว (`rice`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | trial | ทดสอบ trial expiry |
-| S04 | `RTUAAA` | มินิมาร์ทเจ้าสัว standalone | Retail | ค้าปลีก | ซ้ำ (EXC) | `owner.retail.standalone@exu.example.test` | active | ทดสอบ shared email + shopCode |
-| S05 | `RTUBBB` | ร้านค้าสะดวกซื้อ สายเหนือ | Retail | ค้าปลีก | ซ้ำ (EXC) | `owner.retail.standalone@exu.example.test` | active | ทดสอบ sku/barcode |
-| S06 | `RPUAAA` | ยาไทยดี standalone | Pharmacy | ร้านยา | ซ้ำ (EXC) | `owner.pharm@exc.example.test` | active | ทดสอบ portal=owner แบบ standalone |
-| S07 | `RHUAAA` | ที่พักครู standalone | Hotel | โรงแรม/ที่พัก | ซ้ำ (EXB) | `owner.hotel@exb.example.test` | active | ทดสอบ host 1 ห้อง |
-| S08 | `RRUAAA` | เช่าอุปกรณ์ จำเป็น standalone | Rental | ให้เช่า | ซ้ำ (EXB) | `owner.rental@exb.example.test` | active | ทดสอบสัญญารายวัน |
-| S09 | `RSUAAA` | บริการบ้านสะอาด standalone | Service | บริการทำความสะอาด | **ไม่ซ้ำ** (มีแค่ standalone) | `owner.service@exu.example.test` | active | ทดสอบ service order + Bridge key |
-| S10 | `RSUBBB` | บริการซ่อมแอร์ standalone | Service | บริการซ่อมบำรุง | **ไม่ซ้ำ** (มีแค่ standalone) | `owner.service@exu.example.test` | active | ทดสอบ ticket/status/ช่าง |
+| S01 | `RFUAAAX` | ร้านข้าวป้าสมัย standalone | FNB | ร้านอาหารข้าว (`rice`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | active | ทดสอบ registration ใหม่ + license แยก |
+| S02 | `RFUBBBX` | กาแฟวันใหม่ standalone | FNB | คาเฟ่ (`coffee`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | active | ทดสอบ coffee type แบบไม่ผูกบริษัท |
+| S03 | `RFUCCCX` | ร้านอาหารสามัญ standalone | FNB | ร้านอาหารข้าว (`rice`) | ซ้ำ (EXA) | `owner.fnb.standalone@exu.example.test` | trial | ทดสอบ trial expiry |
+| S04 | `RTUAAAX` | มินิมาร์ทเจ้าสัว standalone | Retail | ค้าปลีก | ซ้ำ (EXC) | `owner.retail.standalone@exu.example.test` | active | ทดสอบ shared email + shopCode |
+| S05 | `RTUBBBX` | ร้านค้าสะดวกซื้อ สายเหนือ | Retail | ค้าปลีก | ซ้ำ (EXC) | `owner.retail.standalone@exu.example.test` | active | ทดสอบ sku/barcode |
+| S06 | `RPUAAAX` | ยาไทยดี standalone | Pharmacy | ร้านยา | ซ้ำ (EXC) | `owner.pharm@exc.example.test` | active | ทดสอบ portal=owner แบบ standalone |
+| S07 | `RHUAAAX` | ที่พักครู standalone | Hotel | โรงแรม/ที่พัก | ซ้ำ (EXB) | `owner.hotel@exb.example.test` | active | ทดสอบ host 1 ห้อง |
+| S08 | `RRUAAAX` | เช่าอุปกรณ์ จำเป็น standalone | Rental | ให้เช่า | ซ้ำ (EXB) | `owner.rental@exb.example.test` | active | ทดสอบสัญญารายวัน |
+| S09 | `RSUAAAX` | บริการบ้านสะอาด standalone | Service | บริการทำความสะอาด | **ไม่ซ้ำ** (มีแค่ standalone) | `owner.service@exu.example.test` | active | ทดสอบ service order + Bridge key |
+| S10 | `RSUBBBX` | บริการซ่อมแอร์ standalone | Service | บริการซ่อมบำรุง | **ไม่ซ้ำ** (มีแค่ standalone) | `owner.service@exu.example.test` | active | ทดสอบ ticket/status/ช่าง |
 
 ---
 
@@ -114,29 +114,29 @@
 | U01 | `superadmin@exa.example.test` | `Test@EX2601` | ฌอน ผู้ดูแลระบบ | Core / MBA | `superadmin` | `EX-CO-01` | — | สิทธิ์สูงสุด: /admin, จัดการ group/permission, ดู license, ตั้งค่าระบบ, สร้าง/ลบ company |
 | U02 | `admin.core@exa.example.test` | `Test@EX2602` | ผู้จัดการบริษัท EXA | Core | `admin` | `EX-CO-01` | — | จัดการสมาชิก/contact/company settings ภายใต้บริษัทตัวเอง; ทดสอบขอบเขต admin |
 | U03 | `user.core@exa.example.test` | `Test@EX2603` | พนักงานทั่วไป EXA | Core | `user` | `EX-CO-01` | — | ทดสอบหน้าที่ member ธรรมดาเห็นได้/หน้า admin ต้องถูกปฏิเสธ 403 |
-| U04 | `owner.fnb@exa.example.test` | `Test@EX2604` | เจ้าของร้าน EXA | FNB | `admin` | `EX-CO-01` | `RFAABC` | ตั้งค่าเมนู+สูตร โต๊ะ VAT ปิดวัน ดูกำไรขั้นต้น/รายงาน |
-| U05 | `kitchen.fnb@exa.example.test` | `Test@EX2605` | พนักงานครัว EXA | FNB | `kitchen` | `EX-CO-01` | `RFAABC` | หน้าครัว/KOT: รับออเดอร์ → preparing → ready → served |
-| U06 | `cashier.fnb@exa.example.test` | `Test@EX2606` | แคชเชียร์ EXA | FNB | `cashier` | `EX-CO-01` | `RFAABC` | รับ order หน้าร้าน/takeaway รับเงิน cash/card/qr ออกใบเสร็จ |
-| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABC` | สร้างออเดอร์หน้าโต๊ะ/QR ย้ายโต๊ะ · role พร้อมใช้งาน (migration apply 13/16 ธ.ค. ตามข้อ 0.7) |
-| U08 | `owner.hotel@exb.example.test` | `Test@EX2608` | เจ้าของโรงแรม EXB | Hotel | `admin` | `EX-CO-02` | `RHABAA` | จัดการห้อง/ราคา/การจอง/check-in-out/รายงาน |
-| U09 | `kitchen.hotel@exb.example.test` | `Test@EX2609` | ครัว/เตรียมบริการ EXB | Hotel | `kitchen` | `EX-CO-02` | `RHABAA` | รับงานครัวของโรงแรม (role จริง `kitchen` ตาม enum) |
-| U10 | `cashier.hotel@exb.example.test` | `Test@EX2610` | พนักงานต้อนรับ/แคชเชียร์ | Hotel | `cashier` | `EX-CO-02` | `RHABAA` | check-in/out รับชำระ อัปเดต housekeeping |
-| U11 | `owner.rental@exb.example.test` | `Test@EX2611` | เจ้าของธุรกิจเช่า EXB | Rental | `admin` | `EX-CO-02` | `RRBCAA` | ทรัพย์สิน/สัญญาเช่า/ค่าเช่า/รายงาน |
-| U12 | `staff.rental@exb.example.test` | `Test@EX2612` | พนักงานเช่า EXB | Rental | `cashier` | `EX-CO-02` | `RRBCAA` | บันทึกค่าเช่า ซ่อมบำรุง รับเงิน (enum มี admin/kitchen/cashier) |
-| U13 | `owner.retail@exc.example.test` | `Test@EX2613` | เจ้าของมินิมาร์ท EXC | Retail | `admin` | `EX-CO-03` | `RTCCAA` | สต็อก/หมวดหมู่/โปรโมชัน/รายงานยอดขาย |
-| U14 | `staff.retail@exc.example.test` | `Test@EX2614` | พนักงานขาย EXC | Retail | `staff` | `EX-CO-03` | `RTCCAA` | POS checkout ตัดสต็อก คืนสินค้า (enum มี admin/staff) |
-| U15 | `owner.pharm@exc.example.test` | `Test@EX2615` | เภสัชกรเจ้าของร้านยา | Pharmacy | `admin` | `EX-CO-03` | `RPCDAA` | `portal=owner` — GPP ข้อมูลยา/ล็อต/วันหมดอายุ/ใบสั่ง/อุณหภูมิ |
-| U16 | `pharmacist@exc.example.test` | `Test@EX2616` | เภสัชกรจ่ายยา | Pharmacy | `pharmacist` | `EX-CO-03` | `RPCDAA` | `portal=staff` — จ่ายยาตามใบสั่ง ตรวจยาอันตราย/จิตเวช บันทึก ResponseEntity |
-| U17 | `cashier.pharm@exc.example.test` | `Test@EX2617` | แคชเชียร์ร้านยา | Pharmacy | `cashier` | `EX-CO-03` | `RPCDAA` | `portal=staff` — รับเงิน ออกบิล ค้นหาสินค้า/ล็อต |
-| U18 | `owner.service@exu.example.test` | `Test@EX2618` | เจ้าของธุรกิจบริการ | Service | `admin` | — (standalone) | `RSUAAA` | บริการ/ค่าบริการ/ticket/Bridge key (enum มีเฉพาะ `admin`) |
-| U19 | `owner.fnb.standalone@exu.example.test` | `Test@EX2619` | เจ้าของร้านอาหาร standalone | FNB | `admin` | — (standalone) | `RFUAAA` | ทดสอบ `core_company_id=null` + license แยก + register ใหม่ |
-| U20 | `owner.retail.standalone@exu.example.test` | `Test@EX2620` | เจ้าของร้านค้า standalone | Retail | `admin` | — (standalone) | `RTUAAA` | ทดสอบ shared email+shopCode, standalone license, ตัดสต็อก |
+| U04 | `owner.fnb@exa.example.test` | `Test@EX2604` | เจ้าของร้าน EXA | FNB | `admin` | `EX-CO-01` | `RFAABCX` | ตั้งค่าเมนู+สูตร โต๊ะ VAT ปิดวัน ดูกำไรขั้นต้น/รายงาน |
+| U05 | `kitchen.fnb@exa.example.test` | `Test@EX2605` | พนักงานครัว EXA | FNB | `kitchen` | `EX-CO-01` | `RFAABCX` | หน้าครัว/KOT: รับออเดอร์ → preparing → ready → served |
+| U06 | `cashier.fnb@exa.example.test` | `Test@EX2606` | แคชเชียร์ EXA | FNB | `cashier` | `EX-CO-01` | `RFAABCX` | รับ order หน้าร้าน/takeaway รับเงิน cash/card/qr ออกใบเสร็จ |
+| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABCX` | สร้างออเดอร์หน้าโต๊ะ/QR ย้ายโต๊ะ · role พร้อมใช้งาน (migration apply 13/16 ธ.ค. ตามข้อ 0.7) |
+| U08 | `owner.hotel@exb.example.test` | `Test@EX2608` | เจ้าของโรงแรม EXB | Hotel | `admin` | `EX-CO-02` | `RHABAAX` | จัดการห้อง/ราคา/การจอง/check-in-out/รายงาน |
+| U09 | `kitchen.hotel@exb.example.test` | `Test@EX2609` | ครัว/เตรียมบริการ EXB | Hotel | `kitchen` | `EX-CO-02` | `RHABAAX` | รับงานครัวของโรงแรม (role จริง `kitchen` ตาม enum) |
+| U10 | `cashier.hotel@exb.example.test` | `Test@EX2610` | พนักงานต้อนรับ/แคชเชียร์ | Hotel | `cashier` | `EX-CO-02` | `RHABAAX` | check-in/out รับชำระ อัปเดต housekeeping |
+| U11 | `owner.rental@exb.example.test` | `Test@EX2611` | เจ้าของธุรกิจเช่า EXB | Rental | `admin` | `EX-CO-02` | `RRBCAAX` | ทรัพย์สิน/สัญญาเช่า/ค่าเช่า/รายงาน |
+| U12 | `staff.rental@exb.example.test` | `Test@EX2612` | พนักงานเช่า EXB | Rental | `cashier` | `EX-CO-02` | `RRBCAAX` | บันทึกค่าเช่า ซ่อมบำรุง รับเงิน (enum มี admin/kitchen/cashier) |
+| U13 | `owner.retail@exc.example.test` | `Test@EX2613` | เจ้าของมินิมาร์ท EXC | Retail | `admin` | `EX-CO-03` | `RTCCAAX` | สต็อก/หมวดหมู่/โปรโมชัน/รายงานยอดขาย |
+| U14 | `staff.retail@exc.example.test` | `Test@EX2614` | พนักงานขาย EXC | Retail | `staff` | `EX-CO-03` | `RTCCAAX` | POS checkout ตัดสต็อก คืนสินค้า (enum มี admin/staff) |
+| U15 | `owner.pharm@exc.example.test` | `Test@EX2615` | เภสัชกรเจ้าของร้านยา | Pharmacy | `admin` | `EX-CO-03` | `RPCDAAX` | `portal=owner` — GPP ข้อมูลยา/ล็อต/วันหมดอายุ/ใบสั่ง/อุณหภูมิ |
+| U16 | `pharmacist@exc.example.test` | `Test@EX2616` | เภสัชกรจ่ายยา | Pharmacy | `pharmacist` | `EX-CO-03` | `RPCDAAX` | `portal=staff` — จ่ายยาตามใบสั่ง ตรวจยาอันตราย/จิตเวช บันทึก ResponseEntity |
+| U17 | `cashier.pharm@exc.example.test` | `Test@EX2617` | แคชเชียร์ร้านยา | Pharmacy | `cashier` | `EX-CO-03` | `RPCDAAX` | `portal=staff` — รับเงิน ออกบิล ค้นหาสินค้า/ล็อต |
+| U18 | `owner.service@exu.example.test` | `Test@EX2618` | เจ้าของธุรกิจบริการ | Service | `admin` | — (standalone) | `RSUAAAX` | บริการ/ค่าบริการ/ticket/Bridge key (enum มีเฉพาะ `admin`) |
+| U19 | `owner.fnb.standalone@exu.example.test` | `Test@EX2619` | เจ้าของร้านอาหาร standalone | FNB | `admin` | — (standalone) | `RFUAAAX` | ทดสอบ `core_company_id=null` + license แยก + register ใหม่ |
+| U20 | `owner.retail.standalone@exu.example.test` | `Test@EX2620` | เจ้าของร้านค้า standalone | Retail | `admin` | — (standalone) | `RTUAAAX` | ทดสอบ shared email+shopCode, standalone license, ตัดสต็อก |
 
 **หมายเหตุเพิ่มเติมสำหรับ AI/QA**
 
 - 20 บัญชีนี้คือ **บัญชีกลาง** ใช้ได้กับทุกโมดูลที่ role ตรงกัน (ไม่มี SSO → ต้อง login แยกแต่ละแอป)
 - ถ้าต้องการทดสอบ role ที่ไม่มีอยู่ (เช่น housekeeping) ให้ใช้ role ใกล้เคียงที่ enum รองรับ แล้วระบุบริบทใน record แทนการเพิ่ม role ใหม่เอง
-- credentials ชุดเดิมใน `Developer-Team/README.md` **ถูกยกเลิกทั้งหมด ห้ามใช้** — เหลือเฉพาะรายชื่อ email เพื่อ cleanup; ใช้ชุดกลางในข้อ 4 เท่านั้น
+- credentials ชุดเดิมใน `Developer-Team/READMEX.md` **ถูกยกเลิกทั้งหมด ห้ามใช้** — เหลือเฉพาะรายชื่อ email เพื่อ cleanup; ใช้ชุดกลางในข้อ 4 เท่านั้น
 
 ---
 
@@ -149,7 +149,7 @@
 |---|---|---|---|---|---|---|
 | SG01 | `signup.happy@signup.example.test` | `Signup@EX2601` | FNB | สมัครสำเร็จตั้งแต่ต้นจนจบ กรอกครบ + ยอมรับ terms | สำเร็จ ได้ `shopCode` ใหม่ (R+6) และ login ได้ | ใช้เป็น happy path หลัก |
 | SG02 | `signup.duplicate@signup.example.test` | `Signup@EX2602` | FNB | ใช้ email ซ้ำกับ SG01 | ถูกปฏิเสธ (email ซ้ำ) — ห้ามสร้าง shop ใหม่ | ทดสอบ unique constraint |
-| SG03 | `signup.weakpass@signup.example.test` | `Signup@EX2603` | Retail | รหัสผ่านสั้น/ไม่มีอักขระพิเศษ | ถูกปฏิเสธด้วย validation error | อาจไม่ต้องสร้าง account จริง |
+| SG03 | `signup.weakpass@signup.example.test` | `Sh0rt!` | Retail | รหัสผ่านสั้น (<8 ตัวอักษร) | ถูกปฏิเสธด้วย validation error | อาจไม่ต้องสร้าง account จริง |
 | SG04 | `signup.nocode@signup.example.test` | `Signup@EX2604` | Hotel | ใช้ shared email แล้วไม่ใส่ `shopCode` ตอน login | `400 SHOP_CODE_REQUIRED` | ทดสอบ tenant-policy |
 | SG05 | `signup.pharmacy@signup.example.test` | `Signup@EX2605` | Pharmacy | สมัครร้านยาแล้ว login ไม่ใส่ `portal` | 400 ก่อน → ใส่ `portal=owner` ได้ 200 | ทดสอบ login-portal |
 
@@ -281,36 +281,36 @@
 
 | # | shop_code | ชื่อร้าน | บริษัท | TIN (แสดงผล) | TIN (เก็บใน DB) |
 |---|---|---|---|---|---|
-| F01 | `RFAABC` | EXA ข้าวดี สาขาลาดพร้าว | `EX-CO-01` | `9-9100-00000-01-2` | `9910000000012` |
-| F02 | `RFABDE` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | `9-9100-00000-02-1` | `9910000000021` |
-| F03 | `RFACFG` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | `9-9100-00000-03-1` | `9910000000031` |
-| F04 | `RFADHJ` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | `9-9100-00000-04-0` | `9910000000040` |
-| F05 | `RFAEKM` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | `9-9100-00000-05-9` | `9910000000059` |
-| H01 | `RHABAA` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
-| H02 | `RHABBB` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | `9-9100-00000-07-7` | `9910000000077` |
-| H03 | `RHABCC` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | `9-9100-00000-08-6` | `9910000000086` |
-| R01 | `RRBCAA` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | `9-9100-00000-09-5` | `9910000000095` |
-| R02 | `RRBCBB` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | `9-9100-00000-10-3` | `9910000000103` |
-| T01 | `RTCCAA` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | `9-9100-00000-11-2` | `9910000000112` |
-| T02 | `RTCCBB` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | `9-9100-00000-12-1` | `9910000000121` |
-| T03 | `RTCCDD` | EXC มินิมาร์ท สาขามหาวิทยาลัย | `EX-CO-03` | `9-9100-00000-13-1` | `9910000000131` |
-| P01 | `RPCDAA` | EXC ยาดี สาขาโรงพยาบาล | `EX-CO-03` | `9-9100-00000-14-0` | `9910000000140` |
-| P02 | `RPCDBB` | EXC ยาดี สาขาชุมชน | `EX-CO-03` | `9-9100-00000-15-9` | `9910000000159` |
+| F01 | `RFAABCX` | EXA ข้าวดี สาขาลาดพร้าว | `EX-CO-01` | `9-9100-00000-01-2` | `9910000000012` |
+| F02 | `RFABDEX` | EXA ข้าวดี สาขาอ019 | `EX-CO-01` | `9-9100-00000-02-1` | `9910000000021` |
+| F03 | `RFACFGX` | EXA อร่อยสาย สาขาสุขุมวิท | `EX-CO-01` | `9-9100-00000-03-1` | `9910000000031` |
+| F04 | `RFADHJX` | EXA กาแฟดี สาขาทรงสี่ | `EX-CO-01` | `9-9100-00000-04-0` | `9910000000040` |
+| F05 | `RFAEKMX` | EXA กาแฟดี สาขาราชเทวี | `EX-CO-01` | `9-9100-00000-05-9` | `9910000000059` |
+| H01 | `RHABAAX` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
+| H02 | `RHABBBX` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | `9-9100-00000-07-7` | `9910000000077` |
+| H03 | `RHABCCX` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | `9-9100-00000-08-6` | `9910000000086` |
+| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | `9-9100-00000-09-5` | `9910000000095` |
+| R02 | `RRBCBBX` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | `9-9100-00000-10-3` | `9910000000103` |
+| T01 | `RTCCAAX` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | `9-9100-00000-11-2` | `9910000000112` |
+| T02 | `RTCCBBX` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | `9-9100-00000-12-1` | `9910000000121` |
+| T03 | `RTCCDDX` | EXC มินิมาร์ท สาขามหาวิทยาลัย | `EX-CO-03` | `9-9100-00000-13-1` | `9910000000131` |
+| P01 | `RPCDAAX` | EXC ยาดี สาขาโรงพยาบาล | `EX-CO-03` | `9-9100-00000-14-0` | `9910000000140` |
+| P02 | `RPCDBBX` | EXC ยาดี สาขาชุมชน | `EX-CO-03` | `9-9100-00000-15-9` | `9910000000159` |
 
 ### 8.3 ร้าน standalone — 10 เลข (เพิ่มเพื่อความสม่ำเสมอของชุดข้อมูล)
 
 | # | shop_code | ชื่อร้าน | TIN (แสดงผล) | TIN (เก็บใน DB) |
 |---|---|---|---|---|
-| S01 | `RFUAAA` | ร้านข้าวป้าสมัย standalone | `9-9200-00000-01-0` | `9920000000010` |
-| S02 | `RFUBBB` | กาแฟวันใหม่ standalone | `9-9200-00000-02-9` | `9920000000029` |
-| S03 | `RFUCCC` | ร้านอาหารสามัญ standalone | `9-9200-00000-03-8` | `9920000000038` |
-| S04 | `RTUAAA` | มินิมาร์ทเจ้าสัว standalone | `9-9200-00000-04-7` | `9920000000047` |
-| S05 | `RTUBBB` | ร้านค้าสะดวกซื้อ สายเหนือ | `9-9200-00000-05-6` | `9920000000056` |
-| S06 | `RPUAAA` | ยาไทยดี standalone | `9-9200-00000-06-5` | `9920000000065` |
-| S07 | `RHUAAA` | ที่พักครู standalone | `9-9200-00000-07-4` | `9920000000074` |
-| S08 | `RRUAAA` | เช่าอุปกรณ์ จำเป็น standalone | `9-9200-00000-08-3` | `9920000000083` |
-| S09 | `RSUAAA` | บริการบ้านสะอาด standalone | `9-9200-00000-09-2` | `9920000000092` |
-| S10 | `RSUBBB` | บริการซ่อมแอร์ standalone | `9-9200-00000-10-1` | `9920000000101` |
+| S01 | `RFUAAAX` | ร้านข้าวป้าสมัย standalone | `9-9200-00000-01-0` | `9920000000010` |
+| S02 | `RFUBBBX` | กาแฟวันใหม่ standalone | `9-9200-00000-02-9` | `9920000000029` |
+| S03 | `RFUCCCX` | ร้านอาหารสามัญ standalone | `9-9200-00000-03-8` | `9920000000038` |
+| S04 | `RTUAAAX` | มินิมาร์ทเจ้าสัว standalone | `9-9200-00000-04-7` | `9920000000047` |
+| S05 | `RTUBBBX` | ร้านค้าสะดวกซื้อ สายเหนือ | `9-9200-00000-05-6` | `9920000000056` |
+| S06 | `RPUAAAX` | ยาไทยดี standalone | `9-9200-00000-06-5` | `9920000000065` |
+| S07 | `RHUAAAX` | ที่พักครู standalone | `9-9200-00000-07-4` | `9920000000074` |
+| S08 | `RRUAAAX` | เช่าอุปกรณ์ จำเป็น standalone | `9-9200-00000-08-3` | `9920000000083` |
+| S09 | `RSUAAAX` | บริการบ้านสะอาด standalone | `9-9200-00000-09-2` | `9920000000092` |
+| S10 | `RSUBBBX` | บริการซ่อมแอร์ standalone | `9-9200-00000-10-1` | `9920000000101` |
 
 ### 8.4 หมายเหตุสำหรับ QA / AI
 
@@ -383,12 +383,12 @@
 | `REC-EX-C007` | `EX-FNB-C-007` | น้ำส้มคั้นสด | 020×200g |
 | `REC-EX-C008` | `EX-FNB-C-008` | เค้กช็อกโกแลต | 021×100g · 022×50g · 004×1ฟอง · 016×50ml · 023×20g |
 
-### 9.3 FNB — โต๊ะ/QR + ออเดอร์ + ชำระเงิน (ร้าน `RFAABC`)
+### 9.3 FNB — โต๊ะ/QR + ออเดอร์ + ชำระเงิน (ร้าน `RFAABCX`)
 
 | ประเภท | ID / ค่า | รายละเอียด |
 |---|---|---|
-| โต๊ะ | `A1` / `A2` / `B1` | `qrToken` ตัวอย่าง `EXQR-RFAABC-A1`, `EXQR-RFAABC-A2`, `EXQR-RFAABC-B1` (ต้องไม่ซ้ำกัน) |
-| Order (paid, dine_in) | `EX-ORD-FNB-0001` | โต๊ะ A1 · source `staff` · items `EX-FNB-R-001`×1 @55 + `EX-FNB-C-006`×1 @45 · subtotal 100 · VAT 7 · serviceCharge 0 · total 107 · receipt `RFAABC-20261221-0001` · queue 1 · paidAt `2026-12-21T10:30:00+07:00` · stockDeducted true |
+| โต๊ะ | `A1` / `A2` / `B1` | `qrToken` ตัวอย่าง `EXQR-RFAABCX-A1`, `EXQR-RFAABCX-A2`, `EXQR-RFAABCX-B1` (ต้องไม่ซ้ำกัน) |
+| Order (paid, dine_in) | `EX-ORD-FNB-0001` | โต๊ะ A1 · source `staff` · items `EX-FNB-R-001`×1 @55 + `EX-FNB-C-006`×1 @45 · subtotal 100 · VAT 7 · serviceCharge 0 · total 107 · receipt `RFAABCX-20261221-0001` · queue 1 · paidAt `2026-12-21T10:30:00+07:00` · stockDeducted true |
 | Payment | `EX-PAY-FNB-0001` | order `EX-ORD-FNB-0001` · method `cash` · amount 107 · paidAt เดียวกับ order |
 | Order (paid, online_pickup) | `EX-ORD-FNB-0002` | customer `CUS-EX-001` · pickupTime `16:30` · pickupCode `3681D0` · items `EX-FNB-R-001`×1 @55 + `EX-FNB-C-006`×1 @45 · total 107 |
 | Order (pending, dine_in) | `EX-ORD-FNB-0003` | โต๊ะ A2 · source `self` (QR) · items `EX-FNB-R-004`×2 @79 · status `pending` → ใช้ทดสอบ KOT `preparing → ready → served` |
@@ -396,7 +396,7 @@
 
 > enum จริง: `OrderStatus = pending|preparing|ready|served|paid|cancelled` · `OrderChannel = dine_in|takeaway|online_pickup` · `PaymentMethod = cash|card|qr` · `ItemStatus = pending|preparing|done`
 
-### 9.4 FNB — สต็อก/ค่าใช้จ่าย/ปิดวัน (ร้าน `RFAABC`)
+### 9.4 FNB — สต็อก/ค่าใช้จ่าย/ปิดวัน (ร้าน `RFAABCX`)
 
 | ประเภท | ตัวอย่าง | รายละเอียด |
 |---|---|---|
@@ -413,7 +413,7 @@
 
 ---
 
-## 10. Hotel — ห้อง / การจอง / Housekeeping (ร้าน `RHABAA`)
+## 10. Hotel — ห้อง / การจอง / Housekeeping (ร้าน `RHABAAX`)
 
 > `room.status` และ `booking.status` เป็น **String** (ไม่ใช่ enum) — ค่าที่ UI ใช้จริง: `available`, `occupied`, `cleaning` / `reserved`, `checked_in`, `checked_out`, `cancelled`
 > ราคาห้องในข้อ 6.5 เป็น **net** · `booking.total` ในตารางด้านล่างเป็น **ยอดรวม VAT 7%** (ตรงกับ Bridge ข้อ 16.4)
@@ -437,7 +437,7 @@
 
 ---
 
-## 11. Pharmacy — ล็อตยา / คนไข้ / ใบสั่ง / อุณหภูมิ (ร้าน `RPCDAA`)
+## 11. Pharmacy — ล็อตยา / คนไข้ / ใบสั่ง / อุณหภูมิ (ร้าน `RPCDAAX`)
 
 > `DrugClass` enum จริง: `general_preparation|packaged|dangerous|controlled|psychotropic|non_medicine` · `StockMovementType`: `receive|dispense|adjustment|expiry_writeoff|return` · `OrderStatus`: `pending|paid|cancelled`
 
@@ -474,7 +474,7 @@
 
 ---
 
-## 12. Rental — ทรัพย์สิน / สัญญา / ค่าเช่า / ซ่อม (ร้าน `RRBCAA`)
+## 12. Rental — ทรัพย์สิน / สัญญา / ค่าเช่า / ซ่อม (ร้าน `RRBCAAX`)
 
 > `asset.status`, `contract.status`, `rent.status`, `maintenance.status` เป็น **String** — ค่าที่ UI ใช้: `available|rented` / `active|expired|cancelled` / `pending|paid|overdue` / `pending|in_progress|done` (priority `normal|high`)
 > `contract.rentAmount` เป็น **net** · `rent.amount` ในตารางด้านล่างเป็น **ยอดรวม VAT 7%** (ตรงกับ Bridge ข้อ 16.4)
@@ -492,7 +492,7 @@
 
 ---
 
-## 13. Retail — โปรโมชัน / สต็อก / ออเดอร์ (ร้าน `RTCCAA`)
+## 13. Retail — โปรโมชัน / สต็อก / ออเดอร์ (ร้าน `RTCCAAX`)
 
 > `StockMovementType` enum จริง: `receive|sale|adjust|damage|return` · `OrderStatus`: `pending|paid|cancelled` · `PaymentMethod`: `cash|card|qr`
 
@@ -508,7 +508,7 @@
 
 ---
 
-## 14. Service — งานบริการ / สัญญา (ร้าน `RSUAAA`)
+## 14. Service — งานบริการ / สัญญา (ร้าน `RSUAAAX`)
 
 > `Booking.status` / `ServiceContract.status` เป็น **String** — ค่าที่ UI ใช้: `pending|confirmed|in_progress|done|cancelled` / `active|completed|cancelled`
 
@@ -583,7 +583,7 @@
 ### 16.1 Login (6 module + Core)
 
 ```json
-{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABC"}
+{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABCX"}
 ```
 
 Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}` (ไม่ส่ง `shopCode`) · Pharmacy เพิ่ม `"portal":"owner"` หรือ `"portal":"staff"` (ข้อ 0.4–0.5)
@@ -649,8 +649,8 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 | ร้าน | `core_company_id` | Bridge | หมายเหตุ |
 |---|---|---|---|
 | Core `shops` (ตารางกลาง) | ใช้ `shop_code` ตามข้อ 2/3 · `company_id` = numeric id หรือ `null` | — | เก็บ mapping กับร้านของแต่ละโมดูล; **ห้าม**ใช้ `#id` เป็น shop code |
-| `RFAABC` และเฟรนชายอื่น ๆ (ข้อ 2) | numeric id ของ `EX-CO-01`/`02`/`03` ตามบริษัท | configured (key ตั้งตอน seed) | ส่ง event เข้า Core ได้ |
-| `RFUAAA`, `RFUBBB`, `RFUCCC`, `RTUAAA`, `RTUBBB`, `RPUAAA`, `RHUAAA`, `RRUAAA`, `RSUAAA`, `RSUBBB` (standalone ข้อ 3) | `null` | ยังไม่ configured / `awaiting_link` | หลัง seed อย่าเดา company id ให้ร้านเหล่านี้ — ต้อง link โดยเจ้าของก่อน |
+| `RFAABCX` และเฟรนชายอื่น ๆ (ข้อ 2) | numeric id ของ `EX-CO-01`/`02`/`03` ตามบริษัท | configured (key ตั้งตอน seed) | ส่ง event เข้า Core ได้ |
+| `RFUAAAX`, `RFUBBBX`, `RFUCCCX`, `RTUAAAX`, `RTUBBBX`, `RPUAAAX`, `RHUAAAX`, `RRUAAAX`, `RSUAAAX`, `RSUBBBX` (standalone ข้อ 3) | `null` | ยังไม่ configured / `awaiting_link` | หลัง seed อย่าเดา company id ให้ร้านเหล่านี้ — ต้อง link โดยเจ้าของก่อน |
 | ทุก user | `core_user_id` เป็น reference อย่างเดียว | — | ล็อกอินแยกทุกแอป (C2) · อีเมลซ้ำกันได้คนละ role/คนละร้าน |
 | Bridge key / secret | **ห้าม**เก็บในไฟล์นี้ | เก็บใน isolated test env เท่านั้น | ไฟล์นี้เก็บแค่ state `configured|not configured` |
 
@@ -662,6 +662,11 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 |---|---|---|
 | 2026-12-21 | ฌอน | สร้างไฟล์ชุดข้อมูลตัวอย่างกลางครั้งแรก: บริษัท 3 · แฟรนชาย 15 · standalone 10 · user ถาวร 20 · signup 5 · สินค้า 50 (รวม 1 ไฟล์) |
 | 2026-12-21 | ฌอน | เพิ่มเลขผู้เสียภาษี (TIN) จำลอง 13 หลักผ่าน checksum: บริษัท 3 · เฟรนชาย 15 · standalone 10 (ข้อ 8) |
-| 2026-12-21 | ฌอน | `Developer-Team/README.md` เปลี่ยนเป็นประกาศแจ้ง Dev ทุกคน: ยกเลิกชุดเดิม + ใช้ไฟล์นี้เป็นแหล่งความจริงเดียว (ชุดเก่าลบจาก DB ได้เลยตามคำสั่งเจ้าของ) |
+| 2026-12-21 | ฌอน | `Developer-Team/READMEX.md` เปลี่ยนเป็นประกาศแจ้ง Dev ทุกคน: ยกเลิกชุดเดิม + ใช้ไฟล์นี้เป็นแหล่งความจริงเดียว (ชุดเก่าลบจาก DB ได้เลยตามคำสั่งเจ้าของ) |
 | 2026-12-21 | ฌอน | เพิ่มข้อ 9–17: วัตถุดิบ/สูตร/โต๊ะ/ออเดอร์/สต็อก/ปิดวัน FNB · ห้อง/การจอง/housekeeping · ล็อตยา/คนไข้/ใบสั่ง/อุณหภูมิ · ทรัพย์สิน/สัญญา/ค่าเช่า · โปรโมชัน/สต็อก retail · booking/sัญญาบริการ · group/เอกสารการเงิน/Core · JSON login/register/Bridge · cross-module map — ห้าม Dev แต่ง record/payload เอง |
 | 2026-12-21 | ฌอน | แก้ Anti-Drift รอบตรวจความครบ: ชื่อร้าน H01 เป็นภาษาไทยล้วน · credential เก่าถูกยกเลิก (เหลือ email เพื่อ cleanup) · waiter role พร้อมใช้งาน (migration apply 13/16 ธ.ค.) · ปรับยอด VAT ใน hotel/pharmacy/rental/service ให้ตรงกับ payload Bridge · แก้ต้นทุน DailyClose เป็น 36.90 |
+
+## การแก้ไข 2026-12-21 (โดย SubQ Savant)
+- แก้ `shop_code` ทุกตัวจาก 6 เป็น 7 ตัวอักษร (`R` + 6) ตามรูปแบบจริงที่แอปบังคับ (เติม `X`) — ตรวจแล้วว่าการล็อกอินด้วยรหัส 6 ตัวเดิมจะได้ 401
+- แก้ scenario SG03 ให้ใช้รหัสผ่านที่สั้นกว่า 8 ตัวจริง (`Sh0rt!`) เพราะ `Signup@EX2603` ยาวพอและระบบยอมรับ (สมัครได้ 201)
+- หมายเหตุ: ชุดนี้เป็น spec สำหรับ seed ลง disposable DB เท่านั้น ยังไม่ถูก seed ลง production deployment
