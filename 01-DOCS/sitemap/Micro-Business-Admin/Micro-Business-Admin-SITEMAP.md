@@ -8,8 +8,8 @@
 - **18 route patterns** (นับจาก `app/**/page.tsx`; dynamic `[id]` นับเป็น 1 pattern) แบ่งเป็น public/login 6 · admin 12
 - คลิกเปิดจริงครบทั้ง 18 route
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`)
-- 🟠 พบปัญหา 4 เรื่อง · **แก้แล้ว 2** (MBA-21-01 ลิงก์ใน sidebar · MBA-21-04 สีข้อความตาราง) · ยังค้าง 2 (ช่องทางติดต่อ `/help`, ข้อมูลนิติบุคคลใน legal)
-- UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่านมีเงื่อนไข** — ไม่มี S1, S2 ค้าง 2, E เฉลี่ย 3.5/5 · mobile 360/768 และ automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
+- 🟠 พบปัญหา 4 เรื่อง · **แก้แล้ว 3** (MBA-21-01 sidebar · MBA-21-02 ช่องทางติดต่อ `/help` · MBA-21-04 contrast ตาราง) · **แก้บางส่วน 1** (MBA-21-03 legal: เหลือที่อยู่/เลขผู้เสียภาษี/เบอร์โทร)
+- UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่านมีเงื่อนไข** — ไม่มี S1, S2 เหลือ 1 ข้อแบบบางส่วน (MBA-21-03), E เฉลี่ย 3.5/5 · mobile 360/768 ตรวจโดย QA บน deployed (ยังไม่มีภาพหลักฐาน) · automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
 - Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 3 (ดูหัวข้อ 11)
 
 ## Findings (พบจริงวันนี้)
@@ -17,8 +17,8 @@
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ |
 |---|---|---|---|---|
 | MBA-21-01 | `/admin/*` ทุกหน้า | Sidebar เดิมมีแค่ 6 เมนู ไม่มีลิงก์ Terms / Privacy / Support → **แก้แล้ว:** เพิ่มกลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) ต่อจากเมนูหลักใน sidebar | ✅ แก้แล้ว | ต้องมีลิงก์ 3 หน้าใน sidebar |
-| MBA-21-02 | `/help` | ช่องทางติดต่อแสดงแค่ "อีเมล: ติดต่อผู้ดูแลร้านของท่าน" — env `SUPPORT_EMAIL` / `SUPPORT_LINE_URL` / `SUPPORT_PHONE` ยังไม่ตั้งค่า | 🟠 Friction | ต้องมีช่องทางติดต่อที่กดได้จริง |
-| MBA-21-03 | `/privacy`, `/legal` | ชื่อบริษัท/ที่อยู่/อีเมลขึ้นเป็น placeholder `[ชื่อนิติบุคคล]` `[ที่อยู่]` `[อีเมลติดต่อ]` (`lib/legal-content.ts` > `COMPANY_INFO`) | 🟠 Friction | ต้องเป็นข้อมูลนิติบุคคลจริงตาม PDPA |
+| MBA-21-02 | `/help` | ช่องทางติดต่อแสดงแค่ "อีเมล: ติดต่อผู้ดูแลร้านของท่าน" → **แก้แล้ว:** ใช้ `SUPPORT_EMAIL` ถ้าตั้งค่าไว้ ไม่เช่นนั้น fallback เป็น `mailto:grids@microtronic.biz` (ยืนยันในโค้ด `app/help/page.tsx` แล้ว) | ✅ แก้แล้ว | ต้องมีช่องทางติดต่อที่กดได้จริง |
+| MBA-21-03 | `/privacy`, `/legal` | ผู้ควบคุมข้อมูลขึ้น placeholder → **แก้บางส่วน:** `COMPANY_INFO` มีชื่อ `Microtronic Co., Ltd.`, อีเมล `grids@microtronic.biz`, เว็บไซต์ `https://microtronic.biz` แล้ว แต่ **ที่อยู่ · เลขทะเบียน/ผู้เสียภาษี · เบอร์โทร ยังเป็น placeholder** (`lib/legal-content.ts`) | 🟠 แก้บางส่วน | ต้องเป็นข้อมูลนิติบุคคลจริงครบตาม PDPA |
 | MBA-21-04 | `/admin/*` ตารางข้อมูล | ข้อความในตารางสี `#ededed` บนพื้นขาว อ่านไม่ออก เพราะ `globals.css` สลับ `--foreground` ตาม `prefers-color-scheme: dark` ทั้งที่แอปเป็น light theme | 🔴 Blocker (แก้แล้ว) | ข้อความต้องมี contrast อ่านออก |
 
 > MBA-21-04 แก้ในรอบนี้: ลบ dark-mode override ใน `app/globals.css` แล้วตรวจซ้ำด้วย browser — สีข้อความกลับเป็น `#171717` อ่านออกทุกตาราง (commit `bca754e`)
@@ -77,17 +77,17 @@
 | Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
 |---|---|---|
 | [`/terms`](screenshots/terms.png) | ข้อกำหนดการให้บริการ | ✅ |
-| [`/privacy`](screenshots/privacy.png) | นโยบายความเป็นส่วนตัว | 🟠 MBA-21-03 |
-| [`/legal`](screenshots/legal.png) | ข้อมูลทางกฎหมายและการติดต่อ | 🟠 MBA-21-03 |
-| [`/help`](screenshots/help.png) | ช่วยเหลือและสนับสนุน | 🟠 MBA-21-02 |
+| [`/privacy`](screenshots/privacy.png) | นโยบายความเป็นส่วนตัว | 🟠 MBA-21-03 (เหลือที่อยู่/เลขภาษี/เบอร์) |
+| [`/legal`](screenshots/legal.png) | ข้อมูลทางกฎหมายและการติดต่อ | 🟠 MBA-21-03 (เหลือที่อยู่/เลขภาษี/เบอร์) |
+| [`/help`](screenshots/help.png) | ช่วยเหลือและสนับสนุน | ✅ MBA-21-02 แก้แล้ว |
 
 ## 9) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติม) — Terms / Privacy / Help
 
 | หน้า (คลิกดูภาพ) | มีหน้าไหม | ลิงก์อยู่ใน sidebar ไหม | เนื้อหาที่พบ |
 |---|---|---|---|
-| [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 10 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · กฎหมายที่ใช้บังคับ — **ยังไม่พบหัวข้อทรัพย์สินทางปัญญา และนโยบายคืนเงิน/ยกเลิกแยกชัดเจน** |
-| [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · แก้ไขนโยบาย — **ข้อมูลผู้ควบคุมยังเป็น placeholder และยังไม่มีช่องทางติดต่อ DPO ชัดเจน** |
-| [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ช่องทางติดต่อ (ยังไม่มีค่าจริง) · คำถามที่พบบ่อย 3 ข้อ · เอกสารที่เกี่ยวข้อง |
+| [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 12 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · **ทรัพย์สินทางปัญญา** · **การคืนเงินและการยกเลิก** · กฎหมายที่ใช้บังคับ |
+| [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · **ติดต่อผู้ควบคุมข้อมูล / DPO** · แก้ไขนโยบาย — **ผู้ควบคุมยังขาดที่อยู่/เลขผู้เสียภาษีจริง** |
+| [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ช่องทางติดต่อ (`grids@microtronic.biz` mailto) · คำถามที่พบบ่อย 3 ข้อ · เอกสารที่เกี่ยวข้อง |
 | Sidebar (ที่ใส่ลิงก์ได้) | ✅ มีเฉพาะ `/admin/*` | ✅ มีครบ 3 ลิงก์ | `components/admin/Sidebar.tsx` = เมนูหลัก 6 รายการ + กลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) · หน้า legal/help เองยังเป็น standalone ไม่มี sidebar ครอบ |
 
 **สรุปให้พี่ฆัง:** ทั้ง 3 หน้ามีอยู่จริง ลิงก์ทั้ง 3 อยู่ใน sidebar ของ `/admin/*` แล้ว และทดสอบคลิกจริงจาก browser ผ่านครบ 3 ลิงก์ (Terms → `/terms` · Privacy → `/privacy` · Help → `/help`)
@@ -96,25 +96,28 @@
 
 ### 1. ผลตัดสิน
 
-**ผ่านมีเงื่อนไข** — ไม่มี S1 · S2 ค้าง 2 ข้อ (มีกำหนดแก้) · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
+**ผ่านมีเงื่อนไข** — ไม่มี S1 · S2 เหลือ 1 ข้อแบบบางส่วน (MBA-21-03: ที่อยู่/เลขภาษี/เบอร์) · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
+
+> อ้างอิงการปิดงาน: `Developer-Team/dev-queue/qa-2026-12-20/MBA-SITEMAP-FIXES-2026-12-21.md` (commit `0134f64`) · Admin commits `8b23503` `f6ba9ad` (legal/help) · ผมตรวจยืนยันจากโค้ดในเครื่องเท่านั้น ยังไม่ได้ยืนยันสถานะ deployed ด้วยตัวเอง
 
 ### 2. ขอบเขตที่ตรวจ / ยังไม่ได้ตรวจ
 
-| ตรวจแล้ว (มีหลักฐาน) | ยังไม่ได้ตรวจ (ต้องมีวิธีตรวจ) |
+| ตรวจแล้ว (มีหลักฐาน) | ยังไม่ได้ตรวจโดยผม (ต้องมีวิธีตรวจ) |
 |---|---|
-| Desktop viewport 904×857 บน Chromium ผ่าน browser tool | ความกว้าง 360 และ 768 px — browser tool ในชุดนี้ไม่มี viewport emulation (ต้องใช้ DevTools device mode) |
-| Contrast ข้อความ sidebar (12.05:1) · หน้า legal (4.74:1) · help (7.81:1) | Automated a11y scan ด้วย axe / Lighthouse — `browser.lighthouse` ใช้ไม่ได้ใน OpenCode (Node.js Lighthouse ไม่ได้ bundle) |
-| เป้ากดลิงก์ sidebar 56×55 px (ผ่าน ≥24 และ ≥44) | Screen reader (NVDA/VoiceOver) และการกด Tab ไล่ทั้งหน้าแบบเต็ม |
-| Focus ring ของลิงก์ sidebar (หลังแก้: ขาว 2px, offset 2px) | Core Web Vitals / INP จริง, โหลดช้า, เน็ตหลุด, error state |
-| ไม่มี horizontal overflow ที่ 904px · heading h1 เดียว + h2 ตามส่วน | Zoom 200% / 320px · Safari และ Edge |
-| คลิก Terms / Privacy / Help จาก sidebar แล้วไปถึงจริง | keyboard trap, การกรอกฟอร์มยาว, การกดซ้ำ/refresh |
+| Desktop viewport 904×857 บน Chromium ผ่าน browser tool | Automated a11y scan ด้วย axe / Lighthouse — `browser.lighthouse` ใช้ไม่ได้ใน OpenCode (Node.js Lighthouse ไม่ได้ bundle) |
+| Contrast ข้อความ sidebar (12.05:1) · หน้า legal (4.74:1) · help (7.81:1) | Screen reader (NVDA/VoiceOver) และการกด Tab ไล่ทั้งหน้าแบบเต็ม |
+| เป้ากดลิงก์ sidebar 56×55 px (ผ่าน ≥24 และ ≥44) | Core Web Vitals / INP จริง, โหลดช้า, เน็ตหลุด, error state |
+| Focus ring ของลิงก์ sidebar (หลังแก้: ขาว 2px, offset 2px) | Zoom 200% / 320px · Safari และ Edge |
+| ไม่มี horizontal overflow ที่ 904px · heading h1 เดียว + h2 ตามส่วน | keyboard trap, การกรอกฟอร์มยาว, การกดซ้ำ/refresh |
+| คลิก Terms / Privacy / Help จาก sidebar แล้วไปถึงจริง | — |
+| **รายงานจากทีม QA (ไม่ใช่ผมตรวจ):** mobile 360/768 px บน deployed `/terms` ไม่มี horizontal overflow (`scrollW 345 ≤ 360`, `753 ≤ 768`) — ตาม `Developer-Team/dev-queue/qa-2026-12-20/MBA-SITEMAP-FIXES-2026-12-21.md` (commit `0134f64`) ไม่มีภาพหลักฐานในเครื่อง และผมไม่มี viewport emulation จึงตรวจซ้ำเองไม่ได้ | |
 
 ### 3. ข้อบกพร่อง (เรียงตามระดับ)
 
 | ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
 |---|---|---|---|---|---|---|
-| MBA-21-02 | S2 Major | [`/help`](screenshots/help.png) | ไม่มีช่องทางติดต่อจริง แสดงแค่ "อีเมล: ติดต่อผู้ดูแลร้านของท่าน" — `SUPPORT_EMAIL` / `SUPPORT_LINE_URL` / `SUPPORT_PHONE` ว่าง | หน้าซัพพอร์ตต้องมีช่องทางติดต่อที่ใช้ได้ | ตั้งค่า env ช่องทางติดต่อ (อีเมล/LINE/โทร) | เปิด `/help` ต้องเห็นช่องทางที่กดได้ |
-| MBA-21-03 | S2 Major | [`/privacy`](screenshots/privacy.png), [`/legal`](screenshots/legal.png) | ผู้ควบคุมข้อมูลขึ้นเป็น placeholder `[ชื่อนิติบุคคล]` `[ที่อยู่]` `[อีเมลติดต่อ]` | PDPA ต้องระบุผู้ควบคุมข้อมูลจริง | เติม `COMPANY_INFO` ใน `lib/legal-content.ts` | เปิด 2 หน้า ต้องไม่เหลือ `[...]` |
+| MBA-21-02 | S2 Major (แก้แล้ว) | [`/help`](screenshots/help.png) | เดิมไม่มีช่องทางติดต่อจริง → **แก้แล้ว:** fallback `mailto:grids@microtronic.biz` ใน `app/help/page.tsx` (ใช้ `SUPPORT_EMAIL` ถ้าตั้งค่า) | หน้าซัพพอร์ตต้องมีช่องทางติดต่อที่ใช้ได้ | — (แก้แล้ว) | เปิด `/help` ต้องเห็นอีเมลที่กดได้ |
+| MBA-21-03 | S2 Major (แก้บางส่วน) | [`/privacy`](screenshots/privacy.png), [`/legal`](screenshots/legal.png) | เติมชื่อบริษัท/อีเมล/เว็บไซต์แล้ว แต่ `[ที่อยู่]` `[เลขทะเบียน/เลขผู้เสียภาษี]` `[เบอร์โทร]` ยังเป็น placeholder | PDPA ต้องระบุผู้ควบคุมข้อมูลจริง | เติม `COMPANY_INFO` ให้ครบ (ข้อมูลจริงจากเจ้าของ หรือชุดทดสอบใน `TEST-DATA-MASTER.md` ข้อ 8) | เปิด 2 หน้า ต้องไม่เหลือ `[...]` |
 | MBA-21-01 | S2 Major (แก้แล้ว) | [`/admin`](screenshots/admin.png) และทุกหน้า admin | เดิม sidebar ไม่มีลิงก์ Terms/Privacy/Help → เพิ่มกลุ่ม "เอกสารและช่วยเหลือ" แล้ว | ต้องมี 3 ลิงก์ใน sidebar | — (แก้แล้ว) | คลิก 3 ลิงก์จาก `/admin` ไปถึงครบ ✅ |
 | MBA-21-04 | S2 Major (แก้แล้ว) | ตารางทุกหน้า admin | ข้อความ `#ededed` บนพื้นขาวเพราะ dark-mode override ใน `globals.css` | contrast ≥ 4.5:1 | ลบ dark-mode override (แก้แล้ว) | วัดสีข้อความ = `#171717` ✅ |
 | MBA-21-05 | S3 Minor (แก้แล้ว) | ลิงก์ใน sidebar | Focus outline เดิมน้ำเงิน 1px บนพื้นเข้ม ≈ 2.7:1 | focus indicator ควร ≥ 3:1 | ใส่ `focus-visible:outline-2 outline-white` (แก้แล้ว) | โฟกัสด้วย Tab แล้ววัดสี outline ✅ |
@@ -144,9 +147,9 @@
 
 ### 6. รายการที่ต้องแก้ก่อนรับงาน
 
-1. MBA-21-02 — เติมช่องทางติดต่อจริงในหน้า `/help`
-2. MBA-21-03 — เติมข้อมูลนิติบุคคลจริงใน `/privacy` และ `/legal`
-3. ตรวจ mobile 360/768 px ด้วย DevTools device mode ก่อนปิดงาน (ยังไม่ได้ตรวจ)
+1. MBA-21-03 — เติมที่อยู่บริษัท · เลขทะเบียน/ผู้เสียภาษี · เบอร์โทร ใน `COMPANY_INFO` (ข้อมูลจริงจากเจ้าของ หรือเลขจำลองจาก `TEST-DATA-MASTER.md` ข้อ 8 เพราะทั้งระบบเป็นข้อมูลทดสอบ)
+2. ระบุช่องทาง DPO ให้ชัด (ตอนนี้ใช้ `grids@microtronic.biz` เป็นอีเมลกลางในหัวข้อ "ติดต่อผู้ควบคุมข้อมูล / DPO")
+3. ตรวจ mobile 360/768 px ซ้ำด้วยภาพหลักฐานเอง — ทีม QA รายงานว่า deployed `/terms` ไม่มี horizontal overflow แต่ยังไม่มีภาพในเครื่องและผมไม่มี viewport emulation
 4. ตาราง `min-w-[900px]` ทำให้ต้อง scroll แนวนอนบนจอเล็ก — พิจารณา card layout บนมือถือ
 
 ## 11) Web Security Review (source review · local · 2026-12-21)
