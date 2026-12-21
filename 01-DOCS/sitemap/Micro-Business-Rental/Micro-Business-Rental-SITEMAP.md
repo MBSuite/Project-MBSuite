@@ -195,3 +195,46 @@ Sidebar ที่เห็นจริง (เรียงตามบนลง�
 ### 8.8 ยังไม่ได้ตรวจ (ต้องตรวจเพิ่ม)
 
 Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/VoiceOver) · zoom 200% · error/loading/saving states ของฟอร์ม · Safari/Edge · Core Web Vitals จาก field data (LCP/INP/CLS) · PWA/ติดตั้งบนมือถือ
+
+## 9) Web Security Review
+
+> ตรวจเพิ่ม 2026-12-21 ตาม skill `web-security-audit` · เป็น **source review แบบ read-only** ไม่ได้โจมตีหรือทดสอบ production
+
+### 9.1 Scope
+- Target: `00-PRODUCTS/Micro-Business-Rental` — Next.js 16 app + API routes (28 route files), `lib/auth`, `lib/rate-limit`, `next.config.ts`, `proxy.ts`
+- Review type: source review + static checks (ไม่มี live testing)
+- Exclusions: production/Vercel infrastructure, MBS Core hub, ค่า secret ทั้งหมด (ไม่เปิดอ่านค่าใน `.env*`), supply chain เชิงลึก (ตรวจเฉพาะ `pnpm audit`)
+
+### 9.2 Summary
+ไม่พบ Critical หรือ High ที่ยืนยันได้ · พบ **Medium 1** · Low 4 · Informational 4
+จุดแข็งที่ยืนยันจากโค้ด: ทุก business API ใช้ `requireRole` · tenant scoping ใน query (`companyId`) · RBAC อ่าน role จาก DB ทุกครั้ง ไม่เชื่อ JWT snapshot · bcrypt 12 rounds · JWT cookie `httpOnly` + `secure` ใน production + `sameSite=lax` · rate limit login/register · security headers · ไม่มี `dangerouslySetInnerHTML` · `pnpm audit --prod` = ไม่พบช่องโหว่ที่รู้จัก
+ข้อจำกัด: ไม่ได้ทดสอบ live, ไม่ได้อ่าน secret, ไม่ได้ตรวจ infra/Core, ไม่ได้ทำ dependency review เชิงลึก
+
+### 9.3 Findings
+
+| # | ระดับ | ประเด็น | สถานะ | หลักฐาน / ผลกระทบ | วิธีแก้ |
+|---|---|---|---|---|---|
+| SEC-01 | **Medium** | `/api/images/[...pathname]` เข้าถึง Blob แบบ private ได้โดยไม่ต้องล็อกอิน | Confirmed | `app/api/images/[...pathname]/route.ts` ไม่มี `requireRole`/`getSession` เลย; ส่ง pathname ใดก็ได้เข้า `get(decoded, { access: "private" })` ไม่จำกัด prefix → ใครมี pathname ของ blob ใดก็อ่านได้ (เช่น ไฟล์ที่อัปโหลดในอนาคต) ทั้งที่อัปโหลดจำกัดเฉพาะ admin | บังคับ session + ตรวจว่า path อยู่ใน prefix/ของ tenant ตัวเอง หรือเสิร์ฟผ่าน signed URL อายุสั้น |
+| SEC-02 | Low | ไม่มี `Content-Security-Policy` | Confirmed | `next.config.ts` headers มี XFO/nosniff/Referrer/HSTS/Permissions-Policy แต่ไม่มี CSP → ลด defense-in-depth หากเกิด XSS | เพิ่ม CSP (`default-src 'self'` …) และ `Cache-Control: no-store` สำหรับหน้าหลังล็อกอิน |
+| SEC-03 | Low | Rate limit เป็น in-memory ต่อ process | Confirmed | `lib/rate-limit.ts:1-9` ระบุเองว่า serverless หลาย instance ได้ผลเป็น N×limit; ยิ่งกว่านั้น `getClientIp` เชื่อ `x-forwarded-for` ได้เมื่อไม่ใช่ Vercel | ใช้ shared store (Redis/Upstash) ใน production และกำหนด trusted proxy ชัดเจน |
+| SEC-04 | Low | Session JWT ถอนคืนไม่ได้ก่อนหมดอายุ | Confirmed | `lib/auth/session.ts` — logout แค่ลบ cookie; token ที่ถูกขโมยยังใช้ได้ 7 วัน; เปลี่ยนรหัสผ่านไม่ทำให้ session เก่าใช้ไม่ได้ | เพิ่ม session version / token id ตรวจกับ DB หรืออายุสั้นลง + refresh |
+| SEC-05 | Low | Login/register เปิดเผยการมีอยู่ของอีเมลบางกรณี | Confirmed | `register` ตอบ `EMAIL_TAKEN` เสมอ; login ตอบ `SHOP_CODE_REQUIRED` เมื่ออีเมลอยู่หลายร้าน (ส่วนอื่นใช้ข้อความกลางถูกต้องแล้ว) | ตอบข้อความกลางหรือทำอีเมลยืนยันก่อนบอกสถานะ |
+| SEC-06 | Informational | Health endpoints เปิดสาธารณะ | Confirmed | `/api/health`, `/api/health/ready` เผยสถานะ DB ได้/ไม่ได้ (ไม่มีข้อมูลอ่อนไหว) | จำกัดสิทธิ์หรือแยก metrics ถ้าต้องการ |
+| SEC-07 | Informational | Bridge key เข้ารหัสด้วย `SESSION_SECRET` ตัวเดียวกับ JWT | Confirmed | `lib/bridge-credential.mjs` ใช้ AES-256-GCM + scrypt (แข็งแรง) แต่ใช้ key ร่วมกับ JWT | แยก encryption key ต่างหากสำหรับข้อมูล at-rest |
+| SEC-08 | Informational | Admin PATCH แก้ role/active/password ของตัวเองได้ | Confirmed | `app/api/users/[id]/route.ts` ป้องกันเฉพาะ DELETE ของตัวเอง (PATCH ไม่มี self-guard) → อาจล็อกเอาต์ตัวเองได้ แต่ไม่ใช่การยกระดับสิทธิ์ข้าม tenant | เพิ่ม self-guard หรือยืนยันก่อนเปลี่ยน role/ปิดใช้งานตัวเอง |
+| SEC-09 | Informational | Upload ตรวจจากนามสกุลไฟล์เท่านั้น | Confirmed | `app/api/upload/route.ts` allowlist jpg/png/webp/gif/avif + admin only แต่ไม่ตรวจ magic bytes/ขนาด → polyglot ไฟล์ที่ไม่ใช่ภาพอาจถูกเก็บ (สอดคล้องกับ SEC-01) | ตรวจ magic bytes + จำกัดขนาด และให้ `/api/images` บังคับ `Content-Disposition`/`X-Content-Type-Options` |
+
+### 9.4 Checks performed
+- Route inventory 28 API routes: ทุก route ธุรกิจเรียก `requireRole(...)`; `/api/auth/*` และ `/api/health*` เป็น public ตามเจตนา; `/api/images/*` เป็นช่องว่างเดียวที่ไม่มี auth (SEC-01)
+- Tenant isolation: spot-check `assets/[id]`, `rents/[id]` ทุก query มี `companyId` ของ guard; `users/[id]` ใช้ `updateMany where {id, companyId}`
+- Authorization: RBAC อ่าน role จาก DB (ไม่เชื่อ JWT) และตรวจ companyId ของ session ตรงกับ user row
+- Injection: ใช้ Prisma parameterized ทั้งหมด; มี `$queryRaw` แค่ `SELECT 1` ไม่มี input ผู้ใช้
+- XSS sinks: grep ไม่พบ `dangerouslySetInnerHTML`
+- Auth/session: bcrypt cost 12, cookie flags, JWT HS256 expiry 7d, generic auth error
+- Upload/blob: admin-only upload, private blob, แต่อ่านได้แบบสาธารณะผ่าน SEC-01
+- Headers/config: XFO, nosniff, Referrer-Policy, Permissions-Policy, HSTS; ไม่มี CSP (SEC-02)
+- Secrets: `.env*` ถูก gitignore, tracked เฉพาะ `.env.example`; ไม่ได้อ่านค่า secret
+- Dependencies: `pnpm audit --prod` → No known vulnerabilities found
+
+### 9.5 Limitations
+ไม่มีการทดสอบ live/penetration testing, ไม่ได้อ่านค่า secret, ไม่ได้ตรวจ Vercel/database/Core infrastructure, dependency audit อาศัย database ภายนอก ณ วันนี้, ไม่ได้ตรวจ supply chain ของ build scripts
