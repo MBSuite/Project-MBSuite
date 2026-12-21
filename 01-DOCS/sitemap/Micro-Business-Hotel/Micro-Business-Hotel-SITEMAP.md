@@ -115,3 +115,40 @@
 **สิ่งที่ทำได้ดี:** ไม่มี horizontal overflow ที่ 360/768/1440 และ 320px · CLS ≤ 0.003 · heading/lang/alt ถูกต้องทุกหน้า · keyboard Tab ไล่ได้ตามลำดับและเห็น focus ชัดทุกจุด (ไม่ถูกบัง) · mobile drawer เปิด/ปิดได้จริง · หน้า legal อ่านง่ายและ contrast ผ่านทั้งหมด
 
 **ต้องแก้ก่อนรับงาน:** UX-21-01 (contrast), UX-21-02 (label), UX-21-07/ HOTEL-21-04 (ช่องทางช่วยเหลือจริง) · ที่เหลือเป็น Minor/Polish
+
+## 8) Security review (2026-12-21) — web-security-audit
+
+### Scope
+- **Target / code area:** `00-PRODUCTS/Micro-Business-Hotel` — `app/api/**`, `lib/auth/**`, `lib/tenant-policy.ts`, `lib/rate-limit.ts`, `lib/bridge-*.{ts,mjs}`, `lib/core-link.ts`, `proxy.ts`, `next.config.ts`, `prisma/schema.prisma`, `package.json`
+- **Review type:** source review (static) + passive ตรวจ header จาก deployed (ไม่มีการโจมตี/live exploit)
+- **Exclusions:** การตั้งค่าโปรเจกต์บน Vercel, ระบบ Core/MBA, ค่าความลับจริงใน `.env*`, DAST/penetration test, native mobile app
+
+### Summary
+ไม่พบ **Critical/High** · พบ **Medium 2 · Low 4 · Informational 3** · การแยกข้อมูลตาม tenant ทำได้ดีทุก API ที่ตรวจ (ใช้ `companyId` จาก session ผ่าน `requireRole` และตรวจ object-level ด้วย `findFirst({ id, companyId })` ก่อน update/delete ทุกจุด) · จุดที่ควรแก้ก่อนคือ **login ไม่มี rate limit** และ **image proxy ไม่ตรวจสิทธิ์/tenant**
+
+| ID | ระดับ | สถานะ | ประเด็น (หลักฐาน) | ตำแหน่ง | ผลกระทบ / เงื่อนไข | วิธีแก้ |
+|---|---|---|---|---|---|---|
+| SEC-21-01 | Medium | Confirmed | `/api/auth/login` ไม่มี rate limiting เลย (ไม่มี `checkRateLimit` ทั้งที่ `lib/rate-limit.ts` มีอยู่และ `/api/register` ใช้) | `app/api/auth/login/route.ts` | เดารหัสผ่านได้ไม่จำกัด; bcrypt cost 12 ช่วยช้าแต่ไม่หยุดการโจมตีระยะยาว | จำกัดตาม IP+อีเมล (เช่น 10 ครั้ง/10 นาที) ด้วย shared store และหน่วงเมื่อผิดซ้ำ |
+| SEC-21-02 | Medium | Confirmed | `/api/images/[...pathname]` เสิร์ฟ blob แบบ private โดย**ไม่ตรวจ session/tenant** และไม่ตรวจ prefix ของร้าน | `app/api/images/[...pathname]/route.ts` | ใครก็ตามที่รู้ pathname อ่านรูปของ tenant อื่นได้; path สุ่มยากแต่หลุดได้ทาง history/แชท/log และถูก cache แบบ `public` 1 วัน | ต้อง `requireRole` + ตรวจว่า pathname เป็นของร้านใน session (หรือ signed URL อายุสั้น) + `Cache-Control: private` |
+| SEC-21-03 | Low | Confirmed | Rate limiter เป็น in-memory ต่อ instance และ `getClientIp` เชื่อค่าแรกของ `X-Forwarded-For` | `lib/rate-limit.ts` | ปลอม header ได้ถ้า platform ต่อท้ายค่า และไม่แชร์ข้าม instance/serverless | ใช้ shared store (Redis) และอ่าน IP จาก hop ที่ platform กำหนด |
+| SEC-21-04 | Low | Confirmed | Logout ลบแค่ cookie ไม่ revoke JWT (อายุ 7 วัน) | `lib/auth/session.ts` | token ที่หลุดยังใช้ได้จนหมดอายุ | เพิ่ม session version/denylist หรือ token อายุสั้น + rotation |
+| SEC-21-05 | Low | Confirmed | ไม่มี CSP header (มีแค่ X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy; HSTS มาจาก Vercel) | `next.config.ts` | ลดความสามารถป้องกัน XSS/injection ที่หลุดมา | เพิ่ม CSP อย่างน้อย `default-src 'self'` พร้อมทดสอบหน้าจริง |
+| SEC-21-06 | Low | Confirmed | รหัสผ่านผู้ใช้ที่สร้าง/แก้ผ่าน API ขั้นต่ำ 6 ตัว ขณะที่สมัคร 8 ตัว | `app/api/users/route.ts`, `app/api/users/[id]/route.ts` | รหัสผ่านพนักงานอ่อนเกินนโยบาย | ใช้ขั้นต่ำ 8–12 ร่วมกับนโยบายเดียวทั้งระบบ |
+| SEC-21-07 | Informational | Confirmed | `/api/register` ตอบ 409 `EMAIL_TAKEN` (บอกได้ว่าอีเมลมีอยู่) ส่วน login ใช้ข้อความกลาง (ดีแล้ว) แต่ตอบ 400 `SHOP_CODE_REQUIRED` เฉพาะ shared test email | `app/api/register/route.ts`, `app/api/auth/login/route.ts` | เปิดเผยว่ามีบัญชีอีเมลนั้น ( enumeration ) | ตอบกลาง ๆ หรือใช้ขั้นตอนยืนยันทางอีเมล |
+| SEC-21-08 | Informational | Confirmed | อัปโหลดตรวจแค่นามสกุลไฟล์ ไม่ตรวจ magic bytes/ขนาดจริง | `app/api/upload/route.ts` | จำกัดเฉพาะ admin และเสิร์ฟด้วย `nosniff` + content-type จาก blob จึงไม่รันโค้ดได้; เสี่ยงใช้พื้นที่/แบนด์วิดท์ | ตรวจ magic bytes + จำกัดขนาด |
+| SEC-21-09 | Informational | Confirmed | ไม่มี MFA / password reset / account lockout ในโมดูลนี้ | ทั้งระบบ | ความเสี่ยงบัญชีถูกยึดหากรหัสผ่านหลุด | พิจารณา TOTP/reset flow ตามมาตรฐานพี่ฆัง |
+
+**สิ่งที่ทำได้ดี (ยืนยันจากโค้ด):** ทุก API ใช้ `requireRole` และ `companyId` จาก session (ไม่ใช้ env ในการ scope tenant) · object-level access ตรวจก่อนแก้/ลบทุก route · login ใช้ generic error + bcrypt 12 rounds + จำกัด 72 ไบต์ที่สมัคร · production ปฏิเสธ `SESSION_SECRET` ที่อ่อน · cookie เป็น `httpOnly`, `secure` ใน production, `sameSite=lax` · ไม่มี raw SQL ที่ต่อสตริง (ใช้ parameterized) · ไม่พบ `dangerouslySetInnerHTML`/`eval` · Bridge key เข้ารหัส AES-256-GCM + scrypt salt ต่อ record และไม่ส่งกลับเบราว์เซอร์ · ตรวจ request body ด้วย zod ทุก route · CSRF baseline ได้จาก `sameSite=lax` + JSON body (ทุก write เป็น POST/PATCH/DELETE ไม่มี state-changing GET) · audit dependencies: `pnpm audit --prod` = ไม่พบช่องโหว่ที่รู้จัก · unit test การเข้ารหัสคีย์ผ่าน 5/5
+
+### Checks performed
+- อ่านโค้ด auth/session/rbac/tenant/rate-limit และ API ทั้งหมดในโมดูล
+- grep หา raw SQL, `dangerouslySetInnerHTML`, `eval`, child_process, การ log ค่าความลับ → ไม่พบ
+- ตรวจ header จาก deployed แบบ passive (HSTS มี, CSP ไม่มี)
+- `pnpm audit --prod` → No known vulnerabilities
+- `node --test tests/bridge-credential.test.mjs` → 5 pass
+
+### Limitations
+- ไม่ได้ทดสอบโจมตีบนระบบจริง, ไม่ได้รัน DAST/fuzzing, ไม่ได้ทดสอบ Core/MBA หรือการตั้งค่าบน Vercel
+- ไม่ได้อ่านค่าความลับใน `.env*` ตามนโยบาย
+- ไม่ได้ทดสอบ behavior runtime เช่น rate-limit จริง หรือ multi-instance (สมมติฐานจากโค้ด)
+- การประเมิน contrast/UX อยู่ในหัวข้อ 6–7 ไม่ใช่ส่วนความปลอดภัย
