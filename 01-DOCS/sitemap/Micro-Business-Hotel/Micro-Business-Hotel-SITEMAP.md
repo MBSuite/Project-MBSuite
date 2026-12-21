@@ -1,6 +1,6 @@
 # Site Map ละเอียด — Micro-Business-Hotel
 
-> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 13/13) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
+> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` เดสก์ท็อป + `screenshots-mobile/<route>.png` มือถือ (ครบ 13/13 ทั้งสองชุด) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
 > URL: https://micro-business-hotel.vercel.app · บัญชีที่ใช้: qa.test.hotel (ผู้ดูแล/admin)
 
 ## สรุป
@@ -90,3 +90,28 @@
 | [`/staff/settings`](screenshots-mobile/staff__settings.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 7 (input 38 · ปุ่ม tab 38) | input 1 ช่องไม่มี label — HOTEL-21-06 |
 
 **หมายเหตุของผลตรวจ:** ปุ่มส่วนใหญ่ที่เล็กกว่า 44px ยังอยู่ในเกณฑ์ขั้นต่ำ 24×24 (WCAG 2.5.8) จึงไม่ใช่ Blocker · เมนูด้านข้าง (aside) ที่อยู่นอกจอตอนปิดเป็นพฤติกรรมปกติของ drawer ไม่ทำให้หน้าเลื่อนแนวนอน · viewport ยังไม่ใช้ `viewport-fit=cover`/safe-area เพราะเลย์เอาต์ไม่ใช่ edge-to-edge ไม่มีอะไรทับ system bar
+
+## 7) ตรวจรับ UX/UI (2026-12-21) — webapp-ux-ui-acceptance
+
+> ตรวจ deployed จริงที่ความกว้าง **360 / 768 / 1440 px** (Chrome headless) · 13 หน้า · วัดด้วยสคริปต์ (overflow, contrast, tap target, keyboard, LCP/CLS) · ผลจากห้องทดลอง ไม่ใช่ field data
+
+**ผลตัดสิน: ผ่านมีเงื่อนไข** — ไม่มี S1 · มี S2 2 ข้อ (contrast ข้อความรอง, input ไม่มี label) ซึ่งแก้ได้ไม่ยาก · คะแนนความสวยงามเฉลี่ย 3.75/5 · critical flows หลัก (เปิดหน้า/ล็อกอิน/เมนูมือถือ/นำทาง) ตรวจแล้ว
+
+**ขอบเขตที่ตรวจแล้ว:** responsive 3 ความกว้าง · reflow 320px · contrast (คำนวณ WCAG ratio) · heading/lang/alt · keyboard Tab order · tap target · LCP/CLS ห้องทดลอง · mobile drawer เปิด/ปิดจริง
+**ยังไม่ได้ตรวจ:** screen reader จริง (NVDA/VoiceOver) · INP จากผู้ใช้จริง · Safari/Edge/Firefox · zoom 200% · สถานะ error/loading/empty ครบทุกหน้า · ฟอร์มส่งข้อมูลจริงในหน้า staff (ไม่แตะข้อมูล prod เกินจำเป็น)
+
+| ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
+|---|---|---|---|---|---|---|
+| UX-21-01 | S2 | `/`, `/login`, `/register`, `/staff/*` | ข้อความรองสีเทาอ่อน contrast ต่ำกว่า 4.5:1 วัดได้ 3.0–4.0 เช่น "Hotel operations" 3.03 · "ห้องพัก · ผู้เข้าพัก · แม่บ้าน" 3.42 · "กำลังโหลด..." 3.99 · การ์ด ROOMS 3.82 | WCAG 1.4.3 | ปรับสีข้อความรองให้เข้มขึ้น ≥ 4.5:1 | วัด ratio ซ้ำด้วยสคริปต์เดิม |
+| UX-21-02 | S2 | `/staff/settings` | input 1 ช่องไม่มี label/aria-label (มีแค่ placeholder) | WCAG 3.3.2 / 1.3.1 | เพิ่ม `<label>` จริงผูก `for/id` | ตรวจ accessibility tree |
+| UX-21-03 | S3 | `/staff/rooms`, `/staff/bookings`, `/staff/housekeeping`, `/staff/settings` | เป้ากดเล็กกว่า 44×44 บน touch (ปุ่มแถวรายการสูง 30 · select/input 32–38 · ปุ่มเมนู 40×40) แต่ยัง ≥ 24×24 | WCAG 2.5.8 ผ่าน · แนะนำ 44 | ตั้ง `min-height: 44px` ให้ปุ่ม/ช่องกรอก | วัด bounding box ซ้ำ |
+| UX-21-04 | S3 | `/register` | checkbox 13×16 (อยู่ใน label สูง 40px) | แนะนำ 44 | ขยาย label เป็น ≥44 | วัดซ้ำ |
+| UX-21-05 | S3 | `/staff/dashboard`, `/login` | LCP ห้องทดลอง 2.50s และ 2.48s (เส้นแบ่ง 2.5s) ส่วนหน้าอื่น 0.06–2.19s · CLS ≤ 0.003 ทุกหน้า | LCP ≤ 2.5s | ย่อภาพ/ฟอนต์, preload ภาพ LCP | Lighthouse + field data |
+| UX-21-06 | S4 | `/staff/dashboard` | การ์ดงานแม่บ้านแสดงรหัส booking ดิบยาวและ "ห้อง 101" ซ้ำหลายแถว | ความประณีต | ย่อรหัสหรือแสดงข้อมูลที่อ่านง่าย | ดูหน้าซ้ำ |
+| UX-21-07 | S3 | `/help` | ไม่มีช่องทางติดต่อจริง (ดู HOTEL-21-04) | 2.4.4 / B10 | ใส่อีเมล/เบอร์/ลิงก์สนับสนุน | คลิกทดสอบ |
+
+**คะแนนความสวยงาม (E1–E8, 1–5):** E1 ลำดับสายตา **4** (เห็นชัดว่าหน้านี้คืออะไร การ์ดสรุปก่อนรายละเอียด) · E2 layout/grid **4** (การ์ดเรียงสม่ำเสมอ มือถือเป็นคอลัมน์เดียว) · E3 spacing **4** (ระยะห่างสม่ำเสมอแบบ scale เดียว) · E4 typography **3** (ลำดับตัวอักษรดี แต่ข้อความรองเล็ก 12–14px และ contrast ต่ำ) · E5 สี **3** (ชุดสี navy/cream เหมาะกับโรงแรม แต่สีข้อความรองอ่อนเกิน) · E6 ความสม่ำเสมอ **4** (component/มุมโค้ง/ไอคอนชุดเดียวกัน) · E7 ความประณีต **4** (ภาพคม ไม่มีภาพแตก) · E8 เอกลักษณ์ **4** (ตรงแบรนด์ Hotel & Booking Suite) → เฉลี่ย **3.75**
+
+**สิ่งที่ทำได้ดี:** ไม่มี horizontal overflow ที่ 360/768/1440 และ 320px · CLS ≤ 0.003 · heading/lang/alt ถูกต้องทุกหน้า · keyboard Tab ไล่ได้ตามลำดับและเห็น focus ชัดทุกจุด (ไม่ถูกบัง) · mobile drawer เปิด/ปิดได้จริง · หน้า legal อ่านง่ายและ contrast ผ่านทั้งหมด
+
+**ต้องแก้ก่อนรับงาน:** UX-21-01 (contrast), UX-21-02 (label), UX-21-07/ HOTEL-21-04 (ช่องทางช่วยเหลือจริง) · ที่เหลือเป็น Minor/Polish
