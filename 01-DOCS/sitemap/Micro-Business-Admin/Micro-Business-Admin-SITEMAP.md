@@ -10,8 +10,8 @@
 
 | สิ่งที่ขอ | ตำแหน่ง |
 |---|---|
-| Site map (เอกสารนี้) | `01-DOCS/Micro-Business-Admin/Micro-Business-Admin-SITEMAP.md` |
-| ภาพทุกหน้า | `01-DOCS/Micro-Business-Admin/screenshots/` (18 ภาพ PNG) |
+| Site map (เอกสารนี้) | `01-DOCS/sitemap/Micro-Business-Admin/Micro-Business-Admin-SITEMAP.md` |
+| ภาพทุกหน้า | `01-DOCS/sitemap/Micro-Business-Admin/screenshots/` (18 ภาพ PNG) |
 | Sitemap XML ของเว็บ | ❌ ยังไม่มี — `public/` มีแค่ `favicon.png` กับ `login-bg.jpg` (ไม่มี `sitemap.xml` / `robots.txt`) |
 
 ## สรุป
@@ -108,7 +108,7 @@
 | โฟลเดอร์ | มีอะไร | ใช้ที่หน้า |
 |---|---|---|
 | `Micro-Business-Admin/public/` | `favicon.png` (ไอคอน) · `login-bg.jpg` (พื้นหลังหน้า Login) | ทุกหน้า (favicon) · `/` และ `/login` |
-| `01-DOCS/Micro-Business-Admin/screenshots/` | ภาพหน้าจอทุกหน้า (หลักฐานชุดนี้ 18 ภาพ) | เอกสารนี้ |
+| `01-DOCS/sitemap/Micro-Business-Admin/screenshots/` | ภาพหน้าจอทุกหน้า (หลักฐานชุดนี้ 18 ภาพ) | เอกสารนี้ |
 
 > ไม่มีการใช้รูปภาพจากที่อื่นนอกจาก 2 ไฟล์ใน `public/` (ตรวจด้วย `find` ทั้งโปรเจกต์แล้ว)
 
