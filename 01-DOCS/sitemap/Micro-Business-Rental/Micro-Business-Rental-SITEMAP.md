@@ -7,7 +7,7 @@
 
 - **15 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Public/landing 1 · Auth 2 · Legal/Help 4 · Staff หลังล็อกอิน 8
 - คลิกเปิดจริงครบทั้ง 15 route และถ่ายภาพหลักฐานทุกหน้า (desktop: `screenshots/` · mobile: `screenshots-mobile/`)
-- ✅ ใช้งานได้ปกติ 15 หน้า · 🟠 มีข้อสังเกต 7 ข้อ (ไม่ถึงขั้นพัง แต่ควรแก้)
+- ✅ ใช้งานได้ปกติ 15 หน้า · 🟠 มีข้อสังเกต 10 ข้อ (ไม่ถึงขั้นพัง แต่ควรแก้) · หลังรีเช็ก DOM แล้ว 2 ข้อเดิม (RENTAL-21-02/03) ไม่ใช่ปัญหาเรื่องลิงก์ว่าง
 - ไม่มี route แบบ dynamic (`[id]`) ในเว็บนี้ ณ วันนี้ — ทุกหน้าเป็นหน้าระดับบน
 - **Mobile check (2026-12-21):** เปิดทุกหน้าในขนาดจอ 390×844 และทดสอบความกว้างต่ำสุด 320 CSS px ตาม WCAG 1.4.10 → **ไม่มีหน้าไหนมี horizontal overflow** ทุกหน้าปรับเป็น layout มือถือได้
 
@@ -16,12 +16,15 @@
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ | สถานะ |
 |---|---|---|---|---|---|
 | RENTAL-21-01 | ทั่วทั้งแอป (sidebar ของ staff) | Terms และ Privacy **ไม่มีลิงก์ใน sidebar** มีเฉพาะ Help | 🟠 Friction | 3 หน้าสำคัญ (Terms/Privacy/Help) ต้องมีลิงก์ใน sidebar | ❌ ยังไม่ผ่าน |
-| RENTAL-21-02 | ทุกหน้าใน staff | เมนูที่กำลังเปิดอยู่มี `href=""` (ลิงก์ว่าง) กดแล้วไม่ไปไหน | 🟠 Friction | เมนู active ต้องยังชี้ไป route ของตัวเอง | ❌ ยังไม่ผ่าน |
-| RENTAL-21-03 | `/` | โลโก้ "FIELDNOTE / RENTAL" เป็นลิงก์ `href=""` และชื่อแบรนด์ไม่ตรงกับ "Rental Suite" ที่ใช้ที่อื่น | 🟠 Friction | โลโก้ต้องกดได้ หรือไม่ต้องเป็นลิงก์ และชื่อแบรนด์ต้องสอดคล้องกัน | ❌ ยังไม่ผ่าน |
+| RENTAL-21-02 | ทุกหน้าใน staff | ~~เมนู active มี `href=""`~~ — รีเช็ก DOM จริงแล้ว `aside a` ทุกตัวมี href ถูกต้อง (`/staff/dashboard` … `/help`); ค่า `/url: ""` ที่เห็นเป็นเพียงการแสดงผลของ accessibility snapshot | 🟢 ไม่ใช่ปัญหา | เมนู active ต้องยังชี้ไป route ของตัวเอง | ✅ ผ่าน (รีเช็ก 2026-12-21) |
+| RENTAL-21-03 | `/` | ~~โลโก้เป็นลิงก์ว่าง~~ — DOM จริงไม่มีลิงก์ว่างแล้ว แต่ยัง**ชื่อแบรนด์ไม่ตรงกัน**: หน้าแรกใช้ "FIELDNOTE / RENTAL" ขณะที่แอปใช้ "Rental Suite" | 🟢 ปรับปรุง | ใช้ชื่อแบรนด์เดียวกันทั้งระบบ | 🟠 ข้อสังเกต (เหลือแค่เรื่องชื่อ) |
 | RENTAL-21-04 | `/staff/login` | มีหน้านี้จริง แต่ไม่มีใน sidebar และเมื่อล็อกอินอยู่จะแสดงฟอร์มล็อกอินซ้อนใน staff shell | 🟢 Delight/ปรับปรุง | ควรเป็นหน้าเดี่ยวหรือลิงก์ให้ชัดเจน | 🟠 ข้อสังเกต |
 | RENTAL-21-05 | `/legal` | มีหน้าจริง แต่ไม่มีลิงก์จาก sidebar (เข้าถึงได้เฉพาะจากท้ายหน้า Terms/Privacy) | 🟢 ปรับปรุง | เอกสารกฎหมายควรเข้าถึงได้ง่าย | 🟠 ข้อสังเกต |
 | RENTAL-21-06 | ทุกหน้า (โหมดมือถือ) | ปุ่ม/ตัวควบคุมหลายตัวเล็กกว่า 44×44 CSS px: เปิดเมนู 40×40 · ปิดเมนู 36×36 · ปุ่มกรอง/แท็บ/สร้าง 24–38 px สูง · Edit/Delete 28–34 px | 🟠 Friction | touch target ≥ 44×44 (WCAG 2.5.5 / MWG form-factor-adaptation) | ❌ ยังไม่ผ่าน |
 | RENTAL-21-07 | ทุกหน้า (โหมดมือถือ) | ไม่มี `viewport-fit=cover` / `env(safe-area-inset-*)` ให้ fixed top bar — บนมือถือที่มีรอยบาก (โดยเฉพาะแนวนอน) แถบเมนูอาจทับ system UI | 🟢 ปรับปรุง | fixed/edge UI ต้องเผื่อ safe area (MWG form-factor-adaptation) | 🟠 ข้อสังเกต |
+| RENTAL-21-08 | หลายหน้า | **Contrast ต่ำกว่า WCAG AA (4.5:1)**: ปุ่ม "เพิ่ม" ที่ `/staff/settings` 3.65 · "Rental portfolio" ที่ dashboard 4.10 · ข้อความรอง (subtitle) 4.29–4.38 หลายหน้า · sort "ราคา/สถานะ" 4.29 · landing หลายข้อความ 4.06–4.33 | 🟠 Major (S2) | ข้อความปกติ ≥ 4.5:1 | ❌ ยังไม่ผ่าน |
+| RENTAL-21-09 | `/staff/settings` | ปุ่ม "เพิ่ม" ไม่มี focus indicator มองเห็นได้ (outline/box-shadow = none) เมื่อกด Tab | 🟠 Major (S2) | focus ต้องมองเห็นชัด (WCAG 2.4.7) | ❌ ยังไม่ผ่าน |
+| RENTAL-21-10 | `/staff/dashboard`, `/staff/assets` | ข้อความสถานะ/ประเภทเป็นอังกฤษปนใน UI ไทย: `available`, `standard` | 🟡 Minor (S3) | ใช้ภาษาของผู้ใช้ (Nielsen B2) | 🟠 ข้อสังเกต |
 
 ## 1) Public / Landing
 
@@ -115,3 +118,80 @@ Sidebar ที่เห็นจริง (เรียงตามบนลง�
 - ไม่มี route dynamic ใน `app/` ณ วันนี้ จึงไม่มีหน้า detail/edit/[id] ให้ถ่าย
 - `/staff/dashboard` แสดงตัวเลขจริงจาก DB (1 ทรัพย์สินว่าง, 1 สัญญา active, 1 งวดชำระแล้ว) ไม่ใช่ mock
 - การตรวจนี้เป็น read-only: ไม่ได้กดสร้าง/แก้/ลบข้อมูลใด ๆ
+
+## 8) UX/UI Acceptance (WCAG 2.2 AA + Nielsen + ความสวยงาม)
+
+> ตรวจเพิ่ม 2026-12-21 ตาม skill `webapp-ux-ui-acceptance` · หลักฐานจาก browser จริง: contrast วัดจากสีที่ render จริง (canvas), focus indicator ทดสอบด้วยการ focus ทุก element, DOM href/label ตรวจตรง · ค่าที่วัดจาก DevTools เป็นค่าห้องทดลอง ไม่ใช่ field data
+
+### 8.1 ผลตัดสิน: **ผ่านมีเงื่อนไข (Conditional Pass)**
+
+ไม่มี S1 · พบ S2 จำนวน 3 กลุ่ม (contrast, focus indicator, Terms/Privacy ไม่มีใน sidebar) · คะแนนความสวยงามเฉลี่ย 3.6/5
+→ รับงานได้ถ้าแก้ S2 ทั้ง 3 กลุ่ม และจัดการข้อ S3 ที่ควรทำ
+
+### 8.2 ตารางข้อบกพร่อง (S1 → S4)
+
+| ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
+|---|---|---|---|---|---|---|
+| RENTAL-21-01 | **S2** | sidebar ทุกหน้า staff | ไม่มีลิงก์ Terms/Privacy (มีแค่ Help) | เงื่อนไขเจ้าของ | เพิ่ม 2 ลิงก์ใน sidebar | เปิดหน้าไหนก็เห็นครบ 3 ลิงก์ |
+| RENTAL-21-08 | **S2** | `/staff/settings`, dashboard, landing, assets, rents | contrast 3.65–4.38 ต่ำกว่า 4.5 | WCAG A1 | เข้มสีข้อความรอง/ปุ่มให้ ≥ 4.5 | วัดซ้ำด้วย contrast checker |
+| RENTAL-21-09 | **S2** | `/staff/settings` | ปุ่ม "เพิ่ม" ไม่มี focus indicator | WCAG A4 | เพิ่ม `:focus-visible` outline | กด Tab ดูว่ามีกรอบชัด |
+| RENTAL-21-06 | **S3** | มือถือ ทุกหน้า | ปุ่มจำนวนมากสูง 24–40 px (< 44 แนะนำบนมือถือ; ผ่าน AA ขั้นต่ำ 24×24) | WCAG A5 | ขยาย hit area เป็น ≥ 44×44 | วัดขนาดปุ่มที่ 390 px |
+| RENTAL-21-07 | **S3** | มือถือ | ไม่มี safe-area inset | form-factor-adaptation | เพิ่ม `viewport-fit=cover` + `env(safe-area-inset-*)` | เปิดบนเครื่องมีรอยบาก |
+| RENTAL-21-10 | **S3** | dashboard, assets | `available`, `standard` ปนใน UI ไทย | Nielsen B2 | แปลเป็นไทยหรือกำหนดคำกลาง | ดูข้อความทั้งหน้า |
+| RENTAL-21-03 | **S3** | `/` | ชื่อ "FIELDNOTE / RENTAL" ไม่ตรง "Rental Suite" | ความสอดคล้อง | ใช้ชื่อเดียว | เทียบทุกหน้า |
+| RENTAL-21-04 | **S4** | `/staff/login` | ฟอร์มล็อกอินซ้อนใน shell เมื่อมี session | ความเรียบง่าย | ปรับเป็นหน้าเดี่ยว/redirect | เปิดตอนล็อกอิน |
+| RENTAL-21-05 | **S4** | `/legal` | ไม่มีใน sidebar | การเข้าถึงเอกสาร | เพิ่มลิงก์ (หรือรวมกับ Terms/Privacy) | ดู sidebar |
+
+### 8.3 Accessibility checklist (A1–A10)
+
+| ข้อ | ผล | หมายเหตุ |
+|---|---|---|
+| A1 contrast | ❌ ไม่ผ่าน | RENTAL-21-08 |
+| A2 ขอบ input/ไอคอน/focus ≥ 3:1 | ❌ ไม่ผ่าน | focus ของปุ่ม "เพิ่ม" ไม่มี indicator (RENTAL-21-09) |
+| A3 keyboard ใช้งานครบ / focus order | 🟡 ยังไม่ได้ตรวจครบ | ตรวจเฉพาะ focus indicator; ยังต้องทดสอบ Tab ทั้งหน้าและ modal |
+| A4 focus ชัด / ไม่ถูกบัง | ❌ ไม่ผ่าน | RENTAL-21-09 |
+| A5 เป้ากด ≥ 24×24 (แนะนำ 44) | 🟡 ผ่าน AA ขั้นต่ำ / ไม่ผ่าน 44 | RENTAL-21-06 |
+| A6 form label + error | ✅ ผ่าน (label) / 🟡 ยังไม่ได้ตรวจ error | login: อีเมล/รหัสผ่าน/รหัสร้านมี label; register 6 ช่องมี label |
+| A7 ไม่ใช้สีอย่างเดียว | 🟡 ยังไม่ได้ตรวจ | ยังไม่ได้ทดสอบสถานะด้วยคนตาบอดสี |
+| A8 alt / ชื่อปุ่ม / heading order | ✅ ผ่าน | ไม่มี img ขาด alt, ปุ่มไอคอนมีชื่อ, ทุกมี H1, heading ไม่ข้ามลำดับ |
+| A9 320 px / zoom 200% | ✅ 320 px ผ่าน / 🟡 zoom ยังไม่ได้ตรวจ | ไม่มี horizontal overflow ทุกหน้า |
+| A10 drag/กรอกซ้ำ/password paste | 🟡 ยังไม่ได้ตรวจ | ไม่มี drag ในหน้าหลัก; ทดสอบ paste รหัสผ่านยังไม่ได้ทำ |
+
+### 8.4 Usability (Nielsen B1–B10) สั้น ๆ
+
+- ✅ B4 สม่ำเสมอ (shell/การ์ด/ปุ่มเดียวกันทุกหน้า) · B5 มี confirm ก่อนลบ (ปุ่มลบสีแดง) · B8 หน้าภาพรวมเรียบง่าย
+- 🟡 B1 loading/empty: มี empty state ("ยังไม่มีงานบำรุงรักษา") แต่ยังไม่ได้ทดสอบ error state · B2 ภาษาผสมอังกฤษ (RENTAL-21-10)
+- 🟡 B3/B9/B10 ยังไม่ได้ทดสอบ flows สร้าง/แก้/ลบ และข้อความ error
+
+### 8.5 คะแนนความสวยงาม (E1–E8, 1–5)
+
+| ข้อ | คะแนน | เหตุผลชี้จุดบนจอ |
+|---|---|---|
+| E1 ลำดับสายตา | 4 | H1 + การ์ดสรุป 3 ใบ + รายการชัด รู้ทันทีว่าเป็นภาพรวมทรัพย์สิน |
+| E2 layout/grid | 4 | การ์ดขอบตรง จัดกลุ่มเป็นช่วงสม่ำเสมอทั้ง dashboard/assets |
+| E3 spacing | 4 | ระยะห่างเป็นระบบ (การ์ดและหัวข้อห่างสม่ำเสมอ) |
+| E4 typography | 3 | ข้อความรอง 12–14 px และ contrast ต่ำหลายจุด (RENTAL-21-08) |
+| E5 สี | 3 | พาเลตต์น้ำตาล/ครีมเฉพาะตัว แต่สีข้อความรองจางเกินบนพื้นครีม |
+| E6 component consistency | 4 | การ์ด/ปุ่ม/ป้ายสถานะหน้าตาเดียวกันทุกหน้า |
+| E7 ความประณีต | 4 | ไม่มีภาพแตกหรือ layout กระโดดที่ 320–1440 px |
+| E8 เอกลักษณ์ | 3 | แบรนด์ยังขัดกัน: landing "FIELDNOTE / RENTAL" vs แอป "Rental Suite" (RENTAL-21-03) |
+| **เฉลี่ย** | **3.6** | ผ่านเกณฑ์ 3.5 |
+
+### 8.6 สิ่งที่ทำได้ดี
+
+- รองรับ 320–1440 px โดยไม่ overflow, ตารางเปลี่ยนเป็นการ์ดบนมือถือ
+- ทุกหน้ามี H1 เดียวและ heading ตามลำดับ, ปุ่มไอคอนมี accessible name, ไม่มีรูปขาด alt
+- ฟอร์ม login/register มี label ครบ
+- Empty state และป้ายสถานะสื่อความหมายชัด
+
+### 8.7 ต้องแก้ก่อนรับงาน
+
+1. RENTAL-21-08 contrast (อย่างน้อยปุ่ม "เพิ่ม" 3.65 และข้อความรองทุกหน้า)
+2. RENTAL-21-09 focus indicator ของปุ่ม "เพิ่ม"
+3. RENTAL-21-01 Terms/Privacy ใน sidebar
+4. RENTAL-21-06 ขยาย touch target บนมือถือ (S3, ควรทำ)
+5. RENTAL-21-10 แปลข้อความสถานะอังกฤษ (S3)
+
+### 8.8 ยังไม่ได้ตรวจ (ต้องตรวจเพิ่ม)
+
+Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/VoiceOver) · zoom 200% · error/loading/saving states ของฟอร์ม · Safari/Edge · Core Web Vitals จาก field data (LCP/INP/CLS) · PWA/ติดตั้งบนมือถือ
