@@ -15,7 +15,7 @@
 
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ | สถานะ |
 |---|---|---|---|---|---|
-| RENTAL-21-01 | ทั่วทั้งแอป (sidebar ของ staff) | Terms และ Privacy **ไม่มีลิงก์ใน sidebar** มีเฉพาะ Help | 🟠 Friction | 3 หน้าสำคัญ (Terms/Privacy/Help) ต้องมีลิงก์ใน sidebar | ❌ ยังไม่ผ่าน |
+| RENTAL-21-01 | ทั่วทั้งแอป (sidebar ของ staff) | Terms และ Privacy **ไม่มีลิงก์ใน sidebar** มีเฉพาะ Help | 🟠 Friction | 3 หน้าสำคัญ (Terms/Privacy/Help) ต้องมีลิงก์ใน sidebar | ✅ แก้แล้วใน source (5d46f65) · ยังไม่ได้ทดสอบ live หลังล็อกอิน |
 | RENTAL-21-02 | ทุกหน้าใน staff | ~~เมนู active มี `href=""`~~ — รีเช็ก DOM จริงแล้ว `aside a` ทุกตัวมี href ถูกต้อง (`/staff/dashboard` … `/help`); ค่า `/url: ""` ที่เห็นเป็นเพียงการแสดงผลของ accessibility snapshot | 🟢 ไม่ใช่ปัญหา | เมนู active ต้องยังชี้ไป route ของตัวเอง | ✅ ผ่าน (รีเช็ก 2026-12-21) |
 | RENTAL-21-03 | `/` | ~~โลโก้เป็นลิงก์ว่าง~~ — DOM จริงไม่มีลิงก์ว่างแล้ว แต่ยัง**ชื่อแบรนด์ไม่ตรงกัน**: หน้าแรกใช้ "FIELDNOTE / RENTAL" ขณะที่แอปใช้ "Rental Suite" | 🟢 ปรับปรุง | ใช้ชื่อแบรนด์เดียวกันทั้งระบบ | 🟠 ข้อสังเกต (เหลือแค่เรื่องชื่อ) |
 | RENTAL-21-04 | `/staff/login` | มีหน้านี้จริง แต่ไม่มีใน sidebar และเมื่อล็อกอินอยู่จะแสดงฟอร์มล็อกอินซ้อนใน staff shell | 🟢 Delight/ปรับปรุง | ควรเป็นหน้าเดี่ยวหรือลิงก์ให้ชัดเจน | 🟠 ข้อสังเกต |
@@ -215,7 +215,7 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 | # | ระดับ | ประเด็น | สถานะ | หลักฐาน / ผลกระทบ | วิธีแก้ |
 |---|---|---|---|---|---|
 | SEC-01 | **Medium** | `/api/images/[...pathname]` เข้าถึง Blob แบบ private ได้โดยไม่ต้องล็อกอิน | Confirmed | `app/api/images/[...pathname]/route.ts` ไม่มี `requireRole`/`getSession` เลย; ส่ง pathname ใดก็ได้เข้า `get(decoded, { access: "private" })` ไม่จำกัด prefix → ใครมี pathname ของ blob ใดก็อ่านได้ (เช่น ไฟล์ที่อัปโหลดในอนาคต) ทั้งที่อัปโหลดจำกัดเฉพาะ admin | บังคับ session + ตรวจว่า path อยู่ใน prefix/ของ tenant ตัวเอง หรือเสิร์ฟผ่าน signed URL อายุสั้น |
-| SEC-02 | Low | ไม่มี `Content-Security-Policy` | Confirmed | `next.config.ts` headers มี XFO/nosniff/Referrer/HSTS/Permissions-Policy แต่ไม่มี CSP → ลด defense-in-depth หากเกิด XSS | เพิ่ม CSP (`default-src 'self'` …) และ `Cache-Control: no-store` สำหรับหน้าหลังล็อกอิน |
+| SEC-02 | Low | ไม่มี `Content-Security-Policy` | 🟡 แก้บางส่วน (85d399e) | production มี `frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'` แล้ว แต่ยังไม่มี `default-src`/`script-src` → ยังไม่ใช่ CSP ที่กัน XSS จริง | เพิ่ม `default-src 'self'` + `script-src` ที่ไม่ใช้ unsafe-inline |
 | SEC-03 | Low | Rate limit เป็น in-memory ต่อ process | Confirmed | `lib/rate-limit.ts:1-9` ระบุเองว่า serverless หลาย instance ได้ผลเป็น N×limit; ยิ่งกว่านั้น `getClientIp` เชื่อ `x-forwarded-for` ได้เมื่อไม่ใช่ Vercel | ใช้ shared store (Redis/Upstash) ใน production และกำหนด trusted proxy ชัดเจน |
 | SEC-04 | Low | Session JWT ถอนคืนไม่ได้ก่อนหมดอายุ | Confirmed | `lib/auth/session.ts` — logout แค่ลบ cookie; token ที่ถูกขโมยยังใช้ได้ 7 วัน; เปลี่ยนรหัสผ่านไม่ทำให้ session เก่าใช้ไม่ได้ | เพิ่ม session version / token id ตรวจกับ DB หรืออายุสั้นลง + refresh |
 | SEC-05 | Low | Login/register เปิดเผยการมีอยู่ของอีเมลบางกรณี | Confirmed | `register` ตอบ `EMAIL_TAKEN` เสมอ; login ตอบ `SHOP_CODE_REQUIRED` เมื่ออีเมลอยู่หลายร้าน (ส่วนอื่นใช้ข้อความกลางถูกต้องแล้ว) | ตอบข้อความกลางหรือทำอีเมลยืนยันก่อนบอกสถานะ |
@@ -257,6 +257,6 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 | Rate limit in-memory / revoke JWT | ไม่มี commit นี้แตะ | ❌ ยังไม่แก้ |
 
 **Notes:**
-- Commit `85d399e` มีจริงใน Rental repo แต่ local branch (`master`) ยังนำหน้า `origin/master` 8 commits → ยืนยันไม่ได้ว่า Vercel deploy จาก hash นี้ตรง ๆ (ไม่มีสิทธิ์ Vercel) แต่พฤติกรรมบน production ตรงกับ diff ของ 85d399e
+- **ตรวจใหม่รอบ 2 (2026-12-21):** `origin/master` = `85d399e` แล้ว (ก่อนหน้านี้ local นำหน้า 8 commits) จึงสอดคล้องกับที่ Vercel แสดง `x-vercel-id` ของ production ว่าเป็น build ล่าสุด · ไม่มี commit ใหม่หลัง `85d399e` · production headers และ CSS ที่ดึงมาใหม่ยังเหมือนเดิม (CSP, XFO DENY, `:focus-visible`, `pointer:coarse` 44px, safe-area ซ้าย/ขวาเท่านั้น) → สรุปทุกข้อในตารางข้างบนไม่เปลี่ยน
 - `d827e91` เป็น commit เอกสารใน repo MBSuite (เพิ่ม `Developer-Team/dev-queue/qa-2026-12-20/RENTAL-SITEMAP-FIXES-2026-12-21.md`) ไม่ใช่ commit code ของ Rental
 - RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) แต่ยังไม่ได้ทดสอบ live หลังล็อกอิน
