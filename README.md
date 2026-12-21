@@ -42,7 +42,7 @@
 |---|---|
 | `MBSUITE-PRESENTATION-MASTER.md` | ชุดข้อมูลทั้งระบบ + หลักฐาน + Security Evidence Pack (หมวด 13) |
 | `MBSUITE-LAO-CUSTOMER-DECK-15.md` | Deck 15 สไลด์ Security-First สำหรับลูกค้าลาว |
-| `SUPPORT-CHANNEL-POLICY-2026-12-21.md` | นโยบาย/แผนช่องทางสนับสนุน: ฟอร์มในแอป→Support Inbox หลัก · LINE OA ฝ่ายขายบน MBSuite.Dev · ตัดโทร/WhatsApp · อีเมลเป็นทางรอง · Discord คงแจ้งเตือนภายใน |
+| `SUPPORT-CHANNEL-POLICY-2026-12-21.md` | นโยบาย/แผนช่องทางสนับสนุน: Discord = Support/Help · ฟอร์มในแอป→Support Inbox (ticket) · LINE OA = ฝ่ายขายบน MBSuite.Dev · ตัดโทร/WhatsApp · อีเมลเป็นทางรอง |
 
 ---
 
