@@ -18,6 +18,9 @@
 | HOTEL-21-02 | `/terms` | ไม่มีหัวข้อทรัพย์สินทางปัญญา (แยกชัดเจน) และไม่มีนโยบายคืนเงิน/ยกเลิกบริการแยก มีเพียงหัวข้อ 8 การระงับหรือยกเลิก | 🟠 Friction | ต้องระบุเจ้าของลิขสิทธิ์ และเงื่อนไขคืนเงิน/ยกเลิก |
 | HOTEL-21-03 | `/privacy`, `/legal` | ยังมี placeholder `[ชื่อนิติบุคคล]`, `[อีเมลติดต่อ]`, `[X วัน]`, `[เลขทะเบียน/เลขผู้เสียภาษี]` และไม่ระบุเจ้าหน้าที่คุ้มครองข้อมูล (DPO) | 🟠 Friction | ต้องกรอกข้อมูลจริงครบและมีช่องทางติดต่อ DPO/ผู้ควบคุมข้อมูล |
 | HOTEL-21-04 | `/help` | บอกช่องทางติดต่อแค่ "ติดต่อผู้ดูแลโรงแรมของท่าน" ไม่มีอีเมล/เบอร์/ลิงก์สนับสนุนจริง และลิงก์ sidebar แสดงเฉพาะ role admin | 🟠 Friction | ต้องมีช่องทางขอความช่วยเหลือจริงที่กดได้ |
+| HOTEL-21-05 | `/staff/*` ทั้งหมด | ปุ่ม/ช่องกรอกหลายตัวเล็กกว่า 44×44 (แนะนำสำหรับจอสัมผัส) แต่ยังไม่ต่ำกว่า 24×24 ขั้นต่ำ WCAG 2.5.8 เช่น ปุ่มเปิดเมนู 40×40 · ปิดเมนู 36×36 · select/input สูง 32–38 · ปุ่มแถวรายการ (แก้ไข/ลบ/เริ่มทำ/เสร็จแล้ว) สูง 30 | 🟠 Friction | ควรมีเป้าหมายแตะอย่างน้อย 44×44 บน touch |
+| HOTEL-21-06 | `/staff/settings` | พบ input 1 ช่องไม่มี label/aria-label (มีแค่ placeholder) | 🟠 Friction | ทุกช่องกรอกต้องมีชื่อที่โปรแกรมอ่านออกได้ (3.3.2) |
+| HOTEL-21-07 | ทั่วทั้งเว็บ | เป็น responsive web app ไม่ใช่แอปที่ติดตั้งได้ — ไม่มี web app manifest และไม่มี service worker (ตรวจ `public/` + metadata แล้ว) | ℹ️ หมายเหตุ | ถ้าต้องการ "mobile app" แบบติดตั้งได้/ออฟไลน์ ต้องเพิ่ม manifest + service worker |
 
 ## 1) หน้าหลัก
 
@@ -63,3 +66,27 @@
 | [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (เมนู "ช่วยเหลือและสนับสนุน" ใน sidebar ของ staff, role admin) | ช่องทางติดต่อ · คำถามที่พบบ่อย · เอกสารที่เกี่ยวข้อง — **ช่องทางติดต่อยังไม่เป็นข้อมูลจริง** |
 
 **สรุปให้พี่ฆัง:** เว็บนี้มีทั้ง 3 หน้าจริงและเปิดได้ แต่ **sidebar มีลิงก์แค่ Help ส่วน Terms และ Privacy ไม่มีลิงก์ใน sidebar** ตามเงื่อนไขที่พี่ฆังกำหนด → ต้องแจ้ง (ไม่แก้โค้ดเองในโหมด TESTER) · หน้า Terms ยังขาดหัวข้อทรัพย์สินทางปัญญาและนโยบายคืนเงิน และ Privacy/Legal ยังมี placeholder ที่ต้องกรอกจริง
+
+## 6) Mobile / Responsive audit (2026-12-21)
+
+> ทดสอบจริงแบบมือถือ: viewport **390×844** (touch, iPhone UA) และเช็ก reflow ที่ **320px** · ภาพหลักฐาน: `screenshots-mobile/<route>.png` · อ้างอิง Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`, `responsive-table`, `accessibility`, `html`)
+
+**สรุป:** ทุกหน้าเป็น **responsive web ที่ใช้งานบนมือถือได้จริง** (ไม่ใช่ native app) — viewport meta ถูกต้อง, ไม่มี horizontal overflow ทั้งที่ 390px และ 320px, ทุกหน้ามี `h1` เดียว, มี `lang="th"`, รูปมี alt, ไม่มี console error และไม่มีข้อความเล็กกว่า 12px · เมนู hamburger เปิด/ปิดได้จริงและลิงก์เมนูสูง 44px ครบ 7 รายการ
+
+| หน้า (คลิกดูภาพมือถือ) | viewport meta | overflow 390px | reflow 320px | h1 | ปุ่ม/ช่องกรอก < 44px | หมายเหตุ |
+|---|---|---|---|---|---|---|
+| [`/`](screenshots-mobile/home.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 1 (โลโก้ข้อความ) | ใช้งานได้ |
+| [`/login`](screenshots-mobile/login.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 3 (ลิงก์ในประโยค — ยกเว้นได้) | ฟอร์มเต็มความกว้าง |
+| [`/register`](screenshots-mobile/register.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 5 (checkbox 13×16 อยู่ใน label 294×40 + ลิงก์) | ใช้งานได้ |
+| [`/terms`](screenshots-mobile/terms.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 1 (ลิงก์ในประโยค) | อ่านได้ ย่อหน้าหน่วงปกติ |
+| [`/privacy`](screenshots-mobile/privacy.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 1 (ลิงก์ในประโยค) | อ่านได้ |
+| [`/legal`](screenshots-mobile/legal.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 1 (ลิงก์ในประโยค) | อ่านได้ |
+| [`/help`](screenshots-mobile/help.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 3 (ลิงก์ในประโยค) | ใช้งานได้ |
+| [`/staff/dashboard`](screenshots-mobile/staff__dashboard.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 3 (เมนู 40×40 · ปิด 36×36) | drawer เปิด/ปิดได้จริง ([ภาพเมนูเปิด](screenshots-mobile/staff__menu-open.png)) |
+| [`/staff/rooms`](screenshots-mobile/staff__rooms.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 12 (select 32 · ปุ่มแถว 30) | HOTEL-21-05 |
+| [`/staff/bookings`](screenshots-mobile/staff__bookings.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 8 (input 38 · ปุ่ม 36) | HOTEL-21-05 |
+| [`/staff/housekeeping`](screenshots-mobile/staff__housekeeping.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 15 (ปุ่มแถว 30) | HOTEL-21-05 |
+| [`/staff/users`](screenshots-mobile/staff__users.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 2 (เมนู/ปิด) | ใช้งานได้ |
+| [`/staff/settings`](screenshots-mobile/staff__settings.png) | ✅ | ✅ ไม่มี | ✅ ผ่าน | 1 | 7 (input 38 · ปุ่ม tab 38) | input 1 ช่องไม่มี label — HOTEL-21-06 |
+
+**หมายเหตุของผลตรวจ:** ปุ่มส่วนใหญ่ที่เล็กกว่า 44px ยังอยู่ในเกณฑ์ขั้นต่ำ 24×24 (WCAG 2.5.8) จึงไม่ใช่ Blocker · เมนูด้านข้าง (aside) ที่อยู่นอกจอตอนปิดเป็นพฤติกรรมปกติของ drawer ไม่ทำให้หน้าเลื่อนแนวนอน · viewport ยังไม่ใช้ `viewport-fit=cover`/safe-area เพราะเลย์เอาต์ไม่ใช่ edge-to-edge ไม่มีอะไรทับ system bar
