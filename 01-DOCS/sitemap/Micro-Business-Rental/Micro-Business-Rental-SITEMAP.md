@@ -15,11 +15,11 @@
 
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ | สถานะ |
 |---|---|---|---|---|---|
-| RENTAL-21-01 | ทั่วทั้งแอป (sidebar ของ staff) | Terms และ Privacy **ไม่มีลิงก์ใน sidebar** มีเฉพาะ Help | 🟠 Friction | 3 หน้าสำคัญ (Terms/Privacy/Help) ต้องมีลิงก์ใน sidebar | ✅ แก้แล้วใน source (5d46f65) · ยังไม่ได้ทดสอบ live หลังล็อกอิน |
+| RENTAL-21-01 | ทั่วทั้งแอป (sidebar ของ staff) | Terms และ Privacy **ไม่มีลิงก์ใน sidebar** มีเฉพาะ Help | 🟠 Friction | 3 หน้าสำคัญ (Terms/Privacy/Help) ต้องมีลิงก์ใน sidebar | ✅ ผ่าน (ทดสอบ live 2026-12-21: ล็อกอินแล้วเห็น Terms/Privacy/Help ใน sidebar) |
 | RENTAL-21-02 | ทุกหน้าใน staff | ~~เมนู active มี `href=""`~~ — รีเช็ก DOM จริงแล้ว `aside a` ทุกตัวมี href ถูกต้อง (`/staff/dashboard` … `/help`); ค่า `/url: ""` ที่เห็นเป็นเพียงการแสดงผลของ accessibility snapshot | 🟢 ไม่ใช่ปัญหา | เมนู active ต้องยังชี้ไป route ของตัวเอง | ✅ ผ่าน (รีเช็ก 2026-12-21) |
 | RENTAL-21-03 | `/` | ~~โลโก้เป็นลิงก์ว่าง~~ — DOM จริงไม่มีลิงก์ว่างแล้ว แต่ยัง**ชื่อแบรนด์ไม่ตรงกัน**: หน้าแรกใช้ "FIELDNOTE / RENTAL" ขณะที่แอปใช้ "Rental Suite" | 🟢 ปรับปรุง | ใช้ชื่อแบรนด์เดียวกันทั้งระบบ | 🟠 ข้อสังเกต (เหลือแค่เรื่องชื่อ) |
 | RENTAL-21-04 | `/staff/login` | มีหน้านี้จริง แต่ไม่มีใน sidebar และเมื่อล็อกอินอยู่จะแสดงฟอร์มล็อกอินซ้อนใน staff shell | 🟢 Delight/ปรับปรุง | ควรเป็นหน้าเดี่ยวหรือลิงก์ให้ชัดเจน | 🟠 ข้อสังเกต |
-| RENTAL-21-05 | `/legal` | มีหน้าจริง แต่ไม่มีลิงก์จาก sidebar (เข้าถึงได้เฉพาะจากท้ายหน้า Terms/Privacy) | 🟢 ปรับปรุง | เอกสารกฎหมายควรเข้าถึงได้ง่าย | 🟠 ข้อสังเกต |
+| RENTAL-21-05 | `/legal` | มีหน้าจริง แต่ไม่มีลิงก์จาก sidebar (เข้าถึงได้เฉพาะจากท้ายหน้า Terms/Privacy) | 🟢 ปรับปรุง | เอกสารกฎหมายควรเข้าถึงได้ง่าย | ✅ ผ่าน (live 2026-12-21: `/legal` อยู่ใน sidebar) |
 | RENTAL-21-06 | ทุกหน้า (โหมดมือถือ) | ปุ่ม/ตัวควบคุมหลายตัวเล็กกว่า 44×44 CSS px: เปิดเมนู 40×40 · ปิดเมนู 36×36 · ปุ่มกรอง/แท็บ/สร้าง 24–38 px สูง · Edit/Delete 28–34 px | 🟠 Friction | touch target ≥ 44×44 (WCAG 2.5.5 / MWG form-factor-adaptation) | ❌ ยังไม่ผ่าน |
 | RENTAL-21-07 | ทุกหน้า (โหมดมือถือ) | ไม่มี `viewport-fit=cover` / `env(safe-area-inset-*)` ให้ fixed top bar — บนมือถือที่มีรอยบาก (โดยเฉพาะแนวนอน) แถบเมนูอาจทับ system UI | 🟢 ปรับปรุง | fixed/edge UI ต้องเผื่อ safe area (MWG form-factor-adaptation) | 🟠 ข้อสังเกต |
 | RENTAL-21-08 | หลายหน้า | **Contrast ต่ำกว่า WCAG AA (4.5:1)**: ปุ่ม "เพิ่ม" ที่ `/staff/settings` 3.65 · "Rental portfolio" ที่ dashboard 4.10 · ข้อความรอง (subtitle) 4.29–4.38 หลายหน้า · sort "ราคา/สถานะ" 4.29 · landing หลายข้อความ 4.06–4.33 | 🟠 Major (S2) | ข้อความปกติ ≥ 4.5:1 | ❌ ยังไม่ผ่าน |
@@ -259,4 +259,6 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 **Notes:**
 - **ตรวจใหม่รอบ 2 (2026-12-21):** `origin/master` = `85d399e` แล้ว (ก่อนหน้านี้ local นำหน้า 8 commits) จึงสอดคล้องกับที่ Vercel แสดง `x-vercel-id` ของ production ว่าเป็น build ล่าสุด · ไม่มี commit ใหม่หลัง `85d399e` · production headers และ CSS ที่ดึงมาใหม่ยังเหมือนเดิม (CSP, XFO DENY, `:focus-visible`, `pointer:coarse` 44px, safe-area ซ้าย/ขวาเท่านั้น) → สรุปทุกข้อในตารางข้างบนไม่เปลี่ยน
 - `d827e91` เป็น commit เอกสารใน repo MBSuite (เพิ่ม `Developer-Team/dev-queue/qa-2026-12-20/RENTAL-SITEMAP-FIXES-2026-12-21.md`) ไม่ใช่ commit code ของ Rental
-- RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) แต่ยังไม่ได้ทดสอบ live หลังล็อกอิน
+- RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) และ **ทดสอบ live แล้ว** ดูด้านล่าง
+- **Live verification 2026-12-21:** สมัครร้านใหม่ผ่าน UI จริง (`/register`) ได้ร้าน `RWUR3VK` (อีเมล `qa.master.rental.1797863138409@example.com`, dev DB port 54334) แล้วล็อกอินด้วยอีเมล/รหัสผ่าน/รหัสร้านสำเร็จ → sidebar มีครบ Terms · Legal · Privacy · Help (ไม่มี `/legal` ค้างอีกแล้ว) · หลักฐานภาพ: [`screenshots-live/dashboard-new-shop.png`](screenshots-live/dashboard-new-shop.png) · หมายเหตุ: รหัสผ่านของบัญชีทดสอบไม่บันทึกในเอกสารนี้ (อยู่ในเซสชันทดสอบ/dev DB)
+- การทดสอบ master test data (U11 `owner.rental@exb.example.test` / ร้าน `RRBCAA` จาก `TEST-DATA-MASTER.md`) กับ production ไม่สำเร็จ (401) — บัญชีชุดนั้นไม่ได้อยู่ใน production DB; จึงใช้การสมัครร้านใหม่บน dev แทน
