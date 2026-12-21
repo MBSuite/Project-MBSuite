@@ -20,3 +20,10 @@
 
 ## Commit (Core)
 `2fdb9f3` sidebar/not-found/abort · `01e5c0b` legal content
+
+## ตรวจซ้ำรอบสอง (deployed หลัง deploy 2fdb9f3/01e5c0b)
+- CORE-21-01: ทั้ง `/admin/groups` และ `/admin/members` มี spinner แสดงทันทีตั้งแต่ render แรก (ข้อมูลใช้เวลาประมาณ 4 วิจาก cold start) → ผ่านเกณฑ์ "spinner ชัดเจนภายในไม่กี่วินาที"
+- CORE-21-02: `/payments/edit/1` หลังรอ → `loading:false, notFound:true` (ไม่ค้างตลอด) + timeout 15 วิ
+- CORE-21-03: `/invoices/edit/19` (มีจริง) แสดงฟอร์มได้; `/invoices/edit/999999` แสดงข้อความ+ปุ่มกลับ
+- CORE-21-04: ฐานข้อมูล production ไม่มีสินค้า (`products` = 0 แถวทุกบริษัท) จึงไม่มี edit id ที่ใช้ได้จริง; โค้ดมีลิงก์ `/inventory/edit/<id>` ต่อแถวอยู่แล้ว (แสดงเมื่อมีข้อมูล)
+- CORE-21-05: sidebar มี "ข้อกำหนด · ความเป็นส่วนตัว · ช่วยเหลือ" บน deployed แล้ว
