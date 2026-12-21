@@ -9,9 +9,17 @@
 
 ## ขอบเขตที่ตรวจ
 
-- 14 หน้า (13 route + /login ตอนหลุด session) ที่ความกว้าง **390px** (Chrome headless mobile emulation, deviceScaleFactor 2, touch 5 จุด)
-- เมนู drawer: เปิด/ปิด, คลิก backdrop, ESC
-- ยังไม่ได้ตรวจ: contrast จริง, keyboard tab order ทั้งหน้า, screen reader, zoom 200%, Safari/iOS จริง, INP จากผู้ใช้จริง
+- 14 หน้า (13 route + /login ตอนหลุด session) ที่ 3 ความกว้าง: **320px, 390px (Chrome headless mobile emulation, touch 5 จุด), 1440px (desktop)**
+- เมนู drawer ที่ 390px: เปิด/ปิด, คลิก backdrop, ESC
+- ยังไม่ได้ตรวจ: contrast จริง, keyboard tab order ทั้งหน้า, screen reader, zoom 200%, Safari/iOS จริง, INP จากผู้ใช้จริง, ตารางข้อมูลจริงบนมือถือ (headless ข้อมูลยังไม่ขึ้นตอนวัด — ตรวจจากโค้ดแทน)
+
+## ผลวัดจริง 3 ความกว้าง
+
+| ความกว้าง | หน้าทั้งหมด | horizontal overflow | หมายเหตุ |
+|---|---|---|---|
+| 320px | 13 | ไม่พบ (0 หน้า) | ความกว้างต่ำสุดตาม WCAG 1.4.10 |
+| 390px | 13 + login | ไม่พบ (0 หน้า) | ภาพหลักฐาน `screenshots-mobile/` |
+| 1440px | 13 | ไม่พบ (0 หน้า) | desktop ไม่กระทบ layout |
 
 ## Checklist ตาม Modern Web Guidance
 

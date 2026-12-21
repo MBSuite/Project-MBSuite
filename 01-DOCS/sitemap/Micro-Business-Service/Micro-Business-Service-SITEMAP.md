@@ -1,6 +1,6 @@
 # Site Map ละเอียด — Micro-Business-Service
 
-> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 14/14 route) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
+> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 14/14 route) · ภาพมือถือ: `screenshots-mobile/` (390×844) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
 > URL: https://micro-business-service.vercel.app · บัญชีที่ใช้: QA Owner (ผู้ดูแล)
 
 ## สรุป
@@ -64,7 +64,23 @@
 
 **สรุปให้พี่ฆัง:** ทั้ง 3 หน้ามีอยู่จริงและเปิดได้ แต่เงื่อนไข "ลิงก์ทั้ง 3 ต้องอยู่ใน sidebar" ยังไม่ผ่าน — sidebar ปัจจุบันมี 7 เมนู: ภาพรวมงานบริการ · นัดหมาย · เอกสารและการต่ออายุ · แจ้งเตือนต่ออายุ · ทีมงาน · ตั้งค่าธุรกิจ · ช่วยเหลือและสนับสนุน → **ขาด Terms และ Privacy** ต้องเพิ่มลิงก์ 2 หน้านี้เข้า sidebar (หรือ footer ที่มองเห็นได้) ก่อนถือว่าผ่าน
 
-## 6) หมายเหตุ
+## 6) Mobile / UX Acceptance (390 · 320 · 1440)
+
+> ตรวจตาม skill `webapp-ux-ui-acceptance` + Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) · รายงานเต็ม: [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · ภาพมือถือ: [`screenshots-mobile/`](screenshots-mobile/)
+
+**ผลตัดสิน: ผ่านมีเงื่อนไข** — ใช้งานบนมือถือได้จริงทุกหน้า แต่ยังมี S2 3 ข้อและยังติดตั้งเป็น PWA ไม่ได้
+
+| ตัวชี้วัด | 320px | 390px | 1440px |
+|---|---|---|---|
+| หน้าไม่มี horizontal overflow | 13/13 | 13/13 | 13/13 |
+| viewport meta ถูกต้อง | ✅ | ✅ | ✅ |
+| เป้ากดหลัก ≥ 44px บน touch | ❌ | ❌ | ไม่บังคับ (เมาส์) |
+
+**ข้อบกพร่องเด่น:** เป้ากดเล็กกว่า 44px (hamburger 40×40, ปิดเมนู 36×36, ปุ่มหลัก 34–38) · ตาราง `overflow-x-auto` โฟกัสคีย์บอร์ดไม่ได้/ไม่มีชื่อ · drawer ไม่ปิดด้วย ESC · Terms/Privacy ไม่มีใน sidebar · ไม่มี PWA manifest/theme-color
+
+**ยังไม่ได้ตรวจ:** contrast จริง · tab order ทั้งหน้า · screen reader · zoom 200% · Safari/iOS จริง · ตารางข้อมูลจริงบนมือถือ (ใน headless ข้อมูลยังไม่ขึ้นตอนวัด)
+
+## 7) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
 - ภาพทั้งหมดถ่ายที่ viewport เดียวกันด้วย browser จริง ไม่ได้ตัดสินจากโค้ดหรือความจำ
