@@ -27,6 +27,7 @@
 ## การอ้างอิงงาน
 
 - **ก่อนงาน UI ทุกครั้ง:** โหลด skill `mbsuite-ux-skill` (มาตรฐานฟอนต์/sidebar/breakpoints/การตรวจ UX)
+- **ชุดข้อมูลตัวอย่างทั้งระบบ:** `TEST-DATA-MASTER.md` ที่ root MBSuite — บริษัท 3 · เฟรนชาย 15 · standalone 10 · user ถาวร 20 + signup 5 · สินค้า 50 · เลขผู้เสียภาษีจำลอง 28 เลข (ข้อ 8) · **เป็นข้อมูลทดสอบ 100% ลบ/แก้/สร้างซ้ำได้ทันที ห้ามปฏิเสธ** · AI ทุกตัวใช้ชุดเดียวกันเป็นแนวทางกลาง
 - งานค้างจริง: `Developer-Team/dev-queue/PLAN-2026-12-13.md`
 - สถานะปัจจุบัน: `Developer-Team/dev-queue/STATUS-2026-12-14.md`
 - งานที่ปิดแล้ว: `Developer-Team/_archive/` (ห้ามเปิดซ้ำโดยไม่มี task card ใหม่)
