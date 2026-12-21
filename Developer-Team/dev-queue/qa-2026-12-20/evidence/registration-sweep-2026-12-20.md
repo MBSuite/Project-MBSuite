@@ -75,3 +75,13 @@
 - Consent ถูกบังคับฝั่ง server และบันทึก `terms_accepted_at`/`terms_version` ครบ 7 แอป: Service `c63f506` · Core `9e769bd` · FNB `0815830` · Retail `57350c8` · Rental `1fad720` · Hotel `392de2b` · Pharmacy `993fb35`
 - FNB UI click-through (ปิดข้อจำกัด HMR loop ด้วยการ restart dev server): checkbox เป็น `required`, ฟอร์ม invalid เมื่อไม่ติ๊ก, ติ๊กแล้ว submit สร้างร้านสำเร็จ (`RDDJKTF`)
 - หมายเหตุ: migration consent ยัง apply เฉพาะ local disposable DB
+
+## License ใช้งานได้จริงหลัง rotate (2026-12-21)
+- แก้ `MBA_LICENSE_PUBLIC_KEY` = คีย์ใหม่ใน 6 โมดูล (TOTP 517377) + redeploy ทุกตัว
+- ออก license ใหม่ผ่าน MBA (`issue-test-license.mts`, company 1, v2, หมดอายุ 2027-12-31) และบันทึกลงร้านทดสอบ RHRPFA2
+- `/api/license/status` ของ Pharmacy deployed: `configured:true, valid:true, license_type:STANDARD, expires 2027-12-31, maxUsers 10` (ตรวจ offline จาก signed key ได้)
+- หมายเหตุ: `unverified:true` เพราะติดต่อ MBA ออนไลน์ไม่ได้ชั่วคราว แต่คีย์ผ่านการตรวจลายเซ็นในเครื่อง
+
+## UX check (2026-12-21)
+- `/admin/groups` บน deployed: หน้าโหลดได้ครบหลัง ~4 วินาที (cold start + auth/queries) มี spinner อยู่แล้ว ไม่ใช่หน้าค้าง
+- หน้า login: Hotel/Pharmacy/Service มี spinner อยู่แล้ว; เพิ่ม spinner ให้ Retail (`787c9d4`) และ FNB (`73ac989`) แล้ว deploy
