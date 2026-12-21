@@ -8,7 +8,7 @@
 
 **ทุกหน้าเป็น "mobile app" ได้จริงหรือไม่?** → **ใช่ในเชิง responsive** ทั้ง 19 หน้า: มี `<meta name="viewport" content="width=device-width, initial-scale=1">`, ใช้ breakpoint `lg` เปิด/ปิด sidebar เป็น drawer, และ **ไม่มี horizontal overflow ของทั้งหน้า** ที่ 375px (ที่ 320px มี 1px ที่ `/login` เท่านั้น) ทุกหน้าอ่านและกดใช้งานได้บนจอแคบ
 
-**แต่ยังไม่ผ่านมาตรฐานครบทุกข้อ** → พบ 1 Blocker · 4 Friction · 2 ข้อควรปรับ (รายละเอียดด้านล่าง)
+**แต่ยังไม่ผ่านมาตรฐานครบทุกข้อ** → พบ 1 Blocker · 5 Friction · 2 ข้อควรปรับ (รายละเอียดด้านล่าง)
 
 ## Findings
 
@@ -18,9 +18,10 @@
 | MOB-21-02 | ทุกหน้าใน staff workspace + owner | touch target ต่ำกว่า 44×44 ที่ guidance แนะนำสำหรับจอสัมผัส: ปุ่ม "เปิดเมนู" 40×40, "ปิดเมนู" 36×36, "ออกจากระบบ" สูง 38, select 41, input 38–42, ปุ่ม "แก้ไข/ลบ" ในตั้งค่า สูง 28 | 🟠 Friction | WCAG 2.5.8 (ขั้นต่ำ 24×24) ผ่าน แต่ WCAG 2.5.5 / MWG แนะนำ 44×44 บน touch | [staff__settings.png](screenshots-mobile/staff__settings.png) · [staff__pos.png](screenshots-mobile/staff__pos.png) |
 | MOB-21-03 | `/register`, `/staff/settings`, `/staff/reports` | ฟอนต์ใน input/select/date เป็น **14px** (< 16px) → iOS Safari จะซูมเข้าอัตโนมัติเมื่อโฟกัสช่องกรอก ทำให้เลย์เอาต์กระโดด | 🟠 Friction | มาตรฐานฟอร์มมือถือ: input ต้อง ≥16px เพื่อไม่ให้ iOS auto-zoom (MWG `forms`) | [register.png](screenshots-mobile/register.png) · [staff__settings.png](screenshots-mobile/staff__settings.png) |
 | MOB-21-04 | `/staff/dashboard` | ตารางล็อตยา กว้าง 560px ในกล่อง 326px (scroll ได้) แต่กล่องไม่มี `tabindex="0"`, `role="region"`, และ accessible name → ผู้ใช้คีย์บอร์ดเลื่อนตารางไม่ได้ และไม่มีสัญญาณว่ามีคอลัมน์ซ่อนอยู่ขวา | 🟠 Friction | MWG `responsive-table` · WCAG 2.1.1 | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
-| MOB-21-05 | Drawer เมนูมือถือ (`components/staff/shell.tsx`) | เป็น off-canvas แบบ `translate-x` ไม่ใช่ `dialog`/popover: ปุ่มเปิดเมนูไม่มี `aria-expanded`/`aria-controls`, ไม่มี Escape ปิด, ไม่มี focus trap, ไม่ล็อกการเลื่อนหลังจอ และลิงก์ในเมนูที่ปิดอยู่ยังอยู่ใน Tab order | 🟠 Friction | MWG `navbar` (ใช้ popover/dialog + focus management) · WCAG 2.4.3 | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
+| MOB-21-05 | Drawer เมนูมือถือ (`components/staff/shell.tsx`) | เป็น off-canvas แบบ `translate-x` ไม่ใช่ `dialog`/popover: ปุ่มเปิดเมนูไม่มี `aria-expanded`/`aria-controls`, ไม่มี Escape ปิด, ไม่มี focus trap, ไม่ล็อกการเลื่อนหลังจอ และลิงก์ในเมนูที่ปิดอยู่ยังอยู่ใน Tab order (ยืนยัน: Tab 8 ครั้งแรกเข้าไปที่ลิงก์ sidebar ไม่ใช่ปุ่ม "เปิดเมนู") | 🟠 Friction | MWG `navbar` (ใช้ popover/dialog + focus management) · WCAG 2.4.3 | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
 | MOB-21-06 | ทุกหน้า | ใช้ `min-h-screen` (100vh) แทน `dvh`; viewport ไม่มี `viewport-fit=cover` และไม่มี `env(safe-area-inset-*)` สำหรับ fixed header | 🟡 ปรับปรุง | MWG `responsive-design` + `form-factor-adaptation` (ใช้ dvh, เผื่อ notch/system bars) | ทุกภาพ |
 | MOB-21-07 | `/register` | checkbox ยอมรับข้อกำหนด 13×16px (แม้อยู่ใน label) เล็กกว่ามาตรฐาน touch มาก | 🟡 ปรับปรุง | MWG `form-factor-adaptation`: วัดที่ label ≥44px | [register.png](screenshots-mobile/register.png) |
+| MOB-21-08 | หลายหน้า | Contrast ข้อความรองต่ำกว่า AA (4.5:1): `/owner/dashboard` 3.77–4.14 · หัวตาราง `/staff/dashboard` 3.85 · `/help` 4.14 (วัดจาก computed style) | 🟠 Friction | WCAG 1.4.3 | [owner__dashboard.png](screenshots-mobile/owner__dashboard.png) · [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
 
 ## สิ่งที่ผ่านแล้ว (19/19 หน้า)
 

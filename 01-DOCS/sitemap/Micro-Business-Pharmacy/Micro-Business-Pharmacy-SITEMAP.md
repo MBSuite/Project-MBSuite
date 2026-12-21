@@ -84,3 +84,9 @@
 - `/login`, `/owner/login`, `/staff/login` เมื่อล็อกอินอยู่จะถูกพาไป `/owner/dashboard` อัตโนมัติ — ภาพที่เก็บเป็นสถานะตอนออกจากระบบแล้ว
 - `/staff/reports` ไม่มีลิงก์ใน sidebar แต่เข้าถึงได้ด้วย URL ตรง
 - หน้า `/staff/prescriptions` และ `/staff/reports` ใช้เวลาโหลดหลายวินาที (รอ 4–5 วินาทีใน browser)
+
+## 7) เอกสารตรวจเพิ่มเติม (2026-12-21)
+
+- [Mobile Audit (375/320px + MWG)](Micro-Business-Pharmacy-MOBILE-AUDIT.md) — ภาพมือถือครบ 19 หน้า: `screenshots-mobile/`
+- [UX/UI Acceptance Report](Micro-Business-Pharmacy-UX-ACCEPTANCE.md) — WCAG 2.2 AA · Nielsen · E1–E8 (ผล: ไม่ผ่านเกณฑ์เข้ม, S2 4 ข้อ, ไม่มี S1)
+- สรุปสถานะ: Terms/Privacy ยังไม่มีใน sidebar (ข้อ 5) · reports toolbar ถูกตัดบนมือถือ · drawer/ตารางยังไม่ผ่าน a11y
