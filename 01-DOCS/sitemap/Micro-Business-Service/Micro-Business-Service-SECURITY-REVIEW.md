@@ -100,6 +100,23 @@
 - Dependencies: `pnpm audit --prod` → **No known vulnerabilities found**
 - Redirect safety: `safeNextPath()` ปฏิเสธ `//`, `/\`, control chars และ `%2f`/`%5c`
 
+## Retest status 2026-12-21
+
+> ตรวจซ้ำจาก commit/โค้ดล่าสุดของ repo แอป (working tree สะอาด) ไม่ได้ยิงทดสอบใหม่บน production
+
+| ประเด็น | สถานะ | หลักฐาน |
+|---|---|---|
+| CSP | ❌ ยังไม่แก้ | `next.config.ts` ยังไม่มี `Content-Security-Policy` |
+| Register rate limit (in-memory) | ❌ ยังไม่แก้ | `app/api/register/route.ts` ยังเรียก `checkRateLimit` |
+| Email verification / reset password | ❌ ยังไม่แก้ | ไม่พบ flow ใน `app/` หรือ schema |
+| Session revocation | ❌ ยังไม่แก้ | ไม่มี token version/session table |
+| XFF spoofing | ❓ ยังยืนยันไม่ได้ | ไม่ได้ทดสอบบน Vercel |
+| CSRF token / Origin check | ❌ ยังไม่แก้ | ไม่พบการตรวจ Origin |
+| API Cache-Control | ❌ ยังไม่แก้ | ไม่พบการตั้ง `no-store` |
+| Bridge key secret แยกจาก SESSION_SECRET | ❌ ยังไม่แก้ | `lib/bridge-key.ts` ยังใช้ `SESSION_SECRET` |
+| จำกัดความยาวฟิลด์ bookings/contracts | ❌ ยังไม่แก้ | zod ยังไม่มี `.max()` |
+| ข้อดีเดิม | ✅ ยังผ่าน | headers หลัก, tenant scoping, upload validation, `pnpm audit` ไม่พบช่องโหว่ |
+
 ## Limitations
 
 - เป็นการอ่านโค้ด + ตรวจ header จริงเท่านั้น ไม่ได้ยิง payload/ทดสอบช่องโหว่บน production

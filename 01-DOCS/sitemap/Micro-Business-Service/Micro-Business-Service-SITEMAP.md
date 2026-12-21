@@ -16,8 +16,8 @@
 | ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ | สถานะ |
 |---|---|---|---|---|---|
 | SERVICE-21-01 | `/staff/bookings`, `/staff/contracts`, `/staff/reminders`, `/staff/products`, `/staff/users` | เปิดครั้งแรกขึ้น "กำลังโหลด..." หลายวินาทีก่อนรายการ/empty state ขึ้น | 🟠 Friction | ต้องขึ้นรายการหรือ spinner ชัดเจนภายในไม่กี่วินาที | 🟠 พบ (รอ ~4 วิ แล้วขึ้นครบ) |
-| SERVICE-21-02 | ทั่วทั้งแอป | Terms และ Privacy ไม่มีลิงก์ใน sidebar (Help มี) — มีเฉพาะที่ `/login`, `/register`, `/legal` | 🟠 Friction | ต้องมีลิงก์ Terms/Privacy/Help ใน sidebar ครบ 3 | 🟠 ยังไม่มี |
-| SERVICE-21-03 | `/terms`, `/privacy`, `/legal` | เอกสารกฎหมายยังมี placeholder ที่ไม่ได้กรอกจริง: `[ชื่อนิติบุคคล]`, `[ที่อยู่]`, `[อีเมลติดต่อ]`, `[X วัน]`, `[X ปี]` | 🟠 Friction | เอกสารที่ผู้ใช้เห็นจริงต้องไม่มี placeholder ค้าง | 🟠 พบ |
+| SERVICE-21-02 | ทั่วทั้งแอป | Terms และ Privacy ไม่มีลิงก์ใน sidebar (Help มี) — มีเฉพาะที่ `/login`, `/register`, `/legal` | 🟠 Friction | ต้องมีลิงก์ Terms/Privacy/Help ใน sidebar ครบ 3 | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — sidebar มีครบ 3) |
+| SERVICE-21-03 | `/terms`, `/privacy`, `/legal` | เอกสารกฎหมายยังมี placeholder ที่ไม่ได้กรอกจริง: `[ชื่อนิติบุคคล]`, `[ที่อยู่]`, `[อีเมลติดต่อ]`, `[X วัน]`, `[X ปี]` | 🟠 Friction | เอกสารที่ผู้ใช้เห็นจริงต้องไม่มี placeholder ค้าง | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — ไม่พบ placeholder) |
 | SERVICE-21-04 | `/login` | เมื่อล็อกอินอยู่แล้วเปิด `/login` จะถูกพาไป `/staff/dashboard` ทันที | ℹ️ ปกติ | พฤติกรรมตามการออกแบบ | ✅ ปกติ |
 
 ## 1) หน้าหลัก (Public)
@@ -90,7 +90,27 @@
 - **ควรพิจารณา (Low):** JWT 7 วันไม่ถูก revoke เมื่อเปลี่ยนรหัสผ่าน/ logout ฝั่ง server · `X-Forwarded-For` ค่าแรกอาจปลอมได้ · ไม่มี CSRF token (พึ่ง SameSite=Lax) · API ตอบ `Cache-Control: public` · bridge key ใช้ `SESSION_SECRET` ร่วมกับ JWT · ฟิลด์ข้อความบางจุดไม่จำกัดความยาว
 - **ยังไม่ได้ตรวจ:** pentest/dynamic exploit, MBS Core/Admin, cookie flags จาก Set-Cookie จริง, XFF spoofing บน Vercel
 
-## 8) หมายเหตุ
+## 8) รีเทสต์สถานะการแก้ไข (2026-12-21)
+
+> ตรวจบน deployed ใหม่ (390px mobile emulation) + ตรวจโค้ด/commit ล่าสุดของ repo แอป · หลักฐานภาพ: `screenshots-retest/`
+> หมายเหตุ: `/staff/dashboard` ในรอบ headless รีเทสต์เด้งไป `/` จึงทดสอบ drawer ซ้ำในรอบนี้ไม่ได้; ข้อ drawer ใช้ผลคลิกจริงรอบก่อน + ตรวจโค้ด
+
+| ID | ปัญหาเดิม | ผลรีเทสต์วันนี้ | หลักฐาน |
+|---|---|---|---|
+| SERVICE-21-02 | Terms/Privacy ไม่อยู่ใน sidebar | ✅ **แก้แล้ว** | deployed staff ทุกหน้า: `nav a[href="/terms"]`, `[href="/privacy"]`, `[href="/help"]` = true · commit `9eb5868` |
+| SERVICE-21-03 | Placeholder ในเอกสารกฎหมาย | ✅ **แก้แล้ว** | `/terms`, `/privacy`, `/legal` ไม่พบ `[ชื่อ...]`, `[อีเมล...]`, `[X วัน]` · commits `44618e4`, `e37ce20`, `9903399`, `12830ba`, `4c83b2a` |
+| SERVICE-21-01 | หน้า staff โหลดช้า | ❌ **ยังไม่แก้** | ไม่มี commit เรื่องความเร็ว; headless ที่ 2 วิยังขึ้น "กำลังโหลด..." |
+| SVC-M-01 | เป้ากด < 44px | ❌ **ยังไม่แก้** | 390px ยังพบ 2–7 จุด/หน้า (เมนู 40×40, ปิด 36×36, ปุ่มหลัก 34–38, แท็บ 32–34) |
+| SVC-M-02 | ตาราง scroll wrapper โฟกัสไม่ได้ | ❌ **ยังไม่แก้** | `overflow-x-auto` ยังไม่มี `tabindex`/`role`/`aria-label` |
+| SVC-M-03 | Drawer ไม่ปิดด้วย ESC | ❌ **ยังไม่แก้** | `components/staff/shell.tsx` ไม่มี keydown/Escape handler |
+| SVC-M-04 | ไม่มี PWA manifest/theme-color | ❌ **ยังไม่แก้** | ทุกหน้า `manifest = false` |
+| SVC-M-05..08 | Safe-area / dvh / reduced-motion / text-wrap | ❌ **ยังไม่แก้** | ไม่พบ `safe-area`, `dvh`, `motion-reduce`, `text-wrap` ในโค้ด |
+| SEC Medium | CSP · register limiter · email verification | ❌ **ยังไม่แก้** | `next.config.ts` ไม่มี CSP · register ยังใช้ in-memory · ยังไม่มี email verification/reset |
+| SEC Low | Session revocation · CSRF · cache-control · bridge secret · max length | ❌ **ยังไม่แก้** | ตรวจโค้ดเดิมไม่เปลี่ยน (ดู SECURITY-REVIEW) |
+
+**สรุปให้พี่ฆัง:** dev แก้แล้ว 2 เรื่อง (sidebar 3 ลิงก์, placeholder เอกสารกฎหมาย) — **ยังเหลืออีก 8 กลุ่ม**ตามตาราง
+
+## 9) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
 - ภาพทั้งหมดถ่ายที่ viewport เดียวกันด้วย browser จริง ไม่ได้ตัดสินจากโค้ดหรือความจำ

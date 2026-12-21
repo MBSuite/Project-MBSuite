@@ -72,6 +72,21 @@
 
 เฉลี่ย **3.75 / 5**
 
+## รีเทสต์ 2026-12-21
+
+> ตรวจ deployed ใหม่ที่ 390px · หลักฐาน: `screenshots-retest/`
+
+| ID | ผลรีเทสต์ | หลักฐาน |
+|---|---|---|
+| SVC-M-01 เป้ากด ≥44px | ❌ ยังไม่แก้ | ยังพบ 2–7 จุด/หน้า: เปิดเมนู 40×40, ปิด 36×36, ปุ่มหลัก 34–38, แท็บ 32–34 |
+| SVC-M-02 ตาราง scroll wrapper | ❌ ยังไม่แก้ | `overflow-x-auto` ไม่มี `tabindex`/`role`/`aria-label` |
+| SVC-M-03 ESC ปิด drawer | ❌ ยังไม่แก้ | ไม่มี keydown/Escape handler ใน `components/staff/shell.tsx` |
+| SVC-M-04 PWA | ❌ ยังไม่แก้ | `manifest = false` ทุกหน้า |
+| SVC-M-05..08 | ❌ ยังไม่แก้ | ไม่พบ safe-area/dvh/motion-reduce/text-wrap ในโค้ด |
+| SVC-M-10 Terms/Privacy sidebar | ✅ แก้แล้ว | ทุกหน้า staff มีลิงก์ครบ 3 (commit `9eb5868`) |
+
+**ยังผ่าน:** ไม่มี horizontal overflow ทั้ง 13 หน้าที่ 320/390/1440 · drawer เปิด/ปิด/backdrop ใช้ได้ · ปุ่มไอคอนมี aria-label
+
 ## สิ่งที่ทำได้ดี
 
 - ทุกหน้าไม่ล้นแนวนอนที่ 390px และ layout viewport ถูกต้อง (viewport meta ครบ)
@@ -84,6 +99,6 @@
 
 1. SVC-M-01 เป้ากด ≥44px (ปุ่มหลัก แท็บ hamburger/close)
 2. SVC-M-02 ตาราง scroll container โฟกัสได้ + มีชื่อ
-3. SVC-M-10 เพิ่ม Terms/Privacy ใน sidebar
+3. ~~SVC-M-10 เพิ่ม Terms/Privacy ใน sidebar~~ ✅ แก้แล้ว 2026-12-21
 4. SVC-M-03 ปิด drawer ด้วย ESC
 5. SVC-M-04 ถ้าต้องการ "mobile app" จริง ให้เพิ่ม PWA manifest/theme-color/ไอคอน
