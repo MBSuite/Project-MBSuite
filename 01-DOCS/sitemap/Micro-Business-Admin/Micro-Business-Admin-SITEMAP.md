@@ -10,7 +10,7 @@
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`)
 - ✅ พบปัญหา 4 เรื่อง และ **ปิดครบทั้ง 4** (MBA-21-01 sidebar · MBA-21-02 ช่องทางติดต่อ `/help` · MBA-21-03 legal · MBA-21-04 contrast ตาราง) · พบใหม่ 1 เรื่องเล็ก (MBA-21-06 ชื่อบริษัทซ้ำคำ "บริษัท บริษัท")
 - UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่าน** — ไม่มี S1/S2 ค้าง, E เฉลี่ย 3.5/5 · mobile 360/768 ตรวจโดย QA บน deployed (ยังไม่มีภาพหลักฐาน) · automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
-- Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 3 (ดูหัวข้อ 11)
+- Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 4 (ดูหัวข้อ 11 + รายงานฉบับเต็ม)
 - ล็อกอิน/ข้อมูล 2026-12-21: `admin@mbsuite.app` ✅ · `superadmin@exa.example.test` (U01) ✅ · companies 1 · users 2 · shops 2 · active license 1 (ดูหัวข้อ 12)
 
 ## Findings (พบจริงวันนี้)
@@ -156,6 +156,8 @@
 4. รัน automated a11y scan (axe/Lighthouse) ในเครื่องที่มีเครื่องมือ ก่อนปิดงานถาวร
 
 ## 11) Web Security Review (source review · local · 2026-12-21)
+
+> รายงานฉบับเต็มตามรูปแบบ MBSuite Security Review: [Micro-Business-Admin-SECURITY-REVIEW.md](./Micro-Business-Admin-SECURITY-REVIEW.md)
 
 ### Scope
 - Target / code area: `00-PRODUCTS/Micro-Business-Admin` — `proxy.ts`, `app/api/**`, `lib/**` (auth, jwt, session, db, permissions, mcp-core), `next.config.ts`
