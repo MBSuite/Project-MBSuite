@@ -9,6 +9,7 @@
 - คลิกเปิดจริงครบทั้ง 18 route
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`)
 - 🟠 พบปัญหา 4 เรื่อง · **แก้แล้ว 2** (MBA-21-01 ลิงก์ใน sidebar · MBA-21-04 สีข้อความตาราง) · ยังค้าง 2 (ช่องทางติดต่อ `/help`, ข้อมูลนิติบุคคลใน legal)
+- UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่านมีเงื่อนไข** — ไม่มี S1, S2 ค้าง 2, E เฉลี่ย 3.5/5 · mobile 360/768 และ automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
 
 ## Findings (พบจริงวันนี้)
 
@@ -89,6 +90,63 @@
 | Sidebar (ที่ใส่ลิงก์ได้) | ✅ มีเฉพาะ `/admin/*` | ✅ มีครบ 3 ลิงก์ | `components/admin/Sidebar.tsx` = เมนูหลัก 6 รายการ + กลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) · หน้า legal/help เองยังเป็น standalone ไม่มี sidebar ครอบ |
 
 **สรุปให้พี่ฆัง:** ทั้ง 3 หน้ามีอยู่จริง ลิงก์ทั้ง 3 อยู่ใน sidebar ของ `/admin/*` แล้ว และทดสอบคลิกจริงจาก browser ผ่านครบ 3 ลิงก์ (Terms → `/terms` · Privacy → `/privacy` · Help → `/help`)
+
+## 10) UX/UI Acceptance (WCAG 2.2 AA · Nielsen heuristics · คุณภาพงานออกแบบ)
+
+### 1. ผลตัดสิน
+
+**ผ่านมีเงื่อนไข** — ไม่มี S1 · S2 ค้าง 2 ข้อ (มีกำหนดแก้) · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
+
+### 2. ขอบเขตที่ตรวจ / ยังไม่ได้ตรวจ
+
+| ตรวจแล้ว (มีหลักฐาน) | ยังไม่ได้ตรวจ (ต้องมีวิธีตรวจ) |
+|---|---|
+| Desktop viewport 904×857 บน Chromium ผ่าน browser tool | ความกว้าง 360 และ 768 px — browser tool ในชุดนี้ไม่มี viewport emulation (ต้องใช้ DevTools device mode) |
+| Contrast ข้อความ sidebar (12.05:1) · หน้า legal (4.74:1) · help (7.81:1) | Automated a11y scan ด้วย axe / Lighthouse — `browser.lighthouse` ใช้ไม่ได้ใน OpenCode (Node.js Lighthouse ไม่ได้ bundle) |
+| เป้ากดลิงก์ sidebar 56×55 px (ผ่าน ≥24 และ ≥44) | Screen reader (NVDA/VoiceOver) และการกด Tab ไล่ทั้งหน้าแบบเต็ม |
+| Focus ring ของลิงก์ sidebar (หลังแก้: ขาว 2px, offset 2px) | Core Web Vitals / INP จริง, โหลดช้า, เน็ตหลุด, error state |
+| ไม่มี horizontal overflow ที่ 904px · heading h1 เดียว + h2 ตามส่วน | Zoom 200% / 320px · Safari และ Edge |
+| คลิก Terms / Privacy / Help จาก sidebar แล้วไปถึงจริง | keyboard trap, การกรอกฟอร์มยาว, การกดซ้ำ/refresh |
+
+### 3. ข้อบกพร่อง (เรียงตามระดับ)
+
+| ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
+|---|---|---|---|---|---|---|
+| MBA-21-02 | S2 Major | [`/help`](screenshots/help.png) | ไม่มีช่องทางติดต่อจริง แสดงแค่ "อีเมล: ติดต่อผู้ดูแลร้านของท่าน" — `SUPPORT_EMAIL` / `SUPPORT_LINE_URL` / `SUPPORT_PHONE` ว่าง | หน้าซัพพอร์ตต้องมีช่องทางติดต่อที่ใช้ได้ | ตั้งค่า env ช่องทางติดต่อ (อีเมล/LINE/โทร) | เปิด `/help` ต้องเห็นช่องทางที่กดได้ |
+| MBA-21-03 | S2 Major | [`/privacy`](screenshots/privacy.png), [`/legal`](screenshots/legal.png) | ผู้ควบคุมข้อมูลขึ้นเป็น placeholder `[ชื่อนิติบุคคล]` `[ที่อยู่]` `[อีเมลติดต่อ]` | PDPA ต้องระบุผู้ควบคุมข้อมูลจริง | เติม `COMPANY_INFO` ใน `lib/legal-content.ts` | เปิด 2 หน้า ต้องไม่เหลือ `[...]` |
+| MBA-21-01 | S2 Major (แก้แล้ว) | [`/admin`](screenshots/admin.png) และทุกหน้า admin | เดิม sidebar ไม่มีลิงก์ Terms/Privacy/Help → เพิ่มกลุ่ม "เอกสารและช่วยเหลือ" แล้ว | ต้องมี 3 ลิงก์ใน sidebar | — (แก้แล้ว) | คลิก 3 ลิงก์จาก `/admin` ไปถึงครบ ✅ |
+| MBA-21-04 | S2 Major (แก้แล้ว) | ตารางทุกหน้า admin | ข้อความ `#ededed` บนพื้นขาวเพราะ dark-mode override ใน `globals.css` | contrast ≥ 4.5:1 | ลบ dark-mode override (แก้แล้ว) | วัดสีข้อความ = `#171717` ✅ |
+| MBA-21-05 | S3 Minor (แก้แล้ว) | ลิงก์ใน sidebar | Focus outline เดิมน้ำเงิน 1px บนพื้นเข้ม ≈ 2.7:1 | focus indicator ควร ≥ 3:1 | ใส่ `focus-visible:outline-2 outline-white` (แก้แล้ว) | โฟกัสด้วย Tab แล้ววัดสี outline ✅ |
+
+### 4. คะแนนความสวยงาม (E1–E8, 1–5)
+
+| ข้อ | คะแนน | เหตุผล |
+|---|---|---|
+| E1 ลำดับสายตา | 4 | Dashboard มีหัวเรื่องและ grouped cards ชัด; ตาราง list อ่านง่ายหลังแก้สี |
+| E2 Layout/grid | 4 | Sidebar + main area สม่ำเสมอ; ฟอร์มกว้างอ่านสบาย |
+| E3 Spacing | 3 | ระยะ padding ในตาราง/การ์ดสม่ำเสมอ แต่ตารางหนาแน่นและคอลัมน์สุดท้ายล้นออกนอกจอ |
+| E4 Typography | 3 | ขนาดไม่เกิน 5 ระดับ, เนื้อหา 16px; แต่ label ไทย/อังกฤษผสมและบางตารางตัวเล็ก |
+| E5 สี | 4 | หลังแก้ contrast ใช้สีตามบทบาท (น้ำเงิน primary, แดง danger, เขียว success) ชัด |
+| E6 Consistency | 4 | ปุ่ม/การ์ด/ตารางหน้าตาเดียวกันทุกหน้า |
+| E7 ความประณีต | 3 | หน้า list มี scroll แนวนอนในตาราง (min-w 900px) และบางคอลัมน์ถูกตัด |
+| E8 เอกลักษณ์ | 3 | เป็น admin panel ที่เรียบและตรงงาน แต่แบรนด์ MBA ปรากฏแค่โลโก้ข้อความ |
+
+เฉลี่ย **3.5/5**
+
+### 5. สิ่งที่ทำได้ดี
+
+- Sidebar มี active state ตามหน้าปัจจุบัน และมี aria-label/title ครบทุกลิงก์
+- หน้า legal/help อ่านง่าย: h1 เดียว, h2 ตามหัวข้อ, contrast ผ่าน AA
+- ฟอร์มมี label ทุกช่อง, ช่องที่แก้ไม่ได้ถูก disable พร้อมคำอธิบาย ("Email cannot be changed")
+- ตาราง admin มี loading/empty state และยืนยันก่อนลบ (dialog)
+- ข้อความภาษาไทย wrap ได้ปกติ ไม่ตัดสระ/วรรณยุกต์เพี้ยนในหน้าที่ตรวจ
+
+### 6. รายการที่ต้องแก้ก่อนรับงาน
+
+1. MBA-21-02 — เติมช่องทางติดต่อจริงในหน้า `/help`
+2. MBA-21-03 — เติมข้อมูลนิติบุคคลจริงใน `/privacy` และ `/legal`
+3. ตรวจ mobile 360/768 px ด้วย DevTools device mode ก่อนปิดงาน (ยังไม่ได้ตรวจ)
+4. ตาราง `min-w-[900px]` ทำให้ต้อง scroll แนวนอนบนจอเล็ก — พิจารณา card layout บนมือถือ
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
