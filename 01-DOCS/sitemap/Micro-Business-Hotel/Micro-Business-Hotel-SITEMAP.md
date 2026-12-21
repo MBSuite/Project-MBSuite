@@ -185,3 +185,24 @@
 **สรุปให้พี่ฆัง:** dev แก้จริงและยืนยันบน deployed แล้ว **10 เรื่อง** (Terms, Privacy, Help, sidebar Terms/Privacy, settings label, เป้ากด 44px, checkbox, content-type ของ image proxy, รหัสผ่าน 8) · แก้บางส่วน 2 เรื่อง (Legal ยังขาดเบอร์โทร · CSP ยังไม่มี script-src) · **ยังไม่ผ่าน 6 เรื่อง** (contrast, LCP, PWA manifest, login rate limit จริง, image proxy สิทธิ์, revoke JWT, upload magic bytes)
 
 **หมายเหตุภาพ:** `screenshots-retest/` มีหน้า public ที่เปิดได้โดยไม่ล็อกอิน (home, login, register, terms, privacy, legal, help + mobile 5 หน้า) และหน้า staff หลังล็อกอินร้านทดสอบ RAH7KZH (dashboard, rooms, bookings, housekeeping, settings + mobile 5 หน้า + เมนูเปิด)
+
+### ผลการล็อกอิน (2026-12-21)
+
+| บัญชี | แหล่งที่มา | ผล |
+|---|---|---|
+| `qa.test.hotel.*` | `.env.local` / README (เดิม) | ❌ retired — 401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง" |
+| U04–U20 (17 บัญชี) | `TEST-DATA-MASTER.md` | ❌ 401 ทุกบัญชี (ไม่มีใน DB ของ deployment นี้) |
+| ร้านทดสอบใหม่ `RAH7KZH` + owner | สมัครผ่าน `/register` จริง | ✅ เข้า `/staff/dashboard` ได้ |
+
+### ตรวจสอบข้อมูลในร้านทดสอบ `RAH7KZH`
+
+| หน้า | ข้อมูลที่พบ |
+|---|---|
+| Dashboard | ห้องพักทั้งหมด 0 · พร้อมให้บริการ 0 · มีผู้เข้าพัก 0 · กำลังเข้าพัก 0 · ไม่มีการจองรอเข้าพัก · ไม่มีงานแม่บ้านค้าง |
+| ห้องพัก | 0 ห้อง — "ยังไม่มีห้องพัก" |
+| การจอง | 0 รายการ |
+| แม่บ้าน | 0 งาน (pending) · แสดง 0 |
+| พนักงาน | owner 1 คน (role ผู้ดูแล/admin) |
+| ตั้งค่า | ยังไม่มีหมวดหมู่ · ข้อมูลโรงแรมว่าง |
+
+> หมายเหตุ: ตอนเก็บข้อมูล (~0.9 วิหลังโหลด) รายการ bookings/housekeeping/users ยังแสดง "กำลังโหลด..." ก่อนขึ้นเลข 0 — เป็นอาการโหลดช้าเล็กน้อย ไม่ใช่ error
