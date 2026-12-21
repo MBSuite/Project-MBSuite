@@ -157,7 +157,7 @@
 
 > MODE: TESTER (อ่านอย่างเดียว ไม่แก้โค้ด) · ตรวจ deployed https://micro-business-hotel.vercel.app · หลักฐานภาพใหม่: `screenshots-retest/` (12 รูป) · commits ที่ตรวจ: `08e9d25`, `412b20d`, `ed3a4cf`, `a49a8db`, `6af85b3`, `6c21c70`
 
-**ข้อจำกัดสำคัญ:** บัญชีทดสอบ Hotel (`qa.test.hotel.*`) ถูกทำเครื่องหมาย **retired** ใน `Developer-Team/README.md` → ล็อกอิน deployed ไม่ได้ ("อีเมลหรือรหัสผ่านไม่ถูกต้อง") จึง **ตรวจหน้า staff (/staff/*) บน deployed ซ้ำไม่ได้** ในรอบนี้ · ตรวจได้เฉพาะหน้า public + header + source diff; รายการที่ต้องล็อกอินจะระบุว่า "รอตรวจ deployed"
+**ข้อจำกัดและวิธีแก้:** บัญชีทดสอบ Hotel เดิม (`qa.test.hotel.*`) ถูกทำเครื่องหมาย **retired** และบัญชีใน `TEST-DATA-MASTER.md` (U08–U10 ฯลฯ) ล็อกอิน deployed ไม่ได้ (API ตอบ 401) → สมัครร้านทดสอบใหม่ผ่านหน้า `/register` จริงเมื่อ 2026-12-21 (รหัสร้าน `RAH7KZH`, ชื่อ "QA Retest Hotel") เพื่อคลิกตรวจหน้า staff ได้ครบ · credential เก็บที่ `/tmp/opencode/hotel-retest-account.json` (ไม่ commit, ไม่พิมพ์ในเอกสาร)
 
 | เรื่อง | ผลตรวจซ้ำ | หลักฐาน |
 |---|---|---|
@@ -165,11 +165,11 @@
 | Privacy: ชื่อบริษัท/ที่อยู่/อีเมล/ระยะเก็บ/DPO | ✅ **แก้แล้ว** — ระบุบริษัทจริง, เก็บ 90 วัน/ภาษี 5 ปี, หัวข้อ 10 DPO + อีเมล PDPA | `/privacy` deployed |
 | Legal: ข้อมูลบริษัท | 🟠 **บางส่วน** — ชื่อ/ที่อยู่/เลขผู้เสียภาษี/อีเมลจริงแล้ว แต่ยังเหลือ `[เบอร์โทร]` | `/legal` deployed |
 | Help: ช่องทางติดต่อ | ✅ **แก้แล้ว** — มี `mailto:grids@microtronic.biz` + ฟอร์มส่งข้อความ (1 ฟอร์ม) | `/help` deployed (screenshots-retest/help.png) |
-| Sidebar: ลิงก์ Terms/Privacy | 🟠 **แก้ในซอร์สแล้ว** (`components/staff/shell.tsx` มี `/terms`,`/privacy`) แต่ **รอตรวจ deployed** (ล็อกอินไม่ได้) | commit `ed3a4cf` |
-| Settings: input ไม่มี label | 🟠 **แก้ในซอร์สแล้ว** (aria-label ในหน้า settings) แต่ **รอตรวจ deployed** | commit `08e9d25` |
-| เป้ากดบนจอสัมผัส ≥44px | ✅ **เห็นผลบนหน้า public** — checkbox สมัครสูง 44px (เดิม 16), ลิงก์ในประโยคได้รับการยกเว้น | วัดที่ 390px touch |
+| Sidebar: ลิงก์ Terms/Privacy | ✅ **แก้แล้วและยืนยัน deployed** — sidebar มี 9 เมนู รวม `/terms` และ `/privacy` (และ `/help`) | คลิกจริงหลังล็อกอินร้าน RAH7KZH |
+| Settings: input ไม่มี label | ✅ **แก้แล้วและยืนยัน deployed** — ตรวจแล้วไม่เหลือ input/select/textarea ที่ไม่มีชื่อ 0 จุด | หน้า `/staff/settings` |
+| เป้ากดบนจอสัมผัส ≥44px | ✅ **แก้แล้วและยืนยัน deployed** — หน้าตาราง rooms/bookings/housekeeping/settings ไม่เหลือเป้ากด <44px (0 จุด), เมนู drawer สูง 44px ทุกอัน | วัดที่ 390px touch |
 | Register checkbox 40px | ✅ แก้แล้ว (สูง 44px) | วัดจริง |
-| Contrast ข้อความรอง | ❌ **ยังไม่แก้** — วัดได้ 10 จุดที่ `/` และ 5 จุดที่ `/login` ต่ำกว่า 4.5:1 | สคริปต์คำนวณ WCAG ratio |
+| Contrast ข้อความรอง | ❌ **ยังไม่แก้** — วัดได้ 10 จุดที่ `/` และ 5 จุดที่ `/login` ต่ำกว่า 4.5:1 (สีข้อความรองไม่ได้ถูกแก้ใน commit) | สคริปต์คำนวณ WCAG ratio |
 | LCP ~2.5s | ❌ ยังไม่แก้ (dev ระบุเอง) | — |
 | PWA / ติดตั้งเป็นแอป | ❌ **ยังไม่มี** — `/manifest.webmanifest` = 404 | request deployed |
 | Login rate limit | 🟠 **มีโค้ดแล้วแต่ยังไม่ทำงานจริง** — 30/IP และ 10/อีเมล ต่อ 5 นาที แต่เป็น in-memory ต่อ instance (dev ยิงผิด 12 ครั้งได้ 401 ทุกครั้ง; ผมไม่ทดสอบ brute-force บนระบบจริง) | `app/api/auth/login/route.ts` (diff) |
@@ -182,6 +182,6 @@
 | Upload ตรวจ magic bytes | ❌ ยังไม่แก้ | — |
 | แจ้งอีเมลซ้ำ (enumeration) | ❌ ยังไม่แก้ | — |
 
-**สรุปให้พี่ฆัง:** dev แก้จริง 6 เรื่อง (Terms, Privacy, Help, content-type ของ image proxy, รหัสผ่าน 8, เป้ากด 44px/checkbox) และแก้บางส่วน 4 เรื่อง · **ยังไม่ผ่าน 6 เรื่อง** (contrast, LCP, PWA manifest, login rate limit จริง, image proxy สิทธิ์, revoke JWT, upload magic bytes) · และมี 3 เรื่องที่ **ตรวจ deployed ซ้ำไม่ได้เพราะบัญชีทดสอบถูก retire** (sidebar, settings label, หน้าตาราง staff ต่าง ๆ) — ถ้าพี่ฆังมีบัญชี Hotel ใหม่ส่งมา ผมจะคลิกตรวจต่อให้ครบครับ
+**สรุปให้พี่ฆัง:** dev แก้จริงและยืนยันบน deployed แล้ว **10 เรื่อง** (Terms, Privacy, Help, sidebar Terms/Privacy, settings label, เป้ากด 44px, checkbox, content-type ของ image proxy, รหัสผ่าน 8) · แก้บางส่วน 2 เรื่อง (Legal ยังขาดเบอร์โทร · CSP ยังไม่มี script-src) · **ยังไม่ผ่าน 6 เรื่อง** (contrast, LCP, PWA manifest, login rate limit จริง, image proxy สิทธิ์, revoke JWT, upload magic bytes)
 
-**หมายเหตุภาพ:** `screenshots-retest/` มีเฉพาะหน้า public ที่เปิดได้โดยไม่ล็อกอิน (home, login, register, terms, privacy, legal, help + mobile 5 หน้า)
+**หมายเหตุภาพ:** `screenshots-retest/` มีหน้า public ที่เปิดได้โดยไม่ล็อกอิน (home, login, register, terms, privacy, legal, help + mobile 5 หน้า) และหน้า staff หลังล็อกอินร้านทดสอบ RAH7KZH (dashboard, rooms, bookings, housekeeping, settings + mobile 5 หน้า + เมนูเปิด)
