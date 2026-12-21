@@ -105,5 +105,6 @@
 
 **ปัญหาที่พบระหว่างรีเทสต์ (ต้องแจ้งพี่ฆัง):**
 - ❌ บัญชี QA Owner เดิมทั้ง 2 ชุด (`...pharm...`/RYTZ5YJ และ `...pharm2...`/RLJ8Z49) ล็อกอินไม่ได้แล้ววันนี้ (401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง") — ไม่ได้แก้ credential เอง; เพื่อตรวจต่อได้จึงสมัครร้านทดสอบใหม่ผ่าน `/register` **RLC626H** (`qa.recheck.20261221@example.com`) แล้วล็อกอินสำเร็จ
+- ❌ ลองชุดใน `TEST-DATA-MASTER.md` ด้วย: U15 `owner.pharm@exc.example.test` (ร้าน RPCDAA, portal owner) และ U16 `pharmacist@exc.example.test` (portal staff) ต่างได้ 401 บน deployment นี้ → ชุด master data ยังไม่ถูก seed ลง production ของ Pharmacy; ชุดที่ใช้งานได้ตอนนี้คือร้านที่สมัครใหม่ RLC626H
 - ⚠️ Owner dashboard ยังไม่มี sidebar: ลิงก์ 3 หน้าอยู่แบบ inline ใต้หัวเรื่อง ถ้าต้องการ "อยู่ใน sidebar" จริง ๆ ต้องเพิ่ม owner sidebar
 - ⚠️ ยังค้างเดิม: prescriptions/reports latency 4–5 วิ · rate limit แบบ in-memory · reports toolbar ถูกตัดบนมือถือ · drawer/ตาราง a11y · Terms ขาดหัวข้อ IP/คืนเงิน · Privacy ยังมี placeholder + ไม่มีช่องทางติดต่อ DPO · Help ยังไม่มีอีเมลสนับสนุนตรง
