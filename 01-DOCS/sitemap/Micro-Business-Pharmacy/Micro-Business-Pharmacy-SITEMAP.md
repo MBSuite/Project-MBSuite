@@ -78,6 +78,8 @@
 
 **สรุปให้พี่ฆัง:** หน้า Terms / Privacy / Help มีอยู่จริงและเปิดได้ทั้ง 3 หน้า แต่ **เงื่อนไข "ลิงก์ทั้ง 3 ต้องอยู่ใน sidebar" ยังไม่ผ่าน** — sidebar มีแค่ Help (เฉพาะ staff) ส่วน Terms และ Privacy ไม่มีใน sidebar ที่ไหนเลย และ owner dashboard ไม่มีทั้ง 3 หน้า → ต้องแก้ที่เมนู sidebar ของทั้ง owner และ staff
 
+> **อัปเดต 2026-12-21 (retest #2):** dev แจ้งแก้ที่ commit `8771175` แล้ว — ดูข้อ 8 ด้านล่าง (ตรวจโค้ดยืนยันแล้ว, ตรวจบนจอจริงยังทำไม่ได้เพราะ login ไม่ผ่าน)
+
 ## 6) หมายเหตุความจริง
 
 - ภาพ Terms/Privacy เป็นภาพหน้าจอแรก (viewport) เพราะการจับภาพเต็มหน้าของหน้าที่ยาวกว่าจอเกิดการซ้ำของภาพจากตัวจับภาพเอง ไม่ใช่เนื้อหาซ้ำในหน้าเว็บ (ตรวจ DOM แล้วมี `h1` เดียวและข้อความไม่ซ้ำ)
@@ -91,3 +93,28 @@
 - [UX/UI Acceptance Report](Micro-Business-Pharmacy-UX-ACCEPTANCE.md) — WCAG 2.2 AA · Nielsen · E1–E8 (ผล: ไม่ผ่านเกณฑ์เข้ม, S2 4 ข้อ, ไม่มี S1)
 - [Web Security Review](Micro-Business-Pharmacy-SECURITY-REVIEW.md) — source review ครบ 30 API routes: ไม่พบ Critical/High/IDOR · 2 Medium (rate limit in-memory, upload ไม่จำกัดขนาด/ไม่ตรวจ magic bytes) · 6 Low · unit tests 14/14 ผ่าน
 - สรุปสถานะ: Terms/Privacy ยังไม่มีใน sidebar (ข้อ 5) · reports toolbar ถูกตัดบนมือถือ · drawer/ตารางยังไม่ผ่าน a11y · security: ควรแก้ rate limit และ upload size/content ก่อน production จริง
+
+## 8) Retest #2 หลัง dev แก้ (commit `8771175`, 2026-12-21)
+
+> dev แจ้ง: Owner dashboard เพิ่ม Terms/Privacy/Help · staff sidebar เพิ่ม "รายงานยอดขาย" · upload จำกัด 4MB + ตรวจ magic bytes · เอกสาร `77b2023`
+> กติกา: ถือว่า "ผ่าน" เฉพาะสิ่งที่เปิด deployed แล้วเห็นจริง
+
+| รายการที่ dev แจ้ง | ตรวจโค้ดในเครื่องที่ `8771175` | ตรวจบน deployed จริง | สรุป |
+|---|---|---|---|
+| Owner dashboard มี Terms/Privacy/Help | ✅ `app/owner/dashboard/page.tsx:47-49` | ❓ เข้า owner dashboard ไม่ได้ (login ไม่ผ่าน) | ยังยืนยันไม่ได้ |
+| Staff sidebar มี `/staff/reports` | ✅ `components/staff/shell.tsx:28` | ❓ เข้า staff workspace ไม่ได้ | ยังยืนยันไม่ได้ |
+| Staff sidebar มี Terms/Privacy/Help ครบ | ✅ `components/staff/shell.tsx:36-37` (+Help) — มาจาก commit ก่อนหน้า `fbca0a8` | ❓ | ยังยืนยันไม่ได้ (รายงานเดิมของผมเป็น deploy เก่ากว่า `fbca0a8`) |
+| Upload จำกัด 4MB + magic bytes | ✅ `app/api/upload/route.ts` (MAX_BYTES 4MB, ตรวจ PNG/JPEG/GIF/WEBP/AVIF) | ❓ ไม่ได้ทดสอบอัปโหลด (ต้อง login + เขียน blob) | ตรวจโค้ดผ่าน |
+
+**ยืนยันได้จริงบน deployed (หน้า public):**
+- `/help` มีฟอร์ม "ส่งข้อความถึงทีมงาน" (1 form, 2 inputs) + `grids@microtronic.biz` → build รวม commit `52c84aa`
+- `/terms` และ `/privacy` แสดงชื่อนิติบุคคล/ที่อยู่/อีเมลจริง (ไม่ใช่ `[ชื่อนิติบุคคล]`) → build รวม commit `a1be2e1`
+- หน้า `/owner/login` และ `/staff/login` มีลิงก์ Terms/Privacy ในฟอร์ม
+- ทั้งสอง commit เก่ากว่า `8771175` → deploy นี้เป็น build ใหม่กว่า `52c84aa` สอดคล้องกับคำว่า deploy แล้ว (แต่มองไม่เห็น commit id จากหน้าเว็บ)
+
+**Blocker ของการตรวจบนจอจริง (ต้องให้พี่ฆังช่วย):**
+- บัญชี QA เก่า `qa.test.pharm...` / ร้าน `RYTZ5YJ` → deployed ตอบ "อีเมลหรือรหัสผ่านไม่ถูกต้อง" (ถูก retire ตาม `Developer-Team/README.md`)
+- บัญชีกลาง U15 `owner.pharm@exc.example.test` / `RPCDAA` → deployed ตอบ "อีเมลหรือรหัสผ่านไม่ถูกต้อง" เช่นกัน
+- ต้องได้บัญชีทดสอบที่ใช้งานได้บน deployed นี้ 1 บัญชี จึงจะคลิกยืนยัน owner dashboard / staff sidebar ได้ (ไม่เดารหัสซ้ำ)
+
+**ยังไม่ถูกแก้จากรายงานมือถือ:** reports toolbar ถูกตัด (MOB-21-01), touch target <44, input 14px, table scroll ไม่มี semantics, drawer ไม่มี focus trap/Escape, contrast ข้อความรอง — dev ไม่ได้แจ้งแก้รายการเหล่านี้ในรอบนี้

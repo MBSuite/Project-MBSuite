@@ -30,6 +30,7 @@
 - **Existing controls checked:** private access, tenant namespace, path sanitize, `nosniff` ตอนเสิร์ฟ
 - **Recommended fix:** จำกัดขนาด (เช่น 5 MB), sniff magic bytes (`file-type`/`sharp`), กำหนด `contentType` เป็น image ที่อนุญาตตอน `put`, เพิ่ม rate limit
 - **Safe verification:** อัปโหลดไฟล์เกินขนาดและไฟล์ text ที่เปลี่ยนชื่อเป็น .png ใน local → ต้องได้ 400
+- **Update 2026-12-21:** dev แจ้งแก้ใน commit `8771175` แล้ว — ตรวจโค้ดพบ `MAX_BYTES = 4MB` + ตรวจ magic bytes ของ JPEG/PNG/GIF/WEBP/AVIF จริง (`app/api/upload/route.ts`) · ยังไม่ได้ทดสอบอัปโหลดบน deployed (ต้องล็อกอิน) จึงคงสถานะรอตรวจซ้ำ
 
 ### [Low] License key ถูกเก็บแบบ plaintext ในฐานข้อมูล — Confirmed
 - **Location:** `lib/license.ts:34-53` (`saveLicenseKey` → `storeSetting.value = licenseKey`)
