@@ -10,6 +10,7 @@
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`)
 - 🟠 พบปัญหา 4 เรื่อง · **แก้แล้ว 2** (MBA-21-01 ลิงก์ใน sidebar · MBA-21-04 สีข้อความตาราง) · ยังค้าง 2 (ช่องทางติดต่อ `/help`, ข้อมูลนิติบุคคลใน legal)
 - UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่านมีเงื่อนไข** — ไม่มี S1, S2 ค้าง 2, E เฉลี่ย 3.5/5 · mobile 360/768 และ automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
+- Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 3 (ดูหัวข้อ 11)
 
 ## Findings (พบจริงวันนี้)
 
@@ -147,6 +148,76 @@
 2. MBA-21-03 — เติมข้อมูลนิติบุคคลจริงใน `/privacy` และ `/legal`
 3. ตรวจ mobile 360/768 px ด้วย DevTools device mode ก่อนปิดงาน (ยังไม่ได้ตรวจ)
 4. ตาราง `min-w-[900px]` ทำให้ต้อง scroll แนวนอนบนจอเล็ก — พิจารณา card layout บนมือถือ
+
+## 11) Web Security Review (source review · local · 2026-12-21)
+
+### Scope
+- Target / code area: `00-PRODUCTS/Micro-Business-Admin` — `proxy.ts`, `app/api/**`, `lib/**` (auth, jwt, session, db, permissions, mcp-core), `next.config.ts`
+- Review type: **source review + static checks** (อ่านโค้ด/config, `npm audit --omit=dev`) ไม่ได้ทดสอบระบบจริงแบบ offensive
+- Exclusions: Core / โมดูลร้านอื่น, production configuration, dev dependencies, live penetration testing
+
+### Summary
+ไม่พบประเด็น **Critical หรือ High** ในขอบเขตที่ตรวจ · พบ **Low 3 · Informational 3** · จุดแข็งด้านความปลอดภัยมีชัดเจน: ทุก admin API ผ่าน `requirePermission()` (JWT → โหลดผู้ใช้ล่าสุดจาก DB → ตรวจ 2FA → ตรวจ CSRF Origin → ตรวจสิทธิ์), SQL ใช้ parameterized ทุกจุด, cookie เป็น HttpOnly/SameSite=Lax/Secure(prod), มี security headers + CSP, และไม่พบ secret ถูก track ใน Git
+
+### Findings
+
+#### [Low] Rate limit อยู่ในหน่วยความจำเครื่องเดียว — Potential
+- Location: `app/api/auth/login/route.ts` (`attempts` Map), `proxy.ts` (`hits` Map)
+- Evidence: ตัวนับเก็บใน process; ไม่มี shared store; login จำกัดตาม IP 10 ครั้ง/นาที ไม่มีตัวนับต่อบัญชี
+- Preconditions and impact: ผู้โจมตีที่กระจาย IP หรือระบบรันหลาย instance อาจหลบได้ → เสี่ยง credential stuffing / brute force (ยังถูกหน่วงด้วย bcrypt cost 10)
+- Recommended fix: ใช้ shared store (เช่น Postgres/Upstash) + counter ต่อบัญชีและต่อ IP, พิจารณา lockout ชั่วคราว
+- Safe verification: ทดสอบใน local ด้วย request เกิน limit จาก IP เดียว แล้วยืนยันว่า 429
+
+#### [Low] Session JWT เพิกถอนไม่ได้ (logout ล้างแค่ cookie) — Potential
+- Location: `lib/jwt.ts` (`SESSION_MAX_AGE` = 1 วัน), `lib/session.ts`, `proxy.ts` (`isPrivileged(claims)`)
+- Evidence: token ที่ยังไม่หมดอายุยังใช้ได้ต่อแม้ logout; proxy ตัดสินหน้า `/admin` จาก role ใน token ก่อนตรวจ DB (API ยังปลอดภัยเพราะ `requirePermission()` โหลดผู้ใช้ใหม่ทุก request)
+- Preconditions and impact: ต้องได้ token ไป (เช่น เครื่องที่ถูกฝัง malware) → ใช้ได้สูงสุด 1 วัน; user ที่ถูกลด role อาจยังเปิดหน้า admin ได้แต่เรียกข้อมูลไม่ได้
+- Recommended fix: token version / jti denylist ใน DB, ลดอายุ token, หรือ refresh แบบหมุนเวียน; ตรวจ role จาก DB ใน proxy ด้วย
+- Safe verification: ออก token, logout, แล้วยิง request เดิมใน local → ควรได้ 401
+
+#### [Low] CSP อนุญาต `script-src 'unsafe-inline'` (และ `'unsafe-eval'` ใน dev) — Confirmed (config)
+- Location: `next.config.ts`
+- Evidence: `script-src 'self' 'unsafe-inline'` ทุก environment
+- Preconditions and impact: ลดพลังการกัน XSS ของ CSP (ยังมี React escaping และไม่มี `dangerouslySetInnerHTML` ในโค้ด)
+- Recommended fix: ใช้ nonce-based CSP กับ inline bootstrap ของ Next.js; คง `unsafe-eval` เฉพาะ dev
+- Safe verification: เปิดหน้าแล้วดู console ว่าไม่มี CSP violation
+
+#### [Low] Token ของ `/api/license/verify` เทียบด้วย `!==` (ไม่ constant-time) และไม่มี rate limit ใน route
+- Location: `app/api/license/verify/route.ts`
+- Evidence: `if (!expected || !token || token !== expected)`; rate limit มีที่ proxy (120/นาที/IP) เท่านั้น
+- Preconditions and impact: timing attack ผ่านเครือข่ายทำได้ยากมาก แต่ควรเขียนให้ถูกหลัก
+- Recommended fix: `crypto.timingSafeEqual` บน buffer ความยาวเท่ากัน
+- Safe verification: unit test เทียบ token ถูก/ผิด
+
+#### [Informational] CSRF Origin check เทียบเฉพาะ host
+- Location: `lib/api-auth.ts` (`originIsValid`)
+- Evidence: `new URL(origin).host === request.nextUrl.host` (ไม่เทียบ scheme)
+- Impact: origin `http://host` จะผ่านในระบบที่ให้บริการ `https://host`; ผลจำกัดเพราะ cookie เป็น Secure + SameSite=Lax ใน production
+- Recommended fix: เทียบกับ `request.nextUrl.origin` เต็ม
+
+#### [Informational] จุดที่ตรวจแล้วว่าแข็งแรง
+- Cookie: HttpOnly · Secure(prod) · SameSite=Lax · path=/ · maxAge 1 วัน
+- Login: ข้อความ error เดียวกันทุกกรณี (กัน enumeration), dummy hash, ไม่ log รหัสผ่าน
+- Authorization: ทุก `/api/admin/*` ผ่าน `requirePermission()`; superadmin guard (ปิด superadmin คนสุดท้ายไม่ได้, ปิดบัญชีตัวเองไม่ได้, ให้ role admin/superadmin ได้เฉพาะ superadmin)
+- SQL: parameterized ทุก query; interpolation เฉพาะ placeholder (`$n`), ชื่อ column จาก whitelist และชื่อตารางจาก allowlist คงที่
+- MCP: ตรวจ permission ต่อ tool ผ่าน `withMcpAuth()` ไม่พึ่ง proxy อย่างเดียว
+
+### Checks performed
+- `grep -L requirePermission` ทุก `app/api/admin/**/route.ts` → ไม่มีไฟล์ที่ขาด auth
+- ค้นหา `dangerouslySetInnerHTML` / `innerHTML` / `eval` / `new Function` / `child_process` → ไม่พบ
+- ตรวจ SQL ที่ interpolate: ทุกจุดเป็น placeholder หรือ whitelist/allowlist
+- `npm audit --omit=dev` → 0 vulnerabilities
+- `git ls-files` ตรวจไฟล์ secret → มีแค่ `.env.example`
+- อ่าน `proxy.ts`, `lib/{jwt,session,db,api-auth,mbs-permissions,superadmin-guard,password}.ts`, `api/auth/*`, `api/admin/*`, `api/license/verify`, `api/mcp` + `mcp-core/auth/*`
+- `tsc --noEmit` และ `eslint` ผ่าน (ทำระหว่างงาน UX)
+
+### Limitations
+- ไม่ได้ทดสอบแบบ offensive/live (ไม่มี scope/การอนุมัติสำหรับการโจมตีระบบจริง) และไม่ได้ทดสอบ endpoint MCP ด้วย payload อันตราย
+- Dependency audit ครอบเฉพาะ production deps ตาม advisory DB ปัจจุบัน
+- ไม่ได้ตรวจ production configuration/secrets (อ่านเฉพาะชื่อ key)
+- ไม่ได้ตรวจซับซ้อนระดับ Core หรือบริการภายนอก
+
+> สรุปให้พี่ฆัง: ขอบเขตที่ตรวจจริงไม่พบช่องโหว่ระดับ Critical/High · สิ่งที่ควรเก็บก่อนขึ้น production คือ rate limit แบบ shared + การเพิกถอน session และ CSP แบบ nonce
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
