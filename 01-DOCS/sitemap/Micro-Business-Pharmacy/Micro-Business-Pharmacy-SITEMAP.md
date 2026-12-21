@@ -90,7 +90,7 @@
 - [Mobile Audit (375/320px + MWG)](Micro-Business-Pharmacy-MOBILE-AUDIT.md) — ภาพมือถือครบ 19 หน้า: `screenshots-mobile/`
 - [UX/UI Acceptance Report](Micro-Business-Pharmacy-UX-ACCEPTANCE.md) — WCAG 2.2 AA · Nielsen · E1–E8 (ผล: ไม่ผ่านเกณฑ์เข้ม, S2 4 ข้อ, ไม่มี S1)
 - [Web Security Review](Micro-Business-Pharmacy-SECURITY-REVIEW.md) — source review ครบ 30 API routes: ไม่พบ Critical/High/IDOR · 2 Medium (rate limit in-memory, upload ไม่จำกัดขนาด/ไม่ตรวจ magic bytes) · 6 Low · unit tests 14/14 ผ่าน
-- [AUDIT-CONTEXT.md](AUDIT-CONTEXT.md) — บริบท handoff: ขอบเขต, เอกสาร, ผลล็อกอิน, สิ่งที่ค้าง, ข้อจำกัด, กติกา
+- [AUDIT-CONTEXT.md](../../../00-PRODUCTS/Micro-Business-Pharmacy/AUDIT-CONTEXT.md) (ย้ายไป repo ของ Pharmacy แล้ว) — บริบท handoff: ขอบเขต, เอกสาร, ผลล็อกอิน, สิ่งที่ค้าง, ข้อจำกัด, กติกา
 - สรุปสถานะ: Terms/Privacy อยู่ใน sidebar staff แล้ว (ข้อ 5) · reports toolbar ยังถูกตัดบนมือถือ · drawer/ตารางยังไม่ผ่าน a11y · security: upload แก้แล้ว, rate limit ยังต้องใช้ shared store
 
 ## 8) รีเทสต์การแก้ของ Dev — 2026-12-21 รอบ 2 (คลิกจริงบน deployed)
