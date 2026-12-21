@@ -32,3 +32,10 @@
 - การชำระเงินทดสอบจริงด้วยบัตร test และตรวจ `customer.subscription.created` จาก Stripe เอง
 - Customer Portal สำหรับยกเลิก/เปลี่ยนบัตร
 - Stripe Tax (ต้องมี registration ก่อน ไม่งั้นไม่เก็บภาษีจริง)
+
+## Deployed verification (2026-12-21)
+- Vercel Production ของ Core ตั้ง `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`
+- หน้า `/billing` บน https://micro-business-suite.vercel.app ใช้งานได้: กด "ชำระค่าบริการรายเดือน" → ถูก redirect ไป Stripe Checkout จริง (`checkout.stripe.com/...cs_test_...`)
+- Webhook บน deployed: POST ที่เซ็นลายเซ็นถูกต้อง → **200** และเขียน `billing_subscriptions` (company 1, `sub_deployed_check_1`, active, price ถูกต้อง)
+- หน้า `/billing` แสดง "✓ มีค่าบริการที่ใช้งานอยู่ · ต่ออายุถัดไป 1/1/2570" และปุ่ม "จัดการบัตร / ยกเลิกการต่ออายุ" (Customer Portal)
+- หมายเหตุ: การชำระบัตรทดสอบให้จบใน Checkout ยังทำไม่ได้จนกว่าเจ้าของจะ claim sandbox (`Claim sandbox` บนหน้าชำระเงิน) จึงไม่มีฟอร์มบัตรให้กรอก
