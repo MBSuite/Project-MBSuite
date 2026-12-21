@@ -89,4 +89,5 @@
 
 - [Mobile Audit (375/320px + MWG)](Micro-Business-Pharmacy-MOBILE-AUDIT.md) — ภาพมือถือครบ 19 หน้า: `screenshots-mobile/`
 - [UX/UI Acceptance Report](Micro-Business-Pharmacy-UX-ACCEPTANCE.md) — WCAG 2.2 AA · Nielsen · E1–E8 (ผล: ไม่ผ่านเกณฑ์เข้ม, S2 4 ข้อ, ไม่มี S1)
-- สรุปสถานะ: Terms/Privacy ยังไม่มีใน sidebar (ข้อ 5) · reports toolbar ถูกตัดบนมือถือ · drawer/ตารางยังไม่ผ่าน a11y
+- [Web Security Review](Micro-Business-Pharmacy-SECURITY-REVIEW.md) — source review ครบ 30 API routes: ไม่พบ Critical/High/IDOR · 2 Medium (rate limit in-memory, upload ไม่จำกัดขนาด/ไม่ตรวจ magic bytes) · 6 Low · unit tests 14/14 ผ่าน
+- สรุปสถานะ: Terms/Privacy ยังไม่มีใน sidebar (ข้อ 5) · reports toolbar ถูกตัดบนมือถือ · drawer/ตารางยังไม่ผ่าน a11y · security: ควรแก้ rate limit และ upload size/content ก่อน production จริง
