@@ -1,6 +1,6 @@
 # Site Map ละเอียด — MBSuite.Dev
 
-> ตรวจซ้ำด้วย browser (local dev server) ณ 2026-12-21 หลัง commit `46d233e` · MODE: TESTER-RETEST · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 24/24) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
+> ตรวจซ้ำด้วย browser (local dev server) ณ 2026-12-21 หลัง commit `7599ca1` · MODE: TESTER-RETEST · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 24/24, ถ่ายใหม่ทั้งชุด) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
 > โปรเจกต์: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/MBSuite.Dev` (Vite + React + TypeScript SPA)
 > URL ที่ตรวจ: `http://localhost:5188` (รัน `pnpm dev` จากโค้ดในเครื่อง) · Production ที่ตั้งไว้: https://mbsuite.dev
 > หมายเหตุ: production อยู่ใต้ Vercel SSO protection จึงตรวจด้วยการเปิดจริงจากภายนอกไม่ได้ — รอบนี้ตรวจจาก build ในเครื่องแทน
@@ -21,6 +21,7 @@
 - ✅ แก้ไขแล้ว: `/brochure` แสดงข้อความถูกต้อง (ไม่โชว์ key ดิบ) · path ที่ไม่มีจริงขึ้นหน้า **404 "ไม่พบหน้านี้"** · `/documents/products/nope` ขึ้น 404 (ไม่ตกไปหน้าคู่มือเงียบ ๆ)
 - ✅ ปรับปรุงรูปแบบหน้าเนื้อหาใหม่ทั้งชุด (2026-12-21): การ์ดสำหรับบทความ/คู่มือ/โบรชัวร์/Marketplace/คู่มือสินค้า/legal, typography สำหรับอ่านยาว (line-height 1.7–1.8, จำกัดความยาวบรรทัด ~72ch), TOC แบบ sticky ตาม MWG `card` / `typography` / `css-layout`
 - ✅ เพิ่ม PWA baseline (2026-12-21): `manifest.webmanifest` + `theme-color` + icons 192/512 + `sw.js` (network-first) → ติดตั้งเป็นแอปได้ (installable baseline)
+- ✅ ปรับ UX/UI หน้าแรก (2026-12-21, `7599ca1`): การ์ด "เลือกแอปตามธุรกิจ" มี CSS แยก (สูงเท่ากัน 158px, hover/focus), เพิ่ม `:focus-visible` ทั่วเว็บ, ปุ่ม LINE ลอยย่อเป็นวงกลม 52px บนจอ ≤480px พร้อม `aria-label`
 - 🟠 ยังเหลือ: เว็บนี้ยังไม่มี **sidebar** — ลิงก์ Terms/Privacy/Help อยู่ใน header nav (desktop) / เมนู ☰ (≤1200px) และ footer แทน
 
 ## เช็ค 3 หน้าที่ต้องมี (Terms / Privacy / Support) + sidebar
@@ -251,4 +252,4 @@
 
 - ทุกหน้าตรวจด้วยการเปิด URL จริงใน browser แล้วถ่ายภาพ full page (ไม่ใช้ curl/script ตัดสิน UX)
 - ภาษาเริ่มต้นของเว็บคือ `th` (สลับ en ได้จากปุ่ม EN)
-- รอบนี้ถ่ายภาพใหม่ทั้งชุดหลัง commit `46d233e` เพื่อให้ภาพตรงกับโค้ดล่าสุด
+- รอบนี้ถ่ายภาพใหม่ทั้งชุดหลัง commit `7599ca1` เพื่อให้ภาพตรงกับโค้ดล่าสุด (desktop 24 + mobile 24 + `menu-open.png`, ไม่มี horizontal overflow หน้าใด)
