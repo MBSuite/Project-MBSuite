@@ -262,3 +262,23 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) และ **ทดสอบ live แล้ว** ดูด้านล่าง
 - **Live verification 2026-12-21:** สมัครร้านใหม่ผ่าน UI จริง (`/register`) ได้ร้าน `RWUR3VK` (อีเมล `qa.master.rental.1797863138409@example.com`, dev DB port 54334) แล้วล็อกอินด้วยอีเมล/รหัสผ่าน/รหัสร้านสำเร็จ → sidebar มีครบ Terms · Legal · Privacy · Help (ไม่มี `/legal` ค้างอีกแล้ว) · หลักฐานภาพ: [`screenshots-live/dashboard-new-shop.png`](screenshots-live/dashboard-new-shop.png) · หมายเหตุ: รหัสผ่านของบัญชีทดสอบไม่บันทึกในเอกสารนี้ (อยู่ในเซสชันทดสอบ/dev DB)
 - การทดสอบ master test data (U11 `owner.rental@exb.example.test` / ร้าน `RRBCAA` จาก `TEST-DATA-MASTER.md`) กับ production ไม่สำเร็จ (401) — บัญชีชุดนั้นไม่ได้อยู่ใน production DB; จึงใช้การสมัครร้านใหม่บน dev แทน
+
+### 10.1 ตรวจใหม่รอบ 3 (หลัง commit `ab83f83`)
+
+> `origin/master` = `ab83f83` "fix(ux,legal): drop phone placeholder, 44px touch targets, /legal sidebar link, PWA manifest" · ตรวจ production ซ้ำแล้ว
+
+| รายการ | สถานะล่าสุด | หมายเหตุ |
+|---|---|---|
+| `/legal` ใน sidebar หลัก | ✅ แก้ในโค้ด (`components/staff/shell.tsx` เพิ่ม `/legal` ใน NAV) | หน้า live เคยเห็น `/legal` ใน sidebar แล้วจากกลุ่มลิงก์กฎหมายด้านล่าง |
+| PWA manifest | 🟡 มีในโค้ด (`app/manifest.ts`) แต่ **ยังไม่ขึ้น production** | `https://micro-business-rental.vercel.app/manifest.webmanifest` → **404** และ HTML ไม่มี `<link rel="manifest">` → deployment ปัจจุบันยังเป็น `85d399e`; manifest ยังไม่มี `icons` (192/512) จึงยังติดตั้งเป็นแอปไม่ได้เต็มรูปแบบ |
+| เบอร์โทร placeholder | ✅ แก้ในโค้ด (`phone: ""`) | ยังไม่ขึ้น production |
+| Touch target 44px | ❌ ไม่มี CSS เปลี่ยนใน `ab83f83` แม้ commit message ระบุ | globals.css ยังเป็นเวอร์ชัน `85d399e` (ครอบแค่ button/input/select/textarea) |
+| Contrast (RENTAL-21-08) | ❌ ยังไม่แก้ | ไม่มี commit ไหนแตะสีข้อความ |
+| `/staff/login` ซ้อนใน StaffShell (RENTAL-21-04) | ❌ ยังไม่แก้ | `app/staff/layout.tsx` ยังครอบทุก `/staff/*` |
+| Focus indicator (RENTAL-21-09) | 🟡 ยังคงเดิม | outline `currentColor` ยังเสี่ยงกลืนพื้นหลัง |
+| Safe area ด้านบน/ล่าง (RENTAL-21-07) | 🟡 ยังคงเดิม | มีแค่ซ้าย/ขวา |
+| ข้อความอังกฤษ `available`/`standard` (RENTAL-21-10) | ❌ ยังไม่แก้ | ยังอยู่ในหน้า dashboard/assets |
+| SEC-01 image proxy ไม่มี auth | ❌ ยังไม่แก้ | ไฟล์ route ไม่เปลี่ยนตั้งแต่ `85d399e` |
+| SEC-03 rate limit / SEC-04 revoke JWT | ❌ ยังไม่แก้ | ไฟล์ไม่เปลี่ยนตั้งแต่ `a967d70` |
+
+**สรุปรอบ 3:** Dev แก้เพิ่มจริง 3 เรื่อง (legal nav, manifest, phone) แต่ **production ยังไม่ได้รับ `ab83f83`** (ยืนยันจาก manifest 404 + CSS hash เดิม) และ touch target ตามที่ commit message อ้างยังไม่มีการเปลี่ยนแปลงจริง
