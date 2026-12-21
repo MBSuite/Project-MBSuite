@@ -11,6 +11,7 @@
 - ✅ พบปัญหา 4 เรื่อง และ **ปิดครบทั้ง 4** (MBA-21-01 sidebar · MBA-21-02 ช่องทางติดต่อ `/help` · MBA-21-03 legal · MBA-21-04 contrast ตาราง) · พบใหม่ 1 เรื่องเล็ก (MBA-21-06 ชื่อบริษัทซ้ำคำ "บริษัท บริษัท")
 - UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่าน** — ไม่มี S1/S2 ค้าง, E เฉลี่ย 3.5/5 · mobile 360/768 ตรวจโดย QA บน deployed (ยังไม่มีภาพหลักฐาน) · automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
 - Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 3 (ดูหัวข้อ 11)
+- ล็อกอิน/ข้อมูล 2026-12-21: `admin@mbsuite.app` ✅ · `superadmin@exa.example.test` (U01) ✅ · companies 1 · users 2 · shops 2 · active license 1 (ดูหัวข้อ 12)
 
 ## Findings (พบจริงวันนี้)
 
@@ -223,6 +224,24 @@
 - ไม่ได้ตรวจซับซ้อนระดับ Core หรือบริการภายนอก
 
 > สรุปให้พี่ฆัง: ขอบเขตที่ตรวจจริงไม่พบช่องโหว่ระดับ Critical/High · สิ่งที่ควรเก็บก่อนขึ้น production คือ rate limit แบบ shared + การเพิกถอน session และ CSP แบบ nonce
+
+## 12) ผลการล็อกอินและตรวจข้อมูล (2026-12-21)
+
+> ตรวจจากหน้าเว็บจริงบน local dev (`http://localhost:3105`) · ไม่เขียนรหัสผ่านลงเอกสาร
+
+| บัญชี | Role | ผลล็อกอิน | หมายเหตุ |
+|---|---|---|---|
+| `admin@mbsuite.app` | superadmin | ✅ สำเร็จ → `/admin` | บัญชีที่มีอยู่หลังรีเซ็ต DB |
+| `superadmin@exa.example.test` (U01 ใน `TEST-DATA-MASTER.md` ข้อ 4) | superadmin | ✅ สำเร็จ → `/admin` | ตอนแรกไม่มีใน DB จึงสร้างผ่านหน้า Admin → Users → Create User (2026-12-21) |
+
+ข้อมูลที่เห็นหลังรีเซ็ต (อ้างอิง `Developer-Team/dev-queue/qa-2026-12-20/DB-RESET-2026-12-21.md`):
+
+| รายการ | ค่า |
+|---|---|
+| Companies | 1 (`Your Company`, id 1) |
+| Users | 2 (`admin@mbsuite.app` · `superadmin@exa.example.test`) |
+| Shops (Core Shops) | 2 (`Default Admin Shop` · `MCP Test Shop Updated`) |
+| Licenses | 1 active (`Your Company`, ID 1, STANDARD, Active) · AUDIT 0 |
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
