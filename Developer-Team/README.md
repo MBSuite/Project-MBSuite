@@ -1,88 +1,95 @@
-# MBSuite — Test Accounts (สำหรับ AI/QA Login ทดสอบเท่านั้น)
+# MBSuite — Developer Test Accounts (ชุดใหม่ · แหล่งความจริงเดียว)
 
-> อัปเดต: 2026-12-18  
-> ที่มา: รวมจาก `.env.local` / `.env` ของแต่ละโปรเจกต์ (ตรวจจริงด้วย grep)  
-> กฎ: ใช้เฉพาะทดสอบ ห้ามใช้ production จริงนอกการทดสอบ ห้ามพิมพ์ค่าเหล่านี้ลงแชทสาธารณะ/นอกที่จำเป็น  
-> ห้ามลบ/ห้ามแก้ credential ชุดนี้โดยพลการ (ถ้าแก้แล้วใช้ไม่ได้ จะสร้างใหม่ยาก)
+> **อัปเดต:** 2026-12-21 · **เจ้าของ:** พี่ฆัง · **ผู้ดูแล:** ฌอน
+> **คำสั่งเจ้าของ (2026-12-21):** ยกเลิกชุด credential เก่าที่เคยอยู่ในไฟล์นี้ **ทั้งหมด** — ใช้ชุดใหม่ใน [`../TEST-DATA-MASTER.md`](../TEST-DATA-MASTER.md) เท่านั้น
+> เหตุผล: แก้กันหลายรอบจนชุดเก่ามั่ว (บัญชี 401/400 ปนกัน, บางชุดใช้ไม่ได้จริง, ตารางกระจายตาม `.env` ของ 6 โมดูล) → **ตัดให้เหลือชุดกลางเดียว**
 
-## กฎล็อกอินที่ต้องรู้ (FNB/Retail/Hotel/Rental/Service/Pharmacy ใช้ tenant-policy เดียวกัน)
-- ส่งแบบ JSON: `POST /api/auth/login` body `{"email":"...","password":"...","shopCode":"..."}`
-- อีเมลร่วมทดสอบ (`admin@mbsuite.app`, `admin@demo.local`, `admin@menu.local`) **ต้องใส่ `shopCode` เสมอ** ไม่งั้นได้ `400 SHOP_CODE_REQUIRED`
-- อีเมลทดสอบเฉพาะร้าน (เช่น `qa.test.*@example.com`) ไม่บังคับ shopCode แต่ใส่ได้
-- ถ้าได้ `{"error":"ข้อมูลไม่ถูกต้อง"}` จากการส่ง form-encoded หรือขาด shopCode ให้เช็กรูปแบบ request ก่อน อย่าสรุปว่า password ผิด
+---
 
-## 1) Micro-Business-FNB (`00-PRODUCTS/Micro-Business-FNB`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| Admin (shared test email) | `1` (company id ร้านทดสอบ F&B ใน DB local seed) | `admin@menu.local` | `admin123456` | ต้องใส่ shopCode. ยืนยัน login ได้จริงบน local Docker+dev (2026-12-18, JSON+shopCode=1 => 200) |
-| QA Owner (สร้างจากหน้าเว็บจริง) | `R733CNW` | `qa.test.fnb.1797108810902@example.com` | `TestFnb!810902` | จาก `.env.local` |
-| Kitchen (test) | (ขึ้นกับ DB ที่มี user นี้) | `sean.kitchen2026@menu.local` | `SeanTest!2026` | จาก `.env` (ไม่ใช่ seed local ปัจจุบัน) |
-| Cashier (test) | (ขึ้นกับ DB ที่มี user นี้) | `sean.cashier2026@menu.local` | `SeanTest!2026` | จาก `.env` |
-| Owner (test) | (ขึ้นกับ DB ที่มี user นี้) | `sean.testshop23112026@menu.local` | `SeanTest!2026` | จาก `.env` |
+## ⛔ ประกาศแจ้งทีม Dev ทุกคน (อ่านแล้วต้องปฏิบัติ)
 
-## 2) Micro-Business-Retail (`00-PRODUCTS/Micro-Business-Retail`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| Admin (shared test email) | ต้องระบุ shop code ของร้านเป้าหมาย | `admin@menu.local` | `admin123456` | ต้องใส่ shopCode (shared email) |
-| QA Owner | `RGA9978` | `qa.test.retail.1797108988015@example.com` | `TestRetail!988015` | จาก `.env.local` |
+**ทุกคนในทีมให้เปลี่ยนมาใช้ `TEST-DATA-MASTER.md` ที่ root MBSuite ทันที** — ห้ามสร้างชุด account ใหม่แยก · ห้ามแก้ชุดกลางโดยไม่มีคำสั่งเจ้าของ · ห้ามอ้าง credential เก่าในไฟล์นี้อีกต่อไป
 
-## 3) Micro-Business-Hotel (`00-PRODUCTS/Micro-Business-Hotel`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| QA Owner | `R4VMJLV` | `qa.test.hotel.1797109066421@example.com` | `TestHotel!066421` | จาก `.env.local` |
+| ผู้รับ | บทบาท | สิ่งที่ต้องทำ |
+|---|---|---|
+| **ฌอน** | พี่ใหญ่ OpenCode / ดูแลไฟล์กลาง | เป็นเจ้าของ `TEST-DATA-MASTER.md` · ตรวจ Anti-Drift ทุกครั้งที่มีการแก้ route/schema/role · ประสาน seed และ cleanup รอบเดียว |
+| **Flint** | Dev | ใช้ email/password/shopCode จากข้อ 4 ของ master ในการเทสต์ทุกโมดูล · ถ้าพบ account เก่าค้างในโค้ด/`.env` ให้แจ้ง ฌอน |
+| **Iceman** | Dev | เหมือน Flint · ห้ามสร้าง QA account ชุดใหม่เอง (ให้ใช้ SG01–SG05 สำหรับทดสอบสมัครสมาชิกแล้วลบทิ้ง) |
+| **Nemotron** | อ่าน/รายงานอย่างเดียว | **ห้ามแก้**ไฟล์นี้/master/DB — อ้างอิงชุดข้อมูลเพื่อตอบคำถามได้เท่านั้น |
+| **QA / AI ทุกตัว** | ทดสอบทุกแอป | อ่าน master ข้อ 0 (กติกา) ก่อน login ทุกครั้ง · ใช้ 20 user ถาวรสำหรับพรีเซนต์ · ใช้ 5 signup สำหรับทดสอบ registration |
 
-## 4) Micro-Business-Service (`00-PRODUCTS/Micro-Business-Service`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| QA Owner | `RRTD76L` | `qa.test.service.1797109096835@example.com` | `TestService!096835` | จาก `.env.local` |
-| Admin (เดิม) | - | `admin@demo.local` | - | **ถูกปิด/ลบในหมายเหตุ .env.local (2026-12-13: ใช้ไม่ได้จริง) ห้ามใช้** |
+### Checklist รับทราบ (ทำทีละข้อ)
 
-## 5) Micro-Business-Rental (`00-PRODUCTS/Micro-Business-Rental`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| QA Owner | `R895BC4` | `qa.test.rental.1797109123558@example.com` | `TestRental!123558` | จาก `.env.local` |
+- [ ] อ่าน [`../TEST-DATA-MASTER.md`](../TEST-DATA-MASTER.md) ข้อ ⛔ + ข้อ 0 ให้ครบ
+- [ ] **เลิกใช้** email/pass ชุดเก่าในไฟล์นี้ (ถ้าเคย copy ไป `.env` / seed / script ให้ลบออก)
+- [ ] ใช้ `shopCode` จาก master เสมอ — **ห้าม**ใช้ `company_id` หรือ `#id` แทน
+- [ ] Pharmacy ส่ง `portal` ทุกครั้ง · FNB ใส่ recipe ก่อนขาย · 20 user = ถาวร, 5 signup = ลบได้
+- [ ] ถ้า login ไม่ผ่าน → เช็กรูปแบบ request (JSON + shopCode) ก่อนสรุปว่า password ผิด
+- [ ] ถ้าต้องการลบข้อมูลเก่าจาก DB → แจ้ง ฌอน เพื่อทำเป็น **รอบ cleanup เดียว** (ดูข้อ 4)
 
-## 6) Micro-Business-Pharmacy (`00-PRODUCTS/Micro-Business-Pharmacy`)
-> สำคัญ: Pharmacy login API ต้องส่ง `portal` ด้วย (`"owner"` หรือ `"staff"`) ไม่งั้นจะได้ 400 ข้อมูลไม่ถูกต้อง
+---
 
-| ใช้สำหรับ | Shop Code | Email | Password | Portal | หมายเหตุ |
-|---|---|---|---|---|---|
-| QA Owner (ชุดเดิม) | `RYTZ5YJ` | `qa.test.pharm.1797109152166@example.com` | `TestPharm!152166` | `owner` | จาก `.env.local` **ยืนยัน login API deployed ได้จริง 2026-12-18 (ต้องใส่ portal=owner)** |
-| QA Owner (ชุดใหม่ สมัครจริง 2026-12-18) | `RLJ8Z49` | `qa.test.pharm2.1797472000@example.com` | `TestPharm2!2026` | `owner` | สมัครผ่าน `/api/register` deployed จริง 2026-12-18, login API ผ่าน 200 |
-| Admin (GPP test set) | `RTEST23` | `admin@gpp.test` | `GppAdmin@2026` | `owner` | จาก `.env` **ทดสอบ deployed 2026-12-18 แล้ว login ไม่ผ่าน (401)** — ห้ามถือว่าใช้ได้ |
-| Pharmacist (GPP test set) | `RTEST23` | `pharmacist@gpp.test` | `GppPharm@2026` | `owner/staff ตาม role จริง` | จาก `.env` **ทดสอบ deployed 2026-12-18 แล้ว login ไม่ผ่าน (401)** |
-| Cashier (GPP test set) | `RTEST23` | `cashier@gpp.test` | `GppCash@2026` | `owner/staff ตาม role จริง` | จาก `.env` **ทดสอบ deployed 2026-12-18 แล้ว login ไม่ผ่าน (401)** |
+## 1. ชุดเก่า — ยกเลิกแล้ว (Retired · ห้ามใช้)
 
-## 7) Micro-Business-Suite / Core (`00-PRODUCTS/Micro-Business-Suite`)
-| ใช้สำหรับ | Shop Code | Email | Password | หมายเหตุ |
-|---|---|---|---|---|
-| USER_ADMIN (active) | - | `admin@mbsuite.app` | `admin123` | จาก `.env.local` (ยังไม่ถูกคอมเมนต์) |
-| SEED_ADMIN | - | `admin@microtronic.biz` | `XfY@sdEg3b5PiCm0wfGWm6DQ` | สำหรับ seed/setup เท่านั้น |
-| USER_ADMIN (ปิด) | - | `admin@demo.local` / `admin@menu.local` | (ค่าเดิมในไฟล์) | **ถูกปิดใน .env.local แล้ว ห้ามใช้** |
+รายการด้านล่างคือ **เฉพาะ email** ที่เคยอยู่ในไฟล์นี้ — **รหัสผ่านไม่ได้เก็บไว้อีกต่อไป** และห้ามพยายามเดา/สร้างใหม่ โดยเด็ดขาด
 
-## 8) Micro-Business-Admin (`00-PRODUCTS/Micro-Business-Admin`)
-- ไม่พบ `TEST_*` ใน `.env.local/.env` (ตรวจ 2026-12-18)
-- มี `USER_ADMIN` หลายค่าที่คอมเมนต์/legacy ใน `.env` (ดูไฟล์ก่อนใช้) — ยังไม่ยืนยันว่า login ได้จริง
+| ระบบ | Email เก่าที่ถูกยกเลิก | สถานะ |
+|---|---|---|
+| FNB | `admin@menu.local`, `qa.test.fnb.*@example.com`, `sean.kitchen2026@menu.local`, `sean.cashier2026@menu.local`, `sean.testshop23112026@menu.local` | retired |
+| Retail | `qa.test.retail.*@example.com` | retired |
+| Hotel | `qa.test.hotel.*@example.com` | retired |
+| Service | `qa.test.service.*@example.com`, `admin@demo.local` | retired |
+| Rental | `qa.test.rental.*@example.com` | retired |
+| Pharmacy | `qa.test.pharm*@example.com`, `admin@gpp.test`, `pharmacist@gpp.test`, `cashier@gpp.test` | retired |
+| Core | `admin@mbsuite.app`, `admin@microtronic.biz`, `admin@demo.local` | retired |
 
-## 9) MBSuite.Dev (`00-PRODUCTS/MBSuite.Dev`)
-- ไม่พบ test login account ใน `.env*` (ตรวจ 2026-12-18)
+**คำสั่งเจ้าของ:** ข้อมูลชุดเก่าในฐานข้อมูล **ลบทิ้งได้เลย** (เป็นข้อมูลทดสอบ 100% ตาม `MBSuite/AGENTS.md` ข้อ 2 — ไม่ต้องขออนุมัติเรื่อง "กลัวข้อมูลหาย")
+**ลำดับที่แนะนำ (เพื่อไม่ให้ QA ค้าง):** seed ชุดใหม่จาก master ลง isolated test DB → verify login 200 ทุกแอป → ค่อยลบชุดเก่ารอบเดียว **โดยเฉพาะ Core admin ตัวสุดท้าย** (ถ้าลบก่อนจะไม่มีใครเข้า `/admin`)
 
-## สถานะการทดสอบล่าสุด (ความจริง)
-- 2026-12-18 (local Docker FNB, `mbs-fnb-compose-pg` port 54336, app `localhost:3010`): `admin@menu.local / admin123456 / shopCode=1` **ล็อกอินผ่าน (HTTP 200)** เมื่อส่ง JSON ถูกต้อง. การทดสอบก่อนหน้าที่ได้ 400 เพราะไม่ใส่ shopCode/ส่งรูปแบบผิด และถูกสรุปผิดว่า hash ไม่ตรง.
-- 2026-12-18 (deployed Vercel/Neon, probe API JSON): FNB admin+QA ผ่าน 200; Retail QA+admin ผ่าน 200; Hotel QA ผ่าน 200; Service QA ผ่าน 200; Rental QA ผ่าน 200.
-- 2026-12-18 (Pharmacy deployed): ชุด QA เดิม `qa.test.pharm.../RYTZ5YJ` ผ่าน 200 เมื่อใส่ `portal:"owner"` (ก่อนหน้าส่งไม่ครบ field เลยได้ 400). สมัคร user test ใหม่สำเร็จผ่าน `/api/register` (`RLJ8Z49` / `qa.test.pharm2.1797472000@example.com` / `TestPharm2!2026`) และ login ผ่าน 200. ชุด GPP ใน `.env` (`admin/pharmacist/cashier@gpp.test`) login ไม่ผ่าน (401).
-- ชุดอื่นที่ไม่อยู่ในผลด้านบน: **ยังไม่ยืนยัน**.
+---
 
-## วิธีทดสอบซ้ำ (ไม่เดา)
+## 2. กติกาล็อกอินที่ยังใช้ได้ (คงเดิมจาก master ข้อ 0)
+
+- **6 module** (FNB/Retail/Hotel/Rental/Service/Pharmacy): `POST /api/auth/login` เป็น **JSON**
+  `{"email":"...","password":"...","shopCode":"..."}`
+- shared email แบบเดิม (`admin@menu.local` ฯลฯ) **บังคับ shopCode** ไม่งั้น `400 SHOP_CODE_REQUIRED` — ในชุดใหม่ใช้ email เฉพาะร้านอยู่แล้ว แต่ใส่ shopCode ทุกครั้งเป็นมาตรฐาน
+- **Pharmacy เพิ่ม** `"portal":"owner"` (role `admin`) หรือ `"portal":"staff"` (`pharmacist`/`cashier`) — ไม่ใส่ได้ 400
+- **Core** ใช้ email+password อย่างเดียว (ไม่ส่ง shopCode)
+- ได้ `{"error":"ข้อมูลไม่ถูกต้อง"}` จาก form-encoded หรือขาด field → **เช็กรูปแบบ request ก่อน** อย่าสรุปว่า password ผิด
+
+---
+
+## 3. วิธีทดสอบซ้ำด้วยชุดใหม่ (ตัวอย่าง)
+
 ```bash
-# ตัวอย่าง FNB local (ต้องมี docker db + next dev รันอยู่)
+# FNB — user U04 (admin, ร้าน RFAABC)
 curl -s -X POST http://localhost:3010/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@menu.local","password":"admin123456","shopCode":"1"}'
-# คาดหวัง: 200 + JSON user
+  -d '{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABC"}'
 
-# ตัวอย่าง Pharmacy deployed (ต้องมี portal)
-curl -s -X POST https://micro-business-pharmacy.vercel.app/api/auth/login \
+# Pharmacy — user U15 (admin, ต้องใส่ portal)
+curl -s -X POST http://localhost:3012/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"qa.test.pharm.1797109152166@example.com","password":"TestPharm!152166","shopCode":"RYTZ5YJ","portal":"owner"}'
+  -d '{"email":"owner.pharm@exc.example.test","password":"Test@EX2615","shopCode":"RPCDAA","portal":"owner"}'
 ```
+
+> port ในตัวอย่างเป็นเพียงแนวทาง — ดู port จริงของแต่ละแอปใน `../MANIFEST.md` / repo นั้น ๆ
+> **หมายเหตุสถานะ:** ชุดใน master คือ **specification** (กำหนด email/password/role/shopCode/TIN ครบ) — ต้อง seed ลง isolated test DB แล้ว verify 200 ก่อนใช้งานจริง; ยังไม่ได้เขียน downward ลง DB จากการแก้เอกสารนี้
+
+---
+
+## 4. การ cleanup รอบเดียว (เมื่อ seed ชุดใหม่เสร็จ)
+
+1. ตรวจ credential เก่าที่ค้างใน `.env*` / `db/seed.ts` / script — **ห้าม commit secret** ลง repo
+2. ลบ user/shop/company ของชุดเก่าออกจาก isolated test DB ตามรายการข้อ 1
+3. ตรวจซ้ำว่า 20 user ใหม่ login ได้ครบ + 5 signup ถูกใช้/ถูกลบตามสถานการณ์
+4. อัปเดต `TEST-DATA-MASTER.md` ข้อ 9 (ประวัติการเปลี่ยนแปลง) ว่า cleanup เสร็จเมื่อไหร่
+5. `git commit` เฉพาะไฟล์ที่เกี่ยวข้อง — **ห้าม push** ตามกฎทีม
+
+---
+
+## 5. กฎเหล็ก
+
+- ไฟล์นี้ + `TEST-DATA-MASTER.md` คือ **แหล่งความจริงเดียว** — ห้ามแก้คนละฉบับจนคลาดกัน (Anti-Drift)
+- **ห้าม**สร้าง credential ใหม่นอกชุดกลาง · **ห้าม**ใช้ชุดเก่าอีก · **ห้าม**อ้าง "ข้อมูลอาจเป็นของจริง" เพื่อเลี่ยงการลบ (ข้อมูลทดสอบ 100%)
+- ข้อยกเว้นเดียวที่ยังใช้ TOTP/คำสั่งเจ้าของ: `git push`, deploy, login Vercel, แตะ secret — **ไม่รวม**การลบ/แก้ข้อมูลทดสอบภายใน MBSuite
