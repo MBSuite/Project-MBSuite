@@ -189,3 +189,10 @@
 - ✅ **Contrast ผ่านแล้ว:** ไม่เหลือ `#6d8270` ใน code และวัด live ที่ 375px บน `/owner/dashboard`, `/help`, `/register` ไม่มีข้อความใดต่ำกว่า 4.5:1
 - ℹ️ **Touch target:** มีกฎ 44px สำหรับ `nav a` / `aside a` แล้วใน CSS (`pointer: coarse`) แต่ยังยืนยันบนเครื่องสัมผัสจริงไม่ได้
 - ❌ ยังค้าง: rate limit · license key · SESSION_SECRET · session revocation · `/api/images` · login timing · owner sidebar · table semantics · CSP เต็มรูปแบบ
+
+## 12) รีเทสต์ 2026-12-23 รอบ 4 — contrast `e8b9f0f` + touch `1e91678`
+
+- ✅ **Contrast ผ่านครบ:** ไม่เหลือ `#6d8270` ในโค้ด (0 จุด) · วัดบน deployed 4 หน้า (`/owner/dashboard`, `/help`, `/login`, `/register`) ไม่มีคู่สีใดต่ำกว่า 4.5:1
+- ✅ **Touch target (โค้ด):** เพิ่มกฎ 44px ให้ `nav a` / `aside a` เมื่อ `pointer: coarse`
+- ⚠️ Touch target ยังยืนยันบนเครื่องสัมผัสจริงไม่ได้ใน environment นี้
+- ❌ ยังค้าง: rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` ไม่มี tenant auth · login timing · owner ไม่มี sidebar จริง · table scroll semantics · CSP เต็มรูปแบบ/JWT revoke
