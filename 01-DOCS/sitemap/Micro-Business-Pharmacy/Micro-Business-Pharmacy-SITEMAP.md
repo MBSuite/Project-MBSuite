@@ -163,3 +163,14 @@
 16. Terms ยังขาดหัวข้อทรัพย์สินทางปัญญา และนโยบายคืนเงิน/เปลี่ยนสินค้า
 17. Privacy ยังมี placeholder `[ชื่อนิติบุคคล] [ที่อยู่] [อีเมลติดต่อ] [X วัน] [X ปี]` และไม่มีช่องทางติดต่อ DPO
 18. Help มี FAQ 3 ข้อ และช่องทางติดต่อยังไม่มีอีเมลสนับสนุนตรง
+
+## 10) รีเทสต์ 2026-12-23 — Dev แก้ตาม AUDIT-CONTEXT หรือยัง
+
+> ตรวจบน deployed (ร้าน RLC626H) + source ที่ HEAD · read-only
+
+- ✅ **แก้แล้ว (ยืนยันจริง):** Terms/Privacy/Help ใน staff sidebar · `/staff/reports` ใน sidebar · ลิงก์ 3 หน้าบน owner dashboard · upload 4MB + magic bytes · Terms หัวข้อทรัพย์สินทางปัญญา (10) และคืนเงิน/ยกเลิก (11) · Privacy ชื่อนิติบุคคลจริง + ช่องทาง DPO (10) · Help มีอีเมลสนับสนุน + ฟอร์มส่งข้อความ
+- ⚠️ **แก้ใน code แต่ยังไม่ deploy:** `/legal` ใน staff sidebar (`components/staff/shell.tsx:33`)
+- ❌ **ยังไม่แก้:** reports toolbar ถูกตัดบนมือถือ (inner toolbar กว้าง 459px ไม่ wrap) · contrast ข้อความรอง · ตาราง dashboard ไม่มี scroll semantics · drawer ไม่มี `aria-expanded`/Escape/focus trap/`inert` · touch target <44px และ input 14px · ไม่มี `dvh`/safe-area · owner ไม่มี sidebar จริง · rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session 7 วันไม่มี revocation · `/api/images` เปิด · ไม่มี CSP · login timing
+- ❓ **ยังไม่ยืนยัน:** latency ของ prescriptions/reports
+
+รายละเอียดเต็ม: `00-PRODUCTS/Micro-Business-Pharmacy/AUDIT-CONTEXT.md` (ผลตรวจซ้ำ 2026-12-23)
