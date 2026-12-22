@@ -171,3 +171,24 @@
 
 ## หมายเหตุ 2026-12-18
 - `00-PRODUCTS/` มี 10 โฟลเดอร์ ตรงกับ 10 โปรเจกต์ MBSuite ในตารางด้านบน (ยืนยันสด 2026-12-18; `Micro-Job-Match` ที่เคยมีถูกพี่ฆังลบแล้ว)
+
+---
+
+## อัปเดตล่าสุด 2026-12-23 (HEAD ปัจจุบัน)
+
+> ค่า HEAD ในตารางด้านบนเป็น ณ วันย้าย (2026-12-09) ตารางนี้คือค่าปัจจุบัน ณ วันอัปเดต
+
+| โปรเจกต์ | Branch | HEAD ปัจจุบัน |
+|---|---|---|
+| `MBSuite.Dev` | main | `7599ca1` |
+| `Micro-Business-Admin` | main | `e610f08` |
+| `Micro-Business-Contracts` | master | `492e784` |
+| `Micro-Business-FNB` | master | `7236044` |
+| `Micro-Business-Hotel` | master | `a1c973f` |
+| `Micro-Business-Pharmacy` | master | `2dc1a5d` |
+| `Micro-Business-Rental` | master | `9bcc974` |
+| `Micro-Business-Retail` | master | `7be5318` |
+| `Micro-Business-Service` | master | `8ea8f67` |
+| `Micro-Business-Suite` | main | `23363d6` |
+
+> Path ของ checkout นี้: `/home/neon13/workspaces/employee1/MBSuite`
