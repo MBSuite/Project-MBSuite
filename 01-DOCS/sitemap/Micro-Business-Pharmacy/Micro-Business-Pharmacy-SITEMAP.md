@@ -174,3 +174,12 @@
 - ❓ **ยังไม่ยืนยัน:** latency ของ prescriptions/reports
 
 รายละเอียดเต็ม: `00-PRODUCTS/Micro-Business-Pharmacy/AUDIT-CONTEXT.md` (ผลตรวจซ้ำ 2026-12-23)
+
+## 11) รีเทสต์ 2026-12-23 รอบ 2 — commit `213bd1f` (deployed)
+
+- ✅ **ผ่านจริง:** drawer a11y (focus trap, Escape, `aria-expanded`, `aria-modal`, `inert`, คืนโฟกัส) · reports toolbar wrap ที่ 375/320 (ไม่ถูกตัด) · input 16px บนมือถือ · CSP + `X-Frame-Options: DENY` (ยืนยัน header บน deployed) · `/legal` ใน sidebar · typecheck ผ่าน
+- ⚠️ **บางส่วน:** safe-area ทำเฉพาะซ้าย/ขวา ยังไม่มี top/bottom; CSP เป็นชุดจำกัด (ไม่มี default-src/script-src)
+- ❌ **ยังเปิด:** contrast ข้อความรอง · ตาราง dashboard ไม่มี scroll semantics · owner ไม่มี sidebar จริง · rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` เปิด · login timing
+- ❓ ยังไม่ยืนยัน: latency prescriptions/reports · touch target บนเครื่องสัมผัสจริง
+
+รายละเอียดเต็ม: `00-PRODUCTS/Micro-Business-Pharmacy/AUDIT-CONTEXT.md` (ผลตรวจซ้ำ 2026-12-23 รอบ 2)
