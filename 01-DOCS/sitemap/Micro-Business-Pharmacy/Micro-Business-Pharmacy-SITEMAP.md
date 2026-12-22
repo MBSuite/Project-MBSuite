@@ -184,8 +184,8 @@
 
 รายละเอียดเต็ม: `00-PRODUCTS/Micro-Business-Pharmacy/AUDIT-CONTEXT.md` (ผลตรวจซ้ำ 2026-12-23 รอบ 2)
 
-## 12) รีเทสต์ 2026-12-23 รอบ 3 — `e8b9f0f` + `1e91678`
+## 12) รีเทสต์ 2026-12-23 รอบ 4 — `e8b9f0f` + `1e91678`
 
-- ✅ Contrast: ไม่เหลือ `#6d8270` ใน code; deployed ใช้ `#50625c` (วัดได้ 5.91 บน `#eff6f4`, 6.47 บนขาว) และ `/help`, `/register` ไม่มีข้อความตกเกณฑ์
-- ⚠️ Touch target: CSS 44px สำหรับปุ่ม/input และ `nav`/`aside` links ถูก deploy แล้ว แต่ตรวจขนาดจริงบนจอสัมผัสไม่ได้จาก environment นี้
-- ❌ ยังค้าง: rate limit · license plaintext · SESSION_SECRET · session revocation · `/api/images` · login timing · owner sidebar · table semantics · CSP เต็ม/JWT revoke
+- ✅ **Contrast ผ่านแล้ว:** ไม่เหลือ `#6d8270` ใน code และวัด live ที่ 375px บน `/owner/dashboard`, `/help`, `/register` ไม่มีข้อความใดต่ำกว่า 4.5:1
+- ℹ️ **Touch target:** มีกฎ 44px สำหรับ `nav a` / `aside a` แล้วใน CSS (`pointer: coarse`) แต่ยังยืนยันบนเครื่องสัมผัสจริงไม่ได้
+- ❌ ยังค้าง: rate limit · license key · SESSION_SECRET · session revocation · `/api/images` · login timing · owner sidebar · table semantics · CSP เต็มรูปแบบ
