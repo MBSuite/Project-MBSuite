@@ -8,7 +8,7 @@
 ## โครงสร้าง
 
 ```
-~/workspace/services/next/MBSuite/
+MBSuite/   (path ขึ้นกับ checkout: /home/neon13/workspaces/employee1/MBSuite หรือ ~/workspace/services/next/MBSuite)
 ├── 00-PRODUCTS/     10 โปรเจกต์จริง (git repo เดิม พร้อม .git/history)
 ├── 01-DOCS/         เอกสารขาย/พรีเซนท์ที่ทำล่าสุด
 ├── 02-SESSIONS/     ประวัติเซสชั่น OpenCode (snapshot + transcript ที่ค้นได้)
@@ -16,7 +16,9 @@
 ├── 04-ARTIFACTS/    diff/log ประวัติการแก้ไขที่ยังไม่ commit + บันทึกไฟล์ความลับ
 ├── 05-SECRETS/      ⛔ สำรอง .env จริง 3 ชั้น + checksum + archive เข้ารหัส + ทะเบียนตำแหน่ง (700/600)
 ├── README.md        ไฟล์นี้ — วิธีใช้/กติกา
-└── MANIFEST.md      บัญชีรายการทั้งหมด (path, remote, HEAD, ขนาด)
+├── MANIFEST.md      บัญชีรายการทั้งหมด (path, remote, HEAD, ขนาด)
+├── TEST-DATA-MASTER.md  ชุดข้อมูลตัวอย่างกลาง (ทุกอย่างเป็นข้อมูลทดสอบ 100%)
+└── Developer-Team/  กฎ ทีม งานค้าง QA และเอกสาร legal/ISMS
 ```
 
 ---
@@ -43,6 +45,9 @@
 | `MBSUITE-PRESENTATION-MASTER.md` | ชุดข้อมูลทั้งระบบ + หลักฐาน + Security Evidence Pack (หมวด 13) |
 | `MBSUITE-LAO-CUSTOMER-DECK-15.md` | Deck 15 สไลด์ Security-First สำหรับลูกค้าลาว |
 | `SUPPORT-CHANNEL-POLICY-2026-12-21.md` | นโยบาย/แผนช่องทางสนับสนุน: Discord = Support/Help · ฟอร์มในแอป→Support Inbox (ticket) · LINE OA = ฝ่ายขายบน MBSuite.Dev · ตัดโทร/WhatsApp · อีเมลเป็นทางรอง |
+| `SITEMAP-2026-12-21.md` | ดัชนี Site Map ของทุกแอป (รายละเอียดอยู่ใน `sitemap/<แอป>/`) |
+| `sitemap/<แอป>/` | Site Map + screenshots ต่อแอป (ครบ 10 แอป) |
+| `BATTLE-CARD-SECURITY-AND-STANDARDS.md` | สรุปความปลอดภัย/มาตรฐานสำหรับคุยลูกค้า |
 
 ---
 
@@ -59,7 +64,7 @@
 ### วิธีค้นหา
 
 ```bash
-cd ~/workspace/services/next/MBSuite
+cd /home/neon13/workspaces/employee1/MBSuite   # หรือ path ของ checkout ที่ใช้
 
 # 1) ค้นใน transcript (เร็ว อ่านง่าย)
 grep -rin "license authority" 02-SESSIONS/transcripts
