@@ -1,0 +1,46 @@
+# Audit Context — Micro-Business-Retail · 2026-12-23 (อัปเดตหลังรีวิวคลิกจริง)
+
+> ใช้เป็นบริบทตั้งต้นเวลาสานงาน audit ต่อ (ห้ามเดา: ยืนยันสถานะล่าสุดด้วยการคลิก/ทดสอบทุกครั้ง)
+
+## ระบบ
+- แอป: Micro-Business-Retail (โมดูลค้าปลีก/มินิมาร์ท) — repo `Micro-Business-Retail`
+- URL: https://micro-business-retail.vercel.app (deployed) · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329)
+- บัญชีทดสอบ master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test` / `Test@EX2613` / shop `RTCCAAX` (admin), U14 staff, U20 standalone
+
+## รีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง)
+- วิธี: Playwright browser จริง (Chromium headless) 390x844 · เปิดทุกหน้า public+staff · สมัครร้านใหม่ผ่านฟอร์มจริง · ล็อกอินจริง · เพิ่มหมวด/สินค้า/รับสต็อก/ขาย POS/เปิดใบเสร็จ/ดูรายงาน/สลับแท็บตั้งค่า
+- ผล: **16/16 route เปิดได้โดยไม่ error** ✅
+- Flow ที่ทำได้จริง ✅: สมัครร้าน → ล็อกอิน → เพิ่มหมวด "เครื่องดื่ม" → เพิ่มสินค้า "น้ำดื่ม 600ml" (SKU/บาร์โค้ด/ราคา/ต้นทุน/หน่วย/จุดสั่งซื้อ) → รับสต็อก 20 ขวด → POS เลือกสินค้า+ชำระเงิน (สต็อกตัดเหลือ 9) → เปิดใบเสร็จจากรายงาน → ดูรายงานยอดขาย
+- หลักฐานภาพใหม่ (ถ่ายแทนภาพเก่าทั้งหมด): `screenshots/*.png` (ดู `Micro-Business-Retail-SITEMAP.md`)
+
+## ปัญหาที่พบ (สถานะล่าสุด)
+
+| ID | ระดับ | รายการ | สถานะ | หลักฐาน |
+|---|---|---|---|---|
+| RETAIL-UX-09 | 🟠 | กด "ชำระเงิน" แล้วตัดบิลทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | ใหม่ (2026-12-23) | `screenshots/staff__pos-after-pay.png` |
+| RETAIL-UX-10 | 🟠 | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ ต้องไปหน้า Reports แล้วกดลิงก์ใบเสร็จ | ใหม่ (2026-12-23) | `screenshots/staff__pos-after-pay.png`, `screenshots/staff__reports-after-sale.png` |
+| RETAIL-UX-04 | S3 | anchor ทางลัด dashboard 4 จุดสูง 20px (<24px, ไม่อยู่ใน prose) | ค้างเดิม (บางส่วน) | `screenshots/staff__dashboard-final.png` |
+| RETAIL-UX-05 | S3 | 320px internal scroll ใน toolbar/แถวปุ่ม | ค้างเดิม | รอบ 2026-12-21 |
+| RETAIL-UX-06 | S3 | ไม่มี rail 72px ที่ 768px | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) | — |
+| RETAIL-UX-07 | S3 | ฟอร์ม staff ใช้ placeholder แทน label หลายช่อง | ค้างเดิม | `screenshots/staff__products-form-filled.png` |
+| RETAIL-SEC-01 | Medium | upload: magic bytes + size จริงแล้ว แต่ชื่อไฟล์ยัง `Math.random` และ blob namespace เดียวทุก tenant | บางส่วน | โค้ด `app/api/upload/route.ts` |
+| RETAIL-SEC-02 | Medium | `/api/images`: มี content-type allowlist+nosniff แล้ว แต่ยังไม่มี tenant auth | บางส่วน | โค้ด `app/api/images/[...pathname]/route.ts` |
+| RETAIL-SEC-03 | Medium | login rate limit DB-backed (`f3a87a5`) ใช้งานได้ แต่ fail-open ถ้าตารางไม่มี/DB ล่ม, IP จาก `X-Forwarded-For`, ไม่มี cleanup, ตาราง `mbs_retail_rate_limits` ยังไม่ apply production | บางส่วน | โค้ด `lib/shared-rate-limit.ts` |
+| RETAIL-SEC-04..10 | Low | JWT revoke/CSP/dev secret fallback/license key plaintext+fail-open/email enumeration/password policy 6vs8/health endpoint | เปิด | ตรวจ source 2026-12-21 |
+
+## สิ่งที่ผ่าน/แก้แล้ว (ยืนยันจากโค้ด+หลักฐาน)
+- contrast AA ผ่าน (0 failures ที่ 390px, `7800159`/`7d94c7e`)
+- drawer focus trap/Escape/aria (`0599a31`) — เหลือ scroll lock/inert
+- touch target ปุ่ม/input ≥44px บนจอสัมผัส (`0599a31`/`b929bf0`)
+- legal/help: ข้อมูลนิติบุคคลจริง, ไม่มี `[เบอร์โทร]` (`0599a31`), ฟอร์มแจ้งปัญหา
+- Terms/Privacy/Help อยู่ใน sidebar ครบ
+- security: shared login rate limit (DB), upload magic bytes, image content-type allowlist+nosniff (`f3a87a5`)
+
+## ข้อจำกัดการตรวจ
+- รีวิวนี้ทำบน local dev (ไม่ใช่ production deployed) — ยังไม่ถือว่าผ่านบน production จนกว่าคลิกยืนยันบน deployed
+- ไม่ได้วัด Lighthouse/CWV/screen reader/zoom 200% จริง
+- production หลังรีเซ็ตไม่มีข้อมูล — ตามข้อมูลจาก dev/owner ยังไม่ได้วัดเอง
+
+## ไฟล์อ้างอิง
+- `Micro-Business-Retail-SITEMAP.md` (รายละเอียด+ลิงก์ภาพ)
+- `screenshots/` (ภาพหลักฐานใหม่ 2026-12-23)
