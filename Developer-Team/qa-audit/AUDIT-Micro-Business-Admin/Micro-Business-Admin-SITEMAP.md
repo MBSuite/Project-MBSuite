@@ -47,6 +47,10 @@
 | [`/admin/licenses/issue`](screenshots/admin__licenses__issue.png) | ฟอร์มออก License ใหม่ (ค้น/เลือกลูกค้า, Core Tier, Mode, วันหมดอายุ, ตารางราคา 3 ระดับ) | ✅ |
 | [`/admin/licenses/1` (ตัวอย่าง)](screenshots/admin__licenses__1.png) | รายละเอียด License (ภาพใหม่ 2026-12-23 จาก deployed: ID 1 `Your Company` STANDARD Active) — ข้อมูล license, Actions ยืนยันโดยมนุษย์ (Verify/Renew/Revoke), Subscription History. หมายเหตุ: `/admin/licenses/2` ที่เคยมีภาพเก่า ปัจจุบันแสดง "License not found" เพราะ DB มี license เดียว | ✅ |
 
+**ทดสอบออก License ผ่าน UI 2026-12-23 (50 ราย):** สร้าง L01–L50 จริงผ่านหน้า Issue License (ดู `TEST-DATA-MASTER.md` ข้อ 19) · ภาพหลักฐาน [`license-test__list.png`](screenshots/license-test__list.png) · [`license-test__detail-L01.png`](screenshots/license-test__detail-L01.png) · คู่มือทีละขั้น [`LICENSE-TEST-MANUAL.md`](LICENSE-TEST-MANUAL.md)
+- Renew (แก้ไข) ทดสอบแล้วที่ L12 · Revoke ("ลบ") ทดสอบแล้วที่ L50 แล้วออกคืน
+- ข้อจำกัดที่พบ: MBA ไม่มีหน้าสร้าง company (ต้องสมัครที่ Core `/register` ก่อน) · ช่องวันหมดอายุต้องพิมพ์ MMDDYYYY เอง · ไม่มีปุ่ม Delete
+
 ## 4) เส้นร้านค้า / License Line
 
 | Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
