@@ -14,3 +14,9 @@
 
 ## หมายเหตุ
 - ไม่มีการแก้ DB เพิ่มในรอบนี้
+
+## อัปเดต 2026-12-24 (เจ้าของอนุมัติตัวเลือก B)
+- เปลี่ยนเป็น unique ตาม `(company_id, lower(email))` — migration เตรียมไว้ที่ `prisma/migrations/20261224_users_unique_per_company_email/`
+- seed เพิ่ม owner login ให้ `RPCDBBX` / `RPUAAAX` แล้ว
+- การ apply ให้ **CI/deploy ของ Pharmacy รัน `prisma migrate deploy` ด้วย role `mbs_pharmacy_migrator`** (อนุมัติแล้ว)
+- หลัง deploy ต้องรัน seed + ตรวจ login ย้อนหลัง

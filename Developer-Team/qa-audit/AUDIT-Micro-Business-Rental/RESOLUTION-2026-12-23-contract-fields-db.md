@@ -13,3 +13,7 @@
 - **Apply migration บน Neon ไม่ได้จาก session นี้**: ตาราง `mbs_rental_contracts` เป็นของ role `mbs_rental_migrator` (session ต่อด้วย `neondb_owner` จึงได้ `must be owner of table`)
 - วิธีแก้: ให้ Rental deploy/CI ที่ใช้ role เจ้าของรัน `prisma migrate deploy` (หรือให้ credential ของ `mbs_rental_migrator`)
 - หลัง apply แล้ว UI ใหม่จะเก็บข้อมูลได้ครบ
+
+## อัปเดต 2026-12-24
+- เจ้าของอนุมัติให้ **CI/deploy ของ Rental รัน `prisma migrate deploy` ด้วย role `mbs_rental_migrator`** (ทางนี้ใช้กับ Pharmacy ด้วย)
+- migration พร้อมที่ `prisma/migrations/20261223_contract_tenant_phone_deposit/` แล้ว
