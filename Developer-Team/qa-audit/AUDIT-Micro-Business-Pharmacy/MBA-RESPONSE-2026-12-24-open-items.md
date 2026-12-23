@@ -19,3 +19,8 @@
 
 ## ข้อสรุป
 รายงานนี้ไม่ใช่ DB handoff ทั้งหมด — หลายข้อเป็นหน้าเว็บ/โค้ดของ Pharmacy ไม่ควรส่งต่อให้ MBA โดยตรง
+
+## อัปเดต 2026-12-24 (ทำ DB ตามที่ร้องขอแล้ว)
+- เพิ่มคอลัมน์ `mbs_pharmacy_users.token_version integer NOT NULL DEFAULT 0` บน Neon (รันด้วย role `mbs_pharmacy_migrator` ผ่าน Neon MCP, TOTP ยืนยันแล้ว)
+- ตรวจหลังแก้: มีคอลัมน์จริง · Docker local sync จาก Neon แล้ว (`scripts/sync-docker-from-neon.sh pharmacy`) มีคอลัมน์เดียวกัน
+- **ต่อไป (ทีม Pharmacy):** implement revoke ในโค้ด — ใส่ `tokenVersion` ใน JWT, ตรวจกับ DB, increment ตอน logout/เปลี่ยนรหัส
