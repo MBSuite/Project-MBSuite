@@ -30,3 +30,9 @@
 ## สถานะฝั่งโค้ดที่ทีม Pharmacy ทำแล้ววันนี้
 - `/api/images/*`: บังคับ session + ตรวจว่า tenant ใน path ตรงกับร้านของ session
 - License key: เข้ารหัส at-rest (AES-256-GCM, คีย์จาก SESSION_SECRET) รองรับค่าที่เคยเป็น plaintext
+
+
+## อัปเดต 2026-12-24 (หลังตรวจ DB จริง)
+- ✅ `token_version integer NOT NULL DEFAULT 0` มีใน `mbs_pharmacy_users` แล้ว → ทีม Pharmacy ทำ JWT revoke เสร็จ (commit `22df0cc`, ทดสอบจริง: token เก่าได้ 401 ทันทีหลังเปลี่ยนรหัสผ่าน)
+- ❌ ยังไม่พบตาราง rate limit ของ Pharmacy (`mbs_pharmacy_rate_limits` ไม่มี; มีแต่ `login_rate_limits` ของ Core และตารางของ Hotel/Retail/Rental/Service) → ยังต้องมีตารางนี้ก่อนทำ shared rate limit (หรือพี่ฆังเลือก Redis)
+- ℹ️ Index ที่มีอยู่แล้ว: `mbs_pharmacy_payments_paidat_idx`, `orders_status_idx`, `orders_company_idx`, `order_items_order_idx/company_idx`, `prescriptions_company_idx` → เพียงพอสำหรับ query หลัก; latency 3–4s น่าจะมาจาก session/license check ต่อ request หรือ cold start มากกว่า index

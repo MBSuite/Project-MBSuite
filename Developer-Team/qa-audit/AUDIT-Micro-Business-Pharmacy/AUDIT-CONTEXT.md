@@ -212,3 +212,8 @@ Contrast ปุ่ม/ข้อความรองบางจุด · ตา
 - ⏳ JWT revoke: ต้องมีคอลัมน์ `token_version` → ส่งคำขอให้ MBA ที่ `AUDIT-Micro-Business-Admin/PHARMACY-DB-REQUESTS-2026-12-24.md`
 - ⏳ Rate limit shared: ไม่มี Redis ในระบบ → เสนอตาราง Postgres (คำขอเดียวกัน)
 - ⏳ Latency reports/prescriptions ~3–4s: query หลักดูปกติ ไม่มี N+1 ชัดเจน ต้อง profiling ต่อ / index ฝั่ง DB (ระบุในคำขอ MBA)
+
+### รอบ 2026-12-24 (ต่อ 2) — หลัง MBA สร้างคอลัมน์ token_version
+- ✅ **JWT revoke ทำเสร็จ** (commit `22df0cc`): ฝัง `token_version` ใน JWT, guard เทียบกับ DB ทุก request, เพิ่มค่าเมื่อเปลี่ยนรหัสผ่าน/ปิดใช้งาน
+- ทดสอบจริง (local dev, บัญชี seed RPCDAAX): pharmacist token ใช้งานได้ 200 → admin เปลี่ยนรหัสผ่าน → token เก่า 401 ทันที · รหัสเดิม 401 · รหัสใหม่ 200 (คืนรหัสเดิมแล้ว)
+- ❌ Rate limit shared: DB ยังไม่มีตารางของ Pharmacy (แจ้ง MBA ใน `PHARMACY-DB-REQUESTS-2026-12-24.md`) → ยังคงเป็น in-memory
