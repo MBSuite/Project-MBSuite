@@ -100,6 +100,23 @@
 | RETAIL-UX-06 | S3 Minor | ไม่มี rail 72px ที่ 768px | — | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) |
 | ENV note | ℹ️ | local ไม่ตั้งค่า MBA license → แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" (พฤติกรรมตาม env) | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
 
+## 4.2) รีเทสต์ 2026-12-24 หลังอัปเดตข้อมูล (local dev)
+
+> บริบท: Playwright Chromium 390x844 · `http://localhost:3106` · DB `mbs_master_test` (มียอด/บิลสะสมจากการทดสอบ) · บัญชี master U13/U14/U20
+> ผล: **21/21 ข้อผ่าน** ไม่มี ISSUE
+
+| การกระทำ | ผล | หลักฐาน |
+|---|---|---|
+| เปิด public 7 หน้า | ✅ 200 ทุกหน้า | `retest-home/login/register/terms/privacy/legal/help.png` |
+| ล็อกอิน U13 (RTCCAAX) / U14 (RTCCAAX) / U20 (RTUAAAX) | ✅ ผ่านทั้ง 3 | `retest-login-U13.png`, `retest-login-U14.png`, `retest-login-U20.png` |
+| ทางลัด dashboard 4 จุด | ✅ สูง 44px | `retest-staff-dashboard.png` |
+| ฟอร์มเพิ่มสินค้า | ✅ มี label ครบ 9 ช่อง, เพิ่มสินค้าจริงสำเร็จ | `retest-staff-products-form.png`, `retest-staff-products-after-add.png` |
+| ฟอร์มบันทึกสต็อก | ✅ มี label ครบ | `retest-staff-stock-form.png` |
+| POS ชำระเงิน | ✅ modal ยืนยันก่อนตัดบิล + ปุ่มเปิดใบเสร็จหลังชำระ | `retest-staff-pos-confirm-modal.png`, `retest-staff-pos-after-pay.png` |
+| เปิดใบเสร็จจากรายงาน | ✅ | `retest-receipt-8f79fad7.png`, `retest-staff-reports.png` |
+| แท็บตั้งค่า 3 แท็บ | ✅ สลับได้ | `retest-staff-settings-*.png` |
+| ตรวจ DB | ✅ ledger ไม่มียอดติดลบ (query สต็อกคงเหลือ < 0 = ไม่มีแถว) | — |
+
 ## 5) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติม) — Terms / Privacy / Help
 
 | หน้า (คลิกดูภาพ) | มีหน้าไหม | ลิงก์อยู่ใน sidebar ไหม | เนื้อหาที่พบ |
