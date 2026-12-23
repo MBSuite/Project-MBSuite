@@ -29,3 +29,10 @@
 - สร้าง `mbs_pharmacy_rate_limits (key text PK, window_start timestamptz NOT NULL, count integer NOT NULL DEFAULT 0)` บน Neon แล้ว (role `mbs_pharmacy_migrator`, TOTP ยืนยัน)
 - Docker local: sync จาก Neon แล้ว มีตารางเดียวกัน
 - **ต่อไป (ทีม Pharmacy):** เปลี่ยน `lib/rate-limit.ts` จาก `Map` มาใช้ตารางนี้ (fixed/sliding window + cleanup แถวเก่า)
+
+## อัปเดต 2026-12-24 (แก้ rate limit แล้ว)
+- `lib/rate-limit.ts` เปลี่ยนจาก `Map` ในหน่วยความจำมาใช้ตาราง `mbs_pharmacy_rate_limits` (fixed window, atomic upsert) + fallback in-memory ถ้า DB ล่ม
+- ล้างแถวเก่า > 1 วันเป็นครั้งคราว (1% ของ request)
+- อัปเดต caller: `app/api/auth/login/route.ts`, `app/api/register/route.ts` เป็น `await checkRateLimit(...)`
+- typecheck ผ่าน · ทดสอบ SQL บน docker local (นับเพิ่ม/รีเซ็ตเมื่อพ้น window) ผ่าน
+- commit Pharmacy `d8bcaca`
