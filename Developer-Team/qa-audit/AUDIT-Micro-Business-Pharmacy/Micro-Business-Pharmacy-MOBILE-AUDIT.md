@@ -3,6 +3,7 @@
 > ตรวจซ้ำด้วย Playwright (Chromium) บน deployed 2026-12-21 · viewport **375×812** (iPhone-ish) และ **320×700** (ขั้นต่ำตาม WCAG 1.4.10) · URL: https://micro-business-pharmacy.vercel.app · บัญชี: QA Owner `qa.test.pharm.1797109152166@example.com` ร้าน `RYTZ5YJ` (portal owner)
 > หลักฐานภาพมือถือ 19/19 หน้า: `screenshots-mobile/<route>.png` · แผนที่หน้าเต็ม: `Micro-Business-Pharmacy-SITEMAP.md`
 > มาตรฐานอ้างอิง: Modern Web Guidance — `form-factor-adaptation`, `responsive-design`, `navbar`, `responsive-table`, `forms`
+> รีเฟรชหลักฐานภาพ 2026-12-24 (375×812, บัญชี master U15/RPCDAAX): `screenshots-mobile/home.png`, `staff__dashboard.png`, `staff__pos.png`, `staff__reports.png`, `staff__settings.png`, `owner__dashboard.png` — ผล finding ด้านล่างยังเป็นของรอบ 2026-12-21 + สถานะเทียบ HEAD
 
 > **สถานะเทียบกับ CODE ที่ HEAD `c8f1c82` (เพิ่ม 2026-12-23):** ผลด้านล่างเป็นของ 2026-12-21
 > - MOB-21-01 (reports toolbar) — แก้แล้ว `app/staff/(workspace)/reports/page.tsx`

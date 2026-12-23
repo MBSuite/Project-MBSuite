@@ -1,8 +1,8 @@
 # Site Map ละเอียด — Micro-Business-Pharmacy
 
-> ตรวจจริงด้วย browser บน deployed 2026-12-23 (รีวิวรอบใหม่) · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` และ `screenshots-mobile/` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 19/19 route pattern จาก `app/**/page.tsx`) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
-> URL: https://micro-business-pharmacy.vercel.app · บัญชีทดสอบสดที่ใช้รีวิวรอบนี้: สมัครใหม่ `qa.pharm.audit.1798009005084@example.com` (ร้าน `RY6YD33`, owner) + คลิก/กรอกจริงทุกหน้าหลัก
-> อัปเดตภาพใหม่ 2026-12-23: ภาพเก่าชุด 2026-12-21 ถูกลบและแทนที่ด้วยชุดนี้ (desktop + mobile 375/320).
+> ตรวจจริงด้วย browser บน deployed 2026-12-24 (รีวิวรอบใหม่) · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` และ `screenshots-mobile/` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 19/19 route pattern จาก `app/**/page.tsx`) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
+> URL: https://micro-business-pharmacy.vercel.app · บัญชี master ที่ใช้รอบนี้: U15 `owner.pharm@exc.example.test` (ร้าน `RPCDAAX`, owner, seed จาก TEST-DATA-MASTER) + คลิก/กรอกจริงทุกหน้าหลัก
+> อัปเดตภาพใหม่ 2026-12-24: ภาพชุดก่อนหน้าถูกแทนที่ด้วยชุดนี้ (desktop + mobile 375) หลัง seed master ครบและ HEAD `c8c25b9`. Findings รอบนี้ดู `AUDIT-CONTEXT.md` §รอบทดสอบจริง 2026-12-24.
 
 ## สรุป
 
@@ -58,7 +58,7 @@
 
 | Route (คลิกดูภาพ) | หน้าคืออะไร (เห็นบนจอ) | สถานะ |
 |---|---|---|
-| [`/receipt/[id]`](screenshots/receipt__93d6480b.png) | ใบเสร็จรับเงิน (ตัวอย่าง INV-20261223-0001 · พาราเซตามอล 500 มก. ×1 · ฿25.00 · เงินสด · พิมพ์ใบเสร็จ / กลับ Dashboard) | ✅ |
+| [`/receipt/[id]`](screenshots/receipt__99dc4cc5.png) | ใบเสร็จรับเงิน (ตัวอย่าง INV-20261224-0001 · พาราเซตามอล 500 มก. ×1 · ฿20.00 · เงินสด · พนักงาน · พิมพ์ใบเสร็จ / กลับ Dashboard) | ✅ |
 
 ## 5) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติมของพี่ฆัง) — Terms / Privacy / Help
 
@@ -107,7 +107,7 @@
 
 **ปัญหาที่พบระหว่างรีเทสต์ (ต้องแจ้งพี่ฆัง):**
 - ❌ บัญชี QA Owner เดิมทั้ง 2 ชุด (`...pharm...`/RYTZ5YJ และ `...pharm2...`/RLJ8Z49) ล็อกอินไม่ได้แล้ววันนี้ (401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง") — ไม่ได้แก้ credential เอง; เพื่อตรวจต่อได้จึงสมัครร้านทดสอบใหม่ผ่าน `/register` **RLC626H** (`qa.recheck.20261221@example.com`) แล้วล็อกอินสำเร็จ
-- ❌ ลองชุดใน `TEST-DATA-MASTER.md` ด้วย: U15 `owner.pharm@exc.example.test` (ร้าน RPCDAA, portal owner) และ U16 `pharmacist@exc.example.test` (portal staff) ต่างได้ 401 บน deployment นี้ → ชุด master data ยังไม่ถูก seed ลง production ของ Pharmacy; ชุดที่ใช้งานได้ตอนนี้คือร้านที่สมัครใหม่ RLC626H
+- ❌ (2026-12-21) ลองชุดใน `TEST-DATA-MASTER.md`: U15 `owner.pharm@exc.example.test` (RPCDAAX, owner) และ U16 (staff) ต่างได้ 401 เพราะยังไม่ seed master ลง DB → **แก้แล้ว 2026-12-24**: seed master ลง Neon ครบ (RPCDAAX/RPCDBBX/RPUAAAX + U15–U17 + สินค้า/ล็อต) แล้ว U15–U17 และ owner ของทั้ง 3 ร้านล็อกอินผ่าน (200)
 - ⚠️ Owner dashboard ยังไม่มี sidebar: ลิงก์ 3 หน้าอยู่แบบ inline ใต้หัวเรื่อง ถ้าต้องการ "อยู่ใน sidebar" จริง ๆ ต้องเพิ่ม owner sidebar
 - ⚠️ ยังค้างเดิม: prescriptions/reports latency 4–5 วิ · rate limit แบบ in-memory · reports toolbar ถูกตัดบนมือถือ · drawer/ตาราง a11y · Terms ขาดหัวข้อ IP/คืนเงิน · Privacy ยังมี placeholder + ไม่มีช่องทางติดต่อ DPO · Help ยังไม่มีอีเมลสนับสนุนตรง
 
@@ -201,4 +201,4 @@
 - ❌ แต่ยังมี contrast จุดอื่นต่ำกว่า AA: ปุ่ม "เพิ่ม" ที่ `/staff/settings` = **3.65** (ขาวบน emerald `rgb(0,153,102)`) — วัดซ้ำ 2026-12-23 · ข้อความ "จัดการหมวดหมู่สินค้าและข้อมูลร้าน" วัดจริงได้ **4.54** บน `#fafafa` / 4.74 บนขาว (ผ่าน AA; ค่าเดิม "4.33" ไม่ถูกต้อง)
 - ⚠️ Touch target 44px มีใน CSS (`pointer: coarse`) แต่ยังยืนยันบนเครื่องจริงไม่ได้
 - ❌ คงค้าง: owner ไม่มี sidebar จริง · table scroll semantics · rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` ไม่มี tenant auth · login timing · CSP เต็มรูปแบบ/JWT revoke
-- ℹ️ Login ใช้ได้เฉพาะร้าน RLC626H; ชุด master data RPCDAAX ยังไม่ถูก seed
+- ℹ️ (2026-12-21) Login ใช้ได้เฉพาะร้าน RLC626H; ชุด master RPCDAAX ยังไม่ถูก seed → **2026-12-24**: seed ครบแล้ว ล็อกอิน master ผ่านทุกบัญชี (RPCDAAX/RPCDBBX/RPUAAAX)
