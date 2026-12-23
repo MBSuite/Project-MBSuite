@@ -188,10 +188,17 @@ production หลังรีเซ็ตไม่มีข้อมูล · �
 - ตั้งค่า: เพิ่มหมวดหมู่ `ยาสามัญประจำบ้าน QA` สำเร็จ · แท็บ ข้อมูลร้าน แสดงชื่อร้านจาก DB
 - บุคลากร: แสดง U15-U17 ของ RPCDAAX (ปิดใช้งานได้ ยกเว้นบัญชีปัจจุบัน)
 
-### ปัญหาที่พบใหม่ (2026-12-24)
-- 🟠 **ใบสั่งยา: รายการไม่อัปเดตหลังบันทึก** — บันทึกแล้วฟอร์มปิด แต่ลิสต์ยังขึ้น "ยังไม่มีใบสั่งยา" จนกว่าจะรีโหลดหน้า (ข้อมูลเข้า DB แล้ว)
-- 🟠 **ตั้งค่า หมวดหมู่: empty state ขึ้นระหว่างโหลด** — เปิดหน้าแรกแล้วเห็น "ยังไม่มีหมวดหมู่" ทั้งที่มี 7 หมวด (ขึ้นถูกต้องหลังโหลดเสร็จ/รีเฟรช) ไม่มี loading indicator
+### ปัญหาที่พบใหม่ (2026-12-24) + สถานะแก้ไข
+- 🟠 **ใบสั่งยา: รีเฟรชช้าโดยไม่มีสัญญาณ** — หลังบันทึก lists รีเฟรชจริงแต่ใช้เวลา ~3-4s (ตาม latency ของ API) ระหว่างนั้นยังขึ้น "ยังไม่มีใบสั่งยา" ทำให้เข้าใจผิดว่าบันทึกไม่ติด (ข้อมูลเข้า DB ทันที). **แก้แล้ว `f4a0b7b`**: แสดง "กำลังโหลด..." ระหว่าง refetch (ยืนยัน local: ลิสต์ใหม่ขึ้นเองโดยไม่ต้องรีโหลด)
+- 🟠 **ตั้งค่า หมวดหมู่: empty state ขึ้นระหว่างโหลด** — เห็น "ยังไม่มีหมวดหมู่" ทั้งที่มี 7 หมวด เพราะไม่มี loading indicator. **แก้แล้ว `f4a0b7b`**: แยก "กำลังโหลด..." จาก empty จริง (ยืนยัน local: ขณะโหลดขึ้น กำลังโหลด แล้วแสดง 7 หมวด)
 - ℹ️ ลิงก์ "ใบเสร็จ" ในรายงานเป็น `target="_blank"` (เปิดแท็บใหม่) — ไม่ใช่ลิงก์เสีย
+
+### แก้ไขแล้วในโค้ด 2026-12-24 (commit `f4a0b7b`, รอ deploy)
+- Contrast: `bg-emerald-600` → `bg-emerald-700` (ขาวบนเขียวเดิม 3.65 < AA) ใน pos/users/settings/reports
+- ตารางล็อตยา dashboard: เพิ่ม `role="region"` + `aria-label` + `tabIndex={0}` (ยืนยัน local ด้วย DOM)
+- Safe area: เพิ่ม `viewport-fit=cover` (`app/layout.tsx`) + `env(safe-area-inset-top/bottom)` (`app/globals.css`) (ยืนยัน local meta viewport)
+- Prescriptions/Settings: loading state ตามด้านบน
+- ผ่าน `pnpm typecheck` และตรวจ UX จริงบน dev server local (`localhost:3300`) ด้วยการคลิก/กรอก
 
 ### ข้อที่ยังค้าง (ไม่เปลี่ยนจากรอบก่อน)
 Contrast ปุ่ม/ข้อความรองบางจุด · ตาราง scroll semantics · safe-area top/bottom · owner sidebar จริง · rate limit shared store · license plaintext · JWT revoke · SESSION_SECRET แยกคีย์ · `/api/images` tenant auth · latency reports/prescriptions ~3-4s
