@@ -10,13 +10,14 @@
 > **ตรวจซ้ำรอบ 5 (2026-12-23, checkout `workspaces/employee1/MBSuite`):** deploy ล่าสุดแล้ว — `/legal` ไม่มี placeholder แล้ว (FNB-21-02 ปิด ; **โค้ดที่แก้คือ `078789e`** `lib/legal-content.ts:17` `"[เบอร์โทร]"` → `""`, ส่วน `53abf20` เป็นเพียง commit เอกสาร) · `/login` แสดงช่อง "รหัสร้าน" หลัง API ตอบ `SHOP_CODE_REQUIRED` (อีเมลใช้ร่วมหลายร้าน) → FNB-21-05 ไม่ใช่บั๊ก (ปิด) · security ที่ยังเปิด: `/api/images` tenant auth, shared rate limit, JWT revoke · backlog รวม: `Developer-Team/dev-queue/BACKLOG-2026-12-23.md` (`3474638`)
 > **ผลล็อกอิน + ข้อมูลร้านทดสอบ RLBZU6N (2026-12-21):** ล็อกอิน `signup.happy@signup.example.test` ผ่าน UI → `/staff/dashboard` ✅ · ข้อมูลปัจจุบัน: โต๊ะ 1 (**"โต๊ะ เค้าเตอร์"** ตามที่ระบบสร้าง) · เมนู 0 · วัตถุดิบ 0 · สูตร 0 · พนักงาน 4 บัญชี · ออเดอร์/บิล 0 · ยอดขายวันนี้ ฿0.00
 > **รีวิวรอบ 6 (2026-12-23, MODE: TESTER browser จริง):** ลบ screenshots เก่าทั้งโฟลเดอร์แล้วถ่ายใหม่ครบ 32 ไฟล์ (ชื่อเดิม) จาก https://micro-business-fnb.vercel.app · เปิด/ตรวจทุก route ใน sitemap, คลิกจริงและกรอกข้อมูลจริงบนฟอร์มหลัก (login/customer login/customer register/help contact, เพิ่มเมนู, เพิ่มวัตถุดิบ, เพิ่มรายจ่าย, เพิ่มสูตร, เพิ่มพนักงาน, เพิ่มสมาชิก, ตั้งค่าร้าน/VAT tab, ฟอร์มเพิ่มโต๊ะ) · ร้านที่ล็อกอินได้: `RLBZU6N` (`signup.happy@signup.example.test`, ชื่อร้าน "ร้านข้าวทดสอบสมัครใหม่ QA") · ผล: หน้า staff/public ที่เปิดทั้งหมดไม่ crash; พบ FNB-21-06/07 ยังเปิดเหมือนเดิม; พบ `queue/c82598f7` และ `receipt/c82598f7` redirect (ไม่มีออเดอร์จริงในร้านนี้) และ `menu/97a04553?t=test` เป็น token ของร้านอื่น (ไม่ใช่ RLBZU6N) — หลักฐานเป็นภาพใหม่ตามชื่อไฟล์เดิม
+> **รีวิวรอบ 7 (2026-12-23, MODE: TESTER — ผู้ตรวจสอบ):** ล็อกอินใหม่ด้วย U04 `owner.fnb@exa.example.test` (RFAABCX) บน deployed, เข้า/คลิก/กรอกข้อมูลทดสอบทุกหน้า staff + เปิด public/auth/customer/print/queue/receipt ครบ, ถ่าย screenshot ใหม่ทับชื่อเดิมทุกไฟล์. ยืนยัน FNB-21-06 ("เค้าเตอร์") และ FNB-21-07 (Escape ไม่ปิดฟอร์มเพิ่มโต๊ะ) ยังเปิด. `queue/c82598f7`/`receipt/c82598f7` redirect (ไม่มีออเดอร์จริง). ไม่พบหน้า crash ใหม่.
 > **หมายเหตุภาพ:** `menu__97a04553.png` / `staff__tables__97a04553__print.png` / `queue__c82598f7.png` / `receipt__c82598f7.png` ใช้ ID/token อ้างอิงเดิมตามชื่อไฟล์ใน sitemap (อาจไม่ใช่ร้าน RLBZU6N); ภาพใหม่ถ่าย 2026-12-23 แทนที่ภาพเก่าแล้ว
 
 ## สรุป
 
 - **31 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น public/legal 6 · auth/customer 5 · หน้าสั่งอาหารลูกค้า 1 · หน้าปฏิบัติงานร้าน 6 · หน้าหลังบ้าน 10 · หน้าเอกสารพิมพ์/คิว/ใบเสร็จ 3
-- เปิดจริงในเบราว์เซอร์ครบทั้ง 31 route (ล็อกอินพนักงานจริงก่อนเข้าหน้า staff) — **รีวิวรอบ 6 (2026-12-23): เปิด/คลิก/กรอกจริงซ้ำครบทุกหน้าตาม sitemap และถ่าย screenshot ใหม่แทนของเก่าทั้งหมด**
-- ✅ ใช้งานได้ปกติ (ไม่ crash) ทุกหน้าที่เปิดได้ · 🟡 ข้อสังเกตเดิมยังเปิด FNB-21-06/07 · 🟡 หลักฐาน queue/receipt ใช้ ID เดิมแต่ redirect เพราะไม่มีออเดอร์จริงในร้านทดสอบ RLBZU6N (บันทึกตามจริง)
+- เปิดจริงในเบราว์เซอร์ครบทั้ง 31 route (ล็อกอินพนักงานจริงก่อนเข้าหน้า staff) — **รีวิวรอบ 6+7 (2026-12-23): เปิด/คลิก/กรอกจริงซ้ำครบทุกหน้าตาม sitemap และถ่าย screenshot ใหม่แทนของเก่าทั้งหมด (รอบ 7 ล็อกอิน U04 RFAABCX)**
+- ✅ ใช้งานได้ปกติ (ไม่ crash) ทุกหน้าที่เปิดได้ · 🟡 ข้อสังเกตเดิมยังเปิด FNB-21-06/07 · 🟡 หลักฐาน queue/receipt ใช้ ID เดิมแต่ redirect เพราะไม่มีออเดอร์จริงในร้านทดสอบ (บันทึกตามจริง)
 
 ## Findings (พบจริงวันนี้ · อัปเดตหลังรีเทสต์)
 
@@ -257,3 +258,10 @@
 - `menu/97a04553?t=test` เป็น token อ้างอิงเดิมจากชื่อไฟล์เดิม (อาจเป็นคนละร้านกับ RLBZU6N) — เปิดหน้าได้และถ่ายภาพใหม่แล้ว แต่ไม่ใช่ token ที่ยืนยันว่าเป็นของร้าน RLBZU6N
 - ไม่ได้กดปุ่มที่มีผลข้างเคียงจริง: ไม่ submit ฟอร์มช่วยเหลือ (external Discord), ไม่ปิดวัน, ไม่บันทึกข้อมูลทดสอบใหม่ที่ไม่จำเป็น
 - การทดสอบนี้เป็น browser จริงบน deployed; ไม่ได้ทดสอบ keyboard/screen reader/contrast/CWV เต็มรูปแบบ
+
+### รอบ 7 (2026-12-23) — ตรวจซ้ำในฐานผู้ตรวจสอบ
+- ล็อกอิน: U04 `owner.fnb@exa.example.test` / shop `RFAABCX` (ผ่าน, เข้า `/staff/dashboard`)
+- เข้าทุกหน้า staff (dashboard/server/kitchen/cashier/tables/bills-merge/products/recipes/ingredients/reports/manager daily+monthly/expenses/users/customers/settings) + public/auth/customer/order/menu/print/queue/receipt + login
+- คลิก/กรอกจริง: server/cashier เปิด modal สั่ง+กรอกหมายเหตุ, kitchen toggle เสียง, tables เพิ่มโต๊ะ+กรอก `99`+Escape (ยังไม่ปิด) + แสดง QR, products/ingredients/expenses/users/customers/recipes เปิดฟอร์มกรอกแล้วยกเลิก, settings กรอกหมวด+สลับแท็บข้อมูลร้าน/VAT, help กรอกฟอร์ม+เปิด FAQ, customer login/register กรอกข้อมูล
+- หลักฐาน: screenshot ใหม่ทับชื่อเดิมครบ 32 ไฟล์ใน `screenshots/` (รวม login-test-U04..U07/U19/SG01)
+- พบปัญหาเดิม: FNB-21-06, FNB-21-07 ยังเปิด; queue/receipt ID เดิม redirect (ไม่มีออเดอร์จริง) — ไม่พบ crash ใหม่
