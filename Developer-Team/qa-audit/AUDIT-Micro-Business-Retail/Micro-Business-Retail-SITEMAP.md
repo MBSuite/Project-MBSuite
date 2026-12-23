@@ -9,7 +9,7 @@
 - **16 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น หน้า public/landing 3 · หน้า workspace พนักงาน 8 · ใบเสร็จ 1 · หน้ากฎหมาย/ช่วยเหลือ 4
 - API routes (32 ไฟล์ใต้ `app/api/**`) ไม่มีหน้าจอ จึงไม่ถูกถ่ายภาพในรายงานนี้
 - ทดสอบด้วย role `admin` เท่านั้น — เมนูที่เห็นจึงครบทุกตัว (role `staff` เห็นเมนูน้อยกว่า: ไม่มีสินค้า/โปรโมชัน/พนักงาน/ตั้งค่าตาม `components/staff/shell.tsx`)
-- ผลรวมรีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง, local 3106 / DB mbs_master_test): **ล็อกอิน U13 (TEST-DATA-MASTER, RTCCAAX) ผ่าน** · เข้าทุกหน้า staff 8 หน้า + public 7 หน้า + ใบเสร็จ = **16/16 route เปิดได้โดยไม่ error** · คลิก/กรอกจริง: เปิดฟอร์มเพิ่มสินค้า (กรอก+ยกเลิก), เปิดฟอร์มโปรโมชัน (เปิด+ยกเลิก), เปิดฟอร์มบันทึกสต็อก (เปิด+ยกเลิก), POS เลือกสินค้าเข้าตะกร้า+ชำระเงิน (ขายสำเร็จ), เปิดใบเสร็จจากรายงาน, สลับแท็บตั้งค่า 3 แท็บ · ปัญหาที่พบ: RETAIL-UX-09 ชำระเงินตัดบิลทันทีไม่มีขั้นยืนยัน, RETAIL-UX-10 หลังชำระไม่มีลิงก์ใบเสร็จเด่นชัด, UX-04/05/06/07 ค้างเดิม
+- ผลรวมรีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง, local 3106 / DB mbs_master_test): **ล็อกอิน U13 (TEST-DATA-MASTER, RTCCAAX) ผ่าน** · เข้าทุกหน้า staff 8 หน้า + public 7 หน้า + ใบเสร็จ = **16/16 route เปิดได้โดยไม่ error** · คลิก/กรอกจริง: เปิดฟอร์มเพิ่มสินค้า (กรอก+ยกเลิก), เปิดฟอร์มโปรโมชัน (เปิด+ยกเลิก), เปิดฟอร์มบันทึกสต็อก (เปิด+ยกเลิก), POS เลือกสินค้าเข้าตะกร้า+ชำระเงิน (ขายสำเร็จ), เปิดใบเสร็จจากรายงาน, สลับแท็บตั้งค่า 3 แท็บ · แก้แล้ว (คลิกยืนยันจริง): UX-09 modal ยืนยันก่อนชำระ, UX-10 ปุ่มเปิดใบเสร็จหลังชำระ, UX-04 anchor dashboard 44px, UX-07 เพิ่ม label ฟอร์มสินค้า/สต็อก (บางส่วน) · ค้างเดิม: UX-05 (320px scroll), UX-06 (rail 768px ไม่ยืนยัน), UX-07 ฟอร์มอื่นที่เหลือ, security residual
 - **ข้อสรุป 3 หน้าที่สำคัญ (รีเทสต์):** มีทั้ง 3 หน้า (`/terms`, `/privacy`, `/help`) และ **ทั้ง 3 มีลิงก์อยู่ใน sidebar แล้ว** (commit `9689e7b`) → **ผ่านเงื่อนไข**
 
 ## Findings (พบจริงวันนี้)
@@ -92,10 +92,10 @@
 
 | ID | ระดับ | สิ่งที่พบ | หลักฐาน | สถานะ |
 |---|---|---|---|---|
-| RETAIL-UX-09 | 🟠 Friction | กด "ชำระเงิน" แล้วบันทึกขายทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | [after-pay](screenshots/staff__pos-after-pay.png) | ยังไม่แก้ |
-| RETAIL-UX-10 | 🟠 Friction | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ (ผู้ใช้ต้องไปหน้า Reports เอง) | [after-pay](screenshots/staff__pos-after-pay.png) [reports](screenshots/staff__reports.png) | ยังไม่แก้ |
-| RETAIL-UX-04 | S3 Minor | anchor ทางลัด dashboard สูง 20px (<24px, ไม่อยู่ใน prose) | [dashboard](screenshots/staff__dashboard.png) | ค้างเดิม (บางส่วน) |
-| RETAIL-UX-07 | S3 Minor | ฟอร์ม staff ใช้ placeholder เป็นหลัก (label ไม่ครบ) | [products-form](screenshots/staff__products-form-filled.png) | ค้างเดิม |
+| RETAIL-UX-09 | 🟠 Friction | กด "ชำระเงิน" แล้วบันทึกขายทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | [after-pay](screenshots/staff__pos-after-pay.png) | ✅ แก้แล้ว (modal ยืนยันก่อนตัดบิล) + คลิกยืนยันจริง `fix-pos-confirm-modal.png` |
+| RETAIL-UX-10 | 🟠 Friction | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ (ผู้ใช้ต้องไปหน้า Reports เอง) | [after-pay](screenshots/staff__pos-after-pay.png) [reports](screenshots/staff__reports.png) | ✅ แก้แล้ว (แสดงปุ่ม "เปิดใบเสร็จ" หลังชำระ) + คลิกยืนยันจริง `fix-pos-after-pay-receipt-link.png` |
+| RETAIL-UX-04 | S3 Minor | anchor ทางลัด dashboard สูง 20px (<24px, ไม่อยู่ใน prose) | [dashboard](screenshots/staff__dashboard.png) | ✅ แก้แล้ว (ลิงก์ทางลัด min-h 44px) + วัดจริง 44px `fix-dashboard-anchors.png` |
+| RETAIL-UX-07 | S3 Minor | ฟอร์ม staff ใช้ placeholder เป็นหลัก (label ไม่ครบ) | [products-form](screenshots/staff__products-form-filled.png) | 🟠 บางส่วน (เพิ่ม label ชัดเจนในฟอร์มสินค้า+modal สต็อกแล้ว `fix-products-form-labels.png`; ฟอร์มอื่นยังเหลือ) |
 | RETAIL-UX-05 | S3 Minor | 320px internal scroll ใน toolbar/แถวปุ่ม | (รอบ 2026-12-21) | ค้างเดิม |
 | RETAIL-UX-06 | S3 Minor | ไม่มี rail 72px ที่ 768px | — | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) |
 | ENV note | ℹ️ | local ไม่ตั้งค่า MBA license → แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" (พฤติกรรมตาม env) | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
@@ -178,7 +178,7 @@
 | RETAIL-UX-01 contrast | ✅ **ผ่าน** | 0 failures ที่ `/login` + 8 หน้า staff (dashboard, POS, products, promotions, stock, reports, users, settings) — commit `7800159`, `7d94c7e` |
 | RETAIL-UX-02 drawer a11y | ✅ **ผ่าน** | focus เข้า drawer, Tab ไม่หลุด 20 ครั้ง, Escape ปิด (x: 0 → −280), focus กลับปุ่มเปิด, `role=dialog` + `aria-modal` — ยังไม่มี scroll lock/inert (ข้อสังเกตเล็ก) |
 | RETAIL-UX-03 Terms/Privacy ใน sidebar | ✅ **ผ่าน** | มี `/help`, `/terms`, `/legal`, `/privacy` |
-| RETAIL-UX-04 touch target | 🟠 **บางส่วน** | ปุ่ม/input ≥44px บนจอสัมผัส; ลิงก์ anchor ทางลัด dashboard 4 จุด = 112–126×20px และไม่อยู่ใน prose → inline exception ไม่ครอบ |
+| RETAIL-UX-04 touch target | ✅ **แก้แล้ว** | ปุ่ม/input ≥44px บนจอสัมผัส; ลิงก์ทางลัด dashboard ปรับเป็น min-h 44px แล้ว (วัดจริง 44px, 2026-12-23) |
 | RETAIL-UX-05 320px overflow | ⚠️ **ยังคงเดิม** | page-level overflow = 0 แต่ toolbar/แถวปุ่มภายในยังกว้างเกิน (main scroll แนวนอน) |
 | RETAIL-UX-06 rail 72px | ⚠️ **ยังไม่ยืนยันกับเจ้าของ** | ยังไม่มี rail ที่ 768px |
 | RETAIL-UX-07 form labels | ❌ **ยังไม่แก้** | ยังใช้ placeholder แทน label หลายช่อง |
@@ -281,10 +281,10 @@
 | UX | RETAIL-UX-04 Touch target <44px | 🟠 บางส่วน — ปุ่ม/input ผ่าน; anchor ทางลัด 20px |
 | UX | RETAIL-UX-05 320px: toolbar/แถวปุ่มกว้างเกิน | ⚠️ ยังคงเดิม |
 | UX | RETAIL-UX-06 ไม่มี rail 72px ที่ 768px | ⚠️ ยังไม่ยืนยันกับเจ้าของ |
-| UX | RETAIL-UX-07 ฟอร์ม staff ใช้ placeholder แทน label | ❌ ยังไม่แก้ |
+| UX | RETAIL-UX-07 ฟอร์ม staff ใช้ placeholder แทน label | 🟠 บางส่วน (สินค้า+สต็อก movement มี label แล้ว; ฟอร์มอื่นค้าง) |
 | UX | RETAIL-UX-08 Contrast เล็กน้อยหน้าแรก | ✅ ผ่าน |
-| UX | RETAIL-UX-09 POS ไม่มีขั้นยืนยันก่อนตัดบิล (ชำระแล้วตัดทันที) | ❌ ใหม่ (พบจากคลิกจริง 2026-12-23) |
-| UX | RETAIL-UX-10 หลังชำระไม่มีลิงก์ไปใบเสร็จบนหน้าผลลัพธ์ | ❌ ใหม่ (พบจากคลิกจริง 2026-12-23) |
+| UX | RETAIL-UX-09 POS ไม่มีขั้นยืนยันก่อนตัดบิล (ชำระแล้วตัดทันที) | ✅ แก้แล้ว 2026-12-23 (มี modal ยืนยัน + คลิกทดสอบจริง) |
+| UX | RETAIL-UX-10 หลังชำระไม่มีลิงก์ไปใบเสร็จบนหน้าผลลัพธ์ | ✅ แก้แล้ว 2026-12-23 (มีปุ่มเปิดใบเสร็จ + คลิกทดสอบจริง) |
 | กฎหมาย | RETAIL-21-02 `[เบอร์โทร]` ที่ `/legal` | ✅ ลบแล้ว |
 | Security | RETAIL-SEC-01 Upload validation (Medium) | 🟠 เกือบครบ — magic bytes/ขนาดจริงแล้ว; ชื่อไฟล์/tenant prefix ยัง |
 | Security | RETAIL-SEC-02 `/api/images` public (Medium) | 🟠 บางส่วน — allowlist/nosniff แล้ว; ยังไม่มี tenant auth |

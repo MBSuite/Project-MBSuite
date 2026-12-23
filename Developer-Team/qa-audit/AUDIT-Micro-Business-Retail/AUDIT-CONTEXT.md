@@ -19,12 +19,12 @@
 
 | ID | ระดับ | รายการ | สถานะ | หลักฐาน |
 |---|---|---|---|---|
-| RETAIL-UX-09 | 🟠 | กด "ชำระเงิน" แล้วตัดบิลทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | ใหม่ (2026-12-23) | `screenshots/staff__pos-after-pay.png` |
-| RETAIL-UX-10 | 🟠 | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ ต้องไปหน้า Reports แล้วกดลิงก์ใบเสร็จ | ใหม่ (2026-12-23) | `screenshots/staff__pos-after-pay.png`, `screenshots/staff__reports-after-sale.png` |
-| RETAIL-UX-04 | S3 | anchor ทางลัด dashboard 4 จุดสูง 20px (<24px, ไม่อยู่ใน prose) | ค้างเดิม (บางส่วน) | `screenshots/staff__dashboard-final.png` |
+| RETAIL-UX-09 | 🟠 | กด "ชำระเงิน" แล้วตัดบิลทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | ✅ แก้แล้ว 2026-12-23 (modal ยืนยันก่อนตัดบิล, คลิกจริงผ่าน) | `screenshots/fix-pos-confirm-modal.png` |
+| RETAIL-UX-10 | 🟠 | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ ต้องไปหน้า Reports แล้วกดลิงก์ใบเสร็จ | ✅ แก้แล้ว 2026-12-23 (ปุ่มเปิดใบเสร็จหลังชำระ, คลิกจริงผ่าน) | `screenshots/fix-pos-after-pay-receipt-link.png` |
+| RETAIL-UX-04 | S3 | anchor ทางลัด dashboard 4 จุดสูง 20px (<24px, ไม่อยู่ใน prose) | ✅ แก้แล้ว 2026-12-23 (min-h 44px, วัดจริง 44px) | `screenshots/fix-dashboard-anchors.png` |
 | RETAIL-UX-05 | S3 | 320px internal scroll ใน toolbar/แถวปุ่ม | ค้างเดิม | รอบ 2026-12-21 |
 | RETAIL-UX-06 | S3 | ไม่มี rail 72px ที่ 768px | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) | — |
-| RETAIL-UX-07 | S3 | ฟอร์ม staff ใช้ placeholder แทน label หลายช่อง | ค้างเดิม | `screenshots/staff__products-form-filled.png` |
+| RETAIL-UX-07 | S3 | ฟอร์ม staff ใช้ placeholder แทน label หลายช่อง | 🟠 บางส่วน (เพิ่ม label ฟอร์มสินค้า+stock movement; ฟอร์มอื่นค้าง) | `screenshots/fix-products-form-labels.png` |
 | RETAIL-SEC-01 | Medium | upload: magic bytes + size จริงแล้ว แต่ชื่อไฟล์ยัง `Math.random` และ blob namespace เดียวทุก tenant | บางส่วน | โค้ด `app/api/upload/route.ts` |
 | RETAIL-SEC-02 | Medium | `/api/images`: มี content-type allowlist+nosniff แล้ว แต่ยังไม่มี tenant auth | บางส่วน | โค้ด `app/api/images/[...pathname]/route.ts` |
 | RETAIL-SEC-03 | Medium | login rate limit DB-backed (`f3a87a5`) ใช้งานได้ แต่ fail-open ถ้าตารางไม่มี/DB ล่ม, IP จาก `X-Forwarded-For`, ไม่มี cleanup, ตาราง `mbs_retail_rate_limits` ยังไม่ apply production | บางส่วน | โค้ด `lib/shared-rate-limit.ts` |
