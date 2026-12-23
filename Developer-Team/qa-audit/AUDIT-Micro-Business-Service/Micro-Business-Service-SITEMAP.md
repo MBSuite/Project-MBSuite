@@ -176,7 +176,7 @@
 | SEC-04 | 🟠 | session ไม่ revoke หลังเปลี่ยนรหัสผ่าน (ยืนยันรอบก่อน) | AUDIT-CONTEXT/SECURITY-REVIEW |
 | SEC-05 | 🟡 | ฟิลด์ข้อความไม่มี `.max()` (booking name เก็บ 10k ได้ — ยืนยันรอบก่อน) | โค้ด `bookings/route.ts` |
 | DRIFT-REGISTER | ℹ️ | `/register` self-signup ยังเปิดใช้งานได้จริง แต่ `AGENTS.md` ระบุเป็น drift รอทบทวน | โค้ด + `00-PRODUCTS/Micro-Business-Service/AGENTS.md` |
-| LOGIN-U18 | 🟠 | ทดสอบล็อกอินด้วย U18 (`owner.service@exu.example.test` / `Test@EX2618` จาก `TEST-DATA-MASTER.md`) บน deployed: พฤติกรรมไม่คงที่ — รอบหนึ่ง API ตอบ 200 แต่หน้าเว็บค้างที่ `/login` ไม่พาเข้า dashboard (ไม่มี error บนจอ) ; รอบถัดมาล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ ต้องเฝ้าดู/ตรวจซ้ำ | [u18-login-filled](screenshots/u18-master-login-filled.png) · [u18-stuck-login](screenshots/u18-login-proof.png) · [u18-success-dashboard](screenshots/u18-master-login-after-click.png) |
+| LOGIN-U18 | 🟠 | ทดสอบล็อกอินด้วย U18 (`owner.service@exu.example.test` / `Test@EX2618` จาก `TEST-DATA-MASTER.md`) บน deployed: พฤติกรรมไม่คงที่ — รอบหนึ่ง API ตอบ 200 แต่หน้าเว็บค้างที่ `/login` ไม่พาเข้า dashboard (ไม่มี error บนจอ) ; รอบถัดมาล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ ต้องเฝ้าดู/ตรวจซ้ำ | [u18-login-filled](screenshots/u18-master-login-filled.png) · [u18-stuck-login](screenshots/u18-login-proof.png) · [u18-success-dashboard](screenshots/u18-master-login-after-click.png) | FIXED (รอรีเทส, local) — LoginForm ใช้ `window.location.assign(next)` แทน soft nav |
 
 ## 11) หมายเหตุ
 
