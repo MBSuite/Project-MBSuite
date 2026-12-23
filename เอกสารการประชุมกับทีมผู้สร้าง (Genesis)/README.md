@@ -17,6 +17,6 @@ Micro-Business-Service	Next.js	LINKED → micro-business-service.vercel.app
 Micro-Business-Rental	Next.js	LINKED → micro-business-rental.vercel.app
 Micro-Business-Admin	Next.js LINKED → micro-business-admin.vercel.app
 Micro-Business-Pharmacy	Next.js LINKED → micro-business-pharmacy.vercel.app
-MBSuite.Dev	Vite (tsc -b && vite build)	LINKED → mb-suite-dev-pi.vercel.app
+MBSuite.Dev	Vite (tsc -b && vite build)	LINKED → mbsuite.vercel.app
 Micro-Business-Contracts	package/library (@mbs/contracts, ไม่มี build/dev script)	NO_LINK (ไม่น่ามี deploy target แบบแอป) ไม่มี
 

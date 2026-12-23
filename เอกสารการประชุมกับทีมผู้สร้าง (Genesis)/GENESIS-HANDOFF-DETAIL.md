@@ -95,7 +95,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 | ระบบ | URL ในเอกสาร | สถานะการยืนยัน |
 |---|---|---|
 | Core (production app) | `https://micro-business-suite.vercel.app/` | ระบุใน `Micro-Business-Suite/AGENTS.md` และ reference; ไม่ได้ตรวจ live ในรอบนี้ |
-| MBSuite.Dev (docs/marketing) | `https://mb-suite-dev-pi.vercel.app/` | ระบุใน `Micro-Business-Suite/AGENTS.md` และ reference; ไม่ได้ตรวจ live ในรอบนี้ |
+| MBSuite.Dev (docs/marketing) | `https://mbsuite.vercel.app/` | โดเมนปัจจุบัน (เปลี่ยนจาก `mb-suite-dev-pi.vercel.app` 2026-12-23) — ระบุใน `Micro-Business-Suite/AGENTS.md`; ไม่ได้ตรวจ live ในรอบนี้ |
 | โมดูล/MB Admin | ไม่ได้ fix URL ไว้ใน canonical เดียวกัน | ต้องตรวจจาก owner/Vercel dashboard/env จริง |
 
 ---

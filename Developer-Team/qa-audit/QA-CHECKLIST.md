@@ -15,7 +15,7 @@
 | 6 | `retail` | Micro-Business-Retail | ร้านโชวห่วย / POS | 🔄 in_progress | 10/12 | 2 | `https://micro-business-retail.vercel.app/` | [retail-UX-AUDIT.md](reports/retail-UX-AUDIT.md) |
 | 7 | `service` | Micro-Business-Service | เต็นท์รถ / งานบริการ | ✅ done | 10/10 | 2 | `https://micro-business-service.vercel.app/` | [service-UX-AUDIT.md](reports/service-UX-AUDIT.md) |
 | 8 | `admin` | Micro-Business-Admin | ศูนย์ควบคุมภายใน (Internal Admin) | 🔄 in_progress | 9/14 | 2 | `https://micro-business-admin.vercel.app/` | [admin-UX-AUDIT.md](reports/admin-UX-AUDIT.md) |
-| 9 | `devsite` | MBSuite.Dev | เว็บเอกสาร / โบชัวแนะนำสินค้า | ✅ done | 1/1 | 0 | `https://mb-suite-dev-pi.vercel.app/` | [devsite-UX-AUDIT.md](reports/devsite-UX-AUDIT.md) |
+| 9 | `devsite` | MBSuite.Dev | เว็บเอกสาร / โบชัวแนะนำสินค้า | ✅ done | 1/1 | 0 | `https://mbsuite.vercel.app/` | [devsite-UX-AUDIT.md](reports/devsite-UX-AUDIT.md) |
 
 **ความคืบหน้ารวม:** `74/183` หน้า (40.4%) · บันทึกผลภารกิจแล้ว `21` รายการ
 
