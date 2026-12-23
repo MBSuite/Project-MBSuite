@@ -40,3 +40,16 @@
 
 ## หมายเหตุ
 - Defensive code fix จะช่วยให้หน้าไม่ล่มหลัง deploy แต่ **ไม่แก้ root cause ข้อมูล**; ต้องแก้ mapping ใน DB ให้ถูกต้อง
+
+---
+
+## รีเทสต์หลังปรับปรุง DB — 2026-12-24 (deployed)
+
+| บัญชี | ล็อกอิน | หน้า `/` หลัง login | หลักฐาน |
+|---|---|---|---|
+| U01 `superadmin@exa.example.test` | ✅ | ✅ **โหลดได้แล้ว** (แดชบอร์ดแสดงปกติ ไม่มี "This page couldn't load") | screenshot local (browser export `fc210511-...`) |
+| U02 `admin.core@exa.example.test` | ✅ | ✅ **โหลดได้แล้ว** | screenshot local |
+| U03 `user.core@exa.example.test` | — | ยังไม่ยืนยัน (browser ของ session หลุดกลางการทดสอบ) | — |
+
+- ผล: หลังปรับปรุง DB ปัญหา `/` โหลดไม่ได้ของ U01/U02 **หายแล้ว** (ยืนยันด้วยการล็อกอินจริงบน deployed)
+- ยังค้าง: ยืนยัน U03 และตรวจ `/settings` อีกครั้งเมื่อ browser กลับมาใช้งานได้
