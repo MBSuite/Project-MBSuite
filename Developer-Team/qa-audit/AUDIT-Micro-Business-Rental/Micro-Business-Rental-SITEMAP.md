@@ -350,3 +350,25 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - Touch target บนอุปกรณ์สัมผัสจริง
 - Production DB: `token_version` / `mbs_rental_rate_limits` apply จริงหรือไม่
 - Production login ด้วยบัญชีจริง
+
+## 12) รอบ TESTER sweep (คลิกทุกหน้า/กรอกจริง) — 2026-12-23
+
+> MODE: TESTER · สภาพแวดล้อม: local dev `http://localhost:3108` (HEAD `32a0075`, dev DB `mbs-rental-dev-pg:54334`) — ยังไม่ใช่ production deploy · บัญชีทดสอบ: U11 `owner.rental@exb.example.test` (admin, TEST-DATA-MASTER)
+
+### Coverage (ทำจริง)
+- ล็อกอิน U11 สำเร็จ (เห็นชื่อ “เจ้าของธุรกิจเช่า EXB” / ผู้ดูแล)
+- เปิดทุกหน้าสาธารณะ: `/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help` — เปิดได้ทุกหน้า
+- เปิดทุกหน้า staff: `/staff/dashboard`, `/staff/assets`, `/staff/contracts`, `/staff/rents`, `/staff/maintenance`, `/staff/users`, `/staff/settings` — เปิดได้ทุกหน้า
+- `/staff/login` เมื่อมี session → redirect ไป dashboard
+- คลิกปุ่ม “เพิ่ม/สร้าง” และกรอก+บันทึกจริง: ทรัพย์สิน “ห้อง TEST-201” · สัญญา “ผู้เช่าทดสอบ ระบบ” · งวดค่าเช่า · งานบำรุงรักษา “ทดสอบงานซ่อม” — บันทึกสำเร็จ เห็นรายการบนจอ
+- Mobile 390×844: เปิดหน้าหลักทุกหน้าหลังล็อกอิน + เปิดเมนู drawer ได้
+
+### หลักฐานภาพ (ชุดรอบนี้)
+- Desktop: `screenshots/home.png`, `login.png`, `register.png`, `terms.png`, `privacy.png`, `legal.png`, `help.png`, `staff__login.png`, `staff__dashboard.png`, `staff__assets.png`, `staff__contracts.png`, `staff__rents.png`, `staff__maintenance.png`, `staff__users.png`, `staff__settings.png`
+- Mobile: `screenshots-mobile/*` (รวม `staff__menu-drawer.png`)
+- Live flow: `screenshots-live/review-login-filled.png`, `review-dashboard.png`, `review-asset-form-filled.png`, `review-asset-created.png`, `review-contract-form-filled.png`, `review-contract-created.png`, `review-rent-form-filled.png`, `review-rent-created.png`, `review-maintenance-form-filled.png`, `review-maintenance-created.png`
+
+### สิ่งที่เห็น/ปัญหา
+- ไม่พบปัญหาการล็อกอิน (U11/U12 ผ่าน — ดู section 11)
+- ฟอร์มสัญญาไม่มีช่องเบอร์โทร/เงินมัดจำ (เห็นจากหน้าจอฟอร์มจริง) — บันทึกไว้แล้ว (RENTAL-23-DATA-01)
+- ยังไม่ใช่ production deploy จึง “ยังไม่ผ่าน” ตามเกณฑ์ deploy-to-customer; รอบนี้เป็นหลักฐานรีวิวบน dev/local
