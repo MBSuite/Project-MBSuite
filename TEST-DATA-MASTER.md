@@ -697,12 +697,50 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 | L09 | LIC-TEST-09 ธุรกิจทั่วไป (33) | `lic.test.09@license.example.test` | PROFESSIONAL | subscription | 2026-12-30 | 2 | 500 | general | U09 |
 | L10 | LIC-TEST-10 EXA ข้าวดี (34) | `lic.test.10@license.example.test` | ENTERPRISE | subscription | 2027-01-06 | 3 | 1,000 | fnb | U10 |
 | L11 | LIC-TEST-11 EXC มินิมาร์ท (35) | `lic.test.11@license.example.test` | AUDIT | subscription | 2027-01-22 | 5 | 2,000 | retail | U11 |
-| L12 | LIC-TEST-12 EXC ยาดี (36) | `lic.test.12@license.example.test` | STANDARD | subscription | 2027-12-23 (Renew แล้ว) | 3 | 1,000 | pharmacy | U12 |
+| L12 | LIC-TEST-12 EXC ยาดี (36) | `lic.test.12@license.example.test` | STANDARD | subscription | 2027-12-23 (Renew แล้ว) | 3 | 500 | pharmacy | U12 |
 | L13 | LIC-TEST-13 EXB Stay (37) | `lic.test.13@license.example.test` | PROFESSIONAL | subscription | 2027-03-23 | 20 | 10,000 | hotel | U13 |
+| L14 | LIC-TEST-14 EXA ข้าวดี (38) | `lic.test.14@license.example.test` | ENTERPRISE | perpetual | ไม่มี | 50 | 50,000 | fnb | U14 |
+| L15 | LIC-TEST-15 EXC มินิมาร์ท (39) | `lic.test.15@license.example.test` | AUDIT | subscription | 2027-12-23 | 100 | 100,000 | retail | U15 |
+| L16 | LIC-TEST-16 EXC ยาดี (40) | `lic.test.16@license.example.test` | STANDARD | subscription | 2028-12-22 | 1 | 100 | pharmacy | U16 |
+| L17 | LIC-TEST-17 บริการบ้านสะอาด (41) | `lic.test.17@license.example.test` | PROFESSIONAL | subscription | 2029-12-22 | 2 | 500 | service | U17 |
+| L18 | LIC-TEST-18 EXB Stay (42) | `lic.test.18@license.example.test` | ENTERPRISE | subscription | 2026-12-30 | 3 | 1,000 | hotel | U18 |
+| L19 | LIC-TEST-19 EXB Rent (43) | `lic.test.19@license.example.test` | AUDIT | subscription | 2027-01-06 | 5 | 2,000 | rental | U19 |
+| L20 | LIC-TEST-20 ธุรกิจทั่วไป (44) | `lic.test.20@license.example.test` | STANDARD | subscription | 2027-01-22 | 10 | 5,000 | general | U20 |
+| L21 | LIC-TEST-21 EXA ข้าวดี (45) | `lic.test.21@license.example.test` | PROFESSIONAL | perpetual | ไม่มี | 20 | 10,000 | fnb | SG01 |
+| L22 | LIC-TEST-22 EXC มินิมาร์ท (46) | `lic.test.22@license.example.test` | ENTERPRISE | subscription | 2027-03-23 | 50 | 50,000 | retail | SG05 |
+| L23 | LIC-TEST-23 EXC ยาดี (47) | `lic.test.23@license.example.test` | AUDIT | subscription | 2027-06-21 | 100 | 100,000 | pharmacy | U01 |
+| L24 | LIC-TEST-24 บริการบ้านสะอาด (48) | `lic.test.24@license.example.test` | STANDARD | subscription | 2027-12-23 | 1 | 100 | service | U02 |
+| L25 | LIC-TEST-25 EXB Stay (49) | `lic.test.25@license.example.test` | PROFESSIONAL | subscription | 2028-12-22 | 2 | 500 | hotel | U03 |
+| L26 | LIC-TEST-26 EXB Rent (50) | `lic.test.26@license.example.test` | ENTERPRISE | subscription | 2029-12-22 | 3 | 1,000 | rental | U04 |
+| L27 | LIC-TEST-27 ธุรกิจทั่วไป (51) | `lic.test.27@license.example.test` | AUDIT | subscription | 2026-12-30 | 5 | 2,000 | general | U05 |
+| L28 | LIC-TEST-28 EXA ข้าวดี (52) | `lic.test.28@license.example.test` | STANDARD | perpetual | ไม่มี | 10 | 5,000 | fnb | U06 |
+| L29 | LIC-TEST-29 EXC มินิมาร์ท (53) | `lic.test.29@license.example.test` | PROFESSIONAL | subscription | 2027-01-22 | 20 | 10,000 | retail | U07 |
+| L30 | LIC-TEST-30 EXC ยาดี (54) | `lic.test.30@license.example.test` | ENTERPRISE | subscription | 2027-02-21 | 50 | 50,000 | pharmacy | U08 |
+| L31 | LIC-TEST-31 บริการบ้านสะอาด (55) | `lic.test.31@license.example.test` | AUDIT | subscription | 2027-03-23 | 100 | 100,000 | service | U09 |
+| L32 | LIC-TEST-32 EXB Stay (56) | `lic.test.32@license.example.test` | STANDARD | subscription | 2027-06-21 | 1 | 100 | hotel | U10 |
+| L33 | LIC-TEST-33 EXB Rent (57) | `lic.test.33@license.example.test` | PROFESSIONAL | subscription | 2027-12-23 | 2 | 500 | rental | U11 |
+| L34 | LIC-TEST-34 ธุรกิจทั่วไป (58) | `lic.test.34@license.example.test` | ENTERPRISE | subscription | 2028-12-22 | 3 | 1,000 | general | U12 |
+| L35 | LIC-TEST-35 EXA ข้าวดี (59) | `lic.test.35@license.example.test` | AUDIT | perpetual | ไม่มี | 5 | 2,000 | fnb | U13 |
+| L36 | LIC-TEST-36 EXC มินิมาร์ท (60) | `lic.test.36@license.example.test` | STANDARD | subscription | 2026-12-30 | 10 | 5,000 | retail | U14 |
+| L37 | LIC-TEST-37 EXC ยาดี (61) | `lic.test.37@license.example.test` | PROFESSIONAL | subscription | 2027-01-06 | 20 | 10,000 | pharmacy | U15 |
+| L38 | LIC-TEST-38 บริการบ้านสะอาด (62) | `lic.test.38@license.example.test` | ENTERPRISE | subscription | 2027-01-22 | 50 | 50,000 | service | U16 |
+| L39 | LIC-TEST-39 EXB Stay (63) | `lic.test.39@license.example.test` | AUDIT | subscription | 2027-02-21 | 100 | 100,000 | hotel | U17 |
+| L40 | LIC-TEST-40 EXB Rent (64) | `lic.test.40@license.example.test` | STANDARD | subscription | 2027-03-23 | 1 | 100 | rental | U18 |
+| L41 | LIC-TEST-41 ธุรกิจทั่วไป (65) | `lic.test.41@license.example.test` | PROFESSIONAL | subscription | 2027-06-21 | 2 | 500 | general | U19 |
+| L42 | LIC-TEST-42 EXA ข้าวดี (66) | `lic.test.42@license.example.test` | ENTERPRISE | perpetual | ไม่มี | 3 | 1,000 | fnb | U20 |
+| L43 | LIC-TEST-43 EXC มินิมาร์ท (67) | `lic.test.43@license.example.test` | AUDIT | subscription | 2028-12-22 | 5 | 2,000 | retail | SG01 |
+| L44 | LIC-TEST-44 EXC ยาดี (68) | `lic.test.44@license.example.test` | STANDARD | subscription | 2029-12-22 | 10 | 5,000 | pharmacy | SG05 |
+| L45 | LIC-TEST-45 บริการบ้านสะอาด (69) | `lic.test.45@license.example.test` | PROFESSIONAL | subscription | 2026-12-30 | 20 | 10,000 | service | U01 |
+| L46 | LIC-TEST-46 EXB Stay (70) | `lic.test.46@license.example.test` | ENTERPRISE | subscription | 2027-01-06 | 50 | 50,000 | hotel | U02 |
+| L47 | LIC-TEST-47 EXB Rent (71) | `lic.test.47@license.example.test` | AUDIT | subscription | 2027-01-22 | 100 | 100,000 | rental | U03 |
+| L48 | LIC-TEST-48 ธุรกิจทั่วไป (72) | `lic.test.48@license.example.test` | STANDARD | subscription | 2027-02-21 | 1 | 100 | general | U04 |
+| L49 | LIC-TEST-49 EXA ข้าวดี (73) | `lic.test.49@license.example.test` | PROFESSIONAL | perpetual | ไม่มี | 2 | 500 | fnb | U05 |
+| L50 | LIC-TEST-50 EXC มินิมาร์ท (74) | `lic.test.50@license.example.test` | ENTERPRISE | subscription | 2027-06-21 (Revoke→ออกคืนแล้ว) | 3 | 1,000 | retail | U06 |
 
 **ปัญหาที่พบจากการทดสอบจริง (2026-12-23)**
 1. หน้า `/register` มีตัวเลือก Hotel/Rental แต่ DB เดิมปฏิเสธ: `violates check constraint "companies_business_type_check"` → สมัครไม่สำเร็จ และ UI โชว์ error ดิบจาก DB
-   - แก้แล้วในโค้ด: migration `2026-12-23_align_companies_business_type_check.sql` + ข้อความ error ภาษาไทย (commit Core `e9d3ca6`) — **ยังต้อง apply migration บน Neon และ redeploy ก่อนใช้งานจริง**
+   - แก้แล้วในโค้ด: migration `2026-12-23_align_companies_business_type_check.sql` + ข้อความ error ภาษาไทย (commit Core `e9d3ca6`) · **apply migration บน Neon แล้ว 2026-12-23** · ทดสอบซ้ำ L13 (Hotel) สมัคร+ออก license สำเร็จ · ข้อความ error ภาษาไทยจะมีผลหลัง redeploy ครั้งถัดไป
 2. ช่องวันหมดอายุเป็น native date input: พิมพ์ผ่าน browser fill ไม่ได้ ต้องคลิกแล้วพิมพ์ทีละหลักตามลำดับ **MMDDYYYY** (อเมริกัน) แม้ UI เป็นภาษาไทย
 3. หน้า Issue License แสดงเฉพาะ company ที่มีอยู่แล้ว และ MBA ไม่มีหน้าสร้าง company → ต้องสมัคร company จาก Core `/register` ก่อนเสมอ
 4. ไม่มีปุ่ม Delete license มีแค่ Renew/Revoke
+5. ทดสอบแล้ว: Renew (L12) สำเร็จ · Revoke (L50) สำเร็จเป็นสถานะ Revoked แล้วออก license คืนให้กลับ Active (มีประวัติทั้ง ISSUE/REVOKE/ISSUE)
