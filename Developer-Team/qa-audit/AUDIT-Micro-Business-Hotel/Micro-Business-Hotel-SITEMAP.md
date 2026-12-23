@@ -302,3 +302,54 @@
 | LIVE-23-04 | 🟠 เปิด | สมัครร้านใหม่ช้า ~5–8s |
 
 **ข้อจำกัด:** Chromium headless; ไม่ได้ทดสอบฟอร์ม help ส่งจริง / การเชื่อม Core / bridge retry (มีผลภายนอก), Safari/Firefox, screen reader, zoom 200% · การทดสอบ HK "เสร็จแล้ว" ผ่านปุ่มใน UI ยืนยันไม่ครบเพราะหน้าโหลดไม่เสถียรเป็นบางรอบ (แต่ `PATCH /api/housekeeping/[id]` ตอบ 200 ในรันจริงครั้งก่อน)
+
+## 12) ตรวจใหม่ทั้งหมด (2026-12-24) — คลิกจริง กรอกจริง ทุก account
+
+> deployed `29d9f4b` (ยังไม่รวม `84b6892` perf) · Chromium headless · ภาพ: `screenshots/`, `screenshots-mobile/`
+
+### 12.1 บัญชีที่ทดสอบ
+| บัญชี | ร้าน | Role | ล็อกอิน |
+|---|---|---|---|
+| U08 `owner.hotel@exb.example.test` | RHABAAX | admin | ✅ |
+| U09 `kitchen.hotel@exb.example.test` | RHABAAX | kitchen | ✅ |
+| U10 `cashier.hotel@exb.example.test` | RHABAAX | cashier | ✅ |
+
+### 12.2 หน้า public 7 หน้า × desktop/mobile
+- ทั้ง 14 ครั้ง: HTTP 200 · `h1` = 1 · ไม่มี horizontal overflow · ไม่มี input/select/textarea ที่ไม่มีชื่อ · ไม่มี console error
+- เป้ากดเล็กกว่า 24px ที่เหลือเป็นลิงก์ข้อความในประโยค (ยกเว้นได้) และ checkbox `/register` 13×16 ซึ่งอยู่ใน `<label>` ขนาดใหญ่ (มีผลกับ WCAG 2.5.8 แบบ minor)
+
+### 12.3 สิทธิ์ตามบทบาท (6 หน้า staff)
+| บทบาท | เข้าได้ | ถูกเด้งไป dashboard |
+|---|---|---|
+| admin U08 | ทุกหน้า (dashboard, rooms, bookings, housekeeping, users, settings) | — |
+| cashier U10 | dashboard, rooms, bookings, housekeeping | users, settings |
+| kitchen U09 | dashboard | rooms, bookings, housekeeping, users, settings |
+- ทุกหน้า staff: `h1` = 1 · ไม่มี overflow (desktop 1440 และ mobile 390)
+- cashier หน้า rooms = read-only (ปุ่มเพิ่ม/แก้ไข/ลบ 0 · select สถานะ 0) · หน้า housekeeping มีปุ่มแถวงาน (3) ตามสิทธิ์ admin/cashier
+
+### 12.4 ฟีเจอร์ที่คลิก/กรอกจริง (API status)
+| ฟีเจอร์ | admin U08 | cashier U10 | หลักฐาน |
+|---|---|---|---|
+| สร้างห้อง | ✅ 201 | ✅ 201 (รอบก่อน) | `u08-rooms-*` |
+| แก้ไขราคาห้อง | ✅ 200 | ⛔ 403 (ปุ่มถูกซ่อนแล้ว) | `u08-rooms-edit-saved.png` |
+| เปลี่ยนสถานะห้อง | ✅ 200 | ⛔ (ไม่มี select) | `u08-rooms-status-changed.png` |
+| ลบห้องว่าง | ✅ 200 | ⛔ 403 (ปุ่มซ่อน) | `u08-rooms-deleted.png` |
+| ลบห้องที่มีการจอง | ⛔ 409 + alert ไทยถูกต้อง | — | dialogs |
+| สร้างการจอง | ✅ 201 | ✅ 201 | `u08-bookings-form-filled.png`, `u10-bookings-created.png` |
+| เช็กอิน → เช็กเอาต์ | ✅ 200 → 200 | ✅ (รอบก่อน) | `u08-bookings-checkin.png`, `u08-bookings-checkout.png` |
+| ยกเลิกการจอง | ✅ 200 | ✅ 200 | `u10-bookings-cancelled.png` |
+| สร้าง/ปิด/ลบงานแม่บ้าน | ✅ 201/200/200 | ✅ 201/200 | `u08-housekeeping-*`, `u10-housekeeping-cycle.png` |
+| เพิ่มพนักงาน | ⛔ 403 "จำนวนผู้ใช้ครบตามสิทธิ์ (2 บัญชี)" = พฤติกรรม license ถูกต้อง | หน้าไม่แสดงปุ่ม | `u08-users-create-result.png` |
+| ปิดใช้งานบัญชีตัวเอง | ⛔ 400 ถูกปฏิเสธ | ไม่มีปุ่ม | `u08-users-final.png` |
+| บันทึกข้อมูลโรงแรม | ✅ `PUT /api/settings` 200 | หน้าถูกเด้ง | `u08-settings-hotel-saved.png` |
+| เพิ่มหมวดหมู่ | ✅ 201 (ลบมี confirm; รอบนี้สคริปต์พลาดแท็บจึงไม่ยืนยันซ้ำ) | ⛔ หน้าเด้งแล้ว | `u08-settings-*` |
+| ออกจากระบบ | ✅ `POST /api/auth/logout` 200 → `/login` | — | `u08-after-logout.png` |
+
+### 12.5 Mobile staff (390×844)
+- ทุกหน้า staff ที่บทบาทนั้นเข้าถึงได้: ไม่มี horizontal overflow (scrollWidth = clientWidth = 390)
+- drawer เปิดได้จริง · ภาพ `screenshots-mobile/staff__{dashboard,rooms,bookings,housekeeping,menu-open}.png`
+
+### 12.6 สิ่งที่ยังยืนยันไม่ได้ / ไม่ได้ทดสอบ
+- **LIVE-23-04 ความช้า**: ยังเปิดอยู่ · login API ≈ 2.6s + render ≈ 3.7s · register สำเร็จแต่สคริปต์รอคงที่ 15s จึงวัดเวลาจริงไม่ได้ · `84b6892` (ลด round trips) ยังไม่ deploy
+- เลขผู้ใช้/หลักฐาน category delete ไม่ครบรอบนี้ (สคริปต์ผิดแท็บ ไม่ใช่แอปผิด)
+- ไม่ได้ทดสอบ: ส่ง help จริง (ติด Core link 409), เชื่อม Core/bridge retry (ต้องมีคีย์), Safari/Firefox (เจ้าของให้ข้าม), screen reader, zoom 200%
