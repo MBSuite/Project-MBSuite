@@ -42,10 +42,11 @@
 - ยังไม่ได้ตรวจ: mobile 360/768 ด้วยภาพหลักฐานรอบนี้ · automated a11y scan (axe/Lighthouse) · screen reader/Tab เต็มหน้า · submit จริงของฟอร์ม create/edit ที่มีผลเขียนข้อมูล (ตั้งใจไม่ submit) · destructive flows (delete/revoke/renew submit)
 
 ## ข้อมูลในระบบตอนตรวจ (อ่านจากหน้า UI deployed, 2026-12-23)
-- Dashboard quick stats: Total Shops 2 · Total Users 2 · Active Licenses 1 · AUDIT Licenses 0
+- Dashboard quick stats (ตอน audit): Total Shops 2 · Total Users 2 · Active Licenses 1 · AUDIT Licenses 0
 - Merchant line/license: 1 รายการ (`Your Company`, license ID 1, STANDARD Active, subscription, หมดอายุ 31/12/2570)
-- Users: 2 รายการ (`admin@mbsuite.app` superadmin active, `superadmin@exa.example.test` superadmin active)
+- Users (snapshot ตอน audit): 2 รายการ (`admin@mbsuite.app` superadmin active, `superadmin@exa.example.test` superadmin active)
 - Shops: 2 รายการ (`Default Admin Shop` active, `MCP Test Shop Updated` active)
+- หมายเหตุหลัง audit: เพิ่ม Core users ตาม TEST-DATA-MASTER แล้ว 2 บัญชี (`admin.core@exa.example.test` admin, `user.core@exa.example.test` user) — ทำในหน้า `/admin/users` จริงบน deployed (ไม่ใช่ snapshot ตอนถ่ายภาพชุดนี้)
 
 ## ไฟล์อ้างอิง
 - `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/Micro-Business-Admin-SITEMAP.md`
