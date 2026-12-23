@@ -37,3 +37,9 @@
 - 🔴 **พบ regression ใหม่:** cookie ที่ถูก revoke ยังผ่าน proxy (ตรวจแค่ JWT signature) → เข้า `/staff/dashboard` ได้ ERR_TOO_MANY_REDIRECTS (วน /staff → /login → /staff)
 - แก้แล้ว FNB commit `b84ccac`: เพิ่ม `/api/auth/clear` (ล้าง cookie แล้วไปต่อ) และให้ staff layout / queue / receipt redirect ผ่าน endpoint นี้แทน `redirect("/login")` ตรง ๆ
 - ตรวจ: `pnpm typecheck` ผ่าน · สถานะ `FIXED (รอ deploy + รีเทส)`
+
+## 7) Retest redirect-loop fix บน deployed (2026-12-24) หลัง deploy `b84ccac`
+- ✅ ไม่มี ERR_TOO_MANY_REDIRECTS แล้ว: เอา cookie ที่ถูก revoke ใส่กลับ → เปิด `/staff/dashboard` → ไปจบที่ `/login` และ cookie ถูกล้าง (`/api/auth/clear`)
+- ✅ `/api/auth/me` = `{"user":null}` สำหรับ token เก่า
+- ✅ ล็อกอินใหม่ด้วย U04 ผ่าน เข้า `/staff/dashboard` ได้ปกติ
+- สรุป: JWT revoke (token_version) + loop fix ทำงานครบบน deployed
