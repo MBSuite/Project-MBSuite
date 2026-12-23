@@ -43,3 +43,12 @@
 - ✅ `/api/auth/me` = `{"user":null}` สำหรับ token เก่า
 - ✅ ล็อกอินใหม่ด้วย U04 ผ่าน เข้า `/staff/dashboard` ได้ปกติ
 - สรุป: JWT revoke (token_version) + loop fix ทำงานครบบน deployed
+
+## 8) Rate limiter (2026-12-24) — แก้โค้ดฝั่งเว็บแล้ว
+- FNB commit `e1da48f`:
+  - `lib/rate-limit.ts`: `checkRateLimit` เป็น async + รองรับ shared store ผ่าน Upstash Redis REST (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) แบบไม่ต้องเพิ่ม SDK; ถ้าไม่มี env หรือ Redis ล่ม → fallback in-memory
+  - เพิ่ม sweep bucket หมดอายุ + จำกัดจำนวน key (`MAX_KEYS`) กัน memory โตไม่จำกัด
+  - `getClientIp`: บน Vercel ใช้เฉพาะ header ที่แพลตฟอร์มตั้ง (`x-vercel-forwarded-for`, `x-real-ip`) แทน `"unknown"`; `x-forwarded-for` ยังใช้เฉพาะเมื่อ `TRUST_PROXY_HEADERS=1`
+  - อัปเดต call site 6 จุดให้ await (login, register, customer login/register)
+- ตรวจ: `pnpm typecheck` ผ่าน · `pnpm build` ผ่าน
+- สิ่งที่เหลือ (ของเจ้าของ): ตั้ง `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` ใน Vercel ถ้าต้องการให้ตัวนับแชร์ทุก instance (ถ้าไม่ตั้ง ยังใช้ in-memory ต่อ instance ตามเดิม)
