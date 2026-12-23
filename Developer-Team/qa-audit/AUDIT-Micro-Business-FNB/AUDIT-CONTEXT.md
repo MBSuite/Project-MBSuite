@@ -46,9 +46,9 @@
 | FNB-21-02 placeholder | ✅ deployed `/legal` ไม่มี `[เบอร์โทร]` แล้ว — **โค้ดที่แก้คือ `078789e`** (`lib/legal-content.ts:17` `"[เบอร์โทร]"` → `""`) ; `53abf20` เป็นเพียง commit เอกสารที่บันทึกหลัง deploy ; ตรวจ live 2026-12-23 เห็น `ติดต่อ grids@microtronic.biz · · https://microtronic.biz` (**ไม่มีเบอร์โทร → มี `··` ว่าง ไม่ใช่ "ข้อมูลครบทุกช่องทาง"**) |
 | FNB-21-03 IP/refund | ✅ |
 | FNB-21-04 help channel | ✅ deployed มีอีเมล `grids@microtronic.biz` + ฟอร์มส่งเรื่องถึงทีมงาน |
-| FNB-21-06 ชื่อโต๊ะ | 🟡 **โค้ดแก้แล้ว** (`lib/counter-channel.ts` = `"เคาน์เตอร์"` + legacy compare; commits `8a82955`, `454cf16`, `c45b708`) · **DB แก้แล้วโดย MBA** 2026-12-24 (`RESOLUTION-2026-12-24-counter-table-legacy-name.md`: 10 แถว → `เคาน์เตอร์`, `เค้าเตอร์` = 0) · เหลือ **รีเทส deployed** หน้า queue/receipt ด้วยออเดอร์ใหม่ |
+| FNB-21-06 ชื่อโต๊ะ | ✅ **ปิดแล้ว 2026-12-24** — DB แก้โดย MBA (`เคาน์เตอร์` 10 แถว, `เค้าเตอร์` = 0) + โค้ดถูก (`lib/counter-channel.ts`) + รีเทส deployed ด้วยออเดอร์จริง `6650176e`: บัตรคิวแสดง "ช่องทาง เคาน์เตอร์" และใบเสร็จแสดง "โต๊ะ / รหัสรับ เคาน์เตอร์" ไม่พบ "เค้าเตอร์" |
 | FNB-21-07 ฟอร์มเพิ่มโต๊ะ | ✅ ปิดแล้ว — มีปุ่มยกเลิก + Escape ปิด (ยืนยัน deployed รอบ 8) |
-| FNB-21-08 ซ้ำ "บริษัท บริษัท" | 🟠 **แก้โค้ดในเครื่องแล้ว 2026-12-24** (`lib/legal-content.ts` 2 จุด) typecheck ผ่าน · deployed ยังแสดงซ้ำ (รอ deploy) |
+| FNB-21-08 ซ้ำ "บริษัท บริษัท" | ✅ **ปิดแล้ว 2026-12-24** — แก้ `lib/legal-content.ts` (commit FNB `d150da7`) และพี่ฆัง deploy แล้ว; ตรวจ deployed `/terms` และ `/privacy` = 0 จุดที่ขึ้นต้นซ้ำ |
 
 ## สิ่งที่แก้แล้วในรอบนี้
 `after()` (`6e0762c`), legal + sidebar (`4c4b3cc`,`92b6ad7`), headers/login limit/image allowlist (`f53df8b`), E2E INV008
