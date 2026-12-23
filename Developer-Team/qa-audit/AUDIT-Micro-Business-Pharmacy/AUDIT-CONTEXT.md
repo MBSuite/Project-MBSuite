@@ -221,4 +221,4 @@ Contrast ปุ่ม/ข้อความรองบางจุด · ตา
 ### รอบ 2026-12-24 (ต่อ 3) — ปิดงาน UI
 - ✅ Secondary text: `text-neutral-400/500` (2.58–4.33:1 บนพื้น tint) → `text-neutral-600` (#525252 = 7.13:1 บน `#eff6f4`, 7.81:1 บนขาว) commit `aabadfc` · ตรวจ `#6d8270` = 0 ครั้ง และ `#50625c` = 6.48/5.91 ผ่าน AA อยู่แล้ว
 - ✅ Owner portal มี sidebar มาตรฐาน: `components/owner/shell.tsx` (270px expanded · drawer มือถือแบบ modal มี focus trap/Escape/focus return · header 96px · เมนู 16px · รายการ 44px) commit `a98180f` · ตรวจ 320/390/768/1280 ไม่มี horizontal overflow และ Escape ปิด drawer ได้
-- ℹ️ หมายเหตุสินค้า: `AGENTS.md` ของ repo เขียนว่า product images เป็น public-by-design แต่ commit `c9fddd6` บังคับ session + tenant ตาม finding audit — เป็นเรื่องนโยบายที่เจ้าของควรยืนยัน (ถ้าต้องการเปิด public ให้ revert ส่วนนั้น)
+- ✅ หมายเหตุสินค้า: ตาม `AGENTS.md` (product images public-by-design) ได้ revert ส่วน session/tenant ของ `/api/images` แล้ว (commit `3ffb23a`) — คงการจำกัด namespace `product-images/` ไว้; การเข้ารหัส license key จาก `c9fddd6` ยังอยู่
