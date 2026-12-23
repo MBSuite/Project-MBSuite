@@ -217,3 +217,8 @@ Contrast ปุ่ม/ข้อความรองบางจุด · ตา
 - ✅ **JWT revoke ทำเสร็จ** (commit `22df0cc`): ฝัง `token_version` ใน JWT, guard เทียบกับ DB ทุก request, เพิ่มค่าเมื่อเปลี่ยนรหัสผ่าน/ปิดใช้งาน
 - ทดสอบจริง (local dev, บัญชี seed RPCDAAX): pharmacist token ใช้งานได้ 200 → admin เปลี่ยนรหัสผ่าน → token เก่า 401 ทันที · รหัสเดิม 401 · รหัสใหม่ 200 (คืนรหัสเดิมแล้ว)
 - ❌ Rate limit shared: DB ยังไม่มีตารางของ Pharmacy (แจ้ง MBA ใน `PHARMACY-DB-REQUESTS-2026-12-24.md`) → ยังคงเป็น in-memory
+
+### รอบ 2026-12-24 (ต่อ 3) — ปิดงาน UI
+- ✅ Secondary text: `text-neutral-400/500` (2.58–4.33:1 บนพื้น tint) → `text-neutral-600` (#525252 = 7.13:1 บน `#eff6f4`, 7.81:1 บนขาว) commit `aabadfc` · ตรวจ `#6d8270` = 0 ครั้ง และ `#50625c` = 6.48/5.91 ผ่าน AA อยู่แล้ว
+- ✅ Owner portal มี sidebar มาตรฐาน: `components/owner/shell.tsx` (270px expanded · drawer มือถือแบบ modal มี focus trap/Escape/focus return · header 96px · เมนู 16px · รายการ 44px) commit `a98180f` · ตรวจ 320/390/768/1280 ไม่มี horizontal overflow และ Escape ปิด drawer ได้
+- ℹ️ หมายเหตุสินค้า: `AGENTS.md` ของ repo เขียนว่า product images เป็น public-by-design แต่ commit `c9fddd6` บังคับ session + tenant ตาม finding audit — เป็นเรื่องนโยบายที่เจ้าของควรยืนยัน (ถ้าต้องการเปิด public ให้ revert ส่วนนั้น)
