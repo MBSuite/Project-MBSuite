@@ -6,7 +6,7 @@
 
 ## สรุป
 
-- **19 route patterns** จาก `app/**/page.tsx`: landing 1 · owner/auth/legal 9 · staff workspace 8 (ใน sidebar 7 + `/staff/reports` 1 ที่ไม่อยู่ใน sidebar) · receipt dynamic 1
+- **19 route patterns** จาก `app/**/page.tsx`: landing 1 · owner/auth/legal 9 · staff workspace 8 (อยู่ใน sidebar ครบแล้ว) · receipt dynamic 1
 - เปิดจริงครบทั้ง 19 route ด้วย browser (คลิก/กรอกฟอร์ม login จริง) และถ่ายภาพเก็บไว้ครบทุกหน้า
 - ✅ ใช้งานได้ปกติ 15 · 🟠 มีปัญหาเรื่องความเร็ว/ลิงก์ 4 (ดู Findings)
 - สร้างออเดอร์ทดสอบ 1 ใบ (INV-20261221-0001) เพื่อให้เปิดหน้า `/receipt/[id]` ได้จริง (ข้อมูลทดสอบใน MBSuite ทั้งหมดเป็นข้อมูลทดสอบ)
@@ -38,7 +38,7 @@
 
 | Route (คลิกดูภาพ) | หน้าคืออะไร (เห็นบนจอ) | สถานะ |
 |---|---|---|
-| [`/owner/dashboard`](screenshots/owner__dashboard.png) | "ยินดีต้อนรับ {ชื่อผู้ดูแล}" + ข้อมูลร้าน (รหัสร้าน) + การ์ด 4 ใบ (ทะเบียนยา/บุคลากร/ตั้งค่าร้าน/หน้าปฏิบัติงาน) | 🟠 PHARM-21-02 (ยังไม่มี sidebar จริง) |
+| [`/owner/dashboard`](screenshots/owner__dashboard.png) | "ยินดีต้อนรับ {ชื่อผู้ดูแล}" + ข้อมูลร้าน (รหัสร้าน) + การ์ด 4 ใบ (ทะเบียนยา/บุคลากร/ตั้งค่าร้าน/หน้าปฏิบัติงาน) | ✅ PHARM-21-02 FIXED 2026-12-24 (`a98180f` owner sidebar มาตรฐาน: 270px/drawer/header 96px/เมนู 16px/44px) |
 
 ## 3) Staff Workspace (sidebar)
 

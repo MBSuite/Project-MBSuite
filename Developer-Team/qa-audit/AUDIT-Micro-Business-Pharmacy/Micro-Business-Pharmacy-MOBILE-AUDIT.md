@@ -56,7 +56,7 @@
 | [ความเป็นส่วนตัว `/privacy`](screenshots-mobile/privacy.png) | 0 | 0 | ✅ |
 | [ช่วยเหลือ `/help`](screenshots-mobile/help.png) | 0 | 0 | ✅ |
 | [ข้อมูลทางกฎหมาย `/legal`](screenshots-mobile/legal.png) | 0 | 0 | ✅ |
-| [Owner dashboard `/owner/dashboard`](screenshots-mobile/owner__dashboard.png) | 0 | 0 | 🟠 MOB-21-02 (ลิงก์ออกจากระบบ 38px) |
+| [Owner dashboard `/owner/dashboard`](screenshots-mobile/owner__dashboard.png) | 0 | 0 | 🟠 MOB-21-02 (drawer/44px ใหม่ `a98180f` ตรวจ local 320/390 แล้ว; ภาพยังเป็นก่อนแก้) |
 | [Staff dashboard `/staff/dashboard`](screenshots-mobile/staff__dashboard.png) | 0 | 0 | 🟠 MOB-21-02, MOB-21-04, MOB-21-05 |
 | [POS `/staff/pos`](screenshots-mobile/staff__pos.png) | 0 | 0 | 🟠 MOB-21-02 (select 41px) |
 | [ใบสั่งยา `/staff/prescriptions`](screenshots-mobile/staff__prescriptions.png) | 0 | 0 | 🟠 MOB-21-02 |
