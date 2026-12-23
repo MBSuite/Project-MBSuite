@@ -7,6 +7,7 @@
   `ALTER TABLE mbs_fnb_users ADD COLUMN IF NOT EXISTS token_version integer NOT NULL DEFAULT 0;`
 - ตรวจหลังแก้: `token_version | integer | NOT NULL | default 0` มีอยู่จริง
 - Docker local: sync จาก Neon แล้ว (`scripts/sync-docker-from-neon.sh fnb`) พบคอลัมน์เดียวกัน
+- **หมายเหตุสิทธิ์ (เจ้าของยืนยัน 2026-12-24):** `ALTER` สำเร็จเพราะ Neon MCP ต่อด้วย role ที่เป็น **เจ้าของตาราง (table owner)** อยู่แล้ว — **ไม่ต้องโอน ownership** และ **ไม่ต้องรีเซ็ตรหัสผ่าน/secret** ใด ๆ
 - **ต่อไป:** แจ้ง FNB dev ใส่ `tokenVersion` ใน JWT + ตรวจกับ DB + increment ตอน logout/เปลี่ยนรหัส (เป็นงานโค้ด)
 
 ## 2) Rate limiter shared store — ⏳ รอเจ้าของตัดสินใจ
