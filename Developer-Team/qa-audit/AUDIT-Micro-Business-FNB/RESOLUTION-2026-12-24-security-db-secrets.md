@@ -52,3 +52,10 @@
   - อัปเดต call site 6 จุดให้ await (login, register, customer login/register)
 - ตรวจ: `pnpm typecheck` ผ่าน · `pnpm build` ผ่าน
 - สิ่งที่เหลือ (ของเจ้าของ): ตั้ง `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` ใน Vercel ถ้าต้องการให้ตัวนับแชร์ทุก instance (ถ้าไม่ตั้ง ยังใช้ in-memory ต่อ instance ตามเดิม)
+
+## 9) Rate limiter ตามมาตรฐานกลาง (2026-12-24) หลัง MBA สร้างตาราง
+- อัปเดต: MBA สร้าง `mbs_fnb_rate_limits (key text PK, window_start timestamptz, count integer)` บน Neon + docker local แล้ว (มาตรฐาน `Developer-Team/qa-audit/RATE-LIMIT-STANDARD-2026-12-24.md`)
+- FNB commit `15737d1`: เปลี่ยน shared store เป็นตาราง Postgres ด้วย atomic upsert (fixed window) ตามมาตรฐาน, ตัด Upstash/Redis ออก, คง fallback in-memory + sweep/limit memory
+- ทดสอบ SQL จริงกับ DB local (docker): `limit=2` → ครั้งที่ 1 `ok:true remaining:1`, ครั้งที่ 2 `ok:true remaining:0`, ครั้งที่ 3 `ok:false` ✅
+- ตรวจ: `pnpm typecheck` ผ่าน · `pnpm build` ผ่าน · eslint ผ่าน
+- สถานะ: โค้ดเสร็จ **รอ deploy**
