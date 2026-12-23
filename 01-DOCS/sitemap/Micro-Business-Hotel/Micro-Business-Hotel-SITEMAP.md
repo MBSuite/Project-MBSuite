@@ -163,26 +163,26 @@
 |---|---|---|
 | Terms: ทรัพย์สินทางปัญญา + คืนเงิน/ยกเลิก | ✅ **แก้แล้วจริง** — เพิ่มข้อ 10 (IP) และ 11 (คืนเงิน/ยกเลิก, 30 วัน, อีเมล) + ชื่อบริษัทจริง | `/terms` deployed (screenshots-retest/terms.png) |
 | Privacy: ชื่อบริษัท/ที่อยู่/อีเมล/ระยะเก็บ/DPO | ✅ **แก้แล้ว** — ระบุบริษัทจริง, เก็บ 90 วัน/ภาษี 5 ปี, หัวข้อ 10 DPO + อีเมล PDPA | `/privacy` deployed |
-| Legal: ข้อมูลบริษัท | 🟠 **บางส่วน** — ชื่อ/ที่อยู่/เลขผู้เสียภาษี/อีเมลจริงแล้ว แต่ยังเหลือ `[เบอร์โทร]` | `/legal` deployed |
+| Legal: ข้อมูลบริษัท | ✅ **แก้แล้ว** — ชื่อ/ที่อยู่/เลขผู้เสียภาษี/อีเมลจริง และ deployed ไม่มี `[เบอร์โทร]` แล้ว | `/legal` deployed |
 | Help: ช่องทางติดต่อ | ✅ **แก้แล้ว** — มี `mailto:grids@microtronic.biz` + ฟอร์มส่งข้อความ (1 ฟอร์ม) | `/help` deployed (screenshots-retest/help.png) |
 | Sidebar: ลิงก์ Terms/Privacy | ✅ **แก้แล้วและยืนยัน deployed** — sidebar มี 9 เมนู รวม `/terms` และ `/privacy` (และ `/help`) | คลิกจริงหลังล็อกอินร้าน RAH7KZH |
 | Settings: input ไม่มี label | ✅ **แก้แล้วและยืนยัน deployed** — ตรวจแล้วไม่เหลือ input/select/textarea ที่ไม่มีชื่อ 0 จุด | หน้า `/staff/settings` |
 | เป้ากดบนจอสัมผัส ≥44px | ✅ **แก้แล้วและยืนยัน deployed** — หน้าตาราง rooms/bookings/housekeeping/settings ไม่เหลือเป้ากด <44px (0 จุด), เมนู drawer สูง 44px ทุกอัน | วัดที่ 390px touch |
 | Register checkbox 40px | ✅ แก้แล้ว (สูง 44px) | วัดจริง |
-| Contrast ข้อความรอง | ❌ **ยังไม่แก้** — วัดได้ 10 จุดที่ `/` และ 5 จุดที่ `/login` ต่ำกว่า 4.5:1 (สีข้อความรองไม่ได้ถูกแก้ใน commit) | สคริปต์คำนวณ WCAG ratio |
-| LCP ~2.5s | ❌ ยังไม่แก้ (dev ระบุเอง) | — |
-| PWA / ติดตั้งเป็นแอป | ❌ **ยังไม่มี** — `/manifest.webmanifest` = 404 | request deployed |
-| Login rate limit | 🟠 **มีโค้ดแล้วแต่ยังไม่ทำงานจริง** — 30/IP และ 10/อีเมล ต่อ 5 นาที แต่เป็น in-memory ต่อ instance (dev ยิงผิด 12 ครั้งได้ 401 ทุกครั้ง; ผมไม่ทดสอบ brute-force บนระบบจริง) | `app/api/auth/login/route.ts` (diff) |
-| Rate limiter shared store | ❌ ยังไม่ทำ (root cause ของข้อบน) | `lib/rate-limit.ts` |
+| Contrast ข้อความรอง | ✅ **แก้แล้วและ deployed** — `6b66001` ปรับสี 7 หน้า · วัดซ้ำ 2026-12-23: `/`, `/login`, `/register` = 0 จุดต่ำกว่า 4.5:1 (เดิม 10/5/3) | สคริปต์คำนวณ WCAG ratio |
+| LCP | ✅ **landing ผ่าน** — วัดเอง 2026-12-23: 1.60s (360px) · 1.58s (1440px) ต่ำกว่า 2.5s · dashboard ยังไม่ได้วัดแยก (ไม่มีบัญชีทดสอบในเครื่องนี้) | PerformanceObserver |
+| PWA / ติดตั้งเป็นแอป | ✅ manifest มีแล้ว — `/manifest.webmanifest` = 200 (service worker ยังไม่มี) | request deployed |
+| Login rate limit | ✅ **shared DB-backed** — `02bf024` ใช้ตาราง `mbs_hotel_rate_limits` แบบ atomic upsert · dev ยืนยัน deployed 401×10 → 429×2 (ไม่ทดสอบ brute-force ซ้ำบน production) | `lib/shared-rate-limit.ts` |
+| Rate limiter shared store | ✅ ทำแล้ว (ฐานข้อมูลโมดูล) | `lib/shared-rate-limit.ts` |
 | Image proxy: content-type สะท้อนอะไรก็ได้ | ✅ **แก้แล้ว** — allowlist raster + `nosniff` + `Cache-Control: private` | commit `08e9d25` |
-| Image proxy: ไม่ตรวจสิทธิ์/tenant | ❌ **ยังไม่แก้** — ยังไม่มี `requireRole`/ตรวจ pathname ว่าเป็นของร้านใน session (SEC-21-02 ส่วนหลัก) | โค้ด route ปัจจุบัน |
+| Image proxy: ไม่ตรวจสิทธิ์/tenant | ✅ **แก้แล้วและ deployed** — `c63b72d` ใช้ `requireRole` + ตรวจ prefix `product-images/<shop>` · ทดสอบไม่ล็อกอิน = 401 | route ปัจจุบัน |
 | CSP / กันฝัง iframe | 🟠 **บางส่วน** — deployed มี `frame-ancestors 'none'`, `X-Frame-Options: DENY` ✅ แต่ CSP ไม่มี `default-src`/`script-src` จึงกัน XSS ได้จำกัด | curl header + `next.config.ts` |
 | รหัสผ่านพนักงานขั้นต่ำ 8 | ✅ **แก้แล้ว** ทั้ง create และ update | `app/api/users/route.ts:63`, `[id]/route.ts:13` |
-| Revoke JWT ตอน logout | ❌ ยังไม่แก้ | — |
-| Upload ตรวจ magic bytes | ❌ ยังไม่แก้ | — |
-| แจ้งอีเมลซ้ำ (enumeration) | ❌ ยังไม่แก้ | — |
+| Revoke JWT ตอน logout | 🟠 **API ผ่าน · หน้ายังไม่ผ่าน** — `46ab317`/`token_version` (production column applied) · ทดสอบ `/api/rooms` 200 → 401 หลัง logout · แต่ `/staff/*` ใช้ `getSession` + Prisma ตรง ๆ ไม่ตรวจ `tokenVersion` จึงยังเปิดด้วยคุกกี้เก่าได้ | `app/staff/layout.tsx` |
+| Upload ตรวจ magic bytes | ✅ **แก้แล้ว** — `02bf024` ตรวจ signature + จำกัด 4MB (ตรวจจากโค้ด ยังไม่รัน runtime) | `app/api/upload/route.ts` |
+| แจ้งอีเมลซ้ำ (enumeration) | ❌ ยังไม่แก้ — ต้องมี flow ยืนยันอีเมล | `app/api/register/route.ts` |
 
-**สรุปให้พี่ฆัง:** dev แก้จริงและยืนยันบน deployed แล้ว **10 เรื่อง** (Terms, Privacy, Help, sidebar Terms/Privacy, settings label, เป้ากด 44px, checkbox, content-type ของ image proxy, รหัสผ่าน 8) · แก้บางส่วน 2 เรื่อง (Legal ยังขาดเบอร์โทร · CSP ยังไม่มี script-src) · **ยังไม่ผ่าน 6 เรื่อง** (contrast, LCP, PWA manifest, login rate limit จริง, image proxy สิทธิ์, revoke JWT, upload magic bytes)
+**สรุปให้พี่ฆัง (อัปเดต 2026-12-23):** ปิดได้แล้วเกือบทั้งหมด — Terms/Privacy/Help/sidebar/settings label/เป้ากด/checkbox/รหัสผ่าน 8/manifest/เบอร์โทร/contrast/rate limit (shared DB)/upload magic bytes/image proxy สิทธิ์+tenant/LCP landing · **ยังเหลือ 3 เรื่อง:** CSP `script-src` · register email enumeration · JWT revoke ที่ยังไม่ครอบหน้า `/staff/*` (API ปิดแล้ว) · dashboard LCP ยังต้องวัดแยก
 
 **หมายเหตุภาพ:** `screenshots-retest/` มีหน้า public ที่เปิดได้โดยไม่ล็อกอิน (home, login, register, terms, privacy, legal, help + mobile 5 หน้า) และหน้า staff หลังล็อกอินร้านทดสอบ RAH7KZH (dashboard, rooms, bookings, housekeeping, settings + mobile 5 หน้า + เมนูเปิด)
 
