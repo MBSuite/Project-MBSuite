@@ -89,7 +89,13 @@
 ## ข้อมูลในระบบตอนตรวจ (2026-12-23)
 ร้านทดสอบ `RLBZU6N` มีข้อมูลจริงบน deployed: โต๊ะ 1 (**"โต๊ะ เค้าเตอร์"** ตามที่ระบบสร้าง) · พนักงาน 4 บัญชี · เมนู 0 · วัตถุดิบ 0 · สูตร 0 · สมาชิก 0 · ออเดอร์/บิล 0 · ยอดขายวันนี้ ฿0.00 (คลิกดูแต่ละหน้าแล้ว)
 
-> หมายเหตุ: ภาพหลักฐานใน `screenshots/` (เช่น `menu__97a04553.png`, `staff__tables__97a04553__print.png`) ถ่ายเมื่อ 2026-12-21 16:53 ก่อนรอบที่สมัครร้าน `RLBZU6N` ใหม่ จึงอาจเป็นภาพของร้านทดสอบอื่น (`97a04553`) ไม่ใช่ `RLBZU6N` — อย่าอ้างปนกัน
+## รีวิวรอบ 6 (2026-12-23, browser จริง)
+- ลบ screenshot เก่าทั้งหมดใน `screenshots/` แล้วถ่ายใหม่ครบ 32 ไฟล์ (ชื่อเดิมตาม sitemap) จาก deployed `https://micro-business-fnb.vercel.app`
+- เปิด/ตรวจทุก route ใน sitemap; คลิกจริงและกรอกข้อมูลจริงบนฟอร์มหลัก (staff login form, customer login/register, help, add menu/ingredient/recipe/expense/user/customer, settings tabs/category, add-table form)
+- ยืนยันยังเปิด: FNB-21-06 ("เค้าเตอร์") และ FNB-21-07 (ฟอร์มเพิ่มโต๊ะไม่มีปุ่มยกเลิก/Escape ไม่ปิดเมื่อกด Escape)
+- ข้อจำกัด: `queue/c82598f7` และ `receipt/c82598f7` redirect (ไม่มีออเดอร์จริงในร้าน RLBZU6N) จึงเก็บภาพสถานะจริงที่เกิดขึ้น; `menu__97a04553.png` / `staff__tables__97a04553__print.png` ใช้ token/ID เดิมตามชื่อไฟล์ (อาจคนละร้าน)
+
+> หมายเหตุ: ภาพใน `screenshots/` ถูกแทนที่ด้วยภาพใหม่รอบ 6 (2026-12-23) แล้ว ชื่อไฟล์คงเดิมเพื่อให้ลิงก์ใน sitemap ใช้ได้ต่อเนื่อง
 
 ## ไฟล์อ้างอิง
 `Micro-Business-FNB-SITEMAP.md` (สำเนาในโฟลเดอร์นี้ ; ต้นฉบับเดิม `01-DOCS/sitemap/Micro-Business-FNB/` ถูกลบแล้วตาม `git status`) · `FNB-SITEMAP-FIXES-2026-12-21.md`
