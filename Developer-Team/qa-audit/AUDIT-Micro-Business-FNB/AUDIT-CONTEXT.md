@@ -20,7 +20,7 @@
 | `read 00-PRODUCTS/Micro-Business-FNB/lib/rate-limit.ts:7-36` | `buckets = new Map` ; `getClientIp` คืน `"unknown"` เมื่อไม่ตั้ง `TRUST_PROXY_HEADERS=1` | BACKLOG S4: FNB ยัง in-memory |
 | `read 00-PRODUCTS/Micro-Business-FNB/app/api/auth/login/route.ts:34-35` | `checkRateLimit` IP 30/5นาที + email 10/5นาที ; `:58` คืน `SHOP_CODE_REQUIRED` | FNB-21-05 / security login limit |
 | `read 00-PRODUCTS/Micro-Business-FNB/app/login/page.tsx:45` | `if (data.code === "SHOP_CODE_REQUIRED") setNeedsShopCode(true)` | ช่องรหัสร้านโชว์เฉพาะอีเมลใช้ร่วมหลายร้าน |
-| `read 00-PRODUCTS/Micro-Business-FNB/app/api/images/[...pathname]/route.ts` | allowlist raster + `nosniff` ; ไม่มี `getSession`/company filter | security: `/api/images` ยังไม่มี tenant auth |
+| `read 00-PRODUCTS/Micro-Business-FNB/app/api/images/[...pathname]/route.ts` | allowlist raster + `nosniff` + `requireRole` + ตรวจ prefix `product-images/<shop>` + cache private (FNB `c096ef6`) | security: `/api/images` แก้ tenant auth แล้ว (รอ deploy) |
 | `read 00-PRODUCTS/Micro-Business-FNB/app/api/upload/route.ts:25-31,36-41,81-86` | `isRealImage` ตรวจ magic bytes JPG/PNG/GIF/WebP/AVIF + `requireRole("admin")` + 4MB | BACKLOG S6: FNB ตรวจครบแล้ว ไม่ใช่ "บางส่วน" |
 | `read 00-PRODUCTS/Micro-Business-FNB/components/staff/shell.tsx:94,107` | `min-h-[44px]` / `min-h-11` ; `:73-83` ไม่มี Escape/focus trap | BACKLOG U3 (FNB ทำแล้วบางส่วน) / U2 (ยังไม่ทำ) |
 | `read 00-PRODUCTS/Micro-Business-FNB/app/order/page.tsx:22-33`, `components/order/takeaway-counter-notice.tsx`, `lib/data/qr.ts:52-59`, `git show c52e898` | เจ้าของตัดสินใจ 2026-12-17 ปิด takeaway self-order ผ่าน QR → หน้า `/order?channel=takeaway` แสดง "สั่งกลับบ้านที่เคาน์เตอร์" | AUDIT.md §8.1 เป็น historical (มติเปลี่ยน ไม่ใช่ defect เปิด) |
@@ -55,7 +55,7 @@
 เพิ่มเติม (`8978ee6`, `f17695c`, `2fd6fc3`, `40fa114`, `078789e`): ชื่อนิติบุคคล/ที่อยู่/เลขผู้เสียภาษีจริง · Help มีอีเมลจริง + ฟอร์มส่งเรื่อง · เติม jurisdiction/retention · ลบ placeholder เบอร์โทร (ซอร์ส) · ช่องรหัสร้านในหน้า login (ซอร์ส) · /legal ใน sidebar
 
 ## ยังเปิดอยู่ / ยังไม่ได้ตรวจ
-- `/api/images` ยังไม่มี tenant auth (ตรวจซ้ำ 2026-12-23)
+- `/api/images` แก้ tenant auth ในโค้ดแล้ว (FNB `c096ef6`) — รอ deploy
 - shared rate limit (in-memory) · JWT revoke
 - ~~deployed `/login` ไม่มีช่อง "รหัสร้าน"~~ → **ตรวจ live แล้วไม่ใช่บั๊ก:** ช่อง "รหัสร้าน" ปรากฏหลังกดล็อกอินด้วย shared email (เช่น `admin@menu.local`) ตามที่ออกแบบ
 - contrast/keyboard/screen reader ยังไม่ครบ

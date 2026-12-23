@@ -135,12 +135,12 @@
 | Security headers | ✅ แก้แล้ว (`f53df8b`) | deployed ส่ง `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy`, `permissions-policy` (ตรวจด้วย `curl -sI` จริง 2026-12-23) |
 | Login rate limit | ✅ แก้แล้ว | `app/api/auth/login/route.ts:34-35` — IP 30 ครั้ง/5 นาที, อีเมล 10 ครั้ง/5 นาที |
 | `/api/images` content-type | ✅ แก้แล้ว | allowlist เฉพาะภาพ raster + `nosniff` + `Content-Disposition: inline` (`route.ts:22-36`) ; **auth/tenant scope ยังเปิด** (ดูแถวถัดไป) |
-| `/api/images` auth/tenant scope | 🟠 ยังเปิด | ยังไม่มี `getSession`/company filter ก่อน `get(pathname)` (ตรวจซ้ำรอบ 4) |
-| Rate limiter in-memory / IP `unknown` | 🟠 ยังไม่เปลี่ยน | `lib/rate-limit.ts` ล่าสุดยังเป็น `6a21dab` |
-| Session JWT revoke ไม่ได้ | 🟠 ยังไม่เปลี่ยน | `lib/auth/session.ts` ล่าสุดยังเป็น `6a21dab` |
-| SESSION_SECRET ใช้ร่วมหลายบทบาท | ⚪ ยังไม่เปลี่ยน | ไม่มีหลักฐานการแยกคีย์ |
-| CSRF token | ⚪ ยังไม่เปลี่ยน | ยังพึ่ง SameSite=Lax |
-| intl-sync static token | ⚪ ยังไม่เปลี่ยน | HMAC ยังเป็น optional |
+| `/api/images` auth/tenant scope | ✅ แก้โค้ดแล้ว `c096ef6` (รอ deploy) | เพิ่ม `requireRole` + ตรวจ prefix ร้าน + `Cache-Control: private` |
+| Rate limiter in-memory / IP `unknown` | 🟠 ยังเปิด — ส่งต่อ MBA | ต้องมี shared store: `AUDIT-Micro-Business-Admin/FNB-HANDOFF-2026-12-24-security-db-secrets.md` |
+| Session JWT revoke ไม่ได้ | 🟠 ยังเปิด — ต้องมีคอลัมน์ DB | ต้อง `token_version` บน `mbs_fnb_users` (handoff ถึง MBA) |
+| SESSION_SECRET ใช้ร่วมหลายบทบาท | ⚪ ยังเปิด — env | ต้องแยก secret ใน Vercel (handoff) |
+| CSRF token | ✅ เสริมแล้ว `c096ef6` | ปฏิเสธ cross-site Origin/Sec-Fetch-Site บน API writes |
+| intl-sync static token | ⚪ ยังเปิด — env | HMAC optional จนกว่าจะตั้ง `BRANCH_SYNC_HMAC_SECRET` (ปลายทาง fail closed) |
 | `/api/auth/me` role จาก JWT | ⚪ ยังไม่เปลี่ยน | ยังคืนค่าจาก session payload |
 
 > งานที่ยังเปิดทั้งหมดถูกรวมไว้ที่ `Developer-Team/dev-queue/BACKLOG-2026-12-23.md` (commit `3474638`)
