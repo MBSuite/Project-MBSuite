@@ -221,31 +221,63 @@
 | LIVE-23-01 | 🟠 Major | `/staff/bookings` | กด "เช็กเอาต์" ของการจองที่ยังไม่ถึงวันเช็กอิน (24 ธ.ค.) แล้วหน้าเว็บไม่เปลี่ยน · API ตอบ `400 {"error":"วันเช็กเอาต์ต้องอยู่หลังวันเช็กอิน"}` · ระบบยอมให้กด "เช็กอิน" ล่วงหน้าได้ทั้งที่ยังไม่ถึงเวลา | PATCH 400 + หน้าเว็บไม่เปลี่ยน · **เกณฑ์เดิม `[role=alert]` ว่างใช้ไม่ได้**: โค้ด `app/staff/bookings/page.tsx:154` แจ้งด้วย `window.alert()` (native dialog ไม่สร้าง `[role=alert]` ใน DOM) → ต้อง retest โดยดู native dialog จริง ไม่ใช่สรุปจาก DOM |
 | LIVE-23-02 | 🟠 Major | `/staff/housekeeping` | กด "สร้างงาน" โดยยังไม่เลือกห้อง → ไม่มี request ส่งออก | **ขัดกับโค้ดปัจจุบัน**: `app/staff/housekeeping/page.tsx:134` มี `required` และ `createTask()` (บรรทัด 58–60) เรียก `setFormError("กรุณาเลือกห้อง")` พร้อมแสดงข้อความ (บรรทัด 162) → ต้อง retest deployed ก่อนยืนยันว่ายังเกิด หรือเป็นสถานะเก่าก่อน dev แก้ |
 
-## 11) รีวิวใหม่ (2026-12-23) — หลังลบภาพเก่าและถ่ายหลักฐานใหม่
+## 11) รีวิวใหม่ (2026-12-23/24) — หลังลบภาพเก่าและถ่ายหลักฐานใหม่
 
-> MODE: TESTER · deployed จริง `https://micro-business-hotel.vercel.app` · browser automation (Playwright + Chromium headless) · คลิก/กรอกจริง · ภาพหลักฐานใหม่อยู่ใน `screenshots/` และ `screenshots-mobile/` (ภาพเก่าถูกลบก่อนรัน)
+> MODE: TESTER + DEV (อ่าน/รันทดสอบ ไม่แก้โค้ดแอป) · deployed จริง `https://micro-business-hotel.vercel.app` · Chromium headless (Playwright) คลิก/กรอกจริง · ภาพหลักฐานใหม่: `screenshots/` + `screenshots-mobile/` (ภาพเก่าถูกลบก่อนถ่ายใหม่)
 
-### สิ่งที่ทำจริง
-- เปิดทุกหน้า public 7 หน้า (desktop + mobile): `/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help` → 200, มี `h1`, ไม่พบ horizontal overflow (1440px/390px)
-- สมัครร้านทดสอบใหม่ผ่านฟอร์มจริง (กรอกชื่อโรงแรม/ชื่อผู้ดูแล/อีเมล/รหัสผ่าน/ยอมรับเงื่อนไข) → API `POST /api/register` ตอบ 201 และหน้าแสดงรหัสร้าน (สังเกต: ใช้เวลารอ ~5–8 วินาที)
-- ล็อกอินด้วยบัญชีทดสอบที่สมัคร → API `POST /api/auth/login` ตอบ 200 (มี user JSON + ตั้ง session cookie) แต่ **หน้าไม่ redirect** ไป `/staff/dashboard` (ยังค้างที่ `/login`) · หลักฐาน: [screenshots/login-after-submit.png](screenshots/login-after-submit.png)
-- workaround: เปิด `/staff/dashboard` โดยตรงหลังล็อกอินสำเร็จ → เข้าได้และเห็นหน้า staff
-- เปิดทุกหน้า staff 6 หน้า (desktop + mobile): `/staff/dashboard`, `/staff/rooms`, `/staff/bookings`, `/staff/housekeeping`, `/staff/users`, `/staff/settings` → โหลดได้, ไม่พบ horizontal overflow (390px)
-- คลิก "+ เพิ่มห้อง" เปิด modal กรอกจริง (เลขห้อง/ราคา/เลือกประเภท/สถานะ) และกดบันทึก · หลักฐาน: [staff__rooms-modal.png](screenshots/staff__rooms-modal.png), [staff__rooms-filled.png](screenshots/staff__rooms-filled.png), [staff__rooms-after-create.png](screenshots/staff__rooms-after-create.png)
-- เปิดฟอร์มการจอง กรอกชื่อผู้เข้าพัก/วันเวลา แล้วกดสร้าง · หลักฐาน: [staff__bookings-filled.png](screenshots/staff__bookings-filled.png), [staff__bookings-after-create.png](screenshots/staff__bookings-after-create.png)
-- เปิดฟอร์มแม่บ้าน กรอกหมายเหตุแล้วกดสร้างงาน · หลักฐาน: [staff__housekeeping-filled.png](screenshots/staff__housekeeping-filled.png), [staff__housekeeping-after-create.png](screenshots/staff__housekeeping-after-create.png)
-- กรอกฟอร์มช่วยเหลือ (`/help`) จริง (ไม่กดส่งเพื่อไม่สแปม inbox) · หลักฐาน: [help-filled.png](screenshots/help-filled.png)
-- Mobile: เปิด drawer เมนูได้จริง · หลักฐาน: [screenshots-mobile/staff__menu-open.png](screenshots-mobile/staff__menu-open.png)
+### 11.1 ล็อกอินตาม TEST-DATA-MASTER (2026-12-24)
 
-### ปัญหาที่พบ (จากรีวิวรอบนี้)
-
-| ID | ระดับ | หน้า | สิ่งที่พบ | หลักฐาน |
+| บัญชี | ร้าน | Role | API login | หลังกด submit |
 |---|---|---|---|---|
-| LIVE-23-03 | 🔴 Blocker UX | `/login` | กรอกข้อมูลถูกต้องแล้วกด "เข้าสู่ระบบ" → API ตอบ 200 + session cookie ถูกตั้ง แต่หน้า **ไม่ redirect** ไป `/staff/dashboard` (ค้างหน้า login) ผู้ใช้ต้องรู้ URL เองจึงจะเข้าได้ | [login-filled.png](screenshots/login-filled.png), [login-after-submit.png](screenshots/login-after-submit.png) + ตรวจ API response 200 ในรันจริง |
-| LIVE-23-04 | 🟠 Major UX | `/register` | หลังกดสมัคร หน้าแสดง "กำลังสมัคร..." นาน (~5–8s) ก่อนแสดงผลสำเร็จ ไม่มี progress ที่ชัดระหว่างรอ (อาจทำให้ผู้ใช้กดซ้ำ/คิดว่าค้าง) | [register-filled.png](screenshots/register-filled.png), [register-after-submit.png](screenshots/register-after-submit.png) + API 201 ใช้เวลาหลายวินาที |
+| U08 `owner.hotel@exb.example.test` | `RHABAAX` | admin | ✅ 200 | 🔴 ค้างหน้า `/login` (ไม่ redirect) แต่ cookie ถูกตั้ง → เปิด `/staff/*` ต่อได้ |
+| U09 `kitchen.hotel@exb.example.test` | `RHABAAX` | kitchen | ✅ 200 | บางรอบ redirect ได้ / บางรอบค้าง `/login` |
+| U10 `cashier.hotel@exb.example.test` | `RHABAAX` | cashier | ✅ 200 | บางรอบ redirect ได้ / บางรอบค้าง `/login` |
 
-### ข้อจำกัดของรีวิวรอบนี้
-- ไม่ได้ทดสอบบน browser จริงแบบมีหน้าจอ (ใช้ headless Chromium) และไม่ได้ทดสอบ Safari/Firefox
-- ไม่ได้วัด LCP/INP field data; ไม่ได้ทดสอบ screen reader
-- การสร้าง booking/housekeeping ในรอบนี้ขึ้นกับสถานะห้องที่สร้างสำเร็จใน session เดียวกัน (หลักฐานเป็นภาพฟอร์ม+ผลหลัง submit)
-- บัญชีทดสอบที่สร้างระหว่างรีวิวเป็นข้อมูลทดสอบ 100% (รหัสร้าน `RUX3E8V`, อีเมล `qa3.1798009285867@example.com`)
+- หมายเหตุ: ก่อนหน้านี้ (2026-12-23 เช้า) U08–U10 ตอบ **401** ทั้งหมด; หลังข้อมูลใน Neon ครบแล้ว ตอบ **200** ทั้งหมด ✅
+- **LIVE-23-03 (🔴 ยังเกิด, ไม่แน่นอน):** API login 200 + cookie ตั้งแล้ว แต่ UI ไม่พาไป `/staff/dashboard` (ค้าง `/login`) — หลักฐาน `screenshots/login-after-submit.png`
+- U08–U10 ใช้รหัสจาก `TEST-DATA-MASTER.md` (Test@EX2608–2610) และร้าน `RHABAAX`
+
+### 11.2 สิทธิ์ตามบทบาท (ทุกหน้า 6 หน้า × 3 บทบาท)
+
+| บทบาท | เมนูที่เห็น (sidebar) | หน้าที่ยิง API ผ่าน | หน้าที่เปิดได้แต่ API ถูกปฏิเสธ |
+|---|---|---|---|
+| admin (U08) | 10 | dashboard, rooms, bookings, housekeeping, users, settings | — |
+| kitchen (U09) | 1 (dashboard) | dashboard | rooms/bookings/housekeeping/users = **403**, settings = 200 (categories) แต่ core-link 403 |
+| cashier (U10) | 4 (dashboard, rooms, bookings, housekeeping) | dashboard, rooms, bookings, housekeeping | users = **403**, settings = 200 (categories) แต่ core-link 403 |
+
+**Finding LIVE-24-01 (🟠 Major, authorization/UX):** หน้า `/staff/users`, `/staff/rooms`, `/staff/bookings`, `/staff/housekeeping`, `/staff/settings` **ไม่ตรวจ role ที่ระดับหน้า** — พนักงาน kitchen/cashier พิมพ์ URL ตรงก็เปิดหน้าได้เต็มรูปแบบ (แม้ API ตอบ 403) ทำให้เห็นหน้าจอว่าง/โหลดไม่ขึ้นโดยไม่มีข้อความ "ไม่มีสิทธิ์" · หลักฐาน `screenshots/u09-staff__rooms.png`, `u09-staff__users.png`, `u10-staff__users.png`, `u10-staff__settings.png`
+
+**Finding LIVE-24-02 (🟠 Major, error handling):** cashier กดเพิ่มหมวดหมู่ใน `/staff/settings` → API `POST /api/categories` = **403** และหน้าเด้ง native alert ว่า **"Failed to fetch"** (ภาษาอังกฤษดิบ ไม่บอกว่าไม่มีสิทธิ์) · หลักฐาน `screenshots/u10-settings-after-action.png` + dialogs ที่บันทึกจากรันจริง
+
+### 11.3 ฟีเจอร์ที่ทำจริงได้ (คลิก/กรอกจริง)
+
+| การกระทำ | admin U08 | cashier U10 |
+|---|---|---|
+| สร้างห้อง (`POST /api/rooms`) | ✅ 201 | ✅ 201 |
+| ดูรายการห้อง/การจอง/แม่บ้าน | ✅ | ✅ |
+| สร้างการจอง (`POST /api/bookings`) | ✅ (สร้างสำเร็จจากฟอร์ม) | ✅ (สร้างสำเร็จ; ลองซ้ำห้อง/ช่วงเดิม = **409 ถูกต้อง**) |
+| เช็กอิน/เช็กเอาต์ (`PATCH /api/bookings/[id]`) | ✅ เช็กอินได้ (PATCH 200) | ✅ มีปุ่มหลัง reload (ดูภาพ `u10-bookings-after-*`) |
+| สร้างงานแม่บ้าน + ปิดงาน (`POST/PATCH /api/housekeeping`) | ✅ 201 + 200 | ✅ 201 |
+| เพิ่มพนักงาน (`POST /api/users`) | ⛔ **403** จำนวนผู้ใช้ครบ 2 บัญชีตาม license (ไม่ใช่บั๊ก — แสดงข้อความถูกต้อง) | หน้าเปิดได้ แต่ API 403 |
+| เพิ่มหมวดหมู่ (`POST /api/categories`) | ✅ 201 | ⛔ 403 + alert "Failed to fetch" (LIVE-24-02) |
+
+### 11.4 Mobile (390×844)
+
+- ทุกหน้า staff 6 หน้า: ไม่พบ horizontal overflow (scrollWidth = clientWidth = 390) ✅
+- drawer เมนูเปิด/ปิดได้จริง ✅ · หลักฐาน `screenshots-mobile/staff__menu-open.png`
+- ภาพ mobile ทุกหน้า: `screenshots-mobile/{home,login,register,terms,privacy,legal,help,staff__*}.png`
+
+### 11.5 สรุปปัญหาที่เปิดอยู่
+
+| ID | ระดับ | สรุป |
+|---|---|---|
+| LIVE-23-03 | 🔴 | ล็อกอินสำเร็จ (200+cookie) แต่หน้าไม่ redirect ไป `/staff/dashboard` |
+| LIVE-24-01 | 🟠 | หน้า staff ไม่ตรวจ role ที่ระดับหน้า (kitchen/cashier เปิดหน้า admin ได้ผ่าน URL; API 403) |
+| LIVE-24-02 | 🟠 | cashier เพิ่มหมวดหมู่ → alert ดิบ "Failed to fetch" แทนข้อความไม่มีสิทธิ์ |
+| LIVE-23-04 | 🟠 | register รอ ~5–8 วินาที ระหว่างแสดง "กำลังสมัคร..." |
+
+### 11.6 ข้อจำกัด
+
+- Chromium headless เท่านั้น; ไม่ได้ทดสอบ Safari/Firefox/Edge, screen reader, zoom 200%, INP field data
+- ตรวจแบบคลิกจริงบน deployed; ไม่ได้ตรวจ Neon DB โดยตรง (workspace `.env` ชี้ localhost ไม่ใช่ Neon)
+- ข้อมูลที่สร้างระหว่างทดสอบ (ห้อง/การจอง/งานแม่บ้าน/ร้านทดสอบ) เป็นข้อมูลทดสอบ 100% ตามกฎ MBSuite

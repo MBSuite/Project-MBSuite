@@ -6,7 +6,7 @@
 - แอป: Micro-Business-Hotel (โมดูลโรงแรม/ที่พัก) — repo `Micro-Business-Hotel`
 - URL: https://micro-business-hotel.vercel.app
 - สภาพแวดล้อม: deployed · desktop + mobile 390/320
-- บัญชีทดสอบ: `qa.test.hotel.*` = retired · บัญชีใน `TEST-DATA-MASTER.md` (U04–U20) = 401 บน deployment นี้ · ร้านทดสอบที่ใช้ตรวจล่าสุด `RAH7KZH`
+- บัญชีทดสอบ: `qa.test.hotel.*` = retired · บัญชี `TEST-DATA-MASTER.md` U08–U10 (`RHABAAX`) = **ล็อกอินได้ 200 แล้ว (2026-12-24)** หลังข้อมูลใน Neon ครบ · ร้านทดสอบอื่นที่เคยใช้ `RAH7KZH`, `RUX3E8V`
 
 ## ขอบเขตที่ตรวจแล้ว
 13 route patterns · ภาพ desktop/mobile 13/13 · UX acceptance 360/768/1440 · security review (source) · ตรวจซ้ำหลัง dev แก้หลายรอบถึง 2026-12-23
@@ -33,7 +33,9 @@
 contrast · manifest · เบอร์โทร · image proxy auth (401) · sidebar Terms/Privacy/Help · settings labels · เป้ากด 44px · รหัสผ่าน 8 · frame-ancestors + X-Frame-Options DENY · LCP landing
 
 ## ยังเปิดอยู่
-- **LIVE-23-03 (🔴)** Login API 200 + cookie ตั้งแล้ว แต่ UI ไม่ redirect ไป `/staff/dashboard` (ค้าง `/login`) — ยืนยันรีวิวใหม่ 2026-12-23
+- **LIVE-23-03 (🔴)** Login API 200 + cookie ตั้งแล้ว แต่ UI ไม่ redirect ไป `/staff/dashboard` (ค้าง `/login`) — ยืนยันรีวิวใหม่ 2026-12-23/24
+- **LIVE-24-01 (🟠)** หน้า staff ไม่ตรวจ role ระดับหน้า: kitchen/cashier เปิด `/staff/users`, `/staff/rooms`, `/staff/bookings`, `/staff/housekeeping`, `/staff/settings` ผ่าน URL ได้ (API ตอบ 403 แต่หน้าแสดงเต็ม)
+- **LIVE-24-02 (🟠)** cashier เพิ่มหมวดหมู่ใน `/staff/settings` → API 403 แล้วเด้ง alert ดิบ `Failed to fetch` แทนข้อความไม่มีสิทธิ์
 - **LIVE-23-04 (🟠)** Register กดสมัครแล้วรอ ~5–8s กว่าจะแสดงผลสำเร็จ (ระหว่างรอแสดง "กำลังสมัคร...")
 - CSP `script-src` (ต้องทำ nonce กับ Next)
 - Register email enumeration (ต้องมีอีเมลยืนยัน)
