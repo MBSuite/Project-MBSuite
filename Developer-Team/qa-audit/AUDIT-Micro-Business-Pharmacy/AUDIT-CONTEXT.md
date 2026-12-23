@@ -205,3 +205,10 @@ Contrast ปุ่ม/ข้อความรองบางจุด · ตา
 
 ### หลักฐาน
 `screenshots/` (desktop ทุกหน้า: 18 ภาพหลัก + receipt ใหม่) และ `screenshots-mobile/` (375px: home, dashboard, pos, reports, settings, owner dashboard) ถ่ายใหม่ 2026-12-24
+
+### รอบ 2026-12-24 (ต่อ) — งานความปลอดภัยฝั่งโค้ด (ของทีม Pharmacy)
+- ✅ `/api/images/*`: บังคับ session (admin/pharmacist/cashier) + ตรวจ tenant ใน path ตรงกับร้านของ session (commit `c9fddd6`) — ทดสอบ local: ไม่มี cookie 401 · cookie RPCDAAX เปิด path RPCDBBX 404 · path ตรงผ่านถึง blob (500 เพราะ local ไม่มี blob credential)
+- ✅ License key เข้ารหัส at-rest AES-256-GCM (คีย์จาก SESSION_SECRET) อ่านแบบ legacy plaintext ได้ (commit `c9fddd6`) — ทดสอบ roundtrip/wrong-key ผ่าน
+- ⏳ JWT revoke: ต้องมีคอลัมน์ `token_version` → ส่งคำขอให้ MBA ที่ `AUDIT-Micro-Business-Admin/PHARMACY-DB-REQUESTS-2026-12-24.md`
+- ⏳ Rate limit shared: ไม่มี Redis ในระบบ → เสนอตาราง Postgres (คำขอเดียวกัน)
+- ⏳ Latency reports/prescriptions ~3–4s: query หลักดูปกติ ไม่มี N+1 ชัดเจน ต้อง profiling ต่อ / index ฝั่ง DB (ระบุในคำขอ MBA)
