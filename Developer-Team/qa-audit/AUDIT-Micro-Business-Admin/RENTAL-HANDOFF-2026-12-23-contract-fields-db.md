@@ -32,3 +32,12 @@
 ## หลักฐานอ้างอิง
 - Rental SITEMAP: `Developer-Team/qa-audit/AUDIT-Micro-Business-Rental/Micro-Business-Rental-SITEMAP.md` (section 11-12)
 - Screenshots: `Developer-Team/qa-audit/AUDIT-Micro-Business-Rental/screenshots-live/contract-form-filled.png`, `review-contract-form-filled.png`
+
+## อัปเดต 2026-12-24: แก้แล้วและรีเทสผ่าน
+
+- MBA แก้แล้ว: commit `294be71 feat(contracts): add tenant phone and deposit amount (RENTAL-23-DATA-01)` (+ `5fa38d3`) ใน repo Micro-Business-Rental
+- schema มี `tenantPhone` / `depositAmount` แล้ว และมี migration `prisma/migrations/20261223_contract_tenant_phone_deposit/migration.sql`
+- dev DB ที่แอปใช้ (`127.0.0.1:54329/mbs_master_test`) และ dev DB `mbs-rental-dev-pg:54334/micro_rental` apply คอลัมน์แล้วระหว่างรีเทส (dev/test data)
+- รีเทสด้วย U11 (TEST-DATA-MASTER): กรอกเบอร์ `0899998888` + มัดจำ `12000` → บันทึกสำเร็จ → ตรวจ DB ได้ `tenant_phone=0899998888`, `deposit_amount=12000.00` → เปิดฟอร์มแก้ไข prefill ถูก → มัดจำติดลบถูก validation บล็อก
+- หลักฐาน: `Developer-Team/qa-audit/AUDIT-Micro-Business-Rental/screenshots-live/retest-contract-*.png`
+- สถานะ: **ปิด handoff นี้**
