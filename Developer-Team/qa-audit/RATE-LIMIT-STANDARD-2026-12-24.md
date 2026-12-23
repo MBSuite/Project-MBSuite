@@ -33,3 +33,11 @@
 | FNB | `mbs_fnb_rate_limits` | ✅ สร้างแล้ว 2026-12-24 |
 | Hotel | `mbs_hotel_rate_limits` | มีตารางอยู่แล้ว (ตรวจรูปแบบให้ตรงมาตรฐานก่อนใช้) |
 | Rental / Retail / Service | `mbs_*_rate_limits` | มีตารางอยู่แล้ว (ตรวจรูปแบบให้ตรงมาตรฐานก่อนใช้) |
+
+## Default privileges (ตั้งแล้ว 2026-12-24)
+ทุก role `mbs_<module>_migrator` ตั้ง default privileges ให้ตาราง/sequence ที่สร้างใหม่ได้สิทธิ์ app role อัตโนมัติ:
+```sql
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO mbs_<module>_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO mbs_<module>_app;
+```
+ทำครบ 6 โมดูล (fnb, hotel, rental, retail, pharmacy, service) — ตรวจจาก `pg_default_acl` แล้ว
