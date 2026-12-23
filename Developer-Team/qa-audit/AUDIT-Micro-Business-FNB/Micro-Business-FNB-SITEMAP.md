@@ -274,3 +274,11 @@
 - **FNB-21-07:** ฟอร์มเพิ่มโต๊ะมีปุ่ม "ยกเลิก" และกด Escape แล้วปิดฟอร์มจริง — ✅ ยืนยันแก้บน deployed
 - **พบปัญหาเพิ่ม (web/UI logic):** ชื่อโต๊ะที่เป็นแถว legacy ใน DB ยังแสดงค่า raw `tableNumber` ("เค้าเตอร์") ในบางจุดที่ render ตรงจาก DB (เช่น tables/menu) → แก้โค้ดแล้วเป็น `FIXED (รอรีเทส)` ใน commit FNB `454cf16` (normalize display) **ยังไม่ deploy commit นี้**
 - `queue/c82598f7`, `receipt/c82598f7` ยัง redirect เพราะไม่มีออเดอร์จริง (ไม่ใช่บั๊กโค้ด)
+
+### รอบ 9 (2026-12-24) — Retest หลังปรับ DB + ทดสอบ flow เต็มวงจร
+- Login U04 (RFAABCX) ผ่าน; DB มีเมนู/โต๊ะ seed แล้ว (โต๊ะ A1, A2, B1, counter) และหน้าเมนูลูกค้าแสดงเมนู 10 รายการ
+- ทดสอบวงจรจริงครบ: สั่งอาหารผ่านเมนู QR (เคาน์เตอร์) → คิว 001 → ครัวเริ่มปรุง → ทำเสร็จ → bump → แคชเชียร์เก็บเงินสด (รับ 100 ทอน 45) → ใบเสร็จ `INV-20261224-0001` ✅ (หน้า queue/receipt จริงใช้งานได้)
+- **ยังพบ FNB-21-06 ค้างใน DB/จอ:** `/api/tables` ยังคืน `tableNumber: "เค้าเตอร์"` (แถว legacy ใน DB ยังสะกดเดิม) → หน้า **บัตรคิว** และ **ใบเสร็จ** แสดง "เค้าเตอร์" (หน้า tables/cashier/menu แสดง "เคาน์เตอร์" เพราะ normalize/ถูก rename ฝั่งแสดงผล)
+  - ข้อนี้เป็นข้อมูลใน DB → ต้องให้ MBA แก้ (ไม่ได้แก้ DB เองตามคำสั่ง)
+  - ฝั่งเว็บแก้ display normalize เพิ่มแล้ว: FNB commit `c45b708` (queue + receipt) ต่อจาก `454cf16` → `FIXED (รอรีเทส)` หลัง deploy
+- หลักฐานใหม่: `screenshots/queue__real-order.png`, `screenshots/receipt__real-order.png`
