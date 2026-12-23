@@ -335,7 +335,7 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 | ID | ระดับ | สิ่งที่พบ | หลักฐาน |
 |---|---|---|---|
 | RENTAL-23-DEV-01 | 🟡 Dev-only | Console error ทุกหน้า staff: `eval() is not supported...` เพราะ CSP `script-src` แบบ nonce ไม่อนุญาต `unsafe-eval` แต่ Next.js dev mode ต้องใช้ eval สำหรับ debug stack — ทำให้ Next dev overlay แสดงปัญหา ("Issue") บนหน้า dev | ตรวจ console ด้วย Playwright 2026-12-23 (ซ้ำทุกหน้า `/staff/*`) |
-| RENTAL-23-DATA-01 | 🟢 หมายเหตุ | ฟอร์มสัญญาไม่มีช่อง "เบอร์โทรผู้เช่า/เงินมัดจำ" (มีแค่ ทรัพย์สิน, ชื่อผู้เช่า, วันเริ่ม/สิ้นสุด, ค่าเช่า, สถานะ) — ยืนยันจาก DOM จริง | ตรวจ DOM ระหว่างกรอกฟอร์ม 2026-12-23; `screenshots-live/contract-form-filled.png` |
+| RENTAL-23-DATA-01 | 🟠 DB-impact | ฟอร์มสัญญาไม่มีช่อง "เบอร์โทรผู้เช่า/เงินมัดจำ" (มีแค่ ทรัพย์สิน, ชื่อผู้เช่า, วันเริ่ม/สิ้นสุด, ค่าเช่า, สถานะ) — ยืนยันจาก DOM จริง; schema/API/DB ก็ไม่มีฟิลด์นี้ → ต้องแก้ DB/schema ก่อน (ห้ามแก้เอง) | ตรวจ DOM ระหว่างกรอกฟอร์ม 2026-12-23; `screenshots-live/contract-form-filled.png` · handoff: `../AUDIT-Micro-Business-Admin/RENTAL-HANDOFF-2026-12-23-contract-fields-db.md` |
 
 ### ตรวจล็อกอินด้วย TEST-DATA-MASTER (U11 + U12 Rental) — 2026-12-23 (TESTER)
 - ใช้ข้อมูลจาก `TEST-DATA-MASTER.md` ข้อ 4 กรอกหน้า `/login` จริงบน local dev `localhost:3108` (ทั้ง 2 account ของโมดูล Rental)
@@ -370,5 +370,5 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 
 ### สิ่งที่เห็น/ปัญหา
 - ไม่พบปัญหาการล็อกอิน (U11/U12 ผ่าน — ดู section 11)
-- ฟอร์มสัญญาไม่มีช่องเบอร์โทร/เงินมัดจำ (เห็นจากหน้าจอฟอร์มจริง) — บันทึกไว้แล้ว (RENTAL-23-DATA-01)
+- ฟอร์มสัญญาไม่มีช่องเบอร์โทร/เงินมัดจำ (เห็นจากหน้าจอฟอร์มจริง) — RENTAL-23-DATA-01 (**DB-impact**, หยุด/แจ้ง MBA แล้ว: `../AUDIT-Micro-Business-Admin/RENTAL-HANDOFF-2026-12-23-contract-fields-db.md`)
 - ยังไม่ใช่ production deploy จึง “ยังไม่ผ่าน” ตามเกณฑ์ deploy-to-customer; รอบนี้เป็นหลักฐานรีวิวบน dev/local
