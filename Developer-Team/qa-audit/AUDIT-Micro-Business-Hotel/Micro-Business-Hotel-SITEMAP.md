@@ -281,3 +281,24 @@
 - Chromium headless เท่านั้น; ไม่ได้ทดสอบ Safari/Firefox/Edge, screen reader, zoom 200%, INP field data
 - ตรวจแบบคลิกจริงบน deployed; ไม่ได้ตรวจ Neon DB โดยตรง (workspace `.env` ชี้ localhost ไม่ใช่ Neon)
 - ข้อมูลที่สร้างระหว่างทดสอบ (ห้อง/การจอง/งานแม่บ้าน/ร้านทดสอบ) เป็นข้อมูลทดสอบ 100% ตามกฎ MBSuite
+
+### 11.7 สรุปปิดงานตรวจ (final, 2026-12-24)
+
+**ยืนยันด้วยการคลิกจริงบน deployed:**
+- ล็อกอิน U08 (admin) / U09 (kitchen) / U10 (cashier) ร้าน `RHABAAX` → API 200 ทั้ง 3 (หลัง MBA เปิดบัญชีคืน)
+- admin: สร้างห้อง 201 · แก้ไขราคา 200 · เปลี่ยนสถานะ 200 · ลบห้องที่มีการจอง → 409 + alert ไทยถูกต้อง · สร้างการจอง → เช็กอิน → เช็กเอาต์ (PATCH 200, สถานะ "เช็กเอาต์แล้ว") · สร้างงานแม่บ้าน 201 · งาน `PATCH` 200 · เพิ่มหมวดหมู่ 201 · `PUT /api/settings` 200
+- cashier: สร้างห้อง 201 · สร้างการจองสำเร็จ · จองซ้ำ → 409 ถูกต้อง · สร้างงานแม่บ้าน 201 · แก้ไข/ลบห้อง → 403 · เพิ่มหมวดหมู่ → 403 + alert `Failed to fetch` · หน้า users ไม่แสดงปุ่มปิดใช้งาน
+- kitchen: sidebar 1 รายการ; หน้า rooms/bookings/housekeeping/users เปิดได้แต่ API 403
+- mobile 390px: ทุกหน้า staff ไม่มี horizontal overflow; drawer เปิด/ปิดได้
+
+**ยังไม่ปิด (ไม่ผ่านทั้งหมด จึงไม่ลบเอกสาร AUDIT):**
+| ID | สถานะ | หมายเหตุ |
+|---|---|---|
+| LIVE-23-03 | 🔴 เปิด | login 200 แต่บางรอบไม่ redirect (พบซ้ำหลายรอบ) |
+| LIVE-24-01 | 🟠 เปิด | หน้า staff ไม่ตรวจ role ระดับหน้า |
+| LIVE-24-02 | 🟠 เปิด | alert ดิบ `Failed to fetch` เมื่อ API 401/403 (พบทั้ง settings และ users) |
+| LIVE-24-03 | 🟠 code เปิด (DB แก้แล้ว) | PATCH users ไม่กันการปิดบัญชีตัวเอง |
+| LIVE-24-04 | 🟠 เปิด | cashier เห็นปุ่มแก้ไข/ลบห้องแต่ API 403 → alert `forbidden` |
+| LIVE-23-04 | 🟠 เปิด | สมัครร้านใหม่ช้า ~5–8s |
+
+**ข้อจำกัด:** Chromium headless; ไม่ได้ทดสอบฟอร์ม help ส่งจริง / การเชื่อม Core / bridge retry (มีผลภายนอก), Safari/Firefox, screen reader, zoom 200% · การทดสอบ HK "เสร็จแล้ว" ผ่านปุ่มใน UI ยืนยันไม่ครบเพราะหน้าโหลดไม่เสถียรเป็นบางรอบ (แต่ `PATCH /api/housekeeping/[id]` ตอบ 200 ในรันจริงครั้งก่อน)
