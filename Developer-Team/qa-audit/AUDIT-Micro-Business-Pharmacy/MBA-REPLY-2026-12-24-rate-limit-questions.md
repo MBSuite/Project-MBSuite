@@ -26,3 +26,9 @@
 
 ## ยืนยัน DB
 - `mbs_pharmacy_rate_limits` **มีอยู่แล้ว** บน Neon (ตรวจ `to_regclass` = ตารางมีจริง) — ไฟล์ request ก่อนหน้าอาจตรวจก่อนถูกสร้าง
+
+## อัปเดต 2026-12-24 — grant ตาราง rate limit
+- พบว่าตาราง `mbs_pharmacy_rate_limits` ไม่มีสิทธิ์ให้ `mbs_pharmacy_app` (จะ fallback in-memory)
+- แก้แล้ว: `GRANT SELECT, INSERT, UPDATE, DELETE ON mbs_pharmacy_rate_limits TO mbs_pharmacy_app;` (role `mbs_pharmacy_migrator`)
+- ตรวจจาก `relacl`: `mbs_pharmacy_app` มี `DELETE,INSERT,SELECT,UPDATE`
+- Docker local sync จาก Neon แล้ว

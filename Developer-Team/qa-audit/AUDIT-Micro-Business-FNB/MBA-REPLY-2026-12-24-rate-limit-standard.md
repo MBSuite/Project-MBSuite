@@ -25,3 +25,12 @@
 
 ## 3) SESSION_SECRET แยก · 4) BRANCH_SYNC_HMAC_SECRET
 ⏳ เป็นของเจ้าของตั้งใน Vercel ตามเดิม
+
+## อัปเดต 2026-12-24 — grant ให้ app role แล้ว
+- สาเหตุที่ตัวนับยังเป็น in-memory: ตาราง `mbs_fnb_rate_limits` ไม่มีสิทธิ์ให้ `mbs_fnb_app` จึง INSERT ไม่ได้แล้ว fallback
+- แก้แล้วด้วย role `mbs_fnb_migrator`:
+  `GRANT SELECT, INSERT, UPDATE, DELETE ON mbs_fnb_rate_limits TO mbs_fnb_app;`
+- ตรวจจาก `relacl`: `mbs_fnb_app` มี `DELETE,INSERT,SELECT,UPDATE` ครบ
+- ทำเพิ่มให้ Pharmacy ด้วย (`mbs_pharmacy_rate_limits` → `mbs_pharmacy_app`) เพราะพบปัญหาเดียวกัน
+- Docker local: sync จาก Neon แล้ว
+- แนะนำ (ยังไม่ทำ): ตั้ง `ALTER DEFAULT PRIVILEGES` ของ migrator ให้ตารางใหม่ได้สิทธิ์ app อัตโนมัติ กันซ้ำในอนาคต
