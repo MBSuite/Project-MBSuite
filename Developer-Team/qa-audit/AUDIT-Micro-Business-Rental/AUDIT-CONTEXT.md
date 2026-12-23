@@ -36,6 +36,11 @@
 ## ประวัติ CSP nonce (ย่อ)
 พยายามทำ nonce CSP หลายรอบ: รอบแรก production build ไม่ใส่ nonce ให้ inline bootstrap → revert (`d464275`) · สาเหตุจริงคือหน้า static ถูก prerender ตอน build จึงไม่มี CSP request header · แก้โดยบังคับ dynamic render ที่ root layout + ตั้ง CSP ทั้ง request/response (`01013cb`) → ยืนยันบน production ว่า script มี nonce ครบและแอปโหลดได้
 
+## รีวิวจริงเพิ่มเติม (2026-12-23)
+- ลบภาพเก่าและถ่ายใหม่ทั้งชุดบน local dev (`localhost:3108`, HEAD `32a0075`, dev DB `mbs-rental-dev-pg:54334`) ด้วย Playwright+Chromium (คลิก/กรอกจริง): สมัครร้าน `R86EJWH` → ล็อกอิน → เปิดทุกหน้า staff → สร้าง asset/contract/rent/maintenance จริง
+- หลักฐานใหม่: `screenshots/` (15), `screenshots-mobile/` (16), `screenshots-live/` (12) — ชื่อไฟล์ตรงกับที่ `Micro-Business-Rental-SITEMAP.md` อ้าง
+- ปัญหาที่พบจากรันจริง: console error `eval() is not supported...` ทุกหน้า `/staff/*` บน dev mode (CSP nonce ไม่อนุญาต unsafe-eval ใน dev) → Next dev overlay; ฟอร์มสัญญาไม่มีช่องเบอร์โทร/เงินมัดจำ (ยืนยัน DOM)
+
 ## ข้อจำกัดการตรวจ
 - รอบ 2026-12-23 ตัดสินสถานะจาก **โค้ด HEAD `32a0075`** เป็นหลัก (ไฟล์+บรรทัด) ไม่ได้ใช้ production/DB เป็นตัวตัดสินรอบนี้
 - ไม่ได้ทดสอบ production ด้วยบัญชีจริง (master U11 = 401 ตามเอกสารเดิม) จึงยืนยันพฤติกรรมหลัง logout บน production ไม่ได้

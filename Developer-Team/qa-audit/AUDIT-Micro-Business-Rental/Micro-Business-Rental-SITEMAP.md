@@ -2,7 +2,8 @@
 
 > ตรวจจริงด้วย browser เมื่อ 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 15/15) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
 >
-> **อัปเดตสถานะจาก CODE 2026-12-23 (HEAD `32a0075`):** ส่วนสรุป/ตารางด้านล่างถูกแก้ให้ตรงกับโค้ดปัจจุบันแล้ว โดยอ้างไฟล์+บรรทัดของโค้ดเป็นหลัก · ภาพใน `screenshots/`, `screenshots-mobile/`, `screenshots-live/` ยังเป็นชุดถ่าย 2026-12-21 (ก่อนการแก้บางส่วน) และ **รอถ่ายใหม่** · สิ่งที่โค้ดไม่ได้พิสูจน์ (contrast จาก render จริง, touch บนอุปกรณ์สัมผัสจริง, production DB, login production) เขียนว่า "ยังไม่ได้ตรวจยืนยัน" ไม่ใช่ ✅
+> **อัปเดตสถานะจาก CODE 2026-12-23 (HEAD `32a0075`):** ส่วนสรุป/ตารางด้านล่างถูกแก้ให้ตรงกับโค้ดปัจจุบันแล้ว โดยอ้างไฟล์+บรรทัดของโค้ดเป็นหลัก
+> **รีวิวจริง 2026-12-23 (local dev `http://localhost:3108`, HEAD `32a0075`, DB dev `mbs-rental-dev-pg:54334`):** ลบภาพเก่าชุด 2026-12-21 แล้วถ่ายใหม่ทั้งหมด (desktop 15 + mobile 16 + live 12) ด้วยการคลิก/กรอกจริงผ่าน Playwright+Chromium headless — สมัครร้านใหม่ (`R86EJWH`), ล็อกอิน, เปิดทุกหน้า staff, สร้างทรัพย์สิน/สัญญา/งวดค่าเช่า/งานบำรุงรักษาจริง · ภาพอ้างอิงอยู่ใน `screenshots/`, `screenshots-mobile/`, `screenshots-live/` ชุดนี้
 > URL ที่ตรวจ: http://localhost:3000 (dev server ในเครื่อง, Next.js 16.4.6 + Turbopack, ฐานข้อมูล dev `mbs-rental-dev-pg` port 54334) · บัญชีที่ใช้: admin (`admin@menu.local`, ร้านรหัส `1` "ร้านทดสอบ Rental")
 
 ## สรุป
@@ -264,7 +265,8 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - **ตรวจใหม่รอบ 2 (2026-12-21):** `origin/master` = `85d399e` แล้ว (ก่อนหน้านี้ local นำหน้า 8 commits) จึงสอดคล้องกับที่ Vercel แสดง `x-vercel-id` ของ production ว่าเป็น build ล่าสุด · ไม่มี commit ใหม่หลัง `85d399e` · production headers และ CSS ที่ดึงมาใหม่ยังเหมือนเดิม (CSP, XFO DENY, `:focus-visible`, `pointer:coarse` 44px, safe-area ซ้าย/ขวาเท่านั้น) → สรุปทุกข้อในตารางข้างบนไม่เปลี่ยน
 - `d827e91` เป็น commit เอกสารใน repo MBSuite (เพิ่ม `Developer-Team/dev-queue/qa-2026-12-20/RENTAL-SITEMAP-FIXES-2026-12-21.md`) ไม่ใช่ commit code ของ Rental
 - RENTAL-21-01 (Terms/Privacy ใน sidebar): source ปัจจุบันมีทั้งสองลิงก์แล้ว (5d46f65) และ **ทดสอบ live แล้ว** ดูด้านล่าง
-- **Live verification 2026-12-21:** สมัครร้านใหม่ผ่าน UI จริง (`/register`) ได้ร้าน `RWUR3VK` (อีเมล `qa.master.rental.1797863138409@example.com`, dev DB port 54334) แล้วล็อกอินด้วยอีเมล/รหัสผ่าน/รหัสร้านสำเร็จ → sidebar มีครบ Terms · Legal · Privacy · Help (ไม่มี `/legal` ค้างอีกแล้ว) · หลักฐานภาพ: [`screenshots-live/dashboard-new-shop.png`](screenshots-live/dashboard-new-shop.png) · หมายเหตุ: รหัสผ่านของบัญชีทดสอบไม่บันทึกในเอกสารนี้ (อยู่ในเซสชันทดสอบ/dev DB)
+- **Live verification 2026-12-21:** สมัครร้านใหม่ผ่าน UI จริง (`/register`) ได้ร้าน `RWUR3VK` (อีเมล `qa.master.rental.1797863138409@example.com`, dev DB port 54334) แล้วล็อกอินด้วยอีเมล/รหัสผ่าน/รหัสร้านสำเร็จ → sidebar มีครบ Terms · Legal · Privacy · Help (ไม่มี `/legal` ค้างอีกแล้ว) · หลักฐานภาพ (ชุดเดิม 2026-12-21 ถูกลบและแทนที่ด้วยชุด 2026-12-23 ด้านล่าง)
+- **Live verification 2026-12-23 (รีวิวใหม่ คลิก/กรอกจริง, local dev 3108):** สมัครร้านใหม่ผ่าน UI จริง (`/register`) ได้ร้าน `R86EJWH` (อีเมล `qa.rental.audit.1798009101033@example.com`, dev DB `mbs-rental-dev-pg:54334`) → กรอกฟอร์ม/กดยืนยัน/ล็อกอินจริง → เปิดทุกหน้า staff และสร้างข้อมูลจริง (asset "ห้อง 101", contract "สมชาย ใจดี", rent, maintenance "แอร์ไม่เย็น") · หลักฐานภาพ: [`register-filled.png`](screenshots-live/register-filled.png), [`register-result.png`](screenshots-live/register-result.png), [`login-filled.png`](screenshots-live/login-filled.png), [`asset-form-filled.png`](screenshots-live/asset-form-filled.png), [`asset-created.png`](screenshots-live/asset-created.png), [`contract-form-filled.png`](screenshots-live/contract-form-filled.png), [`contract-created.png`](screenshots-live/contract-created.png), [`rent-form-filled.png`](screenshots-live/rent-form-filled.png), [`rent-created.png`](screenshots-live/rent-created.png), [`maintenance-form-filled.png`](screenshots-live/maintenance-form-filled.png), [`maintenance-created.png`](screenshots-live/maintenance-created.png), [`dashboard-after-data.png`](screenshots-live/dashboard-after-data.png) · หมายเหตุ: รหัสผ่านไม่บันทึกในเอกสาร (ข้อมูลทดสอบใน dev DB)
 - การทดสอบ master test data (U11 `owner.rental@exb.example.test` / ร้าน `RRBCAA` จาก `TEST-DATA-MASTER.md`) กับ production ไม่สำเร็จ (401) — บัญชีชุดนั้นไม่ได้อยู่ใน production DB; จึงใช้การสมัครร้านใหม่บน dev แทน
 
 ### 10.1 ตรวจใหม่รอบ 3 (หลัง commit `ab83f83`)
@@ -291,7 +293,7 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 
 ### 10.2 ผลการล็อกอินและตรวจข้อมูล (2026-12-21)
 
-> ทดสอบบน dev server ที่ HEAD = `ab83f83` (`http://localhost:3108`, DB `mbs-rental-dev-pg:54334`) ด้วยบัญชีทดสอบที่สมัครผ่าน UI: ร้าน `RWUR3VK` / `qa.master.rental.1797863138409@example.com` · ภาพ: [`screenshots-live/login-data-check.png`](screenshots-live/login-data-check.png)
+> ทดสอบบน dev server ที่ HEAD = `ab83f83` (`http://localhost:3108`, DB `mbs-rental-dev-pg:54334`) ด้วยบัญชีทดสอบที่สมัครผ่าน UI: ร้าน `RWUR3VK` / `qa.master.rental.1797863138409@example.com` · ภาพชุดเดิมถูกแทนที่ด้วยชุด 2026-12-23: [`screenshots-live/dashboard-after-data.png`](screenshots-live/dashboard-after-data.png)
 
 **ผลล็อกอิน:** ✅ สำเร็จ (กรอกอีเมล + รหัสผ่าน + รหัสร้าน) → redirect ไป `/staff/dashboard`
 
@@ -308,3 +310,35 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 **Tenant isolation:** ร้านใหม่ `RWUR3VK` เห็นข้อมูลเป็น 0 ทั้งหมด ขณะที่ร้าน `1` ใน DB เดียวกันมี 3 users · 1 asset · 1 contract · 1 rent → ไม่มีข้อมูลข้ามร้านรั่วใน UI
 
 **Manifest:** บน dev (HEAD `ab83f83`) `/manifest.webmanifest` = 200 และมี `<link rel="manifest">` · บน production ยัง 404 → ยืนยันว่า `ab83f83` ยังไม่ deploy
+
+## 11) รีวิวจริง (คลิก/กรอกข้อมูลจริง) — 2026-12-23
+
+> MODE: ตรวจด้วย Playwright+Chromium (headless) บน local dev `http://localhost:3108` (HEAD `32a0075`, dev DB `mbs-rental-dev-pg:54334`) · คลิก/กรอกจริงทุก flow หลัก · ภาพหลักฐานถูกถ่ายใหม่ทั้งชุด (ภาพชุด 2026-12-21 ถูกลบแล้ว)
+
+### สิ่งที่ทดสอบจริง (ผ่าน)
+
+| Flow | ผล | หลักฐาน |
+|---|---|---|
+| เปิดทุกหน้าสาธารณะ (`/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help`) | ✅ เปิดได้ | `screenshots/home.png` … `screenshots/help.png` |
+| สมัครร้านใหม่ (กรอกฟอร์มจริง) | ✅ ได้ร้าน `R86EJWH` | `screenshots-live/register-filled.png`, `register-result.png` |
+| ล็อกอิน (กรอกอีเมล/รหัส/รหัสร้านจริง) | ✅ เข้า `/staff/dashboard` | `screenshots-live/login-filled.png`, `screenshots/staff__dashboard.png` |
+| `/staff/login` เมื่อมี session | ✅ redirect ไป dashboard | `screenshots/staff__login.png` (2026-12-23) |
+| เปิดทุกหน้า staff (dashboard/assets/contracts/rents/maintenance/users/settings) | ✅ เปิดได้ | `screenshots/staff__*.png` |
+| สร้างทรัพย์สิน "ห้อง 101" (กรอก+บันทึกจริง) | ✅ | `screenshots-live/asset-form-filled.png`, `asset-created.png` |
+| สร้างสัญญา "สมชาย ใจดี" (เลือกทรัพย์สิน+กรอก+บันทึกจริง) | ✅ | `screenshots-live/contract-form-filled.png`, `contract-created.png` |
+| สร้างงวดค่าเช่า (เลือกสัญญา+กรอก+บันทึกจริง) | ✅ | `screenshots-live/rent-form-filled.png`, `rent-created.png` |
+| สร้างงานบำรุงรักษา "แอร์ไม่เย็น" (กรอก+บันทึกจริง) | ✅ | `screenshots-live/maintenance-form-filled.png`, `maintenance-created.png` |
+| Mobile 390×844 ทุกหน้าหลัก + เปิด drawer | ✅ | `screenshots-mobile/*` รวม `staff__menu-drawer.png` |
+
+### ปัญหาที่พบ (หลักฐานจริง)
+
+| ID | ระดับ | สิ่งที่พบ | หลักฐาน |
+|---|---|---|---|
+| RENTAL-23-DEV-01 | 🟡 Dev-only | Console error ทุกหน้า staff: `eval() is not supported...` เพราะ CSP `script-src` แบบ nonce ไม่อนุญาต `unsafe-eval` แต่ Next.js dev mode ต้องใช้ eval สำหรับ debug stack — ทำให้ Next dev overlay แสดงปัญหา ("Issue") บนหน้า dev | ตรวจ console ด้วย Playwright 2026-12-23 (ซ้ำทุกหน้า `/staff/*`) |
+| RENTAL-23-DATA-01 | 🟢 หมายเหตุ | ฟอร์มสัญญาไม่มีช่อง "เบอร์โทรผู้เช่า/เงินมัดจำ" (มีแค่ ทรัพย์สิน, ชื่อผู้เช่า, วันเริ่ม/สิ้นสุด, ค่าเช่า, สถานะ) — ยืนยันจาก DOM จริง | ตรวจ DOM ระหว่างกรอกฟอร์ม 2026-12-23; `screenshots-live/contract-form-filled.png` |
+
+### ยังไม่ได้ตรวจยืนยัน
+- Contrast จาก render จริง (ยังไม่ได้วัดซ้ำ)
+- Touch target บนอุปกรณ์สัมผัสจริง
+- Production DB: `token_version` / `mbs_rental_rate_limits` apply จริงหรือไม่
+- Production login ด้วยบัญชีจริง
