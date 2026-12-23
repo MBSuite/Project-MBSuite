@@ -46,3 +46,11 @@
 - URL แบบ path ตรง (`https://mbsuite.vercel.app/terms`) ยังได้ 404 จาก Vercel ตามธรรมชาติของ hash routing
 - ถ้าต้องการให้ path ตรงใช้ได้ด้วย ต้องเพิ่ม rewrite ใน Vercel Dashboard (project `mbsuite`) หรือที่ project root ที่ถูก deploy จริง:
   `{ "source": "/(.*)", "destination": "/index.html" }` หรือราย path 5 ตัว
+
+## เพิ่มเติม 2026-12-23: DecisionStrip ชนขอบซ้าย/ขวา
+
+- อาการ: การ์ด "ไม่ต้องตัดสินใจตอนนี้ก็ได้ …" ชนขอบ viewport ทั้งสองข้าง (วัดที่ 390px: ซ้าย 0 → ขวา 375)
+- สาเหตุ: `.decision-strip` ถูก render นอก `content-wrap` และมีแค่ `margin-block` ไม่มี margin ด้านข้าง
+- แก้ (commit `9415b72`): `inline-size: min(1200px, calc(100% - 48px)); margin-inline: auto;`
+- ตรวจหลังแก้ 320/390/768/1280px: gutter 24px ด้านข้าง, กว้างสุด 1200px กลางจอ, ไม่มี horizontal scroll
+- หลักฐาน: `evidence/decision-strip-390-after-2026-12-23.png`
