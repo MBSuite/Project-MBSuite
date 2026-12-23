@@ -78,7 +78,8 @@
 
 ## 8. หลักฐาน
 
-- ภาพเดสก์ท็อป: `screenshots/` · ภาพมือถือ 390px: `screenshots-mobile/` · ภาพรีเทสต์: `screenshots-retest/`
+- ภาพหลักฐาน (ชุดใหม่ 2026-12-23, ภาพเก่าถูกลบแล้ว): `screenshots/` — ครอบคลุม 14 route + flow สมัคร/ล็อกอิน/กรอกข้อมูล/booking/settings/mobile drawer
+- ร้านทดสอบที่ใช้รอบล่าสุด (ข้อมูลทดสอบ 100%): `R4WVE83` / `qa.final.438279@test.mbsuite.local` (สมัครผ่าน UI จริง)
 - Docs commits (ของแอป): `bb398c0` (ล่าสุด) · `fa2ce0e` · `e111f68` · `9eb5868` · `5032d0c` (หมายเหตุ: hash `4d75d13`/`6cd29cc`/`7e0b3b2` ที่เคยอ้างถึง **ไม่มีใน git log ของ repo แอปนี้**)
 - Repo แอป: branch `master`, **working tree ไม่สะอาด** ณ 2026-12-23: `## master...origin/master [ahead 1]` + ` D docs/AUDIT-CONTEXT.md`
 
@@ -133,5 +134,12 @@
 | Security: session revoke · CSRF · cache-control · bridge key secret | ❌/❓ | ยืนยันสด: เปลี่ยนรหัสผ่านแล้ว cookie เดิมยังใช้ได้ · API `/api/auth/me` ยัง `cache-control: public` · 10,000-char booking name ถูกเก็บครบ · CSP header = null · CSRF/XFF/bridge key ยังทดสอบสดไม่ได้ |
 
 **สรุป:** deploy นี้ปิดได้ 6 เรื่อง (รวม Blocker) · บางส่วน 2 (touch target, safe area) · ยังเหลือ 5 กลุ่ม: table wrapper · CSP · register limiter/email verification · session revoke/CSRF/API cache-control/bridge key secret/max length · โหลดช้า
+
+## รีวิวใหม่รอบนี้ (2026-12-23, real browser click/fill + รูปใหม่)
+
+- ลบรูปเก่าทั้งหมด (`screenshots/`, `screenshots-mobile/`, `screenshots-retest/`, `screenshots-live-2026-12-23/`) แล้วถ่ายใหม่ที่ `screenshots/`
+- เปิด deployed จริงด้วย Playwright (Chromium) คลิก/กรอกจริงครบ flow: สมัครร้าน `R4WVE83` (`qa.final.438279@test.mbsuite.local`) → ล็อกอิน → เปิด staff ทุกหน้า → คลิก tabs Settings → กรอกหมวดหมู่ "ตัดผมชาย QA" → เปิดฟอร์มจอง → กรอกชื่อ/โทร/วันเวลา/หมายเหตุ → บันทึก → กรอกฟอร์ม Help → เปิด mobile 390x844 + drawer เปิด/ESC ปิด
+- ผล: flow หลักใช้งานได้จริง (สมัคร/ล็อกอิน/สร้างข้อมูล) · ปัญหาที่ยังคงยืนยันได้จาก code+พฤติกรรม = โหลดช้า, table wrapper ไม่ accessible, safe-area ไม่ครบ, ไม่มี theme-color meta, CSP ไม่มี, register limiter in-memory, ไม่มี email verify/reset, session revoke ไม่ทำ, max-length ไม่จำกัด, /register drift ตาม AGENTS.md
+- หลักฐานภาพ: ดู `screenshots/` และตารางใน `Micro-Business-Service-SITEMAP.md` หัวข้อ 10
 
 

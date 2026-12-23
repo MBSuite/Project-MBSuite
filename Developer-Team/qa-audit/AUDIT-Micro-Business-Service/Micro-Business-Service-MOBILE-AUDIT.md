@@ -1,6 +1,6 @@
 # Mobile / Modern Web Guidance Audit — Micro-Business-Service
 
-> ตรวจ 2026-12-21 · หลักฐานภาพ mobile: `screenshots-mobile/<route>.png` (390×844, Chrome mobile emulation, touch enabled) · เกณฑ์: Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) + skill `webapp-ux-ui-acceptance` + `ui-ux-responsive-audit`
+> ตรวจ 2026-12-21 · หลักฐานภาพ mobile: `screenshots/ (mobile-*.png) <route>.png` (390×844, Chrome mobile emulation, touch enabled) · เกณฑ์: Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) + skill `webapp-ux-ui-acceptance` + `ui-ux-responsive-audit`
 > URL: https://micro-business-service.vercel.app
 
 ## ผลตัดสิน
@@ -20,7 +20,7 @@
 | ความกว้าง | หน้าทั้งหมด | horizontal overflow | หมายเหตุ |
 |---|---|---|---|
 | 320px | 13 | ไม่พบ (0 หน้า) | ความกว้างต่ำสุดตาม WCAG 1.4.10 |
-| 390px | 13 + login | ไม่พบ (0 หน้า) | ภาพหลักฐาน `screenshots-mobile/` |
+| 390px | 13 + login | ไม่พบ (0 หน้า) | ภาพหลักฐาน `screenshots/ (mobile-*.png) ` |
 | 1440px | 13 | ไม่พบ (0 หน้า) | desktop ไม่กระทบ layout |
 
 ## Checklist ตาม Modern Web Guidance
@@ -76,7 +76,7 @@
 
 ## รีเทสต์ 2026-12-21 → อัปเดต 2026-12-23 (deploy `fa2ce0e`)
 
-> ตรวจ deployed ใหม่ที่ 390px · หลักฐาน: `screenshots-retest/`
+> ตรวจ deployed ใหม่ที่ 390px · หลักฐาน: `screenshots/ (ชุดใหม่ 2026-12-23) `
 
 | ID | ผลรีเทสต์ | หลักฐาน |
 |---|---|---|
