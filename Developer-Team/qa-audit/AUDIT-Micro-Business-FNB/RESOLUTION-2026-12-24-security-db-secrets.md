@@ -22,3 +22,12 @@
 ## ขอบเขตที่ทำ
 - ทำ: ข้อ 1 (DB) + sync docker + ตรวจผล
 - ไม่ทำ: ข้อ 2–4 เพราะเป็น secret/infra ของเจ้าของ (ผมแตะ Vercel secret ไม่ได้)
+
+## 5) Follow-up ฝั่งโค้ด FNB (2026-12-24) — JWT revoke ใช้ `token_version` แล้ว
+- Commit FNB `f93d28c` (`feat(fnb-auth): revoke JWTs via token_version`):
+  - `prisma/schema.prisma`: `User.tokenVersion Int @default(0) @map("token_version")` (ตรงคอลัมน์ที่ MBA เพิ่ม)
+  - `lib/auth/session.ts`: ฝัง `tokenVersion` ใน JWT และตอน verify เทียบกับ DB (ถ้าไม่ตรง/ไม่ active = ถือว่า logged out) + `revokeUserSessions()`
+  - `app/api/auth/logout/route.ts`: increment `token_version` ก่อนล้าง cookie
+  - `app/api/users/[id]/route.ts`: increment เมื่อเปลี่ยนรหัสผ่านหรือปิดใช้งาน
+- ตรวจ: `pnpm typecheck` ผ่าน, `pnpm build` ผ่าน
+- สถานะ: แก้ในเครื่องแล้ว **รอ deploy + รีเทส**
