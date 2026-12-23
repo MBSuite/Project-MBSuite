@@ -698,6 +698,7 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 | L10 | LIC-TEST-10 EXA ข้าวดี (34) | `lic.test.10@license.example.test` | ENTERPRISE | subscription | 2027-01-06 | 3 | 1,000 | fnb | U10 |
 | L11 | LIC-TEST-11 EXC มินิมาร์ท (35) | `lic.test.11@license.example.test` | AUDIT | subscription | 2027-01-22 | 5 | 2,000 | retail | U11 |
 | L12 | LIC-TEST-12 EXC ยาดี (36) | `lic.test.12@license.example.test` | STANDARD | subscription | 2027-12-23 (Renew แล้ว) | 3 | 1,000 | pharmacy | U12 |
+| L13 | LIC-TEST-13 EXB Stay (37) | `lic.test.13@license.example.test` | PROFESSIONAL | subscription | 2027-03-23 | 20 | 10,000 | hotel | U13 |
 
 **ปัญหาที่พบจากการทดสอบจริง (2026-12-23)**
 1. หน้า `/register` มีตัวเลือก Hotel/Rental แต่ DB เดิมปฏิเสธ: `violates check constraint "companies_business_type_check"` → สมัครไม่สำเร็จ และ UI โชว์ error ดิบจาก DB
