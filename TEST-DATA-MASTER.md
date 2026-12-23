@@ -744,3 +744,8 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 3. หน้า Issue License แสดงเฉพาะ company ที่มีอยู่แล้ว และ MBA ไม่มีหน้าสร้าง company → ต้องสมัคร company จาก Core `/register` ก่อนเสมอ
 4. ไม่มีปุ่ม Delete license มีแค่ Renew/Revoke
 5. ทดสอบแล้ว: Renew (L12) สำเร็จ · Revoke (L50) สำเร็จเป็นสถานะ Revoked แล้วออก license คืนให้กลับ Active (มีประวัติทั้ง ISSUE/REVOKE/ISSUE)
+
+**หมายเหตุ multi-shop login (2026-12-24)**
+- อีเมลเดียวกันอยู่ได้หลายร้านในโมดูลเดียว (unique ตาม `company_id + email`) แต่ **ต้องส่ง `shopCode` ทุกครั้ง**
+- ถ้าโค้ดยังไม่รองรับ (ก่อน deploy `c8c25b9`) การมีอีเมลซ้ำจะทำให้ login พังทุกสาขา — ห้าม seed ซ้ำก่อนโค้ดพร้อม
+- สถานะปัจจุบัน: `RPCDAAX` มี owner login · `RPCDBBX`/`RPUAAAX` รอ deploy แล้ว seed เพิ่ม
