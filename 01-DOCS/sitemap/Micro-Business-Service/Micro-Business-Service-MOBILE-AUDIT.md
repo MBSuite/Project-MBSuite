@@ -72,18 +72,21 @@
 
 เฉลี่ย **3.75 / 5**
 
-## รีเทสต์ 2026-12-21
+## รีเทสต์ 2026-12-21 → อัปเดต 2026-12-23 (deploy `fa2ce0e`)
 
 > ตรวจ deployed ใหม่ที่ 390px · หลักฐาน: `screenshots-retest/`
 
 | ID | ผลรีเทสต์ | หลักฐาน |
 |---|---|---|
-| SVC-M-01 เป้ากด ≥44px | ❌ ยังไม่แก้ | ยังพบ 2–7 จุด/หน้า: เปิดเมนู 40×40, ปิด 36×36, ปุ่มหลัก 34–38, แท็บ 32–34 |
+| SVC-M-01 เป้ากด ≥44px | ✅ แก้แล้ว (หลัก) | deploy `fa2ce0e`: CSS `pointer: coarse` ให้ปุ่ม/input/nav links ≥44px (ลิงก์ข้อความเดี่ยวบางจุดยังเล็ก) |
 | SVC-M-02 ตาราง scroll wrapper | ❌ ยังไม่แก้ | `overflow-x-auto` ไม่มี `tabindex`/`role`/`aria-label` |
-| SVC-M-03 ESC ปิด drawer | ❌ ยังไม่แก้ | ยืนยันซ้ำบนร้านทดสอบใหม่ `R57D3F8`: เปิด/ปิดด้วยปุ่มได้ แต่ ESC ไม่ปิด |
-| SVC-M-04 PWA | ❌ ยังไม่แก้ | `manifest = false` ทุกหน้า |
-| SVC-M-05..08 | ❌ ยังไม่แก้ | ไม่พบ safe-area/dvh/motion-reduce/text-wrap ในโค้ด |
-| SVC-M-10 Terms/Privacy sidebar | ✅ แก้แล้ว | ทุกหน้า staff มีลิงก์ครบ 3 (commit `9eb5868`) |
+| SVC-M-03 ESC ปิด drawer | ✅ แก้แล้ว | ยืนยัน deployed: เปิด x=0 → ESC x=-280 และคืนโฟกัสปุ่มเปิด · Tab วนในเมนู |
+| SVC-M-04 PWA | ✅ แก้แล้ว | manifest link + `/manifest.webmanifest` 200 + icons 192/512 200 |
+| SVC-M-05 Safe area | ⚠️ บางส่วน | มี `env(safe-area-inset-left/right)` ที่ body แต่ไม่มี top/bottom และ viewport ไม่มี `viewport-fit=cover` |
+| SVC-M-06 `dvh` | ✅ แก้แล้ว | `.min-h-screen { min-height: 100dvh }` |
+| SVC-M-07 reduced-motion | ✅ แก้แล้ว | media query ลด animation/transition |
+| SVC-M-08 text-wrap | ❌ ยังไม่แก้ | ไม่พบ `text-wrap: balance/pretty` |
+| SVC-M-10 Terms/Privacy sidebar | ✅ แก้แล้ว | ทุกหน้า staff มี Terms · Legal · Privacy · Help |
 
 **ยังผ่าน:** ไม่มี horizontal overflow ทั้ง 13 หน้าที่ 320/390/1440 · drawer เปิด/ปิด/backdrop ใช้ได้ · ปุ่มไอคอนมี aria-label
 
@@ -97,8 +100,10 @@
 
 ## ต้องแก้ก่อนรับงาน
 
-1. SVC-M-01 เป้ากด ≥44px (ปุ่มหลัก แท็บ hamburger/close)
+1. ~~SVC-M-01 เป้ากด ≥44px~~ ✅ แก้แล้ว (2026-12-23)
 2. SVC-M-02 ตาราง scroll container โฟกัสได้ + มีชื่อ
 3. ~~SVC-M-10 เพิ่ม Terms/Privacy ใน sidebar~~ ✅ แก้แล้ว 2026-12-21
-4. SVC-M-03 ปิด drawer ด้วย ESC
-5. SVC-M-04 ถ้าต้องการ "mobile app" จริง ให้เพิ่ม PWA manifest/theme-color/ไอคอน
+4. ~~SVC-M-03 ปิด drawer ด้วย ESC~~ ✅ แก้แล้ว 2026-12-23
+5. ~~SVC-M-04 PWA manifest~~ ✅ แก้แล้ว 2026-12-23
+6. SVC-M-05 Safe area ด้านบน/ล่าง + `viewport-fit=cover`
+7. SVC-M-08 `text-wrap: balance/pretty`

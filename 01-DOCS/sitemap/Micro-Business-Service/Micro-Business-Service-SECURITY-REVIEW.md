@@ -100,22 +100,22 @@
 - Dependencies: `pnpm audit --prod` → **No known vulnerabilities found**
 - Redirect safety: `safeNextPath()` ปฏิเสธ `//`, `/\`, control chars และ `%2f`/`%5c`
 
-## Retest status 2026-12-21
+## Retest status 2026-12-23 (หลัง deploy `fa2ce0e`)
 
-> ตรวจซ้ำจาก commit/โค้ดล่าสุดของ repo แอป (working tree สะอาด) ไม่ได้ยิงทดสอบใหม่บน production
+> ตรวจจาก deployed headers จริง + โค้ดที่ `fa2ce0e` · commit นี้เป็น UX/legal/manifest ไม่ได้แตะ logic ความปลอดภัยหลัก
 
 | ประเด็น | สถานะ | หลักฐาน |
 |---|---|---|
-| CSP | ❌ ยังไม่แก้ | `next.config.ts` ยังไม่มี `Content-Security-Policy` |
+| CSP | ❌ ยังไม่แก้ | ไม่มี header CSP; dev ระบุว่า Next production build (Turbopack) ไม่ใส่ nonce ให้ inline script — เป็นข้อจำกัดของ framework ไม่ใช่ logic ของแอป |
 | Register rate limit (in-memory) | ❌ ยังไม่แก้ | `app/api/register/route.ts` ยังเรียก `checkRateLimit` |
 | Email verification / reset password | ❌ ยังไม่แก้ | ไม่พบ flow ใน `app/` หรือ schema |
 | Session revocation | ❌ ยังไม่แก้ | ไม่มี token version/session table |
 | XFF spoofing | ❓ ยังยืนยันไม่ได้ | ไม่ได้ทดสอบบน Vercel |
 | CSRF token / Origin check | ❌ ยังไม่แก้ | ไม่พบการตรวจ Origin |
-| API Cache-Control | ❌ ยังไม่แก้ | ไม่พบการตั้ง `no-store` |
+| API Cache-Control | ⚠️ บางส่วน | หน้า HTML ตอบ `private, no-cache, no-store` แล้ว แต่ `/api/auth/me` ยัง `public, max-age=0, must-revalidate` |
 | Bridge key secret แยกจาก SESSION_SECRET | ❌ ยังไม่แก้ | `lib/bridge-key.ts` ยังใช้ `SESSION_SECRET` |
 | จำกัดความยาวฟิลด์ bookings/contracts | ❌ ยังไม่แก้ | zod ยังไม่มี `.max()` |
-| ข้อดีเดิม | ✅ ยังผ่าน | headers หลัก, tenant scoping, upload validation, `pnpm audit` ไม่พบช่องโหว่ |
+| ข้อดีเดิม | ✅ ยังผ่าน | tenant scoping, upload validation, headers หลัก, auth/session design |
 
 ## Limitations
 

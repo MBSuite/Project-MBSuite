@@ -8,6 +8,7 @@
 - **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
 - เปิดคลิกจริงครบทั้ง 14 route (2026-12-21) ด้วยบัญชี QA Owner
 - ✅ ใช้งานได้ปกติ 11 · 🟠 มีปัญหา 3 ข้อ → รีเทสต์ 2026-12-21: แก้แล้ว 2 (sidebar, placeholder) · ยังเหลือโหลดช้า 1 · 🔴 พบใหม่ 1 Blocker (สมัครผ่านหน้าเว็บไม่ได้)
+- **รีเทสต์รอบ 2 (2026-12-23, deploy `fa2ce0e`):** Blocker สมัครผ่านหน้าเว็บ ✅ แก้แล้ว · PWA manifest ✅ · drawer ESC/focus trap ✅ · touch target ✅ · `100dvh`/reduced-motion/focus-visible ✅ · Safe area ⚠️ บางส่วน · ยังเหลือ table wrapper, CSP, register limiter/email verification, session revoke/CSRF/cache-control/bridge key, โหลดช้า
 - มี API routes อีกหลายตัวใต้ `app/api/**` (auth, bookings, contracts, products, users, settings, upload, bridge-sync ฯลฯ) — ไม่นับเป็นหน้าเว็บ จึงไม่อยู่ใน sitemap นี้
 - ⚠️ **1 หน้าที่เงื่อนไขกำหนดว่าต้องมีใน sidebar แต่ไม่มี: Terms และ Privacy** (Help มีแล้ว) — ดูหัวข้อ 5
 
@@ -19,7 +20,7 @@
 | SERVICE-21-02 | ทั่วทั้งแอป | Terms และ Privacy ไม่มีลิงก์ใน sidebar (Help มี) — มีเฉพาะที่ `/login`, `/register`, `/legal` | 🟠 Friction | ต้องมีลิงก์ Terms/Privacy/Help ใน sidebar ครบ 3 | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — sidebar มีครบ 3) |
 | SERVICE-21-03 | `/terms`, `/privacy`, `/legal` | เอกสารกฎหมายยังมี placeholder ที่ไม่ได้กรอกจริง: `[ชื่อนิติบุคคล]`, `[ที่อยู่]`, `[อีเมลติดต่อ]`, `[X วัน]`, `[X ปี]` | 🟠 Friction | เอกสารที่ผู้ใช้เห็นจริงต้องไม่มี placeholder ค้าง | ✅ แก้แล้ว (รีเทสต์ 2026-12-21 — ไม่พบ placeholder) |
 | SERVICE-21-04 | `/login` | เมื่อล็อกอินอยู่แล้วเปิด `/login` จะถูกพาไป `/staff/dashboard` ทันที | ℹ️ ปกติ | พฤติกรรมตามการออกแบบ | ✅ ปกติ |
-| SERVICE-21-05 | `/register` | กรอกฟอร์มครบ + ติ๊กยอมรับข้อกำหนดแล้ว กด "สมัครเปิดร้าน" ยังได้ error "ต้องยอมรับข้อกำหนด..." ตลอด (หน้าส่งแค่ shopName/ownerName/email/password ไม่ได้ส่ง acceptTerms แต่ API บังคับ) | 🔴 Blocker | สมัครด้วยฟอร์มจริงต้องสำเร็จเมื่อกรอกครบและติ๊กยอมรับ | ❌ ยังไม่แก้ (ยืนยัน 2026-12-21) |
+| SERVICE-21-05 | `/register` | กรอกฟอร์มครบ + ติ๊กยอมรับข้อกำหนดแล้ว กด "สมัครเปิดร้าน" ยังได้ error "ต้องยอมรับข้อกำหนด..." ตลอด (หน้าส่งแค่ shopName/ownerName/email/password ไม่ได้ส่ง acceptTerms แต่ API บังคับ) | 🔴 Blocker | สมัครด้วยฟอร์มจริงต้องสำเร็จเมื่อกรอกครบและติ๊กยอมรับ | ✅ แก้แล้ว (deploy `fa2ce0e` · รีเทสต์ 2026-12-23: สมัครสำเร็จ ร้าน `RPQQ4YK`) |
 
 ## 1) หน้าหลัก (Public)
 
@@ -124,7 +125,26 @@
 
 **สรุปให้พี่ฆัง:** dev แก้แล้ว 2 เรื่อง (sidebar 3 ลิงก์, placeholder เอกสารกฎหมาย) — **ยังเหลืออีก 9 กลุ่ม** รวม **Blocker ใหม่ 1 ข้อ (สมัครผ่านหน้าเว็บไม่ได้)**
 
-## 9) หมายเหตุ
+## 9) รีเทสต์รอบ 2 (2026-12-23) หลัง deploy `fa2ce0e`
+
+> คลิกจริงบน deployed 390–905px · ร้านทดสอบที่สมัครใหม่ `RPQQ4YK` · รายละเอียดเต็มอยู่ใน repo แอป `docs/AUDIT-CONTEXT.md`
+
+| รายการ | ผล | หลักฐาน |
+|---|---|---|
+| Blocker สมัครผ่าน `/register` | ✅ แก้แล้ว | กรอก + ติ๊ก + กดจริง → "สมัครเปิดร้านสำเร็จ" `RPQQ4YK` · ล็อกอินได้ |
+| PWA manifest | ✅ แก้แล้ว | `<link rel="manifest">` · `/manifest.webmanifest` 200 · icons 192/512 200 |
+| Drawer: ESC · focus trap · คืนโฟกัส | ✅ แก้แล้ว | เปิด x=0 โฟกัสในเมนู · ESC x=-280 โฟกัสกลับปุ่มเปิด · Tab 12 ครั้งอยู่ใน aside |
+| Touch target | ✅ แก้แล้ว (หลัก) | CSS `pointer: coarse`: ปุ่ม/input/nav links min-height 44px, ปุ่ม min-width 44px |
+| `100dvh` · reduced-motion · focus-visible | ✅ แก้แล้ว | อยู่ใน CSS ที่ deployed |
+| Sidebar legal links | ✅ แก้แล้ว | Terms · Legal · Privacy · Help |
+| Safe area | ⚠️ บางส่วน | มี left/right ที่ body แต่ไม่มี top/bottom และ viewport ไม่มี `viewport-fit=cover` |
+| ตาราง scroll wrapper | ❌ ยังไม่แก้ | ไม่มี `tabindex`/`role`/`aria-label` |
+| หน้า staff โหลดช้า | ❌ ยังไม่แก้ | dev ระบุเป็น platform latency |
+| CSP | ❌ ยังไม่แก้ | dev ระบุเป็นข้อจำกัดของ Next production build (Turbopack) |
+| Register limiter · email verification | ❌ ยังไม่แก้ | in-memory · ไม่มี verification/reset |
+| Session revoke · CSRF · API cache-control · bridge key secret · max length | ❌ ยังไม่แก้ | ตรวจโค้ดแล้วไม่เปลี่ยน |
+
+## 10) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
 - ภาพทั้งหมดถ่ายที่ viewport เดียวกันด้วย browser จริง ไม่ได้ตัดสินจากโค้ดหรือความจำ
