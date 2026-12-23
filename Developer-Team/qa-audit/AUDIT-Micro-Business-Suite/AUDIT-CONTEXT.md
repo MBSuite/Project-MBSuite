@@ -47,6 +47,12 @@
 - ทดสอบ CRUD เต็ม flow ทุกฟอร์ม (สร้าง/แก้/ลบจริงทุกโมดูล) — ทำได้เพราะข้อมูลทดสอบ แต่รอบนี้โฟกัสสวีปหน้า+กรอกตัวอย่างจริง
 - Contrast เชิงตัวเลข (ยังไม่มีไฟล์รายงานวัดแนบ) · screen reader · keyboard เต็ม flow · zoom 200% · Safari/Edge/Firefox
 
+## ทดสอบสมัครสมาชิก + ล็อกอิน (Core, TEST-DATA-MASTER SG01) — 2026-12-23
+- ใช้ข้อมูลจาก `TEST-DATA-MASTER.md` ข้อ 5/16.2 (SG01): `signup.happy@signup.example.test` / `Signup@EX2601` / บริษัท `Example Signup Shop` / businessType `fnb`
+- กรอกฟอร์ม `/register` จริง (คลิก/กรอก/เลือก/ติ๊กยอมรับ) แล้วกดลงทะเบียน → **สำเร็จ** ("ลงทะเบียนสำเร็จ!") (หลักฐาน: `screenshots/_evidence__core-register-sg01-filled.png`, `screenshots/_evidence__core-register-sg01-success.png`)
+- จากนั้นไป `/login` กรอกอีเมล/รหัสผ่านจริงแล้วกดเข้าสู่ระบบ → **สำเร็จ** เข้า dashboard ได้ แสดงบริษัท `Example Signup Shop` และผู้ใช้ `ฌอน ทดสอบ ADMIN` (หลักฐาน: `screenshots/_evidence__core-login-sg01-success.png`)
+- หมายเหตุ: account นี้เป็นข้อมูลทดสอบ (signup set) ตามกฎ MBSuite ลบทิ้งได้
+
 ## ไฟล์อ้างอิง
 - `Core-SITEMAP.md` (รายการ 80 route + ลิงก์ภาพใหม่)
 - `Core-UX-ACCEPTANCE-2026-12-21.md` (ตรวจรับ)
