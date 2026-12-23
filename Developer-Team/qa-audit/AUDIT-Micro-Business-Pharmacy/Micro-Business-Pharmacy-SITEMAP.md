@@ -202,3 +202,41 @@
 - ⚠️ Touch target 44px มีใน CSS (`pointer: coarse`) แต่ยังยืนยันบนเครื่องจริงไม่ได้
 - ❌ คงค้าง: owner ไม่มี sidebar จริง · table scroll semantics · rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` ไม่มี tenant auth · login timing · CSP เต็มรูปแบบ/JWT revoke
 - ℹ️ (2026-12-21) Login ใช้ได้เฉพาะร้าน RLC626H; ชุด master RPCDAAX ยังไม่ถูก seed → **2026-12-24**: seed ครบแล้ว ล็อกอิน master ผ่านทุกบัญชี (RPCDAAX/RPCDBBX/RPUAAAX)
+
+---
+
+## 10) รีเทสต์ทุกบัญชี/ทุกฟีเจอร์ 2026-12-24 (คลิกจริงบน deployed)
+
+> deployed `https://micro-business-pharmacy.vercel.app` · HEAD ตอนทดสอบ `3ffb23a` · ภาพ: `screenshots/`
+
+### บัญชีที่ทดสอบ
+| บัญชี | ร้าน | portal | ผลล็อกอิน | nav ที่เห็น |
+|---|---|---|---|---|
+| U15 `owner.pharm@exc.example.test` | RPCDAAX | owner | ✅ | ครบทุกเมนู (admin) |
+| U16 `pharmacist@exc.example.test` | RPCDAAX | staff | ✅ | ภาพรวม · ใบสั่งยา · คลังยา · ทะเบียนยา · รายงาน · help/terms/legal/privacy (ไม่มี POS/บุคลากร/ตั้งค่า) |
+| U17 `cashier.pharm@exc.example.test` | RPCDAAX | staff | ✅ | ภาพรวม · POS · ใบสั่งยา · คลังยา · help/terms/legal/privacy (ไม่มีทะเบียนยา/รายงาน/บุคลากร/ตั้งค่า) |
+| owner email + `RPCDBBX` / `RPUAAAX` | 2 ร้าน | owner | ✅ (200) | ตาม role admin |
+
+### ฟีเจอร์ที่คลิก/กรอกจริงและผ่าน
+- Owner dashboard มี sidebar มาตรฐาน (270px, drawer มือถือ, header 96px)
+- POS: เพิ่มยา → ชำระเงินสด → "ชำระเงินสำเร็จ" (INV-20261224-0001 ฿20.00)
+- ใบสั่งยา: สร้างใหม่ → ลิสต์ขึ้นเองหลังบันทึก (มี loading state)
+- คลังยา: รับเข้าล็อต `LOT-QA-2026-1224B` 15 ชิ้น exp 2028-06-30
+- ทะเบียนยา: แสดง 8 รายการจาก seed (EX-PH-001..008) พร้อมชั้นยา
+- รายงาน: ยอดขายวันนี้ขึ้นทันที (หลังแก้ default date)
+- บุคลากร: แสดง U15–U17
+- ตั้งค่า: 4 แท็บ (หมวดหมู่ 7 รายการ · ข้อมูลร้าน · เชื่อมต่อ Core · License)
+- ใบเสร็จ `/receipt/[id]`: เปิดได้ (target=_blank จากรายงาน)
+- Public: `/`, `/login`, `/owner/login`, `/staff/login`, `/register`, `/terms`, `/privacy`, `/help`, `/legal`
+
+### ปัญหาที่พบ + สถานะ
+| ID | ปัญหา | ระดับ | สถานะ |
+|---|---|---|---|
+| PHARM-24-01 | หน้า staff ไม่ตรวจ role ระดับหน้า: cashier เปิด `/staff/users`, `/staff/settings`, `/staff/products`, `/staff/reports` ด้วย URL ได้; pharmacist เปิด `/staff/users`, `/staff/settings`, `/staff/pos` ได้ (API ยังกันอยู่) | 🔴 | ✅ แก้แล้ว `83255ab` (proxy role gate; ทดสอบ local แล้ว) |
+| PHARM-24-02 | รายงาน default ช่วงวันใช้ UTC → หลังเที่ยงคืนถึง 07:00 น. แสดงของเมื่อวานและซ่อนยอดขายวันนี้ | 🟠 | ✅ แก้แล้ว `83255ab` (Asia/Bangkok; ทดสอบ local เห็นยอดวันนี้) |
+| PHARM-24-03 | หน้า `/staff/products` ใช้เวลาโหลด > 2s (จับภาพแรกเจอ "กำลังโหลด...") | 🟠 | เปิดอยู่ (latency) |
+| PHARM-24-04 | ตารางล็อตยา: `role=region` + aria-label มีจริงบน deployed | ✅ | ปิดแล้ว |
+
+### หมายเหตุ
+- ข้อจำกัด: เครื่องทดสอบไม่ใช่จอสัมผัส จึงยืนยัน touch target 44px บนอุปกรณ์จริงไม่ได้
+- ระหว่างทดสอบ เบราว์เซอร์ใช้ร่วมกับ session อื่น ทำให้บางครั้ง cookie หลุด — ทุกผลข้างต้นทดสอบใหม่แบบสดในครั้งเดียวจนจบ
