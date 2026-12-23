@@ -292,6 +292,51 @@
 - ภาพหลักฐานถูกถ่ายทับใหม่: `staff__tables.png`, `queue__real-order.png`, `receipt__real-order.png`
 - ยังค้าง (ไม่ใช่ของ FNB เว็บ): JWT tokenVersion code, rate-limit shared store, secrets ใน Vercel (ดู `RESOLUTION-2026-12-24-security-db-secrets.md`)
 
+### รอบ 12 (2026-12-24) — Full retest: ทุก account · ทุกหน้า · คลิก/กรอกจริง · หลักฐานภาพครบ
+**สภาพแวดล้อม:** deployed `https://micro-business-fnb.vercel.app` · browser จริง (Playwright headless) · MODE: TESTER
+
+**1) ล็อกอินทุก account FNB (จาก TEST-DATA-MASTER)**
+| ID | ผล | companyId จาก `/api/auth/me` |
+|---|---|---|
+| U04 | ✅ | RFAABCX (admin) |
+| U05 | ✅ | RFAABCX (kitchen) |
+| U06 | ✅ | RFAABCX (cashier) |
+| U07 | ✅ | RFAABCX (waiter) |
+| U19 | ✅ | RFUAAAX (admin, standalone) |
+| SG01 | ✅ | RLBZU6N (admin) |
+
+**2) Public/auth/customer (ไม่ล็อกอิน) — HTTP 200 ทุกหน้า**
+`/` · `/order` · `/terms` · `/privacy` · `/legal` · `/help` · `/register` · `/login` · `/customer/login` · `/customer/register` · `/customer/orders` (ที่ยังไม่ล็อกอิน redirect ไป `/customer/login` ตามการออกแบบ)
+
+**3) หน้า staff ทั้งหมด (U04 admin) — HTTP 200 ทุกหน้า**
+dashboard · server · kitchen · cashier · tables · bills/merge · products · recipes · ingredients · reports · manager/daily · manager/monthly · expenses · users · customers · settings · `/staff/tables/<id>/print` · `/queue/<orderId>` · `/receipt/<id>` (ออเดอร์จริง `6650176e…`, ใบเสร็จ `INV-20261224-0001`)
+
+**4) คลิกจริง/กรอกข้อมูลจริง (แล้วยกเลิก ไม่บันทึกข้อมูลใหม่)**
+- `/staff/tables`: กด “+ เพิ่มโต๊ะ” → กรอกเลข `99` → กด `Escape` → ฟอร์มปิดจริง (FNB-21-07 ยังผ่าน)
+- `/staff/products`: เปิด “+ เพิ่มเมนู” → กรอกชื่อ/ราคา → ยกเลิก
+- `/staff/ingredients`: เปิด “+ เพิ่มวัตถุดิบ” → กรอกชื่อ → ยกเลิก
+- `/staff/expenses`: เปิด “+ เพิ่มรายจ่าย” → กรอกจำนวนเงิน/หมายเหตุ → ยกเลิก
+- `/staff/users`: เปิด “+ เพิ่มพนักงาน” → กรอกชื่อ → ปิด
+- `/staff/customers`: เปิด “+ เพิ่มสมาชิก” → กรอกชื่อ/เบอร์โทร → ยกเลิก
+- `/staff/recipes`: เปิด “+ เพิ่มสูตร” → กรอกหมายเหตุ → ยกเลิก
+- `/staff/settings`: กรอกหมวดหมู่ใหม่ → สลับแท็บ “ข้อมูลร้าน” → “VAT / ค่าบริการ”
+- `/help`: กรอกหัวข้อ/รายละเอียด → คลิก FAQ
+- `/customer/login` + `/customer/register`: กรอกข้อมูลจริง (ไม่ submit)
+
+**5) Responsive (390px mobile)**
+- `/staff/dashboard` และ `/staff/tables` แสดงผลได้ · horizontal overflow = **0px**
+
+**6) หลักฐานภาพ (โฟลเดอร์ `screenshots/`)**
+- 32 ภาพหลักของทุกหน้า (ชื่อเดิมตามลิงก์ใน sitemap)
+- login-test: `login-test-U04-fnb.png` … `login-test-SG01-fnb.png` (และชุด `login-test-U04-owner-fnb.png` ฯลฯ)
+- เพิ่มใหม่: `staff__tables__print.png`, `menu__bf5f1ae6.png`, `staff__dashboard__mobile390.png`, `staff__tables__mobile390.png`, `queue__real-order.png`, `receipt__real-order.png`
+
+**7) สรุปปัญหา**
+- ไม่พบหน้า crash / error ใหม่ในรอบนี้
+- ยังเปิด: **FNB-21-08** ข้อความกฎหมายซ้ำ “บริษัท บริษัท …” (`lib/legal-content.ts:25,101`) — ยังไม่แก้โค้ด
+- FNB-21-06 / FNB-21-07 = PASS แล้ว (округก่อน)
+- หมายเหตุ: `/menu/97a04553?t=test` (token อ้างอิงเดิม) แทนด้วย `menu__bf5f1ae6.png` ที่เปิดจาก QR token จริงของร้าน RFAABCX
+
 ### รอบ 10 (2026-12-24) — ปิด FNB-21-06/07/08 หลัง DB + deploy
 
 - **FNB-21-06** ✅ ปิด: MBA เปลี่ยนชื่อโต๊ะใน Neon เป็น `เคาน์เตอร์` (10 แถว; `เค้าเตอร์` = 0) ตาม `RESOLUTION-2026-12-24-counter-table-legacy-name.md`; โค้ดใช้ `"เคาน์เตอร์"` และคง legacy ไว้เทียบ; รีเทส deployed ด้วยออเดอร์จริง `6650176e-6396-40bd-8f36-cbcb4b1ab4a8` → บัตรคิวแสดง "ช่องทาง เคาน์เตอร์", ใบเสร็จ `INV-20261224-0001` แสดง "โต๊ะ / รหัสรับ เคาน์เตอร์" ไม่พบ "เค้าเตอร์" · หลักฐาน: [queue](screenshots/queue__real-order.png), [receipt](screenshots/receipt__real-order.png)
