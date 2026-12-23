@@ -337,6 +337,12 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 | RENTAL-23-DEV-01 | 🟡 Dev-only | Console error ทุกหน้า staff: `eval() is not supported...` เพราะ CSP `script-src` แบบ nonce ไม่อนุญาต `unsafe-eval` แต่ Next.js dev mode ต้องใช้ eval สำหรับ debug stack — ทำให้ Next dev overlay แสดงปัญหา ("Issue") บนหน้า dev | ตรวจ console ด้วย Playwright 2026-12-23 (ซ้ำทุกหน้า `/staff/*`) |
 | RENTAL-23-DATA-01 | 🟢 หมายเหตุ | ฟอร์มสัญญาไม่มีช่อง "เบอร์โทรผู้เช่า/เงินมัดจำ" (มีแค่ ทรัพย์สิน, ชื่อผู้เช่า, วันเริ่ม/สิ้นสุด, ค่าเช่า, สถานะ) — ยืนยันจาก DOM จริง | ตรวจ DOM ระหว่างกรอกฟอร์ม 2026-12-23; `screenshots-live/contract-form-filled.png` |
 
+### ตรวจล็อกอินด้วย TEST-DATA-MASTER (U11 Rental) — 2026-12-23 (TESTER)
+- ใช้ข้อมูลจาก `TEST-DATA-MASTER.md` ข้อ 4 (U11 `owner.rental@exb.example.test` / ร้าน `RRBCAAX` ตาม master) กรอกหน้า `/login` จริงบน local dev `localhost:3108`
+- สิ่งที่เห็นบนจอ: หน้า login แสดงฟอร์มปกติ → กด "เข้าสู่ระบบ" → เข้า `/staff/dashboard` สำเร็จ เห็นชื่อ "เจ้าของธุรกิจเช่า EXB" และหัวข้อ "ทรัพย์สินและสัญญาเช่า"
+- **ไม่พบปัญหาการล็อกอิน** ในรอบนี้
+- หลักฐาน: `screenshots-live/tester-login-page.png`, `screenshots-live/tester-login-filled-u11.png`, `screenshots-live/tester-login-result-u11.png`
+
 ### ยังไม่ได้ตรวจยืนยัน
 - Contrast จาก render จริง (ยังไม่ได้วัดซ้ำ)
 - Touch target บนอุปกรณ์สัมผัสจริง
