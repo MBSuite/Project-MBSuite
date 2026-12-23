@@ -23,3 +23,8 @@
 
 ## ตัวอย่าง Pharmacy (ทำแล้ว)
 Pharmacy ใช้ตาราง `mbs_pharmacy_rate_limits (key, window_start, count)` + atomic upsert และ fallback in-memory (commit `d8bcaca`) ใช้เป็นแนวทางได้
+
+## อัปเดต 2026-12-24 — ใช้แนวทางเดียวทั้งระบบ
+- **อ่านมาตรฐานกลาง:** `Developer-Team/qa-audit/RATE-LIMIT-STANDARD-2026-12-24.md`
+- FNB ใช้ `mbs_fnb_rate_limits` + fallback in-memory (เหมือน Pharmacy) · ตัด Upstash branch ออกแล้ว
+- ตาราง `mbs_fnb_rate_limits` ยังรอสร้างบน Neon (ต้องมี TOTP)

@@ -36,3 +36,7 @@
 - อัปเดต caller: `app/api/auth/login/route.ts`, `app/api/register/route.ts` เป็น `await checkRateLimit(...)`
 - typecheck ผ่าน · ทดสอบ SQL บน docker local (นับเพิ่ม/รีเซ็ตเมื่อพ้น window) ผ่าน
 - commit Pharmacy `d8bcaca`
+
+## อัปเดต 2026-12-24 (มาตรฐานเดียว)
+- อ่านมาตรฐานกลาง: `Developer-Team/qa-audit/RATE-LIMIT-STANDARD-2026-12-24.md`
+- Pharmacy เป็นตัวอย่างอ้างอิงของแนวทางนี้ (ตาราง `mbs_pharmacy_rate_limits` + fallback)
