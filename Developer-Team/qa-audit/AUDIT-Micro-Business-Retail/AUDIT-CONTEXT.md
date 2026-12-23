@@ -8,10 +8,12 @@
 - บัญชีทดสอบ master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test` / `Test@EX2613` / shop `RTCCAAX` (admin), U14 staff, U20 standalone
 
 ## รีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง)
-- วิธี: Playwright browser จริง (Chromium headless) 390x844 · เปิดทุกหน้า public+staff · สมัครร้านใหม่ผ่านฟอร์มจริง · ล็อกอินจริง · เพิ่มหมวด/สินค้า/รับสต็อก/ขาย POS/เปิดใบเสร็จ/ดูรายงาน/สลับแท็บตั้งค่า
-- ผล: **16/16 route เปิดได้โดยไม่ error** ✅
-- Flow ที่ทำได้จริง ✅: สมัครร้าน → ล็อกอิน → เพิ่มหมวด "เครื่องดื่ม" → เพิ่มสินค้า "น้ำดื่ม 600ml" (SKU/บาร์โค้ด/ราคา/ต้นทุน/หน่วย/จุดสั่งซื้อ) → รับสต็อก 20 ขวด → POS เลือกสินค้า+ชำระเงิน (สต็อกตัดเหลือ 9) → เปิดใบเสร็จจากรายงาน → ดูรายงานยอดขาย
-- หลักฐานภาพใหม่ (ถ่ายแทนภาพเก่าทั้งหมด): `screenshots/*.png` (ดู `Micro-Business-Retail-SITEMAP.md`)
+- วิธี: Playwright browser จริง (Chromium headless) 390x844 · local `http://localhost:3106` (DB `mbs_master_test`)
+- ล็อกอินบัญชี master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test`/RTCCAAX (admin) ✅, U14 `staff.retail@exc.example.test`/RTCCAAX (staff) ✅, U20 `owner.retail.standalone@exu.example.test`/RTUAAAX (admin) ✅ — รหัสร้านตรง ล็อกอินผ่านทั้ง 3
+- เปิดทุกหน้า public+staff+receipt (16 route) โดย U13: ✅ ไม่พบ 404/error
+- คลิก/กรอกจริง: เปิดฟอร์มเพิ่มสินค้า (กรอก+ยกเลิก), เปิดฟอร์มโปรโมชัน (เปิด+ยกเลิก), เปิดฟอร์มบันทึกสต็อก (เปิด+ยกเลิก), POS เลือกสินค้าเข้าตะกร้า+ชำระเงิน (ขายสำเร็จ สต็อกตัด), เปิดใบเสร็จจากรายงาน, สลับแท็บตั้งค่า 3 แท็บ ✅
+- Flow เพิ่มเติมที่ทำได้จริงก่อนหน้า (session เดียวกัน): สมัครร้านใหม่ → ล็อกอิน → เพิ่มหมวด/สินค้า/รับสต็อก/ขาย POS/ออกใบเสร็จ ✅
+- หลักฐานภาพ: `screenshots/*.png` (ดู `Micro-Business-Retail-SITEMAP.md`)
 
 ## ปัญหาที่พบ (สถานะล่าสุด)
 

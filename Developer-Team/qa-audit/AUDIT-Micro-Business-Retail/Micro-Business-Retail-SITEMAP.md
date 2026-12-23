@@ -9,7 +9,7 @@
 - **16 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น หน้า public/landing 3 · หน้า workspace พนักงาน 8 · ใบเสร็จ 1 · หน้ากฎหมาย/ช่วยเหลือ 4
 - API routes (32 ไฟล์ใต้ `app/api/**`) ไม่มีหน้าจอ จึงไม่ถูกถ่ายภาพในรายงานนี้
 - ทดสอบด้วย role `admin` เท่านั้น — เมนูที่เห็นจึงครบทุกตัว (role `staff` เห็นเมนูน้อยกว่า: ไม่มีสินค้า/โปรโมชัน/พนักงาน/ตั้งค่าตาม `components/staff/shell.tsx`)
-- ผลรวมรีวิวใหม่ 2026-12-23 (คลิกจริง/กรอกจริง): **16/16 route เปิดได้โดยไม่ error** · สมัครร้าน+ล็อกอิน+เพิ่มหมวด+เพิ่มสินค้า+รับสต็อก+ขาย POS+ออกใบเสร็จ+ดูรายงาน **ทำได้จริง** · ปัญหาที่พบจากการคลิกจริง: ไม่มี modal ยืนยันก่อนชำระเงิน (กด "ชำระเงิน" แล้วตัดขายทันที), ไม่มีปุ่มพิมพ์/ลิงก์ใบเสร็จเด่นชัดหลังชำระ (ต้องไปหาในรายงาน), ฟอร์ม staff หลายหน้าขาด label (ยังเป็น placeholder), anchor ทางลัด dashboard สูง 20px (ต่ำกว่า 24px)
+- ผลรวมรีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง, local 3106 / DB mbs_master_test): **ล็อกอิน U13 (TEST-DATA-MASTER, RTCCAAX) ผ่าน** · เข้าทุกหน้า staff 8 หน้า + public 7 หน้า + ใบเสร็จ = **16/16 route เปิดได้โดยไม่ error** · คลิก/กรอกจริง: เปิดฟอร์มเพิ่มสินค้า (กรอก+ยกเลิก), เปิดฟอร์มโปรโมชัน (เปิด+ยกเลิก), เปิดฟอร์มบันทึกสต็อก (เปิด+ยกเลิก), POS เลือกสินค้าเข้าตะกร้า+ชำระเงิน (ขายสำเร็จ), เปิดใบเสร็จจากรายงาน, สลับแท็บตั้งค่า 3 แท็บ · ปัญหาที่พบ: RETAIL-UX-09 ชำระเงินตัดบิลทันทีไม่มีขั้นยืนยัน, RETAIL-UX-10 หลังชำระไม่มีลิงก์ใบเสร็จเด่นชัด, UX-04/05/06/07 ค้างเดิม
 - **ข้อสรุป 3 หน้าที่สำคัญ (รีเทสต์):** มีทั้ง 3 หน้า (`/terms`, `/privacy`, `/help`) และ **ทั้ง 3 มีลิงก์อยู่ใน sidebar แล้ว** (commit `9689e7b`) → **ผ่านเงื่อนไข**
 
 ## Findings (พบจริงวันนี้)
@@ -46,7 +46,7 @@
 
 | Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
 |---|---|---|
-| [`/receipt/[id]`](screenshots/receipt__b0deb078.png) | ใบเสร็จรับเงิน (ถ่ายใหม่ 2026-12-23 จาก flow จริง: POS → ชำระเงิน → เปิดใบเสร็จจากรายงาน) — รายการ, ยอดรวม, วิธีชำระ, ปุ่มพิมพ์/กลับร้าน | ✅ (หลักฐานใหม่) |
+| [`/receipt/[id]`](screenshots/receipt__4ebc79aa.png) | ใบเสร็จรับเงิน (ถ่ายใหม่ 2026-12-23 จาก flow จริง U13/RTCCAAX: POS → ชำระเงิน → เปิดใบเสร็จจากรายงาน) — รายการ, ยอดรวม, วิธีชำระ, ปุ่มพิมพ์/กลับร้าน | ✅ (หลักฐานใหม่) |
 
 ## 4) กฎหมาย / ช่วยเหลือ
 
@@ -57,35 +57,48 @@
 | [`/legal`](screenshots/legal.png) | ข้อมูลทางกฎหมาย (ผู้ให้บริการ, เอกสารที่เกี่ยวข้อง, สิทธิ์การใช้งาน) | ✅ เปิดได้ · ภาพใหม่ 2026-12-23 ไม่มี `[เบอร์โทร]` |
 | [`/help`](screenshots/help.png) | ช่วยเหลือและสนับสนุน — ฟอร์มแจ้งปัญหา (ส่งเข้า Core inbox), อีเมล fallback, คำถามที่พบบ่อย, เอกสารที่เกี่ยวข้อง | ✅ |
 
-## 4.1) รีวิวใหม่ 2026-12-23 — คลิกจริง/กรอกข้อมูลจริง (local dev)
+## 4.1) รีวิวล่าสุด 2026-12-23 — คลิกจริง/กรอกข้อมูลจริง (local dev) — ผู้ตรวจสอบ
 
-> บริบท: Playwright browser จริง (headless Chromium) 390x844 · `http://localhost:3106` (Next.js dev server ที่รันอยู่, DB `mbs_master_test` @ 127.0.0.1:54329) · วันที่ 2026-12-23
-> วิธี: เปิดทุกหน้า public/staff, สมัครร้านใหม่ผ่านฟอร์มจริง, ล็อกอินจริง, เพิ่มหมวด/สินค้า/รับสต็อก/ขาย POS/เปิดใบเสร็จ/ดูรายงาน/เปิดแท็บตั้งค่า — ถ่ายภาพทุกขั้น
+> บริบท: Playwright browser จริง (headless Chromium) 390x844 · `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329) · วันที่ 2026-12-23
+> บัญชี master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test` / `RTCCAAX` (admin), U14 `staff.retail@exc.example.test` / `RTCCAAX` (staff), U20 `owner.retail.standalone@exu.example.test` / `RTUAAAX` (admin)
+> วิธี: ล็อกอินด้วยบัญชี master → เปิดทุกหน้า public+staff+receipt → คลิกปุ่ม/กรอกฟอร์มจริง (เพิ่มสินค้า/โปรโมชัน/สต็อก เปิดฟอร์ม+กรอก+ยกเลิก, POS เลือกสินค้า+ชำระเงิน) → ถ่ายภาพทุกขั้น
 
-### ผลการคลิกจริง (PASS/ISSUE)
+### ผลทดสอบล็อกอิน (ข้อมูล TEST-DATA-MASTER)
+
+| บัญชี | รหัสร้าน | บทบาท | ผล | หลักฐาน |
+|---|---|---|---|---|
+| U13 `owner.retail@exc.example.test` | `RTCCAAX` | admin | ✅ ผ่าน → `/staff/dashboard` | [filled](screenshots/u13-login-filled.png) [result](screenshots/u13-login-success.png) |
+| U14 `staff.retail@exc.example.test` | `RTCCAAX` | staff | ✅ ผ่าน → `/staff/dashboard` (เมนูจำกัดตามบทบาท) | [filled](screenshots/login-U14-filled.png) [result](screenshots/login-U14-result.png) |
+| U20 `owner.retail.standalone@exu.example.test` | `RTUAAAX` | admin | ✅ ผ่าน → `/staff/dashboard` | [filled](screenshots/login-U20-filled.png) [result](screenshots/login-U20-result.png) |
+
+**ปัญหาการล็อกอิน:** ไม่พบ (3/3 ผ่าน รหัสร้านตรง)
+
+### ผลการคลิก/กรอกจริงทุกหน้า (U13 admin)
 
 | ลำดับ | การกระทำจริง | ผล | หลักฐาน |
 |---|---|---|---|
-| 1 | เปิด `/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help` | ✅ โหลดได้ 200 ไม่มี 404/error | [home](screenshots/home.png) [login](screenshots/login.png) [register](screenshots/register.png) [terms](screenshots/terms.png) [privacy](screenshots/privacy.png) [legal](screenshots/legal.png) [help](screenshots/help.png) |
-| 2 | สมัครร้านใหม่ (กรอกชื่อร้าน/เจ้าของ/อีเมล/รหัสผ่าน/ยอมรับเงื่อนไข) | ✅ สมัครสำเร็จ redirect ไป login | [register](screenshots/register.png) |
-| 3 | ล็อกอินด้วยบัญชีที่เพิ่งสมัคร | ✅ เข้า `/staff/dashboard` | [dashboard](screenshots/staff__dashboard.png) |
-| 4 | เปิดทุกหน้า staff (dashboard/pos/products/promotions/stock/reports/users/settings) | ✅ เปิดได้ทุกหน้า | screenshots `staff__*.png` |
-| 5 | เพิ่มหมวดหมู่ "เครื่องดื่ม" ในตั้งค่า | ✅ บันทึกสำเร็จ | [settings](screenshots/staff__settings-category-added.png) |
-| 6 | เพิ่มสินค้า "น้ำดื่ม 600ml" (SKU/บาร์โค้ด/ราคา/ต้นทุน/หน่วย/จุดสั่งซื้อ/หมวด) | ✅ บันทึกสำเร็จ แสดงในรายการ | [form](screenshots/staff__products-form-filled.png) [after](screenshots/staff__products-after-add.png) |
-| 7 | บันทึกการเคลื่อนไหวสต็อก รับเข้า 20 ขวด | ✅ คงเหลืออัปเดต | [movement](screenshots/staff__stock-movement-filled.png) [after](screenshots/staff__stock-after-receive.png) |
-| 8 | POS: เลือกสินค้าเข้าตะกร้า → กด "ชำระเงิน" | ✅ ขายสำเร็จ ตะกร้าถูกล้าง สต็อกตัด (9 ก้อนคงเหลือ) | [cart](screenshots/staff__pos-cart.png) [after pay](screenshots/staff__pos-after-pay.png) |
-| 9 | เปิดใบเสร็จจากรายงาน | ✅ ใบเสร็จแสดงรายการ/ยอดรวม/วิธีชำระ | [receipt](screenshots/receipt__b0deb078.png) [reports](screenshots/staff__reports-after-sale.png) |
-| 10 | เปิดแท็บตั้งค่า (ข้อมูลร้าน/เชื่อมต่อ Core/License) | ✅ แท็บสลับได้ | [store](screenshots/staff__settings-ข้อมูลร้าน.png) [core](screenshots/staff__settings-เชื่อมต่อ_Core.png) [license](screenshots/staff__settings-License.png) |
+| 1 | เปิด public `/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help` | ✅ โหลดได้ ไม่มี 404/error | [home](screenshots/home.png) [login](screenshots/login.png) [register](screenshots/register.png) [terms](screenshots/terms.png) [privacy](screenshots/privacy.png) [legal](screenshots/legal.png) [help](screenshots/help.png) |
+| 2 | ล็อกอิน U13 (กรอกอีเมล+รหัสผ่าน+รหัสร้าน RTCCAAX) | ✅ เข้า `/staff/dashboard` | [filled](screenshots/login-filled-u13.png) [success](screenshots/login-success-u13.png) |
+| 3 | เปิด `/staff/dashboard` | ✅ แสดงภาพรวม + ทางลัด | [dashboard](screenshots/staff__dashboard.png) [desktop](screenshots/staff__dashboard-desktop.png) |
+| 4 | เปิด `/staff/pos` → คลิกสินค้าเข้าตะกร้า → กดชำระเงิน | ✅ ขายสำเร็จ (ตะกร้าถูกล้าง/สต็อกตัด) | [pos](screenshots/staff__pos.png) [cart](screenshots/staff__pos-cart.png) [after-pay](screenshots/staff__pos-after-pay.png) |
+| 5 | เปิด `/staff/products` → กดเพิ่มสินค้า → กรอกข้อมูล → ยกเลิก | ✅ ฟอร์มเปิด/กรอก/ยกเลิกได้ | [list](screenshots/staff__products.png) [form](screenshots/staff__products-form-open.png) [filled](screenshots/staff__products-form-filled.png) |
+| 6 | เปิด `/staff/promotions` → กดสร้างโปรโมชัน → ยกเลิก | ✅ ฟอร์มเปิด/ยกเลิกได้ | [list](screenshots/staff__promotions.png) [form](screenshots/staff__promotions-form.png) |
+| 7 | เปิด `/staff/stock` → กดบันทึกการเคลื่อนไหว → ยกเลิก | ✅ ฟอร์มเปิด/ยกเลิกได้ | [list](screenshots/staff__stock.png) [form](screenshots/staff__stock-movement-form.png) |
+| 8 | เปิด `/staff/reports` และคลิกเปิดใบเสร็จ | ✅ รายงานแสดง, เปิดใบเสร็จได้ | [reports](screenshots/staff__reports.png) [receipt](screenshots/receipt__4ebc79aa.png) |
+| 9 | เปิด `/staff/users` | ✅ แสดงรายชื่อพนักงาน | [users](screenshots/staff__users.png) |
+| 10 | เปิด `/staff/settings` และสลับแท็บ ข้อมูลร้าน/เชื่อมต่อ Core/License | ✅ ทุกแท็บสลับได้ | [settings](screenshots/staff__settings.png) [store](screenshots/staff__settings-ข้อมูลร้าน.png) [core](screenshots/staff__settings-เชื่อมต่อ_Core.png) [license](screenshots/staff__settings-License.png) |
 
-### ปัญหาที่พบจากการคลิกจริง (ใหม่/ยืนยัน)
+### ปัญหาที่พบ (จากการคลิกจริงรอบนี้)
 
 | ID | ระดับ | สิ่งที่พบ | หลักฐาน | สถานะ |
 |---|---|---|---|---|
-| RETAIL-UX-09 | 🟠 Friction | กด "ชำระเงิน" แล้วบันทึกขายทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาดโดยเฉพาะบนจอสัมผัส) | [after-pay](screenshots/staff__pos-after-pay.png) แสดง "ชำระเงินสำเร็จ ฿25.00" ทันที | ใหม่ (ยังไม่แก้) |
-| RETAIL-UX-10 | 🟠 Friction | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ ต้องเข้าเมนูรายงานแล้วกดลิงก์ใบเสร็จเอง | [after-pay](screenshots/staff__pos-after-pay.png), [reports](screenshots/staff__reports-after-sale.png) | ใหม่ (ยังไม่แก้) |
-| RETAIL-UX-07 | S3 Minor | ฟอร์ม staff ยังใช้ placeholder เป็นหลัก (label ไม่ครบ) — ยืนยันเดิม | [products-form](screenshots/staff__products-form-filled.png) | ค้างเดิม |
-| RETAIL-UX-04 | S3 Minor | anchor ทางลัด dashboard สูง 20px | [dashboard](screenshots/staff__dashboard-final.png) | ค้างเดิม (บางส่วน) |
-| ENV note | ℹ️ | บน local ที่ไม่ตั้งค่า MBA license แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" — เป็นพฤติกรรมตาม env ไม่ใช่บั๊ก | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
+| RETAIL-UX-09 | 🟠 Friction | กด "ชำระเงิน" แล้วบันทึกขายทันที ไม่มีขั้นยืนยัน/แสดงยอดรับเงินก่อนตัดบิล (เสี่ยงกดพลาด) | [after-pay](screenshots/staff__pos-after-pay.png) | ยังไม่แก้ |
+| RETAIL-UX-10 | 🟠 Friction | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ (ผู้ใช้ต้องไปหน้า Reports เอง) | [after-pay](screenshots/staff__pos-after-pay.png) [reports](screenshots/staff__reports.png) | ยังไม่แก้ |
+| RETAIL-UX-04 | S3 Minor | anchor ทางลัด dashboard สูง 20px (<24px, ไม่อยู่ใน prose) | [dashboard](screenshots/staff__dashboard.png) | ค้างเดิม (บางส่วน) |
+| RETAIL-UX-07 | S3 Minor | ฟอร์ม staff ใช้ placeholder เป็นหลัก (label ไม่ครบ) | [products-form](screenshots/staff__products-form-filled.png) | ค้างเดิม |
+| RETAIL-UX-05 | S3 Minor | 320px internal scroll ใน toolbar/แถวปุ่ม | (รอบ 2026-12-21) | ค้างเดิม |
+| RETAIL-UX-06 | S3 Minor | ไม่มี rail 72px ที่ 768px | — | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) |
+| ENV note | ℹ️ | local ไม่ตั้งค่า MBA license → แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" (พฤติกรรมตาม env) | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
 
 ## 5) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติม) — Terms / Privacy / Help
 
