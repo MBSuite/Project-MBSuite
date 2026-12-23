@@ -1,6 +1,6 @@
 # CORE-002 — ออกแบบ (Design)
 
-**Repo:** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
+**Repo:** `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite`  
 **อ้างอิง:** `lib/license.ts:1-213`, `tests/license-authority.test.mjs`, `scripts/guard-no-license-signing.mjs`, `docs/LICENSE_STANDARD.md`
 
 ---

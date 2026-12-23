@@ -1,7 +1,7 @@
 # EXAMPLE TEST DATA MASTER — MBSuite (ชุดข้อมูลตัวอย่างทั้งระบบ)
 
 > **จัดทำ:** 2026-12-21 · เจ้าของ: พี่ฆัง · ผู้ดูแล: ฌอน
-> **ที่อยู่:** `/home/neon13/workspace/services/next/MBSuite/TEST-DATA-MASTER.md`
+> **ที่อยู่:** `/home/neon13/workspaces/employee1/MBSuite/TEST-DATA-MASTER.md`
 > **สถานะ:** แหล่งความจริงเดียว (Single Source of Truth) สำหรับ **ชุดข้อมูลตัวอย่างที่ใช้ทดสอบ/พรีเซนต์** ในทุก repo ใต้ `MBSuite/00-PRODUCTS` — AI ทุกตัวให้ใช้ชุดนี้เป็นแนวทางเดียวกัน ห้ามสร้างชุดใหม่แยกอีกชุดโดยไม่เหตุผล
 
 ---

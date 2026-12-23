@@ -8,7 +8,7 @@
 ## โครงสร้าง
 
 ```
-MBSuite/   (path ขึ้นกับ checkout: /home/neon13/workspaces/employee1/MBSuite หรือ ~/workspace/services/next/MBSuite)
+MBSuite/   (checkout ปัจจุบัน: /home/neon13/workspaces/employee1/MBSuite)
 ├── 00-PRODUCTS/     10 โปรเจกต์จริง (git repo เดิม พร้อม .git/history)
 ├── 01-DOCS/         เอกสารขาย/พรีเซนท์ที่ทำล่าสุด
 ├── 02-SESSIONS/     ประวัติเซสชั่น OpenCode (snapshot + transcript ที่ค้นได้)
@@ -91,8 +91,6 @@ PY
 
 `mbs-system-knowledge-snapshot-2026-12-09/` = สำเนา skill ความรู้ทั้งระบบ (sync หลังอัปเดต path ใหม่แล้ว — เหมือน live 100%)
 ประกอบด้วย system map, canonical sources, auth contract, license standard, database, guardrails, micro-admin, data dictionary, verification playbook
-
-`mbs-system-knowledge.backup-pre-pathupdate-2026-12-09/` = สำเนาก่อนแก้ path (เก็บไว้ย้อนกลับได้)
 
 > skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `MBSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
 

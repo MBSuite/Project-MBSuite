@@ -35,7 +35,7 @@
 
 ## บัญชีทดสอบ Login (AI/QA) — ใช้ชุดนี้เท่านั้น (เพิ่ม 2026-12-18)
 
-- แหล่งความจริงรวมบัญชีทดสอบ (username/password/shop code แยกตามเว็บ): `Developer-Team/README.md` (ไฟล์นี้ไม่ได้ push ตาม workflow ทีม)
+- แหล่งความจริงรวมบัญชีทดสอบ (username/password/shop code แยกตามเว็บ): `TEST-DATA-MASTER.md` ที่ root MBSuite (ชุด credential เก่าใน `Developer-Team/README.md` ถูกยกเลิกทั้งหมด 2026-12-21)
 - ถ้าจะทดสอบ login ให้ใช้ account ในไฟล์นั้นเท่านั้น ห้ามเดา/สุ่ม/ถามซ้ำมั่ว และห้ามใช้ account ที่ถูก mark ว่า "ปิด/ใช้ไม่ได้"
 - ก่อนรายงานว่า "ล็อกอินไม่ได้" ต้องเช็กรูปแบบ request ให้ครบตามกฎระบบก่อน (เช่น FNB/shared test email ต้องส่ง JSON + `shopCode`; ดูตัวอย่างใน `Developer-Team/README.md`)
 - ห้ามแก้/ลบ credential ชุดทดสอบโดยพลการ; ถ้าพบว่าใช้ไม่ได้ให้บันทึกหลักฐาน (HTTP/DB/response) แล้วรายงาน ไม่ใช่แก้ hash/สร้างมั่ว

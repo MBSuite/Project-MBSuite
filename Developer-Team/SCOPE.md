@@ -27,7 +27,7 @@
 
 ## 4) Write Boundary (ขอบเขตเขียนไฟล์)
 **Dev เขียนได้เฉพาะ:**
-- `~/workspace/services/next/MBSuite/Developer-Team/reports/*` (ตามไฟล์ที่ task card ระบุ)
+- `~/workspaces/employee1/MBSuite/Developer-Team/reports/*` (ตามไฟล์ที่ task card ระบุ)
 
 **นอกนั้นห้ามเขียน**
 

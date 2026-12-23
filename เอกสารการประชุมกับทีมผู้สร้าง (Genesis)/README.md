@@ -13,7 +13,7 @@ Micro-Business-Suite	Next.js (next build)	LINKED → micro-business-suite (team 
 Micro-Business-FNB	Next.js	LINKED → micro-business-fnb.vercel.app
 Micro-Business-Retail	Next.js	LINKED → micro-business-retail.vercel.app
 Micro-Business-Hotel	Next.js	LINKED → micro-business-hotel.vercel.app
-Micro-Business-Service	Next.js	LINKED → micro-micro-business-service.vercel.app
+Micro-Business-Service	Next.js	LINKED → micro-business-service.vercel.app
 Micro-Business-Rental	Next.js	LINKED → micro-business-rental.vercel.app
 Micro-Business-Admin	Next.js LINKED → micro-business-admin.vercel.app
 Micro-Business-Pharmacy	Next.js LINKED → micro-business-pharmacy.vercel.app

@@ -15,7 +15,7 @@
 ---
 
 ## 1) ภาพรวมระบบ (System Map)
-ฐาน path: `/home/neon13/workspace/services/next/00-MAIN-WEB/`
+ฐาน path: `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/`
 
 | ส่วน | โปรเจกต์ | บทบาท | สถานะตามเอกสาร/โค้ด |
 |---|---|---|---|
@@ -211,16 +211,16 @@
 - `~/.config/opencode/skills/mbs-system-knowledge/references/02-canonical-sources.md`
 - `~/.config/opencode/skills/mbs-system-knowledge/references/03-auth-contract.md`
 - `~/.config/opencode/skills/mbs-system-knowledge/references/04-license-standard.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite/AGENTS.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite/package.json`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service/README.md` (ส่วนต้น)
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Admin/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Contracts/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev/README.md`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/` (รายการโฟลเดอร์จริง)
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite/AGENTS.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite/package.json`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-FNB/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Hotel/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Service/README.md` (ส่วนต้น)
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Contracts/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/MBSuite.Dev/README.md`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/` (รายการโฟลเดอร์จริง)
 
 ---
 

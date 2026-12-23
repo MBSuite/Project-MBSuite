@@ -1,7 +1,7 @@
 # MANIFEST — บัญชีทรัพย์สิน MBSuite
 
 > วันที่จัดทำ: **2026-12-09** · โดย ฌอน (ผู้แทนพี่ฆัง)
-> การย้าย: `services/next/00-MAIN-WEB/<project>` → `services/next/MBSuite/00-PRODUCTS/<project>`
+> การย้าย: `services/next/00-MAIN-WEB/<project>` → ปัจจุบัน `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/<project>`
 > วิธี: `mv` บน filesystem เดียวกัน (atomic) — **ไม่มีการคัดลอกซ้ำ ไม่มีการลบข้อมูล**
 
 ---
@@ -63,7 +63,6 @@
 `mbs-system-knowledge-snapshot-2026-12-09/` — สำเนา skill จาก `~/.config/opencode/skills/mbs-system-knowledge/`
 (11 ไฟล์: SKILL.md + INSTALL.md + references/01–09) — **sync แล้วหลังอัปเดต path ใหม่** (เหมือน live 100%)
 
-`mbs-system-knowledge.backup-pre-pathupdate-2026-12-09/` — สำเนา skill **ก่อน**แก้ path (เก็บไว้ย้อนกลับได้, 11 ไฟล์)
 
 ### อัปเดต path ใน skill (2026-12-09)
 - แก้ `00-MAIN-WEB` → `MBSuite/00-PRODUCTS` ใน 5 ไฟล์: `SKILL.md`, `references/01-system-map.md`, `02-canonical-sources.md`, `07-micro-admin.md`, `08-verification-playbook.md`
@@ -79,16 +78,16 @@
 
 | Path เก่า | Path ใหม่ |
 |---|---|
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Suite` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-FNB` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Hotel` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Pharmacy` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Rental` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Rental` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Retail` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Retail` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Service` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Admin` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Contracts` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Contracts` |
-| `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev` | `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/MBSuite.Dev` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-FNB` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Hotel` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Pharmacy` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Rental` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Rental` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Retail` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Retail` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Service` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Admin` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Contracts` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Contracts` |
+| `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev` | `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/MBSuite.Dev` |
 
 ---
 

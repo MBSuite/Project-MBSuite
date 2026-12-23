@@ -1,16 +1,15 @@
 # Site Map ละเอียด — Micro-Business-Service
 
-> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 14/14 route) · ภาพมือถือ: `screenshots-mobile/` (390×844) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
-> URL: https://micro-business-service.vercel.app · บัญชีที่ใช้: QA Owner (ผู้ดูแล)
+> ตรวจจริงด้วย browser (Playwright, real click/fill) บน deployed 2026-12-23 · MODE: TESTER · หลักฐานภาพใหม่: `screenshots/` ในโฟลเดอร์เดียวกัน (ภาพเก่าถูกลบและถ่ายใหม่ทั้งชุด) · ครบ 14 route + flow สมัคร/ล็อกอิน/กรอกข้อมูล
+> URL: https://micro-business-service.vercel.app · บัญชีทดสอบที่สร้างใหม่ (ข้อมูลทดสอบ 100%): ร้าน `R4WVE83` / `qa.final.438279@test.mbsuite.local` (สมัครผ่าน UI จริง)
 
 ## สรุป
 
 - **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
-- เปิดคลิกจริงครบทั้ง 14 route (2026-12-21) ด้วยบัญชี QA Owner
-- ✅ ใช้งานได้ปกติ 11 · 🟠 มีปัญหา 3 ข้อ → รีเทสต์ 2026-12-21: แก้แล้ว 2 (sidebar, placeholder) · ยังเหลือโหลดช้า 1 · พบหน้า `/register` สมัครไม่ได้ (ภายหลังแก้ใน `fa2ce0e`; `AGENTS.md` ระบุ self-registration เป็น drift รอทบทวน ไม่ใช่ product design)
-- **รีเทสต์รอบ 2 (2026-12-23, deploy `fa2ce0e`, วัดสดที่ 390px):** Blocker สมัครผ่านหน้าเว็บ ✅ · PWA manifest ✅ (ขาด theme-color meta) · drawer ESC/focus trap ✅ · touch target ⚠️ บางส่วน (ลิงก์การ์ดยัง 20px) · `100dvh`/reduced-motion/focus-visible ✅ · Safe area ⚠️ บางส่วน · ยังเหลือ table wrapper, CSP, register limiter, session revoke, API cache-control, bridge key secret, max length, โหลดช้า
-- มี API routes อีกหลายตัวใต้ `app/api/**` (auth, bookings, contracts, products, users, settings, upload, bridge-sync ฯลฯ) — ไม่นับเป็นหน้าเว็บ จึงไม่อยู่ใน sitemap นี้
-- ✅ **Terms/Privacy/Help/Legal อยู่ใน staff sidebar ครบแล้ว** (`components/staff/shell.tsx:20-22`, รีเทสต์ 2026-12-21) — ข้อความเดิม "Terms/Privacy ไม่มีใน sidebar" ในหัวข้อ 5/8 เป็นสถานะก่อนแก้ (historical)
+- **รีวิวใหม่ 2026-12-23 (รอบนี้):** เปิดเช็คครบ 14 route บน deployed จริง (`https://micro-business-service.vercel.app`) ด้วย Playwright (real browser) · คลิก/กรอกข้อมูลจริง: สมัครร้านใหม่, ล็อกอิน, เปิด settings tabs, กรอกหมวดหมู่, สร้างนัดหมาย, กรอกฟอร์ม Help · ภาพหลักฐานใหม่อยู่ใน `screenshots/` (ภาพเก่าลบแล้ว)
+- ✅ สมัคร/ล็อกอิน/เข้าหน้า staff ทุกหน้าได้จริง (ร้านทดสอบ `R4WVE83`) · ✅ sidebar มี Terms/Privacy/Legal/Help ครบ · ✅ ไม่มี placeholder ในหน้า legal
+- 🟠 **ปัญหาที่ยังพบ/ยืนยันได้:** หน้า staff โหลดช้า (ต้องรอ ~3s ข้อมูลถึงขึ้น) · เป้ากดบางจุดยังเล็ก (ลิงก์การ์ด dashboard ~20px) · ตาราง scroll wrapper ไม่มี `tabindex`/`role`/`aria-label` · safe-area บน/ล่างยังไม่ครบ + ไม่มี `viewport-fit=cover` · ไม่มี `meta theme-color` · ไม่มี CSP header · register rate limit in-memory · ไม่มี email verification/reset · session ไม่ revoke หลังเปลี่ยนรหัส · API `/api/auth/me` cache-control เป็น `public` · ฟิลด์ข้อความไม่จำกัดความยาว · self-registration ยังเปิดอยู่ (drift ตาม `AGENTS.md`)
+- มี **29 API route files** ใต้ `app/api/**` (ไม่นับเป็นหน้าเว็บ) — ตัวเลขเดิมในเอกสารบางจุดเคยเขียน 28 (แก้แล้ว)
 
 ## Findings (พบจริงวันนี้)
 
@@ -32,13 +31,13 @@
 
 | Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
 |---|---|---|
-| [`/staff/dashboard`](screenshots/staff__dashboard.png) | ภาพรวมงานบริการ — บริการที่เปิดใช้งาน 0 · คิวรอยืนยัน 1 · นัดหมายที่กำลังดำเนินการ · เอกสารและการต่ออายุ | ✅ |
-| [`/staff/bookings`](screenshots/staff__bookings.png) | นัดหมาย (รายการ + ปุ่มเพิ่มนัดหมาย · แท็บนัดหมายใช้งาน/ทั้งหมด) | 🟠 SERVICE-21-01 |
-| [`/staff/contracts`](screenshots/staff__contracts.png) | เอกสารและการต่ออายุ (รายการเอกสาร + เพิ่มเอกสาร + ส่งข้อมูลบัญชีที่กำลังซ่อม) | 🟠 SERVICE-21-01 |
-| [`/staff/reminders`](screenshots/staff__reminders.png) | แจ้งเตือนต่ออายุ — สรุป "รอการจัดการ 0 / เสร็จสิ้น 0" | 🟠 SERVICE-21-01 |
-| [`/staff/products`](screenshots/staff__products.png) | จัดการรายการบริการ — empty state "ยังไม่มีหมวดหมู่บริการ" + ลิงก์ไปสร้างหมวดหมู่ | 🟠 SERVICE-21-01 |
-| [`/staff/users`](screenshots/staff__users.png) | จัดการพนักงาน — QA Owner 4 (ผู้ดูแล) + ปุ่มปิดใช้งาน | 🟠 SERVICE-21-01 |
-| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าธุรกิจ 3 แท็บ: หมวดหมู่บริการ · ข้อมูลธุรกิจ · เชื่อมต่อ Core | ✅ |
+| [`/staff/dashboard`](screenshots/staff-dashboard.png) | ภาพรวมงานบริการ — บริการที่เปิดใช้งาน 0 · คิวรอยืนยัน 1 · นัดหมายที่กำลังดำเนินการ · เอกสารและการต่ออายุ | ✅ |
+| [`/staff/bookings`](screenshots/staff-bookings.png) | นัดหมาย (รายการ + ปุ่มเพิ่มนัดหมาย · แท็บนัดหมายใช้งาน/ทั้งหมด) | 🟠 SERVICE-21-01 |
+| [`/staff/contracts`](screenshots/staff-contracts.png) | เอกสารและการต่ออายุ (รายการเอกสาร + เพิ่มเอกสาร + ส่งข้อมูลบัญชีที่กำลังซ่อม) | 🟠 SERVICE-21-01 |
+| [`/staff/reminders`](screenshots/staff-reminders.png) | แจ้งเตือนต่ออายุ — สรุป "รอการจัดการ 0 / เสร็จสิ้น 0" | 🟠 SERVICE-21-01 |
+| [`/staff/products`](screenshots/staff-products.png) | จัดการรายการบริการ — empty state "ยังไม่มีหมวดหมู่บริการ" + ลิงก์ไปสร้างหมวดหมู่ | 🟠 SERVICE-21-01 |
+| [`/staff/users`](screenshots/staff-users.png) | จัดการพนักงาน — QA Owner 4 (ผู้ดูแล) + ปุ่มปิดใช้งาน | 🟠 SERVICE-21-01 |
+| [`/staff/settings`](screenshots/staff-settings.png) | ตั้งค่าธุรกิจ 3 แท็บ: หมวดหมู่บริการ · ข้อมูลธุรกิจ · เชื่อมต่อ Core | ✅ |
 
 ## 3) LEGAL & SUPPORT
 
@@ -68,7 +67,7 @@
 
 ## 6) Mobile / UX Acceptance (390 · 320 · 1440)
 
-> ตรวจตาม skill `webapp-ux-ui-acceptance` + Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) · รายงานเต็ม: [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · ภาพมือถือ: [`screenshots-mobile/`](screenshots-mobile/)
+> ตรวจตาม skill `webapp-ux-ui-acceptance` + Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) · รายงานเต็ม: [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · ภาพมือถือ: [`screenshots/mobile-*.png`](screenshots/)
 
 **ผลตัดสิน: ผ่านมีเงื่อนไข** (อัปเดตหลัง `fa2ce0e`) — ใช้งานบนมือถือได้จริงทุกหน้า, PWA manifest มีแล้ว (ยังขาด theme-color meta) · ยังค้าง SVC-M-02 (table wrapper) และ safe-area top/bottom
 
@@ -94,7 +93,7 @@
 
 ## 8) รีเทสต์สถานะการแก้ไข (2026-12-21) — HISTORICAL (ก่อน `fa2ce0e` · ถูกแทนที่ด้วยหัวข้อ 9)
 
-> ตรวจบน deployed ใหม่ (390px mobile emulation) + ตรวจโค้ด/commit ล่าสุดของ repo แอป · หลักฐานภาพ: `screenshots-retest/`
+> (historical) ตรวจ 2026-12-21 · หลักฐานภาพเดิมถูกแทนที่ด้วย `screenshots/` ชุดใหม่ (2026-12-23)
 > หมายเหตุ: `/staff/dashboard` ในรอบ headless รีเทสต์เด้งไป `/` จึงทดสอบ drawer ซ้ำในรอบนี้ไม่ได้; ข้อ drawer ใช้ผลคลิกจริงรอบก่อน + ตรวจโค้ด
 
 | ID | ปัญหาเดิม | ผลรีเทสต์วันนี้ | หลักฐาน |
@@ -127,7 +126,7 @@
 
 ## 9) รีเทสต์รอบ 2 (2026-12-23) หลัง deploy `fa2ce0e` — วัด/คลิกจริง
 
-> เปิด deployed ที่ 390×844, touch emulation, headless Chrome ของเราเอง · ร้านทดสอบใหม่ `RN74RBN` · ภาพ: `screenshots-live-2026-12-23/`
+> เปิด deployed จริงด้วย Playwright (real browser click/fill) 2026-12-23 · ร้านทดสอบใหม่ `R4WVE83` (`qa.final.438279@test.mbsuite.local`) · ภาพ: `screenshots/`
 
 | รายการ | ผล | หลักฐานจากการวัดสด |
 |---|---|---|
@@ -146,8 +145,40 @@
 | API cache-control | ⚠️ บางส่วน | HTML = `private, no-store` · `/api/auth/me` = `public, max-age=0, must-revalidate` |
 | Register limiter · bridge key secret · XFF | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึงภายใน/หลาย instance หรือ DB — ไม่สรุปแทน |
 
-## 10) หมายเหตุ
+## 10) รีวิวใหม่ 2026-12-23 (รอบนี้ — real click/fill + รูปใหม่)
+
+> วิธี: Playwright เปิด browser จริงบน deployed `https://micro-business-service.vercel.app` · คลิก/กรอกจริง · ภาพเก่าทั้งหมดถูกลบและถ่ายใหม่ไว้ที่ `screenshots/`
+> บัญชีทดสอบที่สร้างระหว่างรอบนี้ (ข้อมูลทดสอบ 100%): `R4WVE83` / `qa.final.438279@test.mbsuite.local` / ชื่อร้าน `QA Final 438279` (สมัครผ่านฟอร์ม `/register` จริง)
+
+| การกระทำ (คลิก/กรอกจริง) | ผล | หลักฐาน |
+|---|---|---|
+| เปิดทุกหน้าสาธารณะ `/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help` | ✅ โหลดครบ 200 | [home](screenshots/home.png) · [login](screenshots/login.png) · [register](screenshots/register.png) · [terms](screenshots/terms.png) · [privacy](screenshots/privacy.png) · [legal](screenshots/legal.png) · [help](screenshots/help.png) |
+| กรอกฟอร์มสมัคร `/register` (ชื่อร้าน/ชื่อผู้ดูแล/อีเมล/รหัส/ติ๊กยอมรับ) + กดสมัคร | ✅ สมัครสำเร็จ ได้รหัสร้าน `R4WVE83` | [register-filled](screenshots/register-filled.png) · [register-result](screenshots/register-result.png) |
+| กรอกฟอร์มล็อกอิน + กดเข้าสู่ระบบ | ✅ เข้า `/staff/dashboard` | [login-filled](screenshots/login-filled.png) · [after-login-dashboard](screenshots/after-login-dashboard.png) |
+| เปิดหน้า staff ทุกหน้า (dashboard/bookings/contracts/reminders/products/users/settings) | ✅ เปิดได้ (หลังรอข้อมูลโหลด) | [dashboard](screenshots/staff-dashboard.png) · [bookings](screenshots/staff-bookings.png) · [contracts](screenshots/staff-contracts.png) · [reminders](screenshots/staff-reminders.png) · [products](screenshots/staff-products.png) · [users](screenshots/staff-users.png) · [settings](screenshots/staff-settings.png) |
+| คลิกแท็บ Settings (หมวดหมู่/ข้อมูลธุรกิจ/เชื่อมต่อ Core) | ✅ สลับแท็บได้ | [tab-1](screenshots/settings-tab-1.png) · [tab-2](screenshots/settings-tab-2.png) · [tab-3](screenshots/settings-tab-3.png) |
+| กรอกชื่อหมวดหมู่ "ตัดผมชาย QA" + กดเพิ่ม | ✅ กรอกและกดเพิ่มได้ | [category-filled](screenshots/settings-category-filled.png) · [category-saved](screenshots/settings-category-saved.png) |
+| เปิดฟอร์มเพิ่มนัดหมาย + กรอกชื่อ/โทร/วันเวลา/หมายเหตุ + บันทึก | ✅ กรอกและบันทึกได้ | [booking-form](screenshots/booking-form.png) · [booking-filled](screenshots/booking-filled.png) · [booking-saved](screenshots/booking-saved.png) · [bookings-after-create](screenshots/staff-bookings-after-create.png) |
+| กรอกฟอร์ม Help (ชื่อ/อีเมล/ข้อความ) | ✅ กรอกได้ (ไม่กดส่ง เพื่อไม่สร้าง ticket ภายนอกซ้ำโดยไม่จำเป็น) | [help-filled](screenshots/help-filled.png) |
+| Mobile 390×844: เปิด drawer + กด ESC ปิด + เปิดหน้าหลัก staff/public | ✅ drawer เปิด/ปิด ESC ได้; หน้าแสดงผลบนมือถือ | [mobile-dashboard](screenshots/mobile-dashboard.png) · [drawer-open](screenshots/mobile-drawer-open.png) · [drawer-closed](screenshots/mobile-drawer-closed.png) · [mobile-bookings](screenshots/mobile-bookings.png) · [mobile-settings](screenshots/mobile-settings.png) · [mobile-home](screenshots/mobile-home.png) |
+
+### ปัญหาที่ยังคงพบ (ยืนยันจาก code + พฤติกรรมที่เห็นรอบนี้)
+
+| ID | ระดับ | ปัญหา | หลักฐาน |
+|---|---|---|---|
+| SERVICE-21-01 | 🟠 | หน้า staff โหลดข้อมูลช้า (~3s+) ผู้ใช้เห็นช่วงค้างก่อนข้อมูลขึ้น | สังเกตตอนจับภาพ staff pages (ต้องรอ 3.5s) |
+| SVC-M-02 | 🟠 | ตาราง scroll wrapper ไม่มี `tabindex`/`role="region"`/`aria-label` (โค้ด: `bookings:403`, `contracts:566`) | [mobile-bookings](screenshots/mobile-bookings.png) + โค้ด |
+| SVC-M-05 | 🟡 | safe-area ครบแค่ left/right; ไม่มี `viewport-fit=cover`/top-bottom safe area | โค้ด `globals.css` |
+| SVC-M-08 | 🟡 | ไม่ใช้ `text-wrap: balance/pretty` | โค้ด |
+| SEC-01 | 🟠 | ไม่มี CSP header | deployed headers (`next.config.ts`) |
+| SEC-02 | 🟠 | register rate limit in-memory ต่อ instance | โค้ด `app/api/register/route.ts` |
+| SEC-03 | 🟡 | ไม่มี email verification / reset password flow | โค้ด/พฤติกรรมสมัครแล้วใช้งานได้ทันที |
+| SEC-04 | 🟠 | session ไม่ revoke หลังเปลี่ยนรหัสผ่าน (ยืนยันรอบก่อน) | AUDIT-CONTEXT/SECURITY-REVIEW |
+| SEC-05 | 🟡 | ฟิลด์ข้อความไม่มี `.max()` (booking name เก็บ 10k ได้ — ยืนยันรอบก่อน) | โค้ด `bookings/route.ts` |
+| DRIFT-REGISTER | ℹ️ | `/register` self-signup ยังเปิดใช้งานได้จริง แต่ `AGENTS.md` ระบุเป็น drift รอทบทวน | โค้ด + `00-PRODUCTS/Micro-Business-Service/AGENTS.md` |
+
+## 11) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
-- ภาพทั้งหมดถ่ายที่ viewport เดียวกันด้วย browser จริง ไม่ได้ตัดสินจากโค้ดหรือความจำ
-- `shopCode` ใช้เฉพาะกรณีอีเมลทดสอบร่วม (`admin@mbsuite.app` ฯลฯ) ที่อยู่หลายร้าน · การทดสอบรอบใหม่ใช้ร้านที่สมัครใหม่: `R57D3F8` (API, 2026-12-21) · `RPQQ4YK` (คลิกฟอร์ม) · `RN74RBN` (API) (2026-12-23)
+- ภาพชุดนี้ถ่ายใหม่ทั้งหมด 2026-12-23 (ลบภาพเก่าชุดก่อนหน้าออกแล้ว) ด้วย browser จริง (Playwright + Chromium) บน deployed
+- `shopCode` ใช้เฉพาะกรณีอีเมลทดสอบร่วม (`admin@mbsuite.app` ฯลฯ) ที่อยู่หลายร้าน · การทดสอบรอบนี้สมัครร้านทดสอบใหม่ `R4WVE83` (ข้อมูลทดสอบ 100%)
