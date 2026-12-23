@@ -670,3 +670,38 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 - แก้ `shop_code` ทุกตัวจาก 6 เป็น 7 ตัวอักษร (`R` + 6) ตามรูปแบบจริงที่แอปบังคับ (เติม `X`) — ตรวจแล้วว่าการล็อกอินด้วยรหัส 6 ตัวเดิมจะได้ 401
 - แก้ scenario SG03 ให้ใช้รหัสผ่านที่สั้นกว่า 8 ตัวจริง (`Sh0rt!`) เพราะ `Signup@EX2603` ยาวพอและระบบยอมรับ (สมัครได้ 201)
 - หมายเหตุ: ชุดนี้เป็น spec สำหรับ seed ลง disposable DB เท่านั้น ยังไม่ถูก seed ลง production deployment
+
+---
+
+## 19. LICENSE TEST DATA — ชุดทดสอบออก License ผ่าน MBA UI (2026-12-23)
+
+> **ห้ามลบ** — ทุกแถวคือหลักฐานการทดสอบจริงบนหน้า UI ของ MBA ใช้ยืนยันผลและทดสอบย้อนหลังได้
+> สร้างโดย: สมัคร company ผ่าน `/register` (Core UI) → ออก license ผ่าน `/admin/licenses/issue` (MBA UI)
+> รหัสผ่านของบัญชีทดสอบทุกตัว: รูปแบบ `License@EX26<NN>` (NN = เลข 2 หลักของแถว) · ข้อมูลทดสอบ 100%
+
+**กติกาการใช้**
+- แก้ไข license ผ่าน UI = ปุ่ม **Renew** (หน้ารายการหรือหน้ารายละเอียด) · ลบ/ยกเลิก = ปุ่ม **Revoke** (ไม่มีปุ่ม Delete)
+- Company ID ด้านล่างคือ `companies.id` จริงใน DB ที่ deployed ใช้
+- Login account คือบัญชีที่สร้างจากหน้า register (คนละชุดกับ U01–U20 ในข้อ 4) และ map กับ master account ที่ใช้จำลองอยู่ในคอลัมน์ท้าย
+
+| License | Company (ID) | Login account | Tier | Mode | หมดอายุ | Max users | Max tx/เดือน | Business type | จำลองแทน |
+|---|---|---|---:|---|---|---:|---:|---|---|
+| L01 | LIC-TEST-01 EXA ข้าวดี (22) | `lic.test.01@license.example.test` | STANDARD | subscription | 2027-06-30 | 10 | 2,000 | fnb | U01 |
+| L02 | LIC-TEST-02 EXC มินิมาร์ท (23) | `lic.test.02@license.example.test` | PROFESSIONAL | subscription | 2027-01-06 | 2 | 500 | retail | U02 |
+| L03 | LIC-TEST-03 บริการบ้านสะอาด (24) | `lic.test.03@license.example.test` | AUDIT | subscription | 2027-02-21 | 5 | 2,000 | service | U03 |
+| L04 | LIC-TEST-04 ธุรกิจทั่วไป (30) | `lic.test.04@license.example.test` | STANDARD | subscription | 2027-03-23 | 10 | 5,000 | general | U04 |
+| L05 | LIC-TEST-05 EXA ข้าวดี (31) | `lic.test.05@license.example.test` | PROFESSIONAL | subscription | 2027-06-21 | 20 | 10,000 | fnb | U05 |
+| L06 | LIC-TEST-06 ธุรกิจทั่วไป (27) | `lic.test.06@license.example.test` | ENTERPRISE | subscription | 2027-12-23 | 50 | 50,000 | general | U06 |
+| L07 | LIC-TEST-07 EXA ข้าวดี (28) | `lic.test.07@license.example.test` | AUDIT | perpetual | ไม่มี | 100 | 100,000 | fnb | U07 |
+| L08 | LIC-TEST-08 บริการบ้านสะอาด (32) | `lic.test.08@license.example.test` | STANDARD | subscription | 2029-12-22 | 1 | 100 | service | U08 |
+| L09 | LIC-TEST-09 ธุรกิจทั่วไป (33) | `lic.test.09@license.example.test` | PROFESSIONAL | subscription | 2026-12-30 | 2 | 500 | general | U09 |
+| L10 | LIC-TEST-10 EXA ข้าวดี (34) | `lic.test.10@license.example.test` | ENTERPRISE | subscription | 2027-01-06 | 3 | 1,000 | fnb | U10 |
+| L11 | LIC-TEST-11 EXC มินิมาร์ท (35) | `lic.test.11@license.example.test` | AUDIT | subscription | 2027-01-22 | 5 | 2,000 | retail | U11 |
+| L12 | LIC-TEST-12 EXC ยาดี (36) | `lic.test.12@license.example.test` | STANDARD | subscription | 2027-12-23 (Renew แล้ว) | 3 | 1,000 | pharmacy | U12 |
+
+**ปัญหาที่พบจากการทดสอบจริง (2026-12-23)**
+1. หน้า `/register` มีตัวเลือก Hotel/Rental แต่ DB เดิมปฏิเสธ: `violates check constraint "companies_business_type_check"` → สมัครไม่สำเร็จ และ UI โชว์ error ดิบจาก DB
+   - แก้แล้วในโค้ด: migration `2026-12-23_align_companies_business_type_check.sql` + ข้อความ error ภาษาไทย (commit Core `e9d3ca6`) — **ยังต้อง apply migration บน Neon และ redeploy ก่อนใช้งานจริง**
+2. ช่องวันหมดอายุเป็น native date input: พิมพ์ผ่าน browser fill ไม่ได้ ต้องคลิกแล้วพิมพ์ทีละหลักตามลำดับ **MMDDYYYY** (อเมริกัน) แม้ UI เป็นภาษาไทย
+3. หน้า Issue License แสดงเฉพาะ company ที่มีอยู่แล้ว และ MBA ไม่มีหน้าสร้าง company → ต้องสมัคร company จาก Core `/register` ก่อนเสมอ
+4. ไม่มีปุ่ม Delete license มีแค่ Renew/Revoke
