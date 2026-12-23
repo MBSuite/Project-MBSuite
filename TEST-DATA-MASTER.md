@@ -32,6 +32,7 @@
 | 8 | **ห้ามเขียนลง DB จริง/retained** | งาน seed แบบเขียนให้ใช้ isolated disposable test DB · ห้ามคัดลอกชุดนี้เข้า production database โดยไม่มีคำสั่งเจ้าของ |
 | 9 | **20 user ถาวร vs 5 signup** | ข้อ 4 = credential ถาวรสำหรับพรีเซนต์/QA **ห้ามลบ** · ข้อ 5 = account สำหรับทดสอบสมัครสมาชิก **ลบทิ้งได้เลยหลังเทสต์** ห้ามนำมาปนกับ 20 ตัวแรก |
 | 10 | **เลขผู้เสียภาษี (TIN)** | ดูข้อ 8 — เลขจำลอง 13 หลักผ่าน checksum สำหรับ 3 บริษัท + 15 เฟรนชาย + 10 standalone · ใช้ทดสอบใบกำกับภาษี/VAT 7%/ภ.ง.ด. 53; **ไม่ใช่เลขจริง** |
+| 11 | **อีเมลเดียวกันหลายร้าน (multi-shop)** | อนุญาตเฉพาะเมื่อโค้ดรองรับ (unique ตาม `company_id + email`) · **login ต้องส่ง `shopCode` เสมอ** · ห้าม seed อีเมลซ้ำก่อนโค้ดที่รองรับถูก deploy (ไม่งั้น login พังทุกสาขา) · หมายเหตุ: กติกานี้ใช้ทุกโมดูล ไม่ใช่แค่ Pharmacy |
 
 ### Plan ตาราง (DB mapping — ใช้ค้นหาได้ทันที)
 
@@ -748,4 +749,4 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 **หมายเหตุ multi-shop login (2026-12-24)**
 - อีเมลเดียวกันอยู่ได้หลายร้านในโมดูลเดียว (unique ตาม `company_id + email`) แต่ **ต้องส่ง `shopCode` ทุกครั้ง**
 - ถ้าโค้ดยังไม่รองรับ (ก่อน deploy `c8c25b9`) การมีอีเมลซ้ำจะทำให้ login พังทุกสาขา — ห้าม seed ซ้ำก่อนโค้ดพร้อม
-- สถานะปัจจุบัน: `RPCDAAX` มี owner login · `RPCDBBX`/`RPUAAAX` รอ deploy แล้ว seed เพิ่ม
+- สถานะปัจจุบัน (2026-12-24): มี owner login ครบ 3 สาขา `RPCDAAX`/`RPCDBBX`/`RPUAAAX` · ทดสอบ login ด้วย shopCode แล้วได้ 200 ทุกสาขา
