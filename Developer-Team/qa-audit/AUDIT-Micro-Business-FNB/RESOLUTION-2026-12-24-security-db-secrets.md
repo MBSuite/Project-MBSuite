@@ -59,3 +59,10 @@
 - ทดสอบ SQL จริงกับ DB local (docker): `limit=2` → ครั้งที่ 1 `ok:true remaining:1`, ครั้งที่ 2 `ok:true remaining:0`, ครั้งที่ 3 `ok:false` ✅
 - ตรวจ: `pnpm typecheck` ผ่าน · `pnpm build` ผ่าน · eslint ผ่าน
 - สถานะ: โค้ดเสร็จ **รอ deploy**
+
+## 10) Retest rate limiter บน deployed (2026-12-24) หลัง deploy `15737d1`
+- 🔴 **ยังไม่ทำงานเป็น shared store:** ยิงล็อกอินผิด 12 ครั้งอีเมลเดิม → 401 ทั้งหมด (ไม่บล็อกที่ 10) แล้วค่อยเจอ 429 แบบไม่สม่ำเสมอ = ยังเป็น in-memory ต่อ instance
+- ตรวจ Neon (read-only): `mbs_fnb_rate_limits` = **0 แถว** · `role_table_grants` ของตาราง = **ว่าง (ไม่มี grant)** · owner = `mbs_fnb_migrator`
+- คาดว่าแอป role `mbs_fnb_app` ยังไม่มีสิทธิ์ → query throws → fallback in-memory
+- **ส่งให้ MBA (DB):** `AUDIT-Micro-Business-Admin/FNB-HANDOFF-2026-12-24-rate-limit-grant.md` ขอ `GRANT SELECT, INSERT, UPDATE, DELETE ... TO mbs_fnb_app`
+- ไม่แก้ DB เองตามคำสั่งเจ้าของ
