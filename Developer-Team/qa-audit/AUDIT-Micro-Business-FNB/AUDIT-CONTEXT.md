@@ -15,7 +15,7 @@
 | `read 00-PRODUCTS/Micro-Business-FNB/lib/legal-content.ts:11-18` | `COMPANY_INFO.phone = ""` ; ชื่อ/ที่อยู่/อีเมล/เลขผู้เสียภาษีมีค่า ; `:25,:101` ขึ้นต้น `"บริษัท บริษัท ไมโครทรอนิก..."` | FNB-21-02 ไม่มี `[เบอร์โทร]` แต่มีช่องว่าง `··` ; Finding ใหม่: ซ้ำคำ "บริษัท บริษัท" |
 | `git show 078789e -- lib/legal-content.ts` | `- phone: "[เบอร์โทร]"` → `+ phone: ""` | โค้ดที่ลบ placeholder คือ `078789e` (ไม่ใช่ `53abf20`) |
 | `git show --stat 53abf20` | แก้เฉพาะ `AUDIT-CONTEXT.md` (11 insertions, 5 deletions) | `53abf20` = commit เอกสารบันทึกหลัง deploy |
-| `read 00-PRODUCTS/Micro-Business-FNB/lib/counter-channel.ts:2` | `COUNTER_TABLE_NAME = "เค้าเตอร์"` | FNB-21-06 สะกดจริงในโค้ดคือ "เค้าเตอร์" (ข้อเสนอแก้เป็น "เคาน์เตอร์" ยังไม่ทำ) |
+| `read 00-PRODUCTS/Micro-Business-FNB/lib/counter-channel.ts` | `COUNTER_TABLE_NAME = "เคาน์เตอร์"` + `LEGACY_COUNTER_TABLE_NAME = "เค้าเตอร์"` (คงไว้เทียบแถวเก่า) | FNB-21-06 โค้ดสะกดถูกแล้ว (อัปเดต 2026-12-24; ข้อความเดิมว่า `"เค้าเตอร์"` เป็นสถานะเก่า) |
 | `read 00-PRODUCTS/Micro-Business-FNB/lib/auth/session.ts:8,26` | `MAX_AGE = 60*60*24*7` / `.setExpirationTime("7d")` | BACKLOG S1: FNB JWT อายุ 7 วัน ไม่ใช่ 1 วัน |
 | `read 00-PRODUCTS/Micro-Business-FNB/lib/rate-limit.ts:7-36` | `buckets = new Map` ; `getClientIp` คืน `"unknown"` เมื่อไม่ตั้ง `TRUST_PROXY_HEADERS=1` | BACKLOG S4: FNB ยัง in-memory |
 | `read 00-PRODUCTS/Micro-Business-FNB/app/api/auth/login/route.ts:34-35` | `checkRateLimit` IP 30/5นาที + email 10/5นาที ; `:58` คืน `SHOP_CODE_REQUIRED` | FNB-21-05 / security login limit |
@@ -46,8 +46,9 @@
 | FNB-21-02 placeholder | ✅ deployed `/legal` ไม่มี `[เบอร์โทร]` แล้ว — **โค้ดที่แก้คือ `078789e`** (`lib/legal-content.ts:17` `"[เบอร์โทร]"` → `""`) ; `53abf20` เป็นเพียง commit เอกสารที่บันทึกหลัง deploy ; ตรวจ live 2026-12-23 เห็น `ติดต่อ grids@microtronic.biz · · https://microtronic.biz` (**ไม่มีเบอร์โทร → มี `··` ว่าง ไม่ใช่ "ข้อมูลครบทุกช่องทาง"**) |
 | FNB-21-03 IP/refund | ✅ |
 | FNB-21-04 help channel | ✅ deployed มีอีเมล `grids@microtronic.biz` + ฟอร์มส่งเรื่องถึงทีมงาน |
-| FNB-21-06 ชื่อโต๊ะ | 🟡 ระบบสร้างชื่อโต๊ะเป็น **"โต๊ะ เค้าเตอร์"** (`lib/counter-channel.ts:2` `COUNTER_TABLE_NAME = "เค้าเตอร์"`) สะกดผิด (ควรเป็น "เคาน์เตอร์") — เห็นทั้งหน้า staff และเมนูลูกค้า ; **ยังไม่แก้โค้ด** |
-| FNB-21-07 ฟอร์มเพิ่มโต๊ะ | 🟡 inline form ไม่มีปุ่มยกเลิก, Escape ไม่ปิด, ต้องกดปุ่มเดิมซ้ำ |
+| FNB-21-06 ชื่อโต๊ะ | 🟡 **โค้ดแก้แล้ว** (`lib/counter-channel.ts` = `"เคาน์เตอร์"` + legacy compare; commits `8a82955`, `454cf16`, `c45b708`) · **DB แก้แล้วโดย MBA** 2026-12-24 (`RESOLUTION-2026-12-24-counter-table-legacy-name.md`: 10 แถว → `เคาน์เตอร์`, `เค้าเตอร์` = 0) · เหลือ **รีเทส deployed** หน้า queue/receipt ด้วยออเดอร์ใหม่ |
+| FNB-21-07 ฟอร์มเพิ่มโต๊ะ | ✅ ปิดแล้ว — มีปุ่มยกเลิก + Escape ปิด (ยืนยัน deployed รอบ 8) |
+| FNB-21-08 ซ้ำ "บริษัท บริษัท" | 🟠 **แก้โค้ดในเครื่องแล้ว 2026-12-24** (`lib/legal-content.ts` 2 จุด) typecheck ผ่าน · deployed ยังแสดงซ้ำ (รอ deploy) |
 
 ## สิ่งที่แก้แล้วในรอบนี้
 `after()` (`6e0762c`), legal + sidebar (`4c4b3cc`,`92b6ad7`), headers/login limit/image allowlist (`f53df8b`), E2E INV008
