@@ -12,3 +12,7 @@
 
 ## ยังต้องทำ
 - deploy โค้ด guard ใหม่ (ยังไม่ push)
+
+## อัปเดต 2026-12-24
+- `token_version` มีใน `mbs_hotel_users` แล้ว (ตรวจบน Neon) · ตาราง `mbs_hotel_rate_limits` มีอยู่
+- PATCH guard แก้โค้ดแล้ว commit `ab285c9` (local) — **รอ deploy** เพื่อปิดบั๊กตัวจริง
