@@ -8,9 +8,9 @@
 - **18 route patterns** (นับจาก `app/**/page.tsx`; dynamic `[id]` นับเป็น 1 pattern) แบ่งเป็น public/login 6 · admin 12
 - คลิกเปิดจริงครบทั้ง 18 route
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`)
-- ✅ พบปัญหา 4 เรื่อง และ **ปิดครบทั้ง 4** (MBA-21-01 sidebar · MBA-21-02 ช่องทางติดต่อ `/help` · MBA-21-03 legal · MBA-21-04 contrast ตาราง) · พบใหม่ 1 เรื่องเล็ก (MBA-21-06 ชื่อบริษัทซ้ำคำ "บริษัท บริษัท")
+- ✅ พบปัญหา 5 เรื่อง และ **ปิดครบทั้ง 5** (MBA-21-01 sidebar · MBA-21-02 ช่องทางติดต่อ `/help` · MBA-21-03 legal · MBA-21-04 contrast ตาราง · MBA-21-06 ชื่อบริษัทซ้ำคำ แก้แล้วใน `b0812b8`)
 - UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่าน** — ไม่มี S1/S2 ค้าง, E เฉลี่ย 3.5/5 · mobile 360/768 ตรวจโดย QA บน deployed (ยังไม่มีภาพหลักฐาน) · automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
-- Security review (source review): ไม่พบ Critical/High · Low 3 · Informational 4 (ดูหัวข้อ 11 + รายงานฉบับเต็ม)
+- Security review (source review): ไม่พบ Critical/High · **อัปเดต 2026-12-23:** แก้แล้ว token compare + login rate limit (DB) · ยังเปิด JWT revoke, CSP unsafe-inline, proxy rate limit, slug `permissions/me` (ดูหัวข้อ 11 + รายงานฉบับเต็ม)
 - ล็อกอิน/ข้อมูล 2026-12-21: `admin@mbsuite.app` ✅ · `superadmin@exa.example.test` (U01) ✅ · companies 1 · users 2 · shops 2 · active license 1 (ดูหัวข้อ 12)
 
 ## Findings (พบจริงวันนี้)
@@ -20,7 +20,7 @@
 | MBA-21-01 | `/admin/*` ทุกหน้า | Sidebar เดิมมีแค่ 6 เมนู ไม่มีลิงก์ Terms / Privacy / Support → **แก้แล้ว:** เพิ่มกลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) ต่อจากเมนูหลักใน sidebar | ✅ แก้แล้ว | ต้องมีลิงก์ 3 หน้าใน sidebar |
 | MBA-21-02 | `/help` | ช่องทางติดต่อแสดงแค่ "อีเมล: ติดต่อผู้ดูแลร้านของท่าน" → **แก้แล้ว:** ใช้ `SUPPORT_EMAIL` ถ้าตั้งค่าไว้ ไม่เช่นนั้น fallback เป็น `mailto:grids@microtronic.biz` (ยืนยันในโค้ด `app/help/page.tsx` แล้ว) | ✅ แก้แล้ว | ต้องมีช่องทางติดต่อที่กดได้จริง |
 | MBA-21-03 | `/privacy`, `/legal` | ผู้ควบคุมข้อมูลขึ้น placeholder → **แก้แล้ว:** `COMPANY_INFO` = บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด · เลขผู้เสียภาษี `0105561182888` · ที่อยู่ 136/34 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพฯ 10400 · `grids@microtronic.biz` · `https://microtronic.biz` (เบอร์โทรเว้นว่างตามนโยบายช่องทางติดต่อ) | ✅ แก้แล้ว | ต้องเป็นข้อมูลนิติบุคคลจริงครบตาม PDPA |
-| MBA-21-06 | `/terms`, `/privacy` | ชื่อผู้ให้บริการขึ้นซ้ำคำ: "บริษัท **บริษัท** ไมโครทรอนิก (ไทยแลนด์) จำกัด" (body เติม "บริษัท " นำหน้าค่าที่มีอยู่แล้ว) | 🟡 Minor | ต้องแสดงชื่อบริษัทครั้งเดียว
+| MBA-21-06 | `/terms`, `/privacy` | ชื่อผู้ให้บริการขึ้นซ้ำคำ: "บริษัท **บริษัท** ไมโครทรอนิก (ไทยแลนด์) จำกัด" → **แก้แล้ว (`b0812b8`):** เหลือ "บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด" ทั้ง 2 จุด | ✅ แก้แล้ว | ต้องแสดงชื่อบริษัทครั้งเดียว
 | MBA-21-04 | `/admin/*` ตารางข้อมูล | ข้อความในตารางสี `#ededed` บนพื้นขาว อ่านไม่ออก เพราะ `globals.css` สลับ `--foreground` ตาม `prefers-color-scheme: dark` ทั้งที่แอปเป็น light theme | 🔴 Blocker (แก้แล้ว) | ข้อความต้องมี contrast อ่านออก |
 
 > MBA-21-04 แก้ในรอบนี้: ลบ dark-mode override ใน `app/globals.css` แล้วตรวจซ้ำด้วย browser — สีข้อความกลับเป็น `#171717` อ่านออกทุกตาราง (commit `bca754e`)
@@ -79,7 +79,7 @@
 | Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
 |---|---|---|
 | [`/terms`](screenshots/terms.png) | ข้อกำหนดการให้บริการ | ✅ |
-| [`/privacy`](screenshots/privacy.png) | นโยบายความเป็นส่วนตัว | ✅ (MBA-21-06 ชื่อซ้ำคำ) |
+| [`/privacy`](screenshots/privacy.png) | นโยบายความเป็นส่วนตัว | ✅ |
 | [`/legal`](screenshots/legal.png) | ข้อมูลทางกฎหมายและการติดต่อ | ✅ |
 | [`/help`](screenshots/help.png) | ช่วยเหลือและสนับสนุน | ✅ MBA-21-02 แก้แล้ว |
 
@@ -87,8 +87,8 @@
 
 | หน้า (คลิกดูภาพ) | มีหน้าไหม | ลิงก์อยู่ใน sidebar ไหม | เนื้อหาที่พบ |
 |---|---|---|---|
-| [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 12 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · ทรัพย์สินทางปัญญา · การคืนเงินและการยกเลิก · กฎหมายที่ใช้บังคับ — 🟡 MBA-21-06 ชื่อบริษัทซ้ำคำ "บริษัท บริษัท" ในหัวข้อ 1 |
-| [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · **ติดต่อผู้ควบคุมข้อมูล / DPO (มีที่อยู่ + อีเมล PDPA)** · แก้ไขนโยบาย — 🟡 MBA-21-06 ชื่อบริษัทซ้ำคำในหัวข้อ 1 และ 10 |
+| [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 12 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · ทรัพย์สินทางปัญญา · การคืนเงินและการยกเลิก · กฎหมายที่ใช้บังคับ |
+| [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · **ติดต่อผู้ควบคุมข้อมูล / DPO (มีที่อยู่ + อีเมล PDPA)** · แก้ไขนโยบาย |
 | [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ช่องทางติดต่อ (`grids@microtronic.biz` mailto) · คำถามที่พบบ่อย 3 ข้อ · เอกสารที่เกี่ยวข้อง |
 | Sidebar (ที่ใส่ลิงก์ได้) | ✅ มีเฉพาะ `/admin/*` | ✅ มีครบ 3 ลิงก์ | `components/admin/Sidebar.tsx` = เมนูหลัก 6 รายการ + กลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) · หน้า legal/help เองยังเป็น standalone ไม่มี sidebar ครอบ |
 
@@ -98,7 +98,7 @@
 
 ### 1. ผลตัดสิน
 
-**ผ่าน** — ไม่มี S1/S2 ค้าง · S3 1 ข้อ (MBA-21-06 ชื่อบริษัทซ้ำคำ) · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
+**ผ่าน** — ไม่มี S1/S2/S3 ค้าง · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
 
 > อ้างอิงการปิดงาน: `Developer-Team/dev-queue/qa-2026-12-20/MBA-SITEMAP-FIXES-2026-12-21.md` (commit `0134f64`) · Admin commits `8b23503` `f6ba9ad` `cd50358` `c7ba13c` `0269a14` `0c56fa2` · ผมตรวจยืนยันจากโค้ด/หน้าเว็บในเครื่องเท่านั้น ยังไม่ได้ยืนยันสถานะ deployed ด้วยตัวเอง
 
@@ -120,7 +120,7 @@
 |---|---|---|---|---|---|---|
 | MBA-21-02 | S2 Major (แก้แล้ว) | [`/help`](screenshots/help.png) | เดิมไม่มีช่องทางติดต่อจริง → **แก้แล้ว:** fallback `mailto:grids@microtronic.biz` ใน `app/help/page.tsx` (ใช้ `SUPPORT_EMAIL` ถ้าตั้งค่า) | หน้าซัพพอร์ตต้องมีช่องทางติดต่อที่ใช้ได้ | — (แก้แล้ว) | เปิด `/help` ต้องเห็นอีเมลที่กดได้ |
 | MBA-21-03 | S2 Major (แก้แล้ว) | [`/privacy`](screenshots/privacy.png), [`/legal`](screenshots/legal.png) | เติมชื่อบริษัท/ที่อยู่/เลขผู้เสียภาษี/อีเมล/เว็บไซต์แล้ว (เบอร์โทรเว้นว่างตามนโยบาย) | PDPA ต้องระบุผู้ควบคุมข้อมูลจริง | — (แก้แล้ว) | เปิด 2 หน้า ต้องไม่เหลือ `[...]` |
-| MBA-21-06 | S3 Minor | [`/terms`](screenshots/terms.png), [`/privacy`](screenshots/privacy.png) | ชื่อผู้ให้บริการขึ้น "บริษัท บริษัท ไมโครทรอนิก…" (เติมคำนำหน้าซ้ำ) | ข้อความต้องถูกต้อง อ่านไม่สะดุด | ลบ "บริษัท " ที่เติมหน้า `COMPANY_INFO.name` หรือปรับค่าให้ไม่ซ้ำ | เปิด 2 หน้า ต้องเห็นชื่อบริษัทครั้งเดียว |
+| MBA-21-06 | S3 Minor (แก้แล้ว) | [`/terms`](screenshots/terms.png), [`/privacy`](screenshots/privacy.png) | ชื่อผู้ให้บริการขึ้น "บริษัท บริษัท ไมโครทรอนิก…" → แก้แล้วใน `b0812b8` | ข้อความต้องถูกต้อง อ่านไม่สะดุด | — (แก้แล้ว) | เปิด 2 หน้า ต้องเห็นชื่อบริษัทครั้งเดียว |
 | MBA-21-01 | S2 Major (แก้แล้ว) | [`/admin`](screenshots/admin.png) และทุกหน้า admin | เดิม sidebar ไม่มีลิงก์ Terms/Privacy/Help → เพิ่มกลุ่ม "เอกสารและช่วยเหลือ" แล้ว | ต้องมี 3 ลิงก์ใน sidebar | — (แก้แล้ว) | คลิก 3 ลิงก์จาก `/admin` ไปถึงครบ ✅ |
 | MBA-21-04 | S2 Major (แก้แล้ว) | ตารางทุกหน้า admin | ข้อความ `#ededed` บนพื้นขาวเพราะ dark-mode override ใน `globals.css` | contrast ≥ 4.5:1 | ลบ dark-mode override (แก้แล้ว) | วัดสีข้อความ = `#171717` ✅ |
 | MBA-21-05 | S3 Minor (แก้แล้ว) | ลิงก์ใน sidebar | Focus outline เดิมน้ำเงิน 1px บนพื้นเข้ม ≈ 2.7:1 | focus indicator ควร ≥ 3:1 | ใส่ `focus-visible:outline-2 outline-white` (แก้แล้ว) | โฟกัสด้วย Tab แล้ววัดสี outline ✅ |
@@ -150,14 +150,15 @@
 
 ### 6. รายการที่ต้องแก้ก่อนรับงาน
 
-1. MBA-21-06 (S3) — ลบคำ "บริษัท" ที่ซ้ำในหน้า Terms/Privacy
-2. เก็บภาพหลักฐาน mobile 360/768 px เอง — ทีม QA รายงานว่า deployed `/terms` ไม่มี horizontal overflow แต่ยังไม่มีภาพในเครื่องและผมไม่มี viewport emulation
-3. ตาราง `min-w-[900px]` ทำให้ต้อง scroll แนวนอนบนจอเล็ก — พิจารณา card layout บนมือถือ
-4. รัน automated a11y scan (axe/Lighthouse) ในเครื่องที่มีเครื่องมือ ก่อนปิดงานถาวร
+1. เก็บภาพหลักฐาน mobile 360/768 px เอง — ทีม QA รายงานว่า deployed `/terms` ไม่มี horizontal overflow แต่ยังไม่มีภาพในเครื่องและผมไม่มี viewport emulation
+2. ตาราง `min-w-[900px]` ทำให้ต้อง scroll แนวนอนบนจอเล็ก — พิจารณา card layout บนมือถือ
+3. รัน automated a11y scan (axe/Lighthouse) ในเครื่องที่มีเครื่องมือ ก่อนปิดงานถาวร
 
 ## 11) Web Security Review (source review · local · 2026-12-21)
 
 > รายงานฉบับเต็มตามรูปแบบ MBSuite Security Review: [Micro-Business-Admin-SECURITY-REVIEW.md](./Micro-Business-Admin-SECURITY-REVIEW.md)
+> **อัปเดต 2026-12-23 (`b0812b8`):** แก้แล้ว — token compare (`sha256` + `timingSafeEqual`) · login rate limit (ตัวนับใน Postgres, apply ตารางบน production Neon แล้ว) · ชื่อบริษัทซ้ำ
+> **ยังเปิดอยู่:** JWT revoke · CSP `unsafe-inline` · rate limit ของ `proxy.ts` (ยัง in-memory) · `/api/admin/permissions/me` ใช้ slug `licenses.read` · revoke license เขียน audit event นอก transaction
 
 ### Scope
 - Target / code area: `00-PRODUCTS/Micro-Business-Admin` — `proxy.ts`, `app/api/**`, `lib/**` (auth, jwt, session, db, permissions, mcp-core), `next.config.ts`

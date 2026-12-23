@@ -1,6 +1,8 @@
 # MBSuite Security Review — Micro-Business-Admin (MBA)
 
 > วันที่: 2026-12-21 ·ผู้ตรวจ: SubQ Savant (read-only review) ·อ้างอิงกฎ: `MBSuite/AGENTS.md`, `Micro-Business-Suite/SECURITY.md`, `AUTH_RULES.md`, `docs/RBAC_STANDARD.md`
+>
+> **สถานะ ณ 2026-12-23 (`b0812b8`):** ✅ token compare (`sha256`+`timingSafeEqual`) · ✅ login rate limit เป็นตัวนับใน Postgres (apply ตารางบน production Neon แล้ว 2026-12-23) · ✅ ชื่อบริษัทซ้ำ · ❌ ยังเปิด: JWT revoke · CSP `unsafe-inline` · rate limit ของ `proxy.ts` (in-memory) · slug `/api/admin/permissions/me` · audit event ของ revoke นอก transaction
 
 ## Scope
 - App/module: Micro-Business-Admin (`00-PRODUCTS/Micro-Business-Admin`)
