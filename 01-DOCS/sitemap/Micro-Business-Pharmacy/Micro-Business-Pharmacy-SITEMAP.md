@@ -196,3 +196,11 @@
 - ✅ **Touch target (โค้ด):** เพิ่มกฎ 44px ให้ `nav a` / `aside a` เมื่อ `pointer: coarse`
 - ⚠️ Touch target ยังยืนยันบนเครื่องสัมผัสจริงไม่ได้ใน environment นี้
 - ❌ ยังค้าง: rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` ไม่มี tenant auth · login timing · owner ไม่มี sidebar จริง · table scroll semantics · CSP เต็มรูปแบบ/JWT revoke
+
+## 13) ตรวจเอกสารซ้ำ 2026-12-23 — สถานะ canonical
+
+- ✅ Contrast ของ `#6d8270` แก้หมดแล้ว (0 จุด)
+- ❌ แต่ยังมี contrast จุดอื่นต่ำกว่า AA: ปุ่ม "เพิ่ม" ที่ `/staff/settings` = 3.65 (ขาวบน emerald-600) · ข้อความ "จัดการหมวดหมู่สินค้าและข้อมูลร้าน" = 4.33
+- ⚠️ Touch target 44px มีใน CSS (`pointer: coarse`) แต่ยังยืนยันบนเครื่องจริงไม่ได้
+- ❌ คงค้าง: owner ไม่มี sidebar จริง · table scroll semantics · rate limit in-memory · license key plaintext · SESSION_SECRET ใช้ร่วม · session ไม่มี revocation · `/api/images` ไม่มี tenant auth · login timing · CSP เต็มรูปแบบ/JWT revoke
+- ℹ️ Login ใช้ได้เฉพาะร้าน RLC626H; ชุด master data RPCDAAX ยังไม่ถูก seed
