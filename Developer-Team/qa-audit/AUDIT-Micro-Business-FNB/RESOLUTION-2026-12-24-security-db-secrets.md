@@ -66,3 +66,9 @@
 - คาดว่าแอป role `mbs_fnb_app` ยังไม่มีสิทธิ์ → query throws → fallback in-memory
 - **ส่งให้ MBA (DB):** `AUDIT-Micro-Business-Admin/FNB-HANDOFF-2026-12-24-rate-limit-grant.md` ขอ `GRANT SELECT, INSERT, UPDATE, DELETE ... TO mbs_fnb_app`
 - ไม่แก้ DB เองตามคำสั่งเจ้าของ
+
+## 11) Retest rate limiter หลัง MBA grant (2026-12-24) — ✅ ผ่าน
+- ยิงล็อกอินผิดอีเมลใหม่ 12 ครั้ง: `401` 10 ครั้ง แล้ว `429` ครั้งที่ 11–12 (สม่ำเสมอ)
+- ตรวจ Neon: มีแถวใน `mbs_fnb_rate_limits` เช่น `login:email:qa.ratelimit.probe2@example.test count=12` และ `login:ip:27.130.12.61 count=12` → แอปเขียนลงตารางกลางได้จริง (shared store ทำงาน)
+- ล็อกอินปกติ U04 ยังได้ 200 ไม่ถูกบล็อค
+- สรุป: ข้อ 2 ปิดงาน (ตาราง + grant + โค้ด `15737d1` ทำงานครบ)
