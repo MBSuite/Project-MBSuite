@@ -1,0 +1,240 @@
+# Site Map ละเอียด — Micro-Business-FNB
+
+> ตรวจจริงด้วย browser บน deployed 2026-12-21 · MODE: TESTER · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (31 route + `sidebar__legal-links.png` = **32 ไฟล์**) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
+> URL: https://micro-business-fnb.vercel.app · บัญชีที่ใช้: QA Owner (`qa.test.fnb.1797108810902@example.com`, shop `R733CNW`)
+> **รีเทสต์ 2026-12-21 (MODE: TESTER-RETEST):** กลับเข้าเว็บจริง ล็อกอินใหม่ คลิกตรวจทุกข้อที่แจ้ง — 2 ข้อแก้แล้ว (ปิด), 2 ข้อยังเปิดอยู่. ภาพของ `/terms`, `/privacy`, `/legal`, `/help` ถูกแทนที่ด้วยภาพรีเทสต์ล่าสุด
+> **ตรวจซ้ำรอบ 2 (2026-12-21, ตาม skill `webapp-ux-ui-acceptance`):** ตรวจซ้ำ findings เดิม — ผลไม่เปลี่ยน (2 ปิด · 2 เปิด) ; เพิ่มการตรวจ horizontal overflow ทุก 31 route ที่ viewport 904px → ไม่พบ overflow. ข้อที่ยังไม่ได้ตรวจดูท้าย §7
+> **ตรวจซ้ำรอบ 3 (2026-12-21):** dev แก้แล้วหลายข้อ — Terms/Privacy/Legal ใส่ข้อมูลบริษัทจริง (เหลือ `[เบอร์โทร]` ที่ `/legal`), Help มีอีเมลจริง + ฟอร์มติดต่อ, security headers และ login rate limit ถูกเพิ่ม, `/api/images` จำกัด content-type แล้ว (ยังไม่จำกัดสิทธิ์เข้าถึง) · ภาพ `/terms`, `/privacy`, `/legal`, `/help` อัปเดตเป็นล่าสุด
+> **หมายเหตุบัญชีทดสอบ:** บัญชี QA Owner เดิม (`qa.test.fnb...` / `R733CNW`) ล็อกอินไม่ผ่านแล้ว (401 จาก API จริง) จึงสมัครร้านทดสอบใหม่ตาม TEST-DATA-MASTER SG01 → รหัสร้าน `RLBZU6N` (`signup.happy@signup.example.test`) และเปิดตรวจหน้า staff หลักครบโดยไม่พบหน้าที่ crash
+> **ตรวจซ้ำรอบ 4 (2026-12-21):** เทียบ deployed กับซอร์สล่าสุด (`078789e`) — ซอร์สแก้ FNB-21-02 (`[เบอร์โทร]`) และ FNB-21-05 (ช่องรหัสร้าน) แล้ว แต่ **ยังไม่ถูก deploy** จึงยังเห็นปัญหาเดิมบนเว็บจริง · security: `/api/images` ยังไม่มี auth/tenant scope, `lib/rate-limit.ts` และ `lib/auth/session.ts` ไม่ถูกแก้
+> **ตรวจซ้ำรอบ 5 (2026-12-23, checkout `workspaces/employee1/MBSuite`):** deploy ล่าสุดแล้ว — `/legal` ไม่มี placeholder แล้ว (FNB-21-02 ปิด ; **โค้ดที่แก้คือ `078789e`** `lib/legal-content.ts:17` `"[เบอร์โทร]"` → `""`, ส่วน `53abf20` เป็นเพียง commit เอกสาร) · `/login` แสดงช่อง "รหัสร้าน" หลัง API ตอบ `SHOP_CODE_REQUIRED` (อีเมลใช้ร่วมหลายร้าน) → FNB-21-05 ไม่ใช่บั๊ก (ปิด) · security ที่ยังเปิด: `/api/images` tenant auth, shared rate limit, JWT revoke · backlog รวม: `Developer-Team/dev-queue/BACKLOG-2026-12-23.md` (`3474638`)
+> **ผลล็อกอิน + ข้อมูลร้านทดสอบ RLBZU6N (2026-12-21):** ล็อกอิน `signup.happy@signup.example.test` ผ่าน UI → `/staff/dashboard` ✅ · ข้อมูลปัจจุบัน: โต๊ะ 1 (**"โต๊ะ เค้าเตอร์"** ตามที่ระบบสร้าง) · เมนู 0 · วัตถุดิบ 0 · สูตร 0 · พนักงาน 4 บัญชี · ออเดอร์/บิล 0 · ยอดขายวันนี้ ฿0.00
+> **หมายเหตุภาพ:** ภาพ `menu__97a04553.png` / `staff__tables__97a04553__print.png` ถ่าย 2026-12-21 16:53 ก่อนรอบสมัคร `RLBZU6N` ใหม่ จึงอาจเป็นร้านทดสอบอื่น (`97a04553`) ไม่ใช่ `RLBZU6N`
+
+## สรุป
+
+- **31 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น public/legal 6 · auth/customer 5 · หน้าสั่งอาหารลูกค้า 1 · หน้าปฏิบัติงานร้าน 6 · หน้าหลังบ้าน 10 · หน้าเอกสารพิมพ์/คิว/ใบเสร็จ 3
+- เปิดจริงในเบราว์เซอร์ครบทั้ง 31 route (ล็อกอินพนักงานจริงก่อนเข้าหน้า staff)
+- ✅ ใช้งานได้ปกติ 31 route · 🟡 ข้อสังเกตเล็กน้อย 2 ข้อ (FNB-21-06/07 ที่ `/staff/tables`) (หลังคลิกตรวจจริง 2026-12-23)
+
+## Findings (พบจริงวันนี้ · อัปเดตหลังรีเทสต์)
+
+| ID | หน้า | สิ่งที่เห็นบนจอ | ระดับ | เกณฑ์ตรวจรับ |
+|---|---|---|---|---|
+| FNB-21-01 | sidebar พนักงานทุกหน้า | **✅ แก้แล้ว:** sidebar มี "ช่วยเหลือและสนับสนุน" → `/help`, "ข้อกำหนดการให้บริการ" → `/terms`, "นโยบายความเป็นส่วนตัว" → `/privacy` ครบ 3 หน้า (เปิดเมนู + เลื่อนดูจริง: [ภาพหลักฐาน](screenshots/sidebar__legal-links.png)) | ✅ ปิด | ต้องมีลิงก์ 3 หน้าใน sidebar |
+| FNB-21-02 | `/terms`, `/privacy`, `/legal` | **✅ แก้แล้ว (deployed):** ตรวจ live 2026-12-23 ไม่เหลือ placeholder ใน `/legal` — ชื่อผู้ให้บริการ/ที่อยู่/อีเมล/เลขผู้เสียภาษีมีค่า **แต่ `COMPANY_INFO.phone = ""` (`lib/legal-content.ts:17`) จึงแสดง `ติดต่อ grids@microtronic.biz · · https://microtronic.biz` มีช่องว่าง ไม่มีเบอร์โทร** ; โค้ดที่แก้คือ `078789e` (`53abf20` = commit เอกสาร) | ✅ ปิด (ยกเว้นเบอร์โทร) | เอกสารกฎหมายต้องมีข้อมูลผู้ให้บริการจริงครบ |
+| FNB-21-03 | `/terms` | **✅ แก้แล้ว:** มีหัวข้อ "10. ทรัพย์สินทางปัญญา" และ "11. การคืนเงินและการยกเลิก" (นโยบายคืนเงิน/ยกเลิก/แจ้งล่วงหน้าก่อนรอบบิล) ครบแล้ว รวมเป็น 12 หัวข้อ | ✅ ปิด | ต้องครอบคลุม IP และนโยบายคืนเงิน/ยกเลิกตาม checklist |
+| FNB-21-04 | `/help` | **✅ แก้แล้ว:** มีอีเมลจริง `grids@microtronic.biz` และแบบฟอร์ม "ส่งข้อความถึงทีมงาน" (แนบข้อมูลร้าน/หน้าอัตโนมัติ) + FAQ 3 ข้อ | ✅ ปิด | ต้องมีข้อมูลการติดต่อที่ใช้ได้จริง |
+| FNB-21-05 | `/login` | **✅ ปิด (ไม่ใช่บั๊ก):** ตรวจ live 2026-12-23 — ฟอร์มเริ่มด้วย email + password และจะแสดงช่อง "รหัสร้าน" อัตโนมัติเมื่อ API ตอบ `SHOP_CODE_REQUIRED` (อีเมลใช้ร่วมหลายร้าน) — อ้าง `app/login/page.tsx:45`, `app/api/auth/login/route.ts:58` (ทดสอบ `admin@menu.local` แล้วช่องขึ้นจริง) | ✅ ปิด | บัญชีที่ระบบรองรับต้องล็อกอินผ่าน UI ได้ |
+| FNB-21-06 | `/staff/tables`, `/menu/[tableId]` | ชื่อโต๊ะเริ่มต้นเขียน "โต๊ะ เค้าเตอร์" (`lib/counter-channel.ts:2` `COUNTER_TABLE_NAME`) มาตรฐานคือ "เคาน์เตอร์" เห็นจริงทั้งหน้าจัดการโต๊ะและหน้าเมนูลูกค้า (ยังไม่แก้โค้ด) | 🟡 Minor | ข้อความบนหน้าจอต้องสะกดถูกต้อง |
+| FNB-21-07 | `/staff/tables` | ฟอร์ม "+ เพิ่มโต๊ะ" เป็นแบบ inline: ไม่มีปุ่ม "ยกเลิก", กด Escape ไม่ปิด ต้องกดปุ่ม "+ เพิ่มโต๊ะ" ซ้ำเพื่อหุบ (ทดสอบคลิกจริงแล้ว) | 🟡 Minor | ฟอร์มต้องมีทางออกชัดเจน (ยกเลิก/Escape) |
+| FNB-21-08 | `/terms`, `/privacy` | ข้อความขึ้นต้นซ้ำคำ: `"บริษัท บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด ..."` (`lib/legal-content.ts:25,101`) | 🟡 Minor | ข้อความกฎหมายต้องไม่ซ้ำคำ (ยังไม่แก้โค้ด) |
+
+## 1) หน้าหลัก / Public
+
+| Route (คลิกดูภาพ) | หน้าคืออะไร (เห็นบนจอ) | สถานะ |
+|---|---|---|
+| [`/`](screenshots/home.png) | หน้าแรก F&B Suite — Hero "โต๊ะพร้อม ครัวรับออเดอร์" + เมนูลัด (โต๊ะ/บิล, เมนู, KOT, ช่องทางสั่ง) | ✅ |
+| [`/order`](screenshots/order.png) | สั่งกลับบ้านที่เคาน์เตอร์ — **เจ้าของตัดสินใจ 2026-12-17 (`c52e898`) ปิด takeaway self-order**: หน้า `/order?channel=takeaway` แจ้งให้สั่งที่แคชเชียร์เท่านั้น + ขั้นตอน 3 ข้อ ; `/order` (online pickup) มีช่องกรอกรหัสร้านสำหรับสมาชิก | ✅ |
+| [`/menu/[tableId]`](screenshots/menu__97a04553.png) | เมนูลูกค้าผ่าน QR โต๊ะ 1 (`?t=` token) — หัวร้าน QA Test FNB, "เปลี่ยนโต๊ะ", หมวด/เมนู | ✅ (ไม่มี token จะขึ้น "เปิดเมนูไม่ได้" ตามการป้องกันที่ถูกต้อง) |
+| [`/terms`](screenshots/terms.png) | ข้อกำหนดการให้บริการ 12 หัวข้อ (มี IP + คืนเงิน/ยกเลิก) ข้อมูลบริษัทจริง | ✅ |
+| [`/privacy`](screenshots/privacy.png) | นโยบายความเป็นส่วนตัว 11 หัวข้อ (PDPA + DPO) ข้อมูลบริษัท/อีเมลจริง | ✅ |
+| [`/legal`](screenshots/legal.png) | ข้อมูลทางกฎหมาย — ผู้ให้บริการ, เอกสารที่เกี่ยวข้อง, สิทธิ์การใช้งาน | ✅ |
+| [`/help`](screenshots/help.png) | ช่วยเหลือและสนับสนุน — อีเมลจริง + ฟอร์มติดต่อทีมงาน, FAQ 3 ข้อ, เอกสารที่เกี่ยวข้อง | ✅ |
+
+## 2) Auth / Customer
+
+| Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
+|---|---|---|
+| [`/login`](screenshots/login.png) | เข้าสู่ระบบพนักงาน (อีเมล/รหัสผ่าน) + ลิงก์ Terms/Privacy ที่ท้ายหน้า (ตอนล็อกอินอยู่จะเด้งไป `/staff/dashboard`) — ช่องรหัสร้านจะขึ้นเมื่ออีเมลใช้ร่วมหลายร้าน | ✅ |
+| [`/register`](screenshots/register.png) | สมัครเปิดร้าน F&B ใหม่ — เลือกประเภท ร้านข้าว/ร้านกาแฟ + ยอมรับข้อกำหนด | ✅ |
+| [`/customer/login`](screenshots/customer__login.png) | เข้าสู่ระบบสมาชิกลูกค้า (รหัสร้าน/เบอร์โทร/รหัสผ่าน) | ✅ |
+| [`/customer/register`](screenshots/customer__register.png) | สมัครสมาชิกลูกค้า (รหัสร้าน/ชื่อ/เบอร์โทร/รหัสผ่าน) | ✅ |
+| [`/customer/orders`](screenshots/customer__orders.png) | ประวัติคำสั่งซื้อลูกค้า — ถ้ายังไม่ล็อกอินจะแสดงหน้าเข้าสู่ระบบสมาชิก | ✅ |
+
+## 3) หน้าปฏิบัติงานร้าน (Staff operations)
+
+| Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
+|---|---|---|
+| [`/staff/dashboard`](screenshots/staff__dashboard.png) | ศูนย์ปฏิบัติงาน — สรุปโต๊ะใช้งาน/เปิดอยู่, คิวที่ต้องทำ (KOT), บิลเปิดล่าสุด | ✅ |
+| [`/staff/server`](screenshots/staff__server.png) | หน้าเด็กเสริฟ — ปุ่มสั่งอาหารให้ลูกค้า, อาหารครัวเสร็จแล้ว | ✅ |
+| [`/staff/kitchen`](screenshots/staff__kitchen.png) | คิวครัว (KOT) — การ์ดออเดอร์, ปุ่มเริ่มปรุง, เสียงเปิด/ปิด | ✅ |
+| [`/staff/cashier`](screenshots/staff__cashier.png) | แคชเชียร์/เรียกเก็บ — การ์ดบิลที่ยังไม่ปิด, ยอดเรียกเก็บ, ซิงก์สำนักงานใหญ่ | ✅ |
+| [`/staff/tables`](screenshots/staff__tables.png) | จัดการโต๊ะ & QR Code — เพิ่มโต๊ะ, พิมพ์ QR, แสดง QR, ย้ายโต๊ะ (QR ใช้ได้กับร้านข้าว `rice`; ร้านกาแฟ `coffee` ปิด QR ใน UI; `qrToken` ส่งให้ admin เท่านั้น) | ✅ |
+| [`/staff/bills/merge`](screenshots/staff__bills__merge.png) | รวมบิล — ตารางบิล pending เลือกได้หลายใบ | ✅ |
+
+## 4) หน้าหลังบ้าน (Staff back-office)
+
+| Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
+|---|---|---|
+| [`/staff/products`](screenshots/staff__products.png) | จัดการเมนูอาหาร — เพิ่ม/แก้ไข/ซ่อน/ลบ, ป้าย "ยังไม่ใส่สูตร · ยังขายไม่ได้" (ทุกเมนูในร้านนี้ยังไม่มีสูตร) | ✅ |
+| [`/staff/recipes`](screenshots/staff__recipes.png) | สูตรอาหาร — รายการสูตร + เพิ่มสูตร | ✅ |
+| [`/staff/ingredients`](screenshots/staff__ingredients.png) | วัตถุดิบ — ตารางชื่อ/หน่วย/คงเหลือ/ขั้นต่ำ/ต้นทุน + เพิ่มวัตถุดิบ | ✅ |
+| [`/staff/reports`](screenshots/staff__reports.png) | รายงานยอดขาย (วัน/ช่วงวันที่) — ยอดขาย, กำไรคงเหลือหลังหักภาษี, ดาวน์โหลด CSV | ✅ |
+| [`/staff/manager/daily`](screenshots/staff__manager__daily.png) | ปิดวัน / สรุปส่งต่อผู้จัดการ — ยอดขาย, ต้นทุน, กำไรขั้นต้น, ปิดวัน | ✅ |
+| [`/staff/manager/monthly`](screenshots/staff__manager__monthly.png) | รายงานรายได้/รายจ่ายประจำเดือน — เลือกเดือน, รายรับ, รายจ่ายจริง, กำไร | ✅ |
+| [`/staff/expenses`](screenshots/staff__expenses.png) | รายจ่ายจริง — กรองช่วงวันที่ + เพิ่มรายจ่าย | ✅ |
+| [`/staff/users`](screenshots/staff__users.png) | จัดการพนักงาน — รายชื่อ, เปลี่ยนตำแหน่ง, รีเซ็ตรหัสผ่าน, ปิดใช้งาน | ✅ |
+| [`/staff/customers`](screenshots/staff__customers.png) | สมาชิก (CRM) — เพิ่มสมาชิก/คะแนนสะสม | ✅ |
+| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าร้าน — หมวดหมู่เมนู, ข้อมูลร้าน, VAT/ค่าบริการ, รูปลักษณ์, เชื่อมต่อ Core, เพิ่มเกจ | ✅ |
+
+## 5) หน้าเอกสาร (พิมพ์ / คิว / ใบเสร็จ)
+
+| Route (คลิกดูภาพ) | หน้าคืออะไร | สถานะ |
+|---|---|---|
+| [`/queue/[orderId]`](screenshots/queue__c82598f7.png) | บัตรคิว 80mm/58mm + ปุ่มพิมพ์บัตรคิว | ✅ |
+| [`/receipt/[id]`](screenshots/receipt__c82598f7.png) | ใบเสร็จ/ใบสั่งอาหาร — รายการ, VAT, service charge, หมายเหตุ "ใบเสร็จพิมพ์ได้หลังชำระที่แคชเชียร์" | ✅ |
+| [`/staff/tables/[id]/print`](screenshots/staff__tables__97a04553__print.png) | หน้า QR โต๊ะ 1 สำหรับพิมพ์ + URL เมนู + token | ✅ |
+
+## 6) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติม) — Terms / Privacy / Help
+
+| หน้า (คลิกดูภาพ) | มีหน้าไหม | ลิงก์อยู่ใน sidebar ไหม | เนื้อหาที่พบ |
+|---|---|---|---|
+| [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี ("ข้อกำหนดการให้บริการ") | 12 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · ทรัพย์สินทางปัญญา · การคืนเงินและการยกเลิก · กฎหมายที่ใช้บังคับ — ระบุชื่อบริษัทจริงแล้ว |
+| [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี ("นโยบายความเป็นส่วนตัว") | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · ติดต่อผู้ควบคุมข้อมูล / DPO · แก้ไขนโยบาย — มีชื่อบริษัท ที่อยู่ และอีเมลจริง |
+| [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี ("ช่วยเหลือและสนับสนุน") | อีเมลจริง `grids@microtronic.biz` · ฟอร์มส่งข้อความถึงทีมงาน (แนบข้อมูลร้าน/หน้าอัตโนมัติ) · FAQ 3 ข้อ · เอกสารที่เกี่ยวข้อง (Terms/Privacy/Legal) |
+
+**สรุปให้พี่ฆัง (หลังตรวจซ้ำรอบ 5, 2026-12-23):** ลิงก์ทั้ง 3 หน้า **อยู่ใน sidebar ครบ** · Terms มี IP + คืนเงิน/ยกเลิก · Privacy มีข้อมูลผู้ควบคุมข้อมูลจริง · Help มีช่องทางติดต่อจริงและฟอร์มส่งเรื่อง · `/legal` ไม่มี placeholder แล้ว → **FNB-21-01 ถึง 05 ปิดครบ** ; งานที่ยังเปิดเป็นเรื่อง security/accessibility ตาม §8 และ backlog กลาง
+
+## 7) UX Acceptance (light pass) — 2026-12-21
+
+> ใช้กรอบของ skill `webapp-ux-ui-acceptance` · ให้ "ผ่าน" เฉพาะข้อที่มีหลักฐานจริง · ที่เหลือลง "ยังไม่ได้ตรวจ" ตามกฎความซื่อตรง
+
+| ข้อ | หัวข้อ | ผล | หลักฐาน / หมายเหตุ |
+|---|---|---|---|
+| D1 | ไม่มี scroll แนวนอนโดยไม่ตั้งใจ | ✅ ผ่าน (เฉพาะ viewport 904px) | เปิดจริงทุก 31 route: `scrollWidth - clientWidth = 0` ทุกหน้า |
+| A1/A2 | contrast ≥ 4.5:1 / 3:1 | ยังไม่ได้ตรวจ | ต้องวัดด้วย contrast checker หรือ DevTools ไม่ใช่การกะด้วยตา |
+| A3/A4 | keyboard ใช้งานครบ + focus ชัด | ยังไม่ได้ตรวจ | ต้องกด Tab ทั้งหน้าใน browser จริง |
+| A5 | เป้ากด ≥ 24×24 px | ยังไม่ได้ตรวจ | ต้องวัดขนาด element จาก snapshot/DOM |
+| A8 | alt / ชื่อปุ่มไอคอน / heading | ยังไม่ได้ตรวจ | snapshot อ่านได้บางส่วน ต้องตรวจทีละหน้า |
+| A9 | ไม่เสียเนื้อหาที่ 320px / zoom 200% | ยังไม่ได้ตรวจ | ยังไม่ได้ทดสอบความกว้างนี้จริง |
+| B1–B10 | usability (Nielsen) | ยังไม่ได้ตรวจเต็มรูปแบบ | เฉพาะ flow หลักที่เดินผ่าน: login → dashboard → cashier/menu ใช้งานได้ ไม่ติด |
+| C1 | loading/empty/error/success ครบ | ยังไม่ได้ตรวจ | ต้องทดสอบ state ที่ไม่ปกติ |
+| D3 | Core Web Vitals | ยังไม่ได้ตรวจ | Lighthouse ไม่มีใน OpenCode (native app ไม่ได้ bundle) — ต้องรันบนเครื่องอื่น |
+| E1–E8 | ความสวยงาม (คะแนน 1–5) | ยังไม่ได้ให้คะแนน | งานตรวจรับเต็มรูปแบบต้องทำแยกตาม skill |
+
+**สรุป light pass:** ผ่านเฉพาะ D1 ที่ความกว้าง 904px · ยังไม่มี S1/S2 ที่ยืนยันได้จากรอบนี้ · ยังไม่ได้ตรวจ accessibility/keyboard/contrast/CWV จริง จึงยังสรุป "ผ่านงานตรวจรับ UX/UI" ไม่ได้
+
+## 8) Web Security Review (source review) — 2026-12-21
+
+> ตาม skill `web-security-audit` · ตรวจจากซอร์ส/คอนฟิกใน workspace + ดู header ของ deployed แบบอ่านอย่างเดียว · **ไม่ทดสอบโจมตี ไม่ brute-force ไม่ fuzz ไม่แตะข้อมูล** · ไม่แสดงค่า secret ใด ๆ
+
+**Scope:** `00-PRODUCTS/Micro-Business-FNB` (Next.js app, API routes, auth/session, tenant isolation, upload, intl-sync) · Review type: source review + passive header check ของ https://micro-business-fnb.vercel.app · Exclusions: pen test, dependency advisory scan, ทดสอบ rate limit จริงบน live
+
+### สรุป
+- **ไม่พบ Critical/High ที่ยืนยันได้** จากขอบเขตที่ตรวจ
+- พบ **Medium 3 · Low 2 · Informational 4**
+- ภาพรวม: การแยก tenant/session ทำได้ดี (tenant จาก session, ตรวจ role/active จาก DB ทุก API, ราคาคิดฝั่ง server, table token บังคับ) — จุดที่ควรเก็บคือ security headers, rate limit ของ login และ endpoint รูปภาพ
+
+### สถานะรีเช็ค (2026-12-21, หลัง commit `f53df8b`)
+
+| Finding | สถานะ | หลักฐาน |
+|---|---|---|
+| Security headers | ✅ แก้แล้ว (`f53df8b`) | deployed ส่ง `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy`, `permissions-policy` (ตรวจด้วย `curl -sI` จริง 2026-12-23) |
+| Login rate limit | ✅ แก้แล้ว | `app/api/auth/login/route.ts:34-35` — IP 30 ครั้ง/5 นาที, อีเมล 10 ครั้ง/5 นาที |
+| `/api/images` content-type | ✅ แก้แล้ว | allowlist เฉพาะภาพ raster + `nosniff` + `Content-Disposition: inline` (`route.ts:22-36`) ; **auth/tenant scope ยังเปิด** (ดูแถวถัดไป) |
+| `/api/images` auth/tenant scope | 🟠 ยังเปิด | ยังไม่มี `getSession`/company filter ก่อน `get(pathname)` (ตรวจซ้ำรอบ 4) |
+| Rate limiter in-memory / IP `unknown` | 🟠 ยังไม่เปลี่ยน | `lib/rate-limit.ts` ล่าสุดยังเป็น `6a21dab` |
+| Session JWT revoke ไม่ได้ | 🟠 ยังไม่เปลี่ยน | `lib/auth/session.ts` ล่าสุดยังเป็น `6a21dab` |
+| SESSION_SECRET ใช้ร่วมหลายบทบาท | ⚪ ยังไม่เปลี่ยน | ไม่มีหลักฐานการแยกคีย์ |
+| CSRF token | ⚪ ยังไม่เปลี่ยน | ยังพึ่ง SameSite=Lax |
+| intl-sync static token | ⚪ ยังไม่เปลี่ยน | HMAC ยังเป็น optional |
+| `/api/auth/me` role จาก JWT | ⚪ ยังไม่เปลี่ยน | ยังคืนค่าจาก session payload |
+
+> งานที่ยังเปิดทั้งหมดถูกรวมไว้ที่ `Developer-Team/dev-queue/BACKLOG-2026-12-23.md` (commit `3474638`)
+
+### Findings
+
+#### [Medium] ไม่มี security headers หลัก (CSP / frame-ancestors / nosniff / Referrer-Policy / Permissions-Policy) — Confirmed → ✅ **ปิดแล้ว (`f53df8b`, ตรงโค้ด 12-23)**
+- **Location:** `next.config.ts` (มีแค่ `poweredByHeader:false`) · ทดสอบ header ของ deployed
+- **Evidence:** response ของ `/` มีเฉพาะ `strict-transport-security` (มาจาก Vercel), `cache-control: private, no-store` — ไม่มี `Content-Security-Policy`, `X-Frame-Options`/`frame-ancestors`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`
+- **Preconditions and impact:** ถ้าผู้ใช้เปิดหน้าเว็บที่มีช่องฝัง HTML (เช่นช่องหมายเหตุ) หรือถูก clickjacking ใส่ iframe หน้า login/admin จะขาดชั้นป้องกัน XSS/clickjacking ที่เบราว์เซอร์ให้ฟรี
+- **Recommended fix:** เพิ่ม headers ผ่าน `next.config.ts` `headers()` หรือ `proxy.ts`: CSP ที่ไม่ใช้ `unsafe-inline` เกินจำเป็น, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` แบบปิดสิ่งที่ไม่ได้ใช้
+- **Safe verification:** เปิดหน้าเว็บ then ดู DevTools → Network → Response Headers / รัน `curl -sI` แล้วต้องเห็น header ครบ
+
+#### [Medium] `/api/auth/login` ไม่มี rate limit (brute-force / credential stuffing) — Confirmed → ✅ **ปิดแล้ว (`f53df8b`, ตรงโค้ด 12-23)**
+- **Location:** `app/api/auth/login/route.ts` (ไม่มี `checkRateLimit`) เทียบกับ `app/api/register/route.ts:108-109`, `app/api/customer/login/route.ts:16-17` ที่มี
+- **Evidence:** grep `checkRateLimit` ไม่พบใน login route; มีเฉพาะ register/customer register/customer login
+- **Preconditions and impact:** ผู้ไม่ล็อกอินยิง POST รหัสผ่านซ้ำได้ไม่จำกัด → เดารหัส/ยัด credential ได้เร็วกว่าที่ควร
+- **Recommended fix:** ใช้ limiter ตาม IP + email (เช่น 10 ครั้ง/10 นาที, ล็อกชั่วคราว) และเก็บใน shared store
+- **Safe verification:** ยิง login ผิดซ้ำใน local/staging แล้วต้องได้ 429 หลังขีดจำกัด
+
+#### [Medium] `/api/images/[...pathname]` เสิร์ฟ blob แบบ private ได้โดยไม่มี auth/tenant scope และสะท้อน content-type ของ blob — Confirmed (โค้ด) / Potential (ผลกระทบจริง) → 🟠 **content-type จำกัดแล้ว ; auth/tenant ยังเปิด**
+- **Location:** `app/api/images/[...pathname]/route.ts:10-27`
+- **Evidence:** `decodeURIComponent(pathname.join("/"))` → `get(decoded, { access: "private" })` → ตอบ `Content-Type: result.blob.contentType` โดยไม่ตรวจ session/company และไม่จำกัดชนิดไฟล์
+- **Preconditions and impact:** ใครรู้ pathname ของ blob ก็อ่านได้ (ไฟล์ร้านอื่น/ไฟล์ที่ไม่ใช่รูป); ถ้า blob มี HTML/SVG ที่ content-type เป็น text/html จะเกิด stored XSS บน origin เดียวกันได้
+- **Recommended fix:** ตรวจ session/tenant และผูก pathname กับร้านก่อน `get()`; allowlist เฉพาะ image content-type และใส่ `X-Content-Type-Options: nosniff`
+- **Safe verification:** เรียก path ของอีกร้าน/ไฟล์ที่ไม่ใช่รูปแล้วต้องได้ 403/404
+
+#### [Low] Rate limiter เป็น in-memory + `getClientIp` คืน "unknown" เมื่อไม่มี `request.ip`/ไม่ได้ตั้ง `TRUST_PROXY_HEADERS=1` — Potential
+- **Location:** `lib/rate-limit.ts:7,28-36`
+- **Evidence:** bucket อยู่ใน `Map` ของ process; บน Vercel หลาย instance/หมด cold start จะรีเซ็ต; ถ้าไม่ตั้ง `TRUST_PROXY_HEADERS=1` key จะเป็น `unknown` ร่วมกันทุกคน
+- **Preconditions and impact:** limit ถูกข้ามได้ด้วยการกระจาย instance; หรือกลับกัน ทุกคนใช้ bucket เดียวกันจนถูกบล็อกพร้อมกัน (DoS ได้ง่าย)
+- **Recommended fix:** ใช้ shared store (Upstash/Redis), ผูก key กับ IP ที่เชื่อถือได้ และแยก bucket ตาม endpoint/email
+- **Safe verification:** ทดสอบใน staging สอง instance ว่า limit ยังนับร่วมกัน
+
+#### [Low] Session JWT อายุ 7 วันแบบ stateless — logout ไม่ได้ revoke token เดิม
+- **Location:** `lib/auth/session.ts:8,21-37,60-63`
+- **Evidence:** `destroySession()` ลบแค่ cookie; JWT เดิมยัง verify ผ่านจนถึง `exp`; `proxy.ts` ตรวจแค่ signature/kind
+- **Preconditions and impact:** ถ้า cookie รั่ว หรือพนักงานถูกปิดบัญชี หน้า `/staff/*` ยังเปิดได้จนหมดอายุ (API ที่ใช้ `requireRole` ตรวจ DB ทุกครั้งจะกันได้อยู่)
+- **Recommended fix:** เพิ่ม token version/`sessionId` ใน DB ที่ revoke ได้ หรือลดอายุ + refresh rotation
+- **Safe verification:** ออก token, logout แล้วนำ cookie เดิมมาใช้กับ `/staff/dashboard` ต้องถูกปฏิเสธ
+
+#### [Informational] SESSION_SECRET ใช้ร่วมกันหลายบทบาท
+- **Location:** `lib/auth/secret.ts:23-41`, `lib/auth/customer-session.ts:30`, `lib/bridge-key.ts:18`
+- **Evidence:** secret เดียวใช้เซ็น staff JWT, customer JWT และถอดรหัส bridge key
+- **Recommended fix:** แยกคีย์ต่อวัตถุประสงค์ (HKDF หรือ env แยก: JWT_SECRET / CUSTOMER_JWT_SECRET / BRIDGE_KEY_SECRET)
+
+#### [Informational] ไม่มี CSRF token; พึ่ง SameSite=Lax
+- **Location:** `lib/auth/session.ts:30-36`, `lib/auth/customer-session.ts:33-39`
+- **Evidence:** cookie `sameSite:"lax"` + API รับ cookie; ไม่มี double-submit/origin check ในโค้ดที่อ่าน
+- **หมายเหตุ:** Lax กัน cross-site POST ได้ในเบราว์เซอร์ส่วนใหญ่ แต่ควรเพิ่ม Origin/Referer check ใน write API เพื่อ defense-in-depth
+
+#### [Informational] `/api/intl-sync/push` ใช้ static token ได้เมื่อไม่ได้ตั้ง HMAC
+- **Location:** `app/api/intl-sync/push/route.ts:6-38`
+- **Evidence:** ถ้า `BRANCH_SYNC_HMAC_SECRET*` ว่าง จะตรวจแค่ `x-branch-sync-token`; โค้ดเทียบแบบ timing-safe
+- **หมายเหตุ:** acceptable ถ้าเก็บ token ปลอดภัย แต่ HMAC ควรเปิดใน production
+
+#### [Informational] `/api/auth/me` คืน role/companyId จาก JWT (อาจ stale)
+- **Location:** `app/api/auth/me/route.ts:9-17`
+- **หมายเหตุ:** UI อาจแสดง role เก่าหลังเปลี่ยนสิทธิ์; ฝั่ง API ที่สำคัญใช้ `requireRole` ตรวจ DB แล้ว
+
+### Checks performed (ผ่าน/ดี)
+- **Auth/session:** bcrypt 12 rounds (`lib/auth/password.ts`), generic error ไม่บอกว่าอีเมลมีหรือไม่, cookie `HttpOnly`+`Secure`(prod)+`SameSite=Lax`, JWT `kind` แยก staff/customer และ proxy verify signature ก่อนเข้า `/staff`
+- **Authorization/tenant:** `requireRole` ตรวจ user active + role ปัจจุบันจาก DB + tenant ตรง session; tenant มาจาก session ไม่ใช่ env (`lib/auth/company.ts`); orders ตรวจ cross-tenant และ table QR token (`app/api/orders/route.ts:99-104,162-183`)
+- **Input/output:** Zod validate ทุก body ที่อ่าน, ราคาคิดจาก DB ไม่รับจาก client (`orders/route.ts:307-325`), ไม่พบ `dangerouslySetInnerHTML`/`eval`/`new Function` ในโค้ดแอป
+- **SQL:** `$queryRaw`/`$executeRaw` ใช้ template parameterized; `$queryRawUnsafe`/`$executeRawUnsafe` ใช้ SQL string คงที่ + `$1..$n` (`lib/intl-sync/outbox.ts:57-68`, `domain-apply.ts:58-69`) ไม่พบการต่อ string จาก input
+- **Upload:** admin-only, จำกัด 4MB, ตรวจ magick bytes, คืน data URL ไม่ได้เสิร์ฟเป็น executable (`app/api/upload/route.ts`)
+- **หน้าเอกสาร:** `/receipt/[id]` ตรวจ staff tenant / table token / member / HMAC tracking; `/queue/[orderId]` staff-only + tenant filter
+- **Secrets:** `.env.example` มีเฉพาะชื่อ key; ไม่พบ secret ฝังในฝั่ง client (`NEXT_PUBLIC_` มีแค่ `NEXT_PUBLIC_APP_URL`)
+- **Headers อื่น:** HTML ถูกส่งแบบ `Cache-Control: private, no-store`; HSTS มีจาก Vercel
+
+### Limitations
+- ไม่ได้ทดสอบ live แบบโจมตี/ยืนยันช่องโหว่ (ไม่มี scope อนุมัติ), ไม่ได้รัน dependency audit เพราะไม่มี advisory DB ออฟไลน์
+- ตรวจแบบ source review เป็นหลัก ยังไม่ได้ตรวจทุกไฟล์ของโปรเจกต์และไม่ได้ทำ pen test
+- ข้อ "ไม่พบประเด็น" ใช้ได้เฉพาะขอบเขตที่ระบุด้านบน ไม่ได้แปลว่าแอปปลอดภัยทั้งหมด
+
+## 9) Click Audit (2026-12-23) — คลิกจริงบน deployed
+
+> ล็อกอินจริงด้วยบัญชีทดสอบของร้าน `RLBZU6N` (`signup.happy@signup.example.test`) แล้วคลิกผ่าน UI ไม่ได้ยิง API
+
+### สิ่งที่คลิกและผล
+| ขั้นตอน | ผล |
+|---|---|
+| sidebar 18 ลิงก์ (ศูนย์ปฏิบัติงาน → นโยบายความเป็นส่วนตัว) | ✅ ไปถูกทุกหน้า ไม่มีลิงก์เสีย (ยืนยัน href ก่อนคลิก) |
+| `/staff/tables` → ปุ่ม "แสดง QR" | ✅ แสดง QR + URL `menu/<tableId>?t=<token>` + ปุ่มคัดลอก/ดาวน์โหลด/พิมพ์ (เฉพาะร้านข้าว `rice`; ร้านกาแฟปิด QR ; `qrToken` เฉพาะ admin) |
+| เปิด URL เมนูจาก QR | ✅ หน้าเมนูลูกค้าแสดงชื่อร้าน + โต๊ะ (เมนูว่างเพราะร้านใหม่ยังไม่มีสินค้า) |
+| `/staff/products` → "+ เพิ่มเมนู" | ✅ ฟอร์มเปิด มีหมวดหมู่/ชื่อ/คำอธิบาย/ตัวเลือก/รูป/ยกเลิก/บันทึก |
+| `/staff/settings` → แท็บ "ข้อมูลร้าน" | ✅ เนื้อหาเปลี่ยน แสดงชื่อร้าน + ปุ่มบันทึก |
+| `/staff/tables` → "+ เพิ่มโต๊ะ" | ⚠️ เปิดช่อง "เลขโต๊ะ" แบบ inline — ไม่มีปุ่มยกเลิก, Escape ไม่ปิด (FNB-21-07) |
+
+### ปัญหาที่พบจากการคลิกจริง
+- **FNB-21-06** 🟡 สะกด "โต๊ะ เค้าเตอร์" → ควรเป็น "โต๊ะ เคาน์เตอร์" (เห็นทั้งหน้า staff และเมนูลูกค้า)
+- **FNB-21-07** 🟡 ฟอร์มเพิ่มโต๊ะไม่มีปุ่มยกเลิก/Escape ต้องกดปุ่มเดิมซ้ำเพื่อหุบ
+
+### ไม่พบปัญหา
+- ไม่มีหน้า crash / error banner / 404 ระหว่างคลิก 18 เมนู
+- Empty state ของร้านใหม่ (เมนู/วัตถุดิบ/สูตร/สมาชิก/ครัว/เสิร์ฟ) แสดงข้อความแนะนำถูกต้อง
+
+### หมายเหตุ (tests/analytics)
+- คลิกด้วย automation ทันทีหลังเปิด drawer (ก่อน animation จบ) เคยไปผิดเป้าหมาย 2 ครั้ง; เมื่อรอให้ drawer นิ่งแล้วคลิกใหม่ไปถูกทุกครั้ง — เป็นพฤติกรรมของ automation ยังไม่ยืนยันว่าเป็นปัญหากับผู้ใช้จริง
