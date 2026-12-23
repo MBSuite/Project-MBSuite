@@ -109,12 +109,14 @@
 | CSP | ❌ ยังไม่แก้ | ไม่มี header CSP; dev ระบุว่า Next production build (Turbopack) ไม่ใส่ nonce ให้ inline script — เป็นข้อจำกัดของ framework ไม่ใช่ logic ของแอป |
 | Register rate limit (in-memory) | ❌ ยังไม่แก้ | `app/api/register/route.ts` ยังเรียก `checkRateLimit` |
 | Email verification / reset password | ❌ ยังไม่แก้ | ไม่พบ flow ใน `app/` หรือ schema |
-| Session revocation | ❌ ยังไม่แก้ | ไม่มี token version/session table |
+| Session revocation | ❌ ยังไม่แก้ (ยืนยันสด) | เปลี่ยนรหัสผ่านตัวเองผ่าน PATCH `/api/users/<id>` (200) แล้ว cookie เดิมยังเรียก `/api/auth/me` ได้ user เดิม |
 | XFF spoofing | ❓ ยังยืนยันไม่ได้ | ไม่ได้ทดสอบบน Vercel |
-| CSRF token / Origin check | ❌ ยังไม่แก้ | ไม่พบการตรวจ Origin |
-| API Cache-Control | ⚠️ บางส่วน | หน้า HTML ตอบ `private, no-cache, no-store` แล้ว แต่ `/api/auth/me` ยัง `public, max-age=0, must-revalidate` |
-| Bridge key secret แยกจาก SESSION_SECRET | ❌ ยังไม่แก้ | `lib/bridge-key.ts` ยังใช้ `SESSION_SECRET` |
-| จำกัดความยาวฟิลด์ bookings/contracts | ❌ ยังไม่แก้ | zod ยังไม่มี `.max()` |
+| CSRF token / Origin check | ❓ ยังไม่ได้ทดสอบสด | ไม่ได้ยิงทดสอบ cross-origin; cookie ที่ออกแบบเป็น SameSite=Lax |
+| API Cache-Control | ⚠️ บางส่วน | HTML = `private, no-cache, no-store` · `/api/auth/me` = `public, max-age=0, must-revalidate` (วัดสด) |
+| Bridge key secret แยกจาก SESSION_SECRET | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึง env/DB ภายใน |
+| จำกัดความยาวฟิลด์ bookings/contracts | ❌ ยังไม่แก้ (ยืนยันสด) | POST booking `customerName` 10,000 ตัวอักษร → 201 และเก็บครบ 10,000 |
+| Email verification | ❌ ยังไม่มี (observed) | สมัคร API แล้วใช้งานได้ทันที ไม่มีขั้นยืนยันอีเมล |
+| Register rate limit | ❓ ยืนยันสดไม่ได้ | ต้องยิงหลายสิบครั้งข้าม instance — พิสูจน์จากภายนอกไม่ได้ |
 | ข้อดีเดิม | ✅ ยังผ่าน | tenant scoping, upload validation, headers หลัก, auth/session design |
 
 ## Limitations

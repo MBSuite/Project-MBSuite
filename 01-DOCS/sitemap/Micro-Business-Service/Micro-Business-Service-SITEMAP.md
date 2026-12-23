@@ -8,7 +8,7 @@
 - **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
 - เปิดคลิกจริงครบทั้ง 14 route (2026-12-21) ด้วยบัญชี QA Owner
 - ✅ ใช้งานได้ปกติ 11 · 🟠 มีปัญหา 3 ข้อ → รีเทสต์ 2026-12-21: แก้แล้ว 2 (sidebar, placeholder) · ยังเหลือโหลดช้า 1 · 🔴 พบใหม่ 1 Blocker (สมัครผ่านหน้าเว็บไม่ได้)
-- **รีเทสต์รอบ 2 (2026-12-23, deploy `fa2ce0e`):** Blocker สมัครผ่านหน้าเว็บ ✅ แก้แล้ว · PWA manifest ✅ · drawer ESC/focus trap ✅ · touch target ✅ · `100dvh`/reduced-motion/focus-visible ✅ · Safe area ⚠️ บางส่วน · ยังเหลือ table wrapper, CSP, register limiter/email verification, session revoke/CSRF/cache-control/bridge key, โหลดช้า
+- **รีเทสต์รอบ 2 (2026-12-23, deploy `fa2ce0e`, วัดสดที่ 390px):** Blocker สมัครผ่านหน้าเว็บ ✅ · PWA manifest ✅ (ขาด theme-color meta) · drawer ESC/focus trap ✅ · touch target ⚠️ บางส่วน (ลิงก์การ์ดยัง 20px) · `100dvh`/reduced-motion/focus-visible ✅ · Safe area ⚠️ บางส่วน · ยังเหลือ table wrapper, CSP, register limiter, session revoke, API cache-control, bridge key secret, max length, โหลดช้า
 - มี API routes อีกหลายตัวใต้ `app/api/**` (auth, bookings, contracts, products, users, settings, upload, bridge-sync ฯลฯ) — ไม่นับเป็นหน้าเว็บ จึงไม่อยู่ใน sitemap นี้
 - ⚠️ **1 หน้าที่เงื่อนไขกำหนดว่าต้องมีใน sidebar แต่ไม่มี: Terms และ Privacy** (Help มีแล้ว) — ดูหัวข้อ 5
 
@@ -125,24 +125,26 @@
 
 **สรุปให้พี่ฆัง:** dev แก้แล้ว 2 เรื่อง (sidebar 3 ลิงก์, placeholder เอกสารกฎหมาย) — **ยังเหลืออีก 9 กลุ่ม** รวม **Blocker ใหม่ 1 ข้อ (สมัครผ่านหน้าเว็บไม่ได้)**
 
-## 9) รีเทสต์รอบ 2 (2026-12-23) หลัง deploy `fa2ce0e`
+## 9) รีเทสต์รอบ 2 (2026-12-23) หลัง deploy `fa2ce0e` — วัด/คลิกจริง
 
-> คลิกจริงบน deployed 390–905px · ร้านทดสอบที่สมัครใหม่ `RPQQ4YK` · รายละเอียดเต็มอยู่ใน repo แอป `docs/AUDIT-CONTEXT.md`
+> เปิด deployed ที่ 390×844, touch emulation, headless Chrome ของเราเอง · ร้านทดสอบใหม่ `RN74RBN` · ภาพ: `screenshots-live-2026-12-23/`
 
-| รายการ | ผล | หลักฐาน |
+| รายการ | ผล | หลักฐานจากการวัดสด |
 |---|---|---|
-| Blocker สมัครผ่าน `/register` | ✅ แก้แล้ว | กรอก + ติ๊ก + กดจริง → "สมัครเปิดร้านสำเร็จ" `RPQQ4YK` · ล็อกอินได้ |
-| PWA manifest | ✅ แก้แล้ว | `<link rel="manifest">` · `/manifest.webmanifest` 200 · icons 192/512 200 |
-| Drawer: ESC · focus trap · คืนโฟกัส | ✅ แก้แล้ว | เปิด x=0 โฟกัสในเมนู · ESC x=-280 โฟกัสกลับปุ่มเปิด · Tab 12 ครั้งอยู่ใน aside |
-| Touch target | ✅ แก้แล้ว (หลัก) | CSS `pointer: coarse`: ปุ่ม/input/nav links min-height 44px, ปุ่ม min-width 44px |
-| `100dvh` · reduced-motion · focus-visible | ✅ แก้แล้ว | อยู่ใน CSS ที่ deployed |
-| Sidebar legal links | ✅ แก้แล้ว | Terms · Legal · Privacy · Help |
-| Safe area | ⚠️ บางส่วน | มี left/right ที่ body แต่ไม่มี top/bottom และ viewport ไม่มี `viewport-fit=cover` |
-| ตาราง scroll wrapper | ❌ ยังไม่แก้ | ไม่มี `tabindex`/`role`/`aria-label` |
-| หน้า staff โหลดช้า | ❌ ยังไม่แก้ | dev ระบุเป็น platform latency |
-| CSP | ❌ ยังไม่แก้ | dev ระบุเป็นข้อจำกัดของ Next production build (Turbopack) |
-| Register limiter · email verification | ❌ ยังไม่แก้ | in-memory · ไม่มี verification/reset |
-| Session revoke · CSRF · API cache-control · bridge key secret · max length | ❌ ยังไม่แก้ | ตรวจโค้ดแล้วไม่เปลี่ยน |
+| สมัครผ่าน `/register` | ✅ แก้แล้ว | คลิกจริงใน browser tool ได้ร้าน `RPQQ4YK` (ก่อนหน้า) · API สมัครสด `201` ร้าน `RN74RBN` · ไม่มีขั้นยืนยันอีเมลเลย |
+| ล็อกอิน | ✅ | ฟอร์มจริง → `/staff/dashboard` |
+| PWA manifest | ✅ (ขาด theme-color meta) | `<link rel="manifest">` = true · `/manifest.webmanifest` 200 · icons 192/512 200 · `meta[name=theme-color]` = false |
+| Drawer | ✅ แก้แล้ว | เปิด x=0 โฟกัส "ปิดเมนู" · Tab 12 ครั้งอยู่ใน aside ทั้งหมด · ESC → x=-280 โฟกัสกลับ "เปิดเมนู" |
+| Touch target | ⚠️ บางส่วน | `/staff/bookings` 390px: 0 จุดเล็ก; `/staff/dashboard`: 4 จุดเป็นลิงก์การ์ด 132×20 / 120×20 / 95×20 / 99×20 (ปุ่ม/input/nav ผ่าน 44px แล้ว) |
+| `100dvh` | ✅ | `.min-h-screen` computed = 844px = ความสูง viewport |
+| Safe area | ⚠️ บางส่วน | body padding ซ้าย/ขวา = 0px, top bar padding-top = 0px, viewport ไม่มี `viewport-fit=cover` → กันรอยบากด้านบน/ล่างไม่ได้จริง |
+| ตาราง scroll wrapper | ❌ ยังไม่แก้ | `/staff/bookings`: table 396px ใน wrapper 356px, `overflow-x: auto` แต่ `tabindex=null`, `role=null`, `aria-label=null` → เลื่อนด้วยคีย์บอร์ดไม่ได้ |
+| ความเร็ว | ❌ ยังช้า | navigation duration: bookings ~2.2s · dashboard ~3.9s (390px) |
+| Session revoke | ❌ ยังไม่แก้ | เปลี่ยนรหัสผ่านตัวเอง (PATCH 200) แล้ว cookie เดิมยังเรียก `/api/auth/me` ได้ user เดิม |
+| Max length | ❌ ยังไม่แก้ | POST booking ด้วย `customerName` 10,000 ตัวอักษร → `201` และเก็บครบ 10,000 |
+| CSP | ❌ ยังไม่มี | response header = null (HTML และ API) |
+| API cache-control | ⚠️ บางส่วน | HTML = `private, no-store` · `/api/auth/me` = `public, max-age=0, must-revalidate` |
+| Register limiter · bridge key secret · XFF | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึงภายใน/หลาย instance หรือ DB — ไม่สรุปแทน |
 
 ## 10) หมายเหตุ
 

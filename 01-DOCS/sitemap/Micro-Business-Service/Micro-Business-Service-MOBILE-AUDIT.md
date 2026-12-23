@@ -78,11 +78,11 @@
 
 | ID | ผลรีเทสต์ | หลักฐาน |
 |---|---|---|
-| SVC-M-01 เป้ากด ≥44px | ✅ แก้แล้ว (หลัก) | deploy `fa2ce0e`: CSS `pointer: coarse` ให้ปุ่ม/input/nav links ≥44px (ลิงก์ข้อความเดี่ยวบางจุดยังเล็ก) |
-| SVC-M-02 ตาราง scroll wrapper | ❌ ยังไม่แก้ | `overflow-x-auto` ไม่มี `tabindex`/`role`/`aria-label` |
+| SVC-M-01 เป้ากด ≥44px | ⚠️ แก้แล้วบางส่วน | วัดสด 390px touch: bookings 0 จุดเล็ก · dashboard ยังมีลิงก์การ์ด 132×20, 120×20, 95×20, 99×20 (ปุ่ม/input/nav ผ่าน 44px) |
+| SVC-M-02 ตาราง scroll wrapper | ❌ ยังไม่แก้ | วัดสด `/staff/bookings` 390px: table 396px ใน wrapper 356px, `overflow-x: auto`, `tabindex=null`, `role=null`, `aria-label=null` |
 | SVC-M-03 ESC ปิด drawer | ✅ แก้แล้ว | ยืนยัน deployed: เปิด x=0 → ESC x=-280 และคืนโฟกัสปุ่มเปิด · Tab วนในเมนู |
 | SVC-M-04 PWA | ✅ แก้แล้ว | manifest link + `/manifest.webmanifest` 200 + icons 192/512 200 |
-| SVC-M-05 Safe area | ⚠️ บางส่วน | มี `env(safe-area-inset-left/right)` ที่ body แต่ไม่มี top/bottom และ viewport ไม่มี `viewport-fit=cover` |
+| SVC-M-05 Safe area | ⚠️ บางส่วน | วัดสด 390px: body padding ซ้าย/ขวา = 0, top bar padding-top = 0, viewport ไม่มี `viewport-fit=cover` |
 | SVC-M-06 `dvh` | ✅ แก้แล้ว | `.min-h-screen { min-height: 100dvh }` |
 | SVC-M-07 reduced-motion | ✅ แก้แล้ว | media query ลด animation/transition |
 | SVC-M-08 text-wrap | ❌ ยังไม่แก้ | ไม่พบ `text-wrap: balance/pretty` |
