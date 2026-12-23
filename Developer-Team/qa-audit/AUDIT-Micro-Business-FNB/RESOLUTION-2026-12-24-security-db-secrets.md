@@ -31,3 +31,9 @@
   - `app/api/users/[id]/route.ts`: increment เมื่อเปลี่ยนรหัสผ่านหรือปิดใช้งาน
 - ตรวจ: `pnpm typecheck` ผ่าน, `pnpm build` ผ่าน
 - สถานะ: แก้ในเครื่องแล้ว **รอ deploy + รีเทส**
+
+## 6) Retest JWT revoke บน deployed (2026-12-24) หลัง deploy `f93d28c`
+- ✅ token เก่าใช้ไม่ได้จริง: ล็อกอิน U04 → เก็บ cookie → กด logout (200) → เอา cookie เดิมใส่กลับ → `/api/auth/me` = `{"user":null}`
+- 🔴 **พบ regression ใหม่:** cookie ที่ถูก revoke ยังผ่าน proxy (ตรวจแค่ JWT signature) → เข้า `/staff/dashboard` ได้ ERR_TOO_MANY_REDIRECTS (วน /staff → /login → /staff)
+- แก้แล้ว FNB commit `b84ccac`: เพิ่ม `/api/auth/clear` (ล้าง cookie แล้วไปต่อ) และให้ staff layout / queue / receipt redirect ผ่าน endpoint นี้แทน `redirect("/login")` ตรง ๆ
+- ตรวจ: `pnpm typecheck` ผ่าน · สถานะ `FIXED (รอ deploy + รีเทส)`
