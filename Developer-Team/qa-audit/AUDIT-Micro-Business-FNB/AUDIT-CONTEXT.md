@@ -55,7 +55,7 @@
 เพิ่มเติม (`8978ee6`, `f17695c`, `2fd6fc3`, `40fa114`, `078789e`): ชื่อนิติบุคคล/ที่อยู่/เลขผู้เสียภาษีจริง · Help มีอีเมลจริง + ฟอร์มส่งเรื่อง · เติม jurisdiction/retention · ลบ placeholder เบอร์โทร (ซอร์ส) · ช่องรหัสร้านในหน้า login (ซอร์ส) · /legal ใน sidebar
 
 ## ยังเปิดอยู่ / ยังไม่ได้ตรวจ
-- `/api/images` แก้ tenant auth ในโค้ดแล้ว (FNB `c096ef6`) — รอ deploy
+- `/api/images` แก้ tenant auth แล้วและ deploy (FNB `c096ef6`): ไม่ล็อกอิน = 401
 - shared rate limit (in-memory) · JWT revoke
 - ~~deployed `/login` ไม่มีช่อง "รหัสร้าน"~~ → **ตรวจ live แล้วไม่ใช่บั๊ก:** ช่อง "รหัสร้าน" ปรากฏหลังกดล็อกอินด้วย shared email (เช่น `admin@menu.local`) ตามที่ออกแบบ
 - contrast/keyboard/screen reader ยังไม่ครบ
