@@ -28,9 +28,9 @@
 | FNB-21-03 | `/terms` | **✅ แก้แล้ว:** มีหัวข้อ "10. ทรัพย์สินทางปัญญา" และ "11. การคืนเงินและการยกเลิก" (นโยบายคืนเงิน/ยกเลิก/แจ้งล่วงหน้าก่อนรอบบิล) ครบแล้ว รวมเป็น 12 หัวข้อ | ✅ ปิด | ต้องครอบคลุม IP และนโยบายคืนเงิน/ยกเลิกตาม checklist |
 | FNB-21-04 | `/help` | **✅ แก้แล้ว:** มีอีเมลจริง `grids@microtronic.biz` และแบบฟอร์ม "ส่งข้อความถึงทีมงาน" (แนบข้อมูลร้าน/หน้าอัตโนมัติ) + FAQ 3 ข้อ | ✅ ปิด | ต้องมีข้อมูลการติดต่อที่ใช้ได้จริง |
 | FNB-21-05 | `/login` | **✅ ปิด (ไม่ใช่บั๊ก):** ตรวจ live 2026-12-23 — ฟอร์มเริ่มด้วย email + password และจะแสดงช่อง "รหัสร้าน" อัตโนมัติเมื่อ API ตอบ `SHOP_CODE_REQUIRED` (อีเมลใช้ร่วมหลายร้าน) — อ้าง `app/login/page.tsx:45`, `app/api/auth/login/route.ts:58` (ทดสอบ `admin@menu.local` แล้วช่องขึ้นจริง) | ✅ ปิด | บัญชีที่ระบบรองรับต้องล็อกอินผ่าน UI ได้ |
-| FNB-21-06 | `/staff/tables`, `/menu/[tableId]` | ชื่อโต๊ะเริ่มต้นเขียน "โต๊ะ เค้าเตอร์" (เดิม `lib/counter-channel.ts`) มาตรฐานคือ "เคาน์เตอร์" เห็นจริงทั้งหน้าจัดการโต๊ะและหน้าเมนูลูกค้า | 🟡 Minor | **FIXED บางส่วน/รอรีเทสรอบถัดไป** — `8a82955` deploy แล้วยืนยันบางจุดแล้ว (ไม่พบ "เค้าเตอร์" ในข้อความระบบ); แต่พบจุดแสดงชื่อโต๊ะ legacy จาก DB ยัง render raw → แก้เพิ่ม `454cf16` (normalize display) **ยังไม่ deploy** |
+| FNB-21-06 | `/staff/tables`, `/menu/[tableId]`, `/queue/[id]`, `/receipt/[id]` | ชื่อโต๊ะเริ่มต้นเขียน "โต๊ะ เค้าเตอร์" (เดิม `lib/counter-channel.ts`) มาตรฐานคือ "เคาน์เตอร์" เห็นจริงทั้งหน้าจัดการโต๊ะและหน้าเมนูลูกค้า | 🟡 Minor | ✅ **PASS (2026-12-24)** — DB แก้โดย MBA (`เคาน์เตอร์` 10 แถว, `เค้าเตอร์` 0) + โค้ดถูก (`lib/counter-channel.ts`) + รีเทส deployed ด้วยออเดอร์จริง: บัตรคิว "ช่องทาง เคาน์เตอร์", ใบเสร็จ "โต๊ะ / รหัสรับ เคาน์เตอร์" ([queue](screenshots/queue__real-order.png) · [receipt](screenshots/receipt__real-order.png)) |
 | FNB-21-07 | `/staff/tables` | ฟอร์ม "+ เพิ่มโต๊ะ" เป็นแบบ inline: ไม่มีปุ่ม "ยกเลิก", กด Escape ไม่ปิด ต้องกดปุ่ม "+ เพิ่มโต๊ะ" ซ้ำเพื่อหุบ (ทดสอบคลิกจริงแล้ว) | 🟡 Minor | **PASS (post-deploy retest รอบ 8)** — มีปุ่ม "ยกเลิก" และกด Escape ปิดฟอร์มจริงบน deployed |
-| FNB-21-08 | `/terms`, `/privacy` | ข้อความขึ้นต้นซ้ำคำ: `"บริษัท บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด ..."` (`lib/legal-content.ts:25,101`) | 🟡 Minor | ข้อความกฎหมายต้องไม่ซ้ำคำ (ยังไม่แก้โค้ด) |
+| FNB-21-08 | `/terms`, `/privacy` | ข้อความขึ้นต้นซ้ำคำ: `"บริษัท บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด ..."` (`lib/legal-content.ts:25,101`) | 🟡 Minor | ✅ **PASS (2026-12-24)** — แก้ `lib/legal-content.ts` (commit FNB `d150da7`) + deploy แล้ว; ตรวจ deployed = 0 จุด ([terms](screenshots/terms.png) · [privacy](screenshots/privacy.png)) |
 
 ## 1) หน้าหลัก / Public
 
@@ -282,3 +282,10 @@
   - ข้อนี้เป็นข้อมูลใน DB → ต้องให้ MBA แก้ (ไม่ได้แก้ DB เองตามคำสั่ง)
   - ฝั่งเว็บแก้ display normalize เพิ่มแล้ว: FNB commit `c45b708` (queue + receipt) ต่อจาก `454cf16` → `FIXED (รอรีเทส)` หลัง deploy
 - หลักฐานใหม่: `screenshots/queue__real-order.png`, `screenshots/receipt__real-order.png`
+
+### รอบ 10 (2026-12-24) — ปิด FNB-21-06/07/08 หลัง DB + deploy
+
+- **FNB-21-06** ✅ ปิด: MBA เปลี่ยนชื่อโต๊ะใน Neon เป็น `เคาน์เตอร์` (10 แถว; `เค้าเตอร์` = 0) ตาม `RESOLUTION-2026-12-24-counter-table-legacy-name.md`; โค้ดใช้ `"เคาน์เตอร์"` และคง legacy ไว้เทียบ; รีเทส deployed ด้วยออเดอร์จริง `6650176e-6396-40bd-8f36-cbcb4b1ab4a8` → บัตรคิวแสดง "ช่องทาง เคาน์เตอร์", ใบเสร็จ `INV-20261224-0001` แสดง "โต๊ะ / รหัสรับ เคาน์เตอร์" ไม่พบ "เค้าเตอร์" · หลักฐาน: [queue](screenshots/queue__real-order.png), [receipt](screenshots/receipt__real-order.png)
+- **FNB-21-07** ✅ ปิด (ยืนยัน deployed รอบ 8)
+- **FNB-21-08** ✅ ปิด: แก้ `lib/legal-content.ts` (FNB `d150da7`) แล้ว deploy; ตรวจ deployed `/terms` และ `/privacy` = 0 จุดที่ขึ้นต้น "บริษัท บริษัท" · หลักฐาน: [terms](screenshots/terms.png), [privacy](screenshots/privacy.png)
+- **ยังไม่ลบเอกสาร AUDIT** เพราะยังมีรายการเปิดอื่นนอกกลุ่มนี้ (เช่น `/api/images` auth/tenant scope, rate limiter in-memory, JWT revoke) ตาม §security ของเอกสารนี้
