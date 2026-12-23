@@ -1,7 +1,7 @@
 # Site Map ละเอียด — Micro-Business-Admin (MBA)
 
 > ตรวจจริงด้วย browser (local dev server) ณ 2026-12-21 · MODE: TESTER → DEV(FIX) → TESTER-RETEST · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 18/18) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
-> โปรเจกต์: `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS/Micro-Business-Admin` (Next.js 16 App Router) · URL: `http://localhost:3105` · บัญชีที่ใช้: MBSuite Core test account (superadmin)
+> โปรเจกต์: `00-PRODUCTS/Micro-Business-Admin` (Next.js 16 App Router) · URL: `http://localhost:3105` · บัญชีที่ใช้: MBSuite Core test account (superadmin)
 
 ## สรุป
 
@@ -89,7 +89,7 @@
 |---|---|---|---|
 | [Terms & Conditions](screenshots/terms.png) | ✅ `/terms` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 12 หัวข้อ: การให้บริการ · บัญชีผู้ใช้ · การใช้งานที่ห้าม · ค่าบริการและ license · ข้อมูลของร้านค้า · การเชื่อมต่อ Core · ความรับผิด · ระงับ/ยกเลิก · แก้ไขข้อกำหนด · ทรัพย์สินทางปัญญา · การคืนเงินและการยกเลิก · กฎหมายที่ใช้บังคับ |
 | [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · **ติดต่อผู้ควบคุมข้อมูล / DPO (มีที่อยู่ + อีเมล PDPA)** · แก้ไขนโยบาย |
-| [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ช่องทางติดต่อ (`grids@microtronic.biz` mailto) · คำถามที่พบบ่อย 3 ข้อ · เอกสารที่เกี่ยวข้อง |
+| [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี (sidebar กลุ่ม "เอกสารและช่วยเหลือ" · คลิกจาก `/admin` แล้วไปถึงจริง) | ช่องทางติดต่อ (`grids@microtronic.biz` mailto) · คำถามที่พบบ่อย 3 ข้อ · เอกสารที่เกี่ยวข้อง — 🟠 ยังมีแค่อีเมล ขณะที่นโยบาย `01-DOCS/SUPPORT-CHANNEL-POLICY-2026-12-21.md` กำหนดฟอร์มในแอป + Discord เป็นช่องทางหลัก |
 | Sidebar (ที่ใส่ลิงก์ได้) | ✅ มีเฉพาะ `/admin/*` | ✅ มีครบ 3 ลิงก์ | `components/admin/Sidebar.tsx` = เมนูหลัก 6 รายการ + กลุ่ม "เอกสารและช่วยเหลือ" (Terms · Privacy · Help) · หน้า legal/help เองยังเป็น standalone ไม่มี sidebar ครอบ |
 
 **สรุปให้พี่ฆัง:** ทั้ง 3 หน้ามีอยู่จริง ลิงก์ทั้ง 3 อยู่ใน sidebar ของ `/admin/*` แล้ว และทดสอบคลิกจริงจาก browser ผ่านครบ 3 ลิงก์ (Terms → `/terms` · Privacy → `/privacy` · Help → `/help`)
@@ -100,7 +100,7 @@
 
 **ผ่าน** — ไม่มี S1/S2/S3 ค้าง · คะแนนความสวยงามเฉลี่ย 3.5/5 · critical flow (login → ดูรายการ → เปิดฟอร์มแก้ไข → เปิด 3 หน้า legal จาก sidebar) ตรวจด้วยการคลิกจริงครบ
 
-> อ้างอิงการปิดงาน: `Developer-Team/dev-queue/qa-2026-12-20/MBA-SITEMAP-FIXES-2026-12-21.md` (commit `0134f64`) · Admin commits `8b23503` `f6ba9ad` `cd50358` `c7ba13c` `0269a14` `0c56fa2` · ผมตรวจยืนยันจากโค้ด/หน้าเว็บในเครื่องเท่านั้น ยังไม่ได้ยืนยันสถานะ deployed ด้วยตัวเอง
+> อ้างอิงการปิดงาน: `Developer-Team/dev-queue/qa-2026-12-20/MBA-SITEMAP-FIXES-2026-12-21.md` (commit `0134f64`) · Admin commits `8b23503` `f6ba9ad` `cd50358` `c7ba13c` `0269a14` `0c56fa2` `b0812b8` `e789388` · ผมตรวจยืนยันจากโค้ด/หน้าเว็บในเครื่องเท่านั้น ยังไม่ได้ยืนยันสถานะ deployed ด้วยตัวเอง
 
 ### 2. ขอบเขตที่ตรวจ / ยังไม่ได้ตรวจ
 
@@ -245,6 +245,9 @@
 | Users | 2 (`admin@mbsuite.app` · `superadmin@exa.example.test`) |
 | Shops (Core Shops) | 2 (`Default Admin Shop` · `MCP Test Shop Updated`) |
 | Licenses | 1 active (`Your Company`, ID 1, STANDARD, Active) · AUDIT 0 |
+| `login_rate_limits` | มีตารางบน production Neon (`neondb`) แล้ว — apply 2026-12-23 ด้วย TOTP · 1 แถวจาก SQL test |
+
+**ตรวจซ้ำแบบ read-only 2026-12-23** (production Neon `neondb`): companies 1 · users 2 · shops 2 · active licenses 1 · `login_rate_limits` 1 แถว · รอบนี้ไม่ได้ทดสอบล็อกอินซ้ำ (ผลล็อกอินด้านบนคือของ 2026-12-21)
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
