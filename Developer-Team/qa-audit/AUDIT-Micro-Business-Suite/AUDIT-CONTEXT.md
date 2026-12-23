@@ -53,6 +53,18 @@
 - จากนั้นไป `/login` กรอกอีเมล/รหัสผ่านจริงแล้วกดเข้าสู่ระบบ → **สำเร็จ** เข้า dashboard ได้ แสดงบริษัท `Example Signup Shop` และผู้ใช้ `ฌอน ทดสอบ ADMIN` (หลักฐาน: `screenshots/_evidence__core-login-sg01-success.png`)
 - หมายเหตุ: account นี้เป็นข้อมูลทดสอบ (signup set) ตามกฎ MBSuite ลบทิ้งได้
 
+## ทดสอบล็อกอิน Core ด้วย TEST-DATA-MASTER (U01-U03) — 2026-12-23
+
+ทดสอบบน deployed จริง (กรอกฟอร์ม+กดเข้าสู่ระบบจริง) ใช้ credential จาก `TEST-DATA-MASTER.md` ข้อ 4 (Core):
+
+| ID | อีเมล | ผลล็อกอิน | ตัวตนที่ยืนยันได้ (หน้า /help) | หลักฐาน |
+|---|---|---|---|---|
+| U01 | `superadmin@exa.example.test` / `Test@EX2601` | ✅ ล็อกอินสำเร็จ แต่ `/` หลัง login แสดง "This page couldn’t load" | `ฌอน ผู้ดูแลระบบ SUPERADMIN` | `_evidence__login-U01-superadmin-dash-error.png`, `_evidence__login-U01-superadmin-help-identity.png` |
+| U02 | `admin.core@exa.example.test` / `Test@EX2602` | ✅ ล็อกอินสำเร็จ แต่ `/` หลัง login แสดง "This page couldn’t load" | `ผู้จัดการบริษัท EXA ADMIN` | `_evidence__login-U02-admin-dash-error.png`, `_evidence__login-U02-admin-help-identity.png` |
+| U03 | `user.core@exa.example.test` / `Test@EX2603` | ✅ ล็อกอินสำเร็จ แต่ `/` หลัง login แสดง "This page couldn’t load" | `พนักงานทั่วไป EXA USER` | `_evidence__login-U03-user-dash-error.png`, `_evidence__login-U03-user-help-identity.png` |
+
+**สรุปปัญหา:** การยืนยันตัวตน (login) ผ่านทุกบัญชี แต่หน้า dashboard (`/`) โหลดไม่ได้หลัง login สำหรับ U01-U03 (error เดียวกัน "This page couldn’t load") — หน้าอื่นเช่น `/help` ใช้งานได้และแสดง session ถูกต้อง. ถือเป็นปัญหา P1 (กระทบ landing หลัง login) ไม่ใช่ปัญหาล็อกอิน credential.
+
 ## ไฟล์อ้างอิง
 - `Core-SITEMAP.md` (รายการ 80 route + ลิงก์ภาพใหม่)
 - `Core-UX-ACCEPTANCE-2026-12-21.md` (ตรวจรับ)
