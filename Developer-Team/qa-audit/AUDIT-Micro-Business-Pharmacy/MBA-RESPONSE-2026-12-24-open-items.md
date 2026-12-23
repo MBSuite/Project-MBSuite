@@ -24,3 +24,8 @@
 - เพิ่มคอลัมน์ `mbs_pharmacy_users.token_version integer NOT NULL DEFAULT 0` บน Neon (รันด้วย role `mbs_pharmacy_migrator` ผ่าน Neon MCP, TOTP ยืนยันแล้ว)
 - ตรวจหลังแก้: มีคอลัมน์จริง · Docker local sync จาก Neon แล้ว (`scripts/sync-docker-from-neon.sh pharmacy`) มีคอลัมน์เดียวกัน
 - **ต่อไป (ทีม Pharmacy):** implement revoke ในโค้ด — ใส่ `tokenVersion` ใน JWT, ตรวจกับ DB, increment ตอน logout/เปลี่ยนรหัส
+
+## อัปเดต 2026-12-24 (ต่อ) — ตาราง rate limit
+- สร้าง `mbs_pharmacy_rate_limits (key text PK, window_start timestamptz NOT NULL, count integer NOT NULL DEFAULT 0)` บน Neon แล้ว (role `mbs_pharmacy_migrator`, TOTP ยืนยัน)
+- Docker local: sync จาก Neon แล้ว มีตารางเดียวกัน
+- **ต่อไป (ทีม Pharmacy):** เปลี่ยน `lib/rate-limit.ts` จาก `Map` มาใช้ตารางนี้ (fixed/sliding window + cleanup แถวเก่า)
