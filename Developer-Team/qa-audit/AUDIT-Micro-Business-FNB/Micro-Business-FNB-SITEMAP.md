@@ -17,7 +17,7 @@
 
 - **31 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น public/legal 6 · auth/customer 5 · หน้าสั่งอาหารลูกค้า 1 · หน้าปฏิบัติงานร้าน 6 · หน้าหลังบ้าน 10 · หน้าเอกสารพิมพ์/คิว/ใบเสร็จ 3
 - เปิดจริงในเบราว์เซอร์ครบทั้ง 31 route (ล็อกอินพนักงานจริงก่อนเข้าหน้า staff) — **รีวิวรอบ 6+7 (2026-12-23): เปิด/คลิก/กรอกจริงซ้ำครบทุกหน้าตาม sitemap และถ่าย screenshot ใหม่แทนของเก่าทั้งหมด (รอบ 7 ล็อกอิน U04 RFAABCX)**
-- ✅ ใช้งานได้ปกติ (ไม่ crash) ทุกหน้าที่เปิดได้ · 🟡 ข้อสังเกตเดิมยังเปิด FNB-21-06/07 · 🟡 หลักฐาน queue/receipt ใช้ ID เดิมแต่ redirect เพราะไม่มีออเดอร์จริงในร้านทดสอบ (บันทึกตามจริง)
+- ✅ ใช้งานได้ปกติ (ไม่ crash) ทุกหน้าที่เปิดได้ · ✅ FNB-21-06/07 PASS แล้ว (2026-12-24 หลัง DB rename + deploy) · 🟡 หลักฐาน queue/receipt แบบ ID เก่ายัง redirect เพราะไม่มีออเดอร์จริง รอบล่าสุดใช้บัตรคิว/ใบเสร็จของออเดอร์จริงแทน
 
 ## Findings (พบจริงวันนี้ · อัปเดตหลังรีเทสต์)
 
@@ -282,6 +282,15 @@
   - ข้อนี้เป็นข้อมูลใน DB → ต้องให้ MBA แก้ (ไม่ได้แก้ DB เองตามคำสั่ง)
   - ฝั่งเว็บแก้ display normalize เพิ่มแล้ว: FNB commit `c45b708` (queue + receipt) ต่อจาก `454cf16` → `FIXED (รอรีเทส)` หลัง deploy
 - หลักฐานใหม่: `screenshots/queue__real-order.png`, `screenshots/receipt__real-order.png`
+
+### รอบ 11 (2026-12-24) — Retest หลังพี่ฆัง deploy
+- ล็อกอิน U04 (RFAABCX) ผ่าน แล้วเปิดตรวจซ้ำบน deployed:
+  - `/staff/tables` → ไม่พบ "เค้าเตอร์" พบ "เคาน์เตอร์" ✅
+  - `/queue/6650176e-...` (คิว 001) → ไม่พบ "เค้าเตอร์" พบ "เคาน์เตอร์" ✅
+  - `/receipt/6650176e-...` (INV-20261224-0001) → ไม่พบ "เค้าเตอร์" พบ "เคาน์เตอร์" ✅
+- **FNB-21-06 → PASS** (ทั้ง DB ถูก rename และโค้ด normalize deployed)
+- ภาพหลักฐานถูกถ่ายทับใหม่: `staff__tables.png`, `queue__real-order.png`, `receipt__real-order.png`
+- ยังค้าง (ไม่ใช่ของ FNB เว็บ): JWT tokenVersion code, rate-limit shared store, secrets ใน Vercel (ดู `RESOLUTION-2026-12-24-security-db-secrets.md`)
 
 ### รอบ 10 (2026-12-24) — ปิด FNB-21-06/07/08 หลัง DB + deploy
 
