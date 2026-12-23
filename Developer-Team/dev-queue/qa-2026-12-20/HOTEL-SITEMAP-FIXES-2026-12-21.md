@@ -1,5 +1,7 @@
 # แก้ตามรายงาน Site Map Hotel (2026-12-21)
 
+> **HISTORICAL LOG (2026-12-21) — ไม่ใช่สถานะปัจจุบัน.** ตารางนี้บันทึกสถานะ ณ วันนั้น; หลายข้อที่เขียน "ยังไม่ทำ" ถูกแก้ภายหลังแล้วในโค้ด (เช่น contrast `6b66001`, token_version `46ab317`, shared rate limit + upload magic bytes `02bf024`, manifest `6d58edf`, CSP `412b20d`, image proxy `c63b72d`) · สถานะล่าสุด: `Developer-Team/qa-audit/AUDIT-Micro-Business-Hotel/AUDIT-CONTEXT.md`
+
 | ID | การแก้ | หลักฐาน/สถานะ |
 |---|---|---|
 | HOTEL-21-01 sidebar Terms/Privacy | เพิ่มเมนูทั้งสอง (commit `ed3a4cf` ฝั่ง shell) | code + typecheck |
