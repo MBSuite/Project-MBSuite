@@ -27,3 +27,14 @@
 ## จุดเสี่ยงที่ Core แจ้ง — ท่าที MBA
 - legacy shared token / numeric shop_code: **ห้ามเปิด** `MBS_BRIDGE_ALLOW_LEGACY_SHARED_TOKEN` (คง fail-closed ตามเดิม)
 - Admin UI แสดง license_key: เป็นการ consume/display เท่านั้น ไม่ใช่การออก — คงไว้แต่ระวังการเปิดเผย (ห้าม log/แชร์)
+
+## ผลดำเนินการ (2026-12-25, TOTP ยืนยันแล้ว)
+- สร้าง role `mbs_core_ro` แล้ว: SELECT ได้เฉพาะ view `core_linked_shops` (ไม่มีสิทธิ์ตารางอื่น)
+- รหัสผ่านอยู่ในไฟล์เดียวกับ `mbs_core_app`: `00-PRODUCTS/Micro-Business-Suite/.env.local.coreapp` (gitignored, mode 600) ในค่า `SHOP_RO_DATABASE_URL`
+- ผลทดสอบด้วย role `mbs_core_ro`:
+  - เห็นร้านที่ผูกแล้ว: `RHABAAX` (company 77) เท่านั้น
+  - ร้าน standalone / ไม่ผูก: **ไม่โผล่ใน view**
+  - อ่านตาราง `mbs_hotel_shops` โดยตรง: **permission denied**
+  - เขียนลง view: **denied** (view read-only โดยโครงสร้าง)
+  - อ่านตาราง Core (`companies`): **ไม่มีสิทธิ์** (แยกบทบาทชัด)
+- ขั้นต่อไปเป็นของเจ้าของ: สลับ env ของ Core เป็น 2 ขา (`DATABASE_URL` = mbs_core_app, `SHOP_RO_DATABASE_URL` = mbs_core_ro) แล้ว Core รีเทส Phase B A–E
