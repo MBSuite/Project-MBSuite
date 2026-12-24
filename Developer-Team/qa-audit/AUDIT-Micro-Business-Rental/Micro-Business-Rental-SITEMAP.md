@@ -451,3 +451,30 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - ✅ ทดสอบจริงด้วยการคลิก/กรอกบน local dev และมีหลักฐานภาพ + ตรวจ DB บางจุด
 - ❗ ยัง **ไม่ใช่การรับประกัน 100% ส่งมอบลูกค้า** เพราะยังไม่ได้ทดสอบ: delete ทุกชนิด, settings save, user management CRUD, filter/tab ทุกอัน, validation ทุกฟอร์มครบทุก case, mobile touch จริง, **production deploy/login/DB จริง**, API RBAC ทุก endpoint, back/refresh/edge cases, และผลกระทบ Next dev overlay (dev-only)
 - สรุป: “ผ่านบน local dev ตามที่ทดสอบ” ไม่เท่ากับ “ชัวร์ 100% production”
+
+## 15) ปิดช่องว่างที่เหลือ (ทดสอบเพิ่ม) — 2026-12-24
+
+> MODE: TESTER (+ DEV fix เล็กน้อย) · local dev `localhost:3108`
+
+| รายการ | ผล | หลักฐาน |
+|---|---|---|
+| Login รหัสผ่านผิด | ✅ แสดง error, ไม่เข้าระบบ | `gap-login-wrong-password.png` |
+| Validation ฟอร์มทรัพย์สินว่าง | ✅ แสดง “กรุณาระบุ…” | `gap-asset-validation-empty.png` |
+| Settings: เพิ่มหมวดหมู่ | ✅ บันทึกและแสดงรายการ | `gap-settings-filled.png`, `gap-settings-saved.png` |
+| Settings: แก้ชื่อธุรกิจ + บันทึก | ✅ แสดง “บันทึกแล้ว” | `gap-settings-business-filled.png`, `gap-settings-business-saved2.png` |
+| Settings: แท็บข้อมูลธุรกิจ/เชื่อมต่อ Core | ✅ เปิดได้ | `gap-settings-business2.png`, `gap-settings-core.png` |
+| Users: ปุ่มเพิ่มพนักงานเมื่อ 2/2 | ✅ แสดงสถานะ limit/ฟอร์มตามระบบ (ไม่เพิ่มเกิน) | `gap-users-add-form.png` |
+| Rents filter (รอชำระ/ชำระแล้ว/ค้างชำระ) | ✅ เปลี่ยนแท็บได้ | `gap-rents-filter-*.png` |
+| Maintenance filter (รอดำเนิน/กำลังดำเนิน/เสร็จสิ้น) | ✅ เปลี่ยนแท็บได้ | `gap-maintenance-filter-*.png` |
+| ลบทรัพย์สินที่มีสัญญา | ✅ ถูกบล็อก (“ไม่สามารถลบ…”) | `gap-asset-delete-blocked.png` |
+| ลบสัญญาที่มีงวดค่าเช่า | ✅ ถูกบล็อก (API 409 ข้อความชัด) | `retest-contract-delete-blocked.png` |
+| ลบสัญญาที่ไม่มีงวดค่าเช่า | ✅ ลบสำเร็จ | `gap-contract-temp-created.png`, `gap-contract-deleted-ok.png` |
+| API RBAC spot check (U12) | ✅ `GET /api/users` = 403, `GET /api/contracts` = 200; `GET /api/settings` = 200 (อ่านได้) | ตรวจด้วย session U12 จริง |
+
+### Bug/UX ที่พบและแก้เพิ่ม
+- `RENTAL-24-LOGIC-02` (🟢/🟠 UI) — ลบสัญญาที่มีงวดค่าเช่าคืน 500/ข้อความไม่ชัด → เปลี่ยนเป็น 409 ข้อความชัด; placeholder settings เป็น “ชื่อร้านอาหาร” (copy ผิด) → แก้เป็น “ชื่อร้าน/ธุรกิจเช่า” (Rental commit `8f87182`)
+
+### ยังคงไม่ได้ทดสอบ (จำกัดจริง)
+- Production deploy/login/DB จริง, mobile touch device จริง
+- Delete งวดค่าเช่า (ไม่มีปุ่ม/flow ใน UI ที่เห็น), user CRUD เต็ม (ติด seat limit), full API RBAC ทุก endpoint/ทุก method
+- Regression อัตโนมัติ/โหลดจริง/เบราว์เซอร์หลายตัว
