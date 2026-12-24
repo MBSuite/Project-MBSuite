@@ -1,6 +1,9 @@
 # Phase 4 Design — 2FA Step-up สำหรับ License Actions ใน MBA (2026-12-25)
 
-> สถานะ: **DESIGN ONLY — ห้ามลงโค้ดจนกว่าเจ้าของอนุมัติแบบ** (ตามประตูอนุมัตินโยบาย v1.0)
+> สถานะ: **IMPLEMENTED (แบบ A) — โค้ดใน MBA repo รอ deploy + enroll**
+> - เจ้าของอนุมัติให้ทำต่อ 2026-12-25 · เลือกแบบ A (step-up verify ใน MBA) อายุ 5 นาที เฉพาะ license actions
+> - บัญชีที่ enroll แล้วเท่านั้นที่ถูกบังคับ step-up (บัญชีอื่นใช้ flow เดิมระหว่าง transition เพื่อไม่ล็อกตัวเอง)
+> - ขั้นถัดไป: deploy แล้ว enroll U01 (เจ้าของสแกน secret เข้าแอป authenticator) จึงจะมีผลบังคับจริง
 > อ้างอิง: `POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 2 · `GAP-REPORT-POLICY-v1.0-2026-12-25.md` ข้อ 4.1
 
 ## สถานะปัจจุบัน (ตรวจโค้ดจริง)
@@ -36,7 +39,7 @@
 - [ ] รหัสผิด/หมดอายุ/replay → ถูกปฏิเสธ + rate limit
 - [ ] ไม่กระทบการอ่าน/หน้า dashboard และ flow license verify เดิมของ Core
 
-## คำถามรอเจ้าของตัดสิน
-1. เลือกแบบ A หรือ B?
-2. อายุ step-up session: 5 นาที (เสนอ) หรือค่าอื่น?
-3. เริ่มบังคับกับ superadmin อย่างเดียวก่อน หรือทุก role ที่มีสิทธิ์ license?
+## คำถามที่ตัดสินแล้ว (2026-12-25)
+1. เลือกแบบ A (step-up verify ใน MBA)
+2. อายุ step-up session: 5 นาที
+3. เริ่มกับบัญชีที่ enroll แล้วก่อน (superadmin เป็นกลุ่มแรก) — guard จะบังคับเฉพาะบัญชีที่เปิด TOTP ไว้
