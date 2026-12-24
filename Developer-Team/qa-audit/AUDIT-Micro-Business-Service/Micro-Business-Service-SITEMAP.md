@@ -176,7 +176,8 @@
 | SEC-04 | 🟠 | session ไม่ revoke หลังเปลี่ยนรหัสผ่าน (ยืนยันรอบก่อน) | AUDIT-CONTEXT/SECURITY-REVIEW |
 | SEC-05 | 🟡 | ฟิลด์ข้อความไม่มี `.max()` (booking name เก็บ 10k ได้ — ยืนยันรอบก่อน) | โค้ด `bookings/route.ts` |
 | DRIFT-REGISTER | ℹ️ | `/register` self-signup ยังเปิดใช้งานได้จริง แต่ `AGENTS.md` ระบุเป็น drift รอทบทวน | โค้ด + `00-PRODUCTS/Micro-Business-Service/AGENTS.md` |
-| LOGIN-U18 | 🟠 | ทดสอบล็อกอินด้วย U18 (`owner.service@exu.example.test` / `Test@EX2618` จาก `TEST-DATA-MASTER.md`) บน deployed: พฤติกรรมไม่คงที่ — รอบหนึ่ง API ตอบ 200 แต่หน้าเว็บค้างที่ `/login` ไม่พาเข้า dashboard (ไม่มี error บนจอ) ; รอบถัดมาล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ · **รีเทส 2026-12-24 (หลังแจ้งปรับ DB):** ล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ 1 รอบ (ยังไม่ถือว่าปิด เพราะอาการเดิมไม่คงที่ + fix ยังไม่ deploy) | [u18-login-filled](screenshots/u18-master-login-filled.png) · [u18-stuck-login](screenshots/u18-login-proof.png) · [u18-success-dashboard](screenshots/u18-master-login-after-click.png) · [retest-filled](screenshots/retest-u18-login-filled.png) · [retest-after](screenshots/retest-u18-login-after.png) | FIXED (local, รอ deploy+รีเทสหลายรอบ) |
+| LOGIN-U18 | ✅ (ปิด) | ทดสอบล็อกอินด้วย U18 (`owner.service@exu.example.test` / `Test@EX2618`) เดิมค้างหน้า `/login` หลัง API 200 (intermittent). **รีเทส 2026-12-25 หลัง deploy:** กรอก+กดเข้าสู่ระบบจริง 3 รอบ/ร้าน (RSUAAAX, RSUBBBX) = **6/6 เข้า `/staff/dashboard` สำเร็จ** ไม่มีค้างหน้า login | [rounds RSUAAAX](screenshots/retest25-u18-RSUAAAX-round1.png) · [round2](screenshots/retest25-u18-RSUAAAX-round2.png) · [round3](screenshots/retest25-u18-RSUAAAX-round3.png) · [RSUBBBX round1](screenshots/retest25-u18-RSUBBBX-round1.png) · [round2](screenshots/retest25-u18-RSUBBBX-round2.png) · [round3](screenshots/retest25-u18-RSUBBBX-round3.png) | FIXED+VERIFIED deployed (LoginForm full navigation `window.location.assign`) |
+| LOGIN-U18-NOSHOPCODE | 🟠 | U18 email นี้มี 2 ร้าน (S09/S10) แต่ถ้าไม่ใส่รหัสร้าน กดล็อกอินแล้วได้ 401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง" (ไม่แจ้งให้ใส่รหัสร้าน) ทั้งที่ระบบมี flow `SHOP_CODE_REQUIRED` สำหรับ shared-test email — ผู้ใช้สับสน | [no-shopcode-r1](screenshots/retest25-u18-NO-SHOPCODE-round1.png) · [r2](screenshots/retest25-u18-NO-SHOPCODE-round2.png) · [r3](screenshots/retest25-u18-NO-SHOPCODE-round3.png) | เปิด (UX) |
 
 ## 11) รีวิวเต็มรอบ 2026-12-24 (TESTER — ทุก account Service ตาม TEST-DATA-MASTER, click/fill จริง)
 
@@ -225,7 +226,8 @@
 
 ### ปัญหาที่พบรอบนี้
 - ✅ S10 `RSUBBBX` ล็อกอินได้แล้วหลัง MBA แก้ DB (รีเทส 2026-12-25 ผ่าน)
-- 🟠 LOGIN-U18 redirect ไม่คงที่ (เคยพบ) — fix local `17a1cd6` ยังไม่ deploy (ยังไม่ได้รีเทสหลัง deploy)
+- ✅ LOGIN-U18 redirect ค้างหน้า login (เคยไม่คงที่) — รีเทสหลัง deploy 6/6 ผ่าน (RSUAAAX+RSUBBBX อย่างละ 3 รอบ) ปิดได้
+- 🟠 LOGIN-U18-NOSHOPCODE: อีเมล U18 มี 2 ร้าน แต่ถ้าไม่ใส่รหัสร้าน ระบบตอบ 401 "อีเมลหรือรหัสผ่านไม่ถูกต้อง" โดยไม่ขึ้น prompt ให้ใส่รหัสร้าน (ผู้ใช้สับสน)
 
 ## 12) หมายเหตุ
 
