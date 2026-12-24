@@ -51,6 +51,7 @@
 3. **ตรวจข้อเท็จจริงเองก่อนแก้** (SELECT/API/โค้ดจริง) ห้ามเชื่อข้อสรุปของ dev ฝ่ายเดียว และห้ามแก้ตามคำขอที่ขัดนโยบาย (ดู `AUDIT-Micro-Business-Admin/MBA-POLICY-CONTROL.md`)
 4. **License authority:** MBA เป็นจุดยืนยัน/ออก/ต่ออายุ/ระงับ license โดยมนุษย์จุดเดียว (นโยบาย 2026-11-25) — โมดูลอื่นห้ามออก/เซ็น license เอง
 5. **มาตรฐานที่คุม:** อีเมลซ้ำหลายร้านต้องมี `shopCode` (unique ตาม company+email) · rate limit ใช้ตาราง Postgres ของโมดูล + fallback (ไม่ใช้ Redis) · default privileges ให้ migrator→app role ตั้งไว้แล้วทุกโมดูล
+6. **นโยบายแม่ v1.0:** `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` เป็นข้อจริง — สถานะปัจจุบันดู Gap Report (`GAP-REPORT-POLICY-v1.0-2026-12-25.md`) และแผนปรับปรุง (`POLICY-IMPROVEMENT-PLAN.md`) · **ห้ามแก้ Production เพื่อปรับตามนโยบายจนกว่าจะได้รับอนุมัติเป็นรายข้อ**
 
 ### วิธีทำงานกับ DB
 - เขียน DB ทุกครั้งต้องผ่าน **TOTP** ของเจ้าของก่อน (ใช้ครั้งเดียว ห้ามลองสุ่มซ้ำ)
