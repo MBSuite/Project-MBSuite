@@ -1,0 +1,44 @@
+# GAP REPORT — นโยบาย MBA v1.0 เทียบระบบจริง (2026-12-25)
+
+> วิธีตรวจ: อ่านโค้ด + SELECT บน Neon อย่างเดียว · **ไม่มีการแก้โค้ด/DB/Production ในรอบนี้**
+> นโยบายต้นฉบับ: `POLICY-MBA-OPS-SECURITY-v1.0.md`
+
+## 1. Compliant (ตรงนโยบายแล้ว)
+- **DBA/จุดเดียว:** Neon เป็น DB กลางเครื่องเดียวทุกโมดูล · Docker local 6 container mirror จาก Neon ด้วย `scripts/sync-docker-from-neon.sh` (ทิศทาง Neon→Docker = Server Pull Sync) และตรวจนับแถวตรงกันแล้ว
+- **License authority อยู่กับ MBA (และเอกสารเดิมทันสมัยแล้ว):** `LICENSE_STANDARD.md` N1 (อัปเดต 2026-12-10) ระบุ MBA เป็น authority เดียวตั้งแต่วันที่ 2026-11-25 · Core `/api/bridge/admin-license` ตอบ **410** สำหรับ ISSUE/RENEW/REVOKE และเหลือเฉพาะ VERIFY — **ไม่ใช่ 501 ตามหมายเหตุในร่างนโยบาย** จึงเป็นจุดที่ตรงแล้ว ไม่ใช่ช่องว่างปัจจุบัน
+- **Dual control ระดับงาน DB:** งานเขียน Neon/Docker ของ MBA ผ่าน TOTP เจ้าของทุกครั้ง (verify.sh ครั้งเดียว) — ใช้จริงต่อเนื่อง 2026-12-23..25
+- **app/migrator roles แยกต่อโมดูล:** มี `mbs_<module>_app` + `mbs_<module>_migrator` ครบ 6 โมดูล ให้สิทธิ์ตารางครบตามจำนวนตารางของโมดูล และตั้ง default privileges (ตารางใหม่ได้สิทธิ์ app อัตโนมัติ)
+- **proxy.ts + CSP prod:** MBA/Suite มี `proxy.ts` (ไม่มี `middleware.ts`) · CSP ใส่ `unsafe-eval` เฉพาะ non-production
+- **No SSO:** แต่ละโมดูลมี session ของตัวเอง ไม่แชร์ session ข้ามโมดูล
+- **company_id ≠ shop code:** เอกสารและโค้ดแยกสองค่านี้ชัดเจน (link ใช้เลข Core company_id หลัง claim เท่านั้น)
+- **ไม่คืน secret ใน API:** ตรวจ route หลักของ MBA ไม่พบการคืน password/totp_secret ใน response (hotel credential endpoint คืนแค่ boolean `has_key`)
+
+## 2. Gaps & Conflicts (ไม่ตรง/ขัดแย้ง)
+1. **CORE ยังมีสิทธิ์เต็ม ไม่ใช่ Read-Only + ไม่มีการแยกด้วย Views/RLS** — Core ต่อ `neondb` ด้วย `neondb_owner` (เจ้าของ 83 ตารางรวม `companies`/`users`) · ไม่มี view ใด ๆ ใน schema และ RLS ไม่เปิดบนตารางที่ตรวจ (`companies`, `users`, `mbs_*_shops`) → CORE ในทางเทคนิคแตะร้าน Standalone/ทุกตารางได้ ขัดข้อ 2 โดยตรง
+2. **2FA ของแอป MBA ยังไม่บังคับ:** `users.totp_enabled = 55/55 ไม่เปิด` (0 true) — โค้ดตรวจ 2FA เฉพาะถ้าเปิดใช้ การออก license ในแอปพึ่ง permission + `confirmed_by_human` ในฟอร์ม ไม่ได้บังคับ TOTP step-up ในตัวแอป (TOTP ที่มีคือด่าน agent→DB ของเจ้าของ ไม่ใช่ของตัวแอป)
+3. **Dual control ยังเป็นคนเดียว:** ผู้อนุมัติ TOTP คือเจ้าของคนเดียว ตามที่ร่างนโยบายยอมรับไว้ ("แผนแยกในอนาคต") — ถือเป็น gap ที่ทราบและยอมรับชั่วคราว ไม่ใช่ compliant เต็ม
+4. **Backup ไม่ได้ redact:** ไฟล์ dump สำหรับ sync (`/tmp/opencode/neondb*.sql`) มี password hash จริงอยู่ครบ แม้เก็บเฉพาะในเครื่องชั่วคราว — ขัดข้อ "backup ต้องตัดความลับก่อนเก็บ"
+5. **TLS ไม่ได้บังคับชัดทุกrepo:** พบ `sslmode=require` ชัดเจนเฉพาะบาง `.env` (เช่น MBA, Pharmacy) — ตัวอื่นพึ่งค่าเริ่มต้นของ pooler ควรตั้ง explicit ให้ครบทุกโมดูล
+6. **Sync ไม่มี Audit Log:** สคริปต์ sync เก็บบันทึกแค่ไฟล์ error ใน /tmp ไม่มีตาราง audit/log ถาวรของการซิงค์แต่ละครั้ง (สำเร็จ/ล้มเหลว/ใครสั่ง)
+7. **เข้ารหัส AES-256-GCM มีเป็นจุด ๆ ไม่ทั่ว:** bridge key ของร้านเข้ารหัสแล้ว (hotel/pharmacy) แต่ยังไม่มีนโยบาย/จุดเดียวว่า secret ชนิดใดต้องเข้ารหัสระดับคอลัมน์บ้าง (token/session ปัจจุบันพึ่งการแฮช/ignore ไม่ใช่เข้ารหัส)
+8. **เอกสาร License เดิมบางจุดล้าสมัย:** เอกสารเก่าใน MBA บางฉบับยังพูดถึง bridge/Core เป็นทางออก license — ต้องทำเครื่องหมาย historical ให้หมด กัน dev ทำตามเอกสารเก่า
+
+## 3. Technical Blockers (อุปสรรค/ความเสี่ยงถ้าปรับทันที)
+- **แยกสิทธิ์ CORE เป็น Read-Only:** ต้องสร้าง DB user เฉพาะ Core + โอนสิทธิ์ตารางของ Core (`companies/users/...` 83 ตารางเป็นของ `neondb_owner`) + แก้ env โปรเจกต์ Core — ทำผิดจังหวะ = Core deployed ล่มทันที ต้องทำแบบมี rollback และนอกชั่วโมงใช้งาน
+- **Views/RLS แยกร้าน Standalone:** ต้องออกแบบนิยาม "ร้านที่ผูกคีย์ใต้ CORE" ให้ชัดก่อน (module_links.status/active + core_company_id เป็นเลข) ไม่งั้น RLS กรองผิด = ข้อมูลหายจากมุมมอง
+- **บังคับ 2FA ในแอป MBA:** ผู้ใช้ปัจจุบัน 55 บัญชีไม่มี TOTP — ต้องมี flow enroll + recovery codes ก่อนบังคับ ไม่งั้น admin ล็อกตัวเองออกจากระบบ
+- **เปลี่ยนทิศ sync:** ปัจจุบันเป็น pull (Neon→Docker) อยู่แล้ว ตรงนโยบาย — งานคือเพิ่ม audit log ไม่ต้องกลับทิศ
+- **Redact backup:** dump เพื่อ restore ต้องมี hash/token จริง ไม่งั้น restore แล้ว login ไม่ได้ — ต้องแยกไฟล์ "backup เก็บถาวร (redacted)" ออกจาก "ไฟล์ sync ชั่วคราว"
+
+## 4. Proposed Fix (เสนอ รออนุมัติ — ยังไม่ลงมือ)
+| # | แนวทาง | ขอบเขต | ความเสี่ยง |
+|---|---|---|---|
+| 1 | สร้าง role `mbs_core_app` แบบ read-only เฉพาะตาราง Core + views/RLS กรองร้านที่ link แล้ว; เปลี่ยน DATABASE_URL ของ Core | Core + Neon grants | สูง (Core ล่มได้) — ทำแบบ feature-flag/rollback |
+| 2 | บังคับ TOTP step-up เฉพาะหน้า issue/renew/revoke license ใน MBA (enroll ก่อน + recovery codes) | MBA app + users | กลาง (ล็อก admin ได้ถ้า enroll ไม่ครบ) |
+| 3 | เพิ่มตาราง audit `mba_audit_log` เก็บทุกการแก้ DB/sync (ใคร/เมื่อ/คำสั่ง) และให้สคริปต์ sync เขียน log ทุกครั้ง | Neon + script | ต่ำ |
+| 4 | ตั้ง `sslmode=require` ให้ DATABASE_URL ทุก repo + ตรวจด้วย check script | env ทุก repo | ต่ำ |
+| 5 | ไฟล์ backup ถาวรต้อง redact (password_hash, totp_secret, bridge_key_enc, tokens) ก่อนเก็บ; ไฟล์ sync ชั่วคราวลบหลังใช้ | script/process | ต่ำ |
+| 6 | ทำเครื่องหมายเอกสาร license เก่าเป็น historical ทั้งหมด ชี้ไป LICENSE_STANDARD N1 ปัจจุบัน | docs | ไม่มี |
+| 7 | กำหนดรายการ secret ที่ต้องเข้ารหัสระดับคอลัมน์ (bridge keys ฯลฯ) เป็นมาตรฐานเดียว | docs + ทีละโมดูล | ต่ำ-กลาง |
+
+> คำขออนุมัติ: เลือกข้อที่จะให้ทำก่อน (MBA แนะนำ 6 → 4/5 → 3 → 1 → 2 ตามลำดับความเสี่ยง) แล้วจึงเริ่มลงมือข้อละครั้งพร้อม TOTP ครับ
