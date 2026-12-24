@@ -349,7 +349,13 @@
 - ทุกหน้า staff ที่บทบาทนั้นเข้าถึงได้: ไม่มี horizontal overflow (scrollWidth = clientWidth = 390)
 - drawer เปิดได้จริง · ภาพ `screenshots-mobile/staff__{dashboard,rooms,bookings,housekeeping,menu-open}.png`
 
-### 12.6 สิ่งที่ยังยืนยันไม่ได้ / ไม่ได้ทดสอบ
-- **LIVE-23-04 ความช้า**: ยังเปิดอยู่ · login API ≈ 2.6s + render ≈ 3.7s · register สำเร็จแต่สคริปต์รอคงที่ 15s จึงวัดเวลาจริงไม่ได้ · `84b6892` (ลด round trips) ยังไม่ deploy
-- เลขผู้ใช้/หลักฐาน category delete ไม่ครบรอบนี้ (สคริปต์ผิดแท็บ ไม่ใช่แอปผิด)
-- ไม่ได้ทดสอบ: ส่ง help จริง (ติด Core link 409), เชื่อม Core/bridge retry (ต้องมีคีย์), screen reader, zoom 200%
+### 12.6 สถานะเปิดค้าง (ตรงกับ code ปัจจุบัน)
+- **LIVE-23-04 (ความช้า) — ยังเปิด**: login API ≈ 2.6s + render dashboard ≈ 3.7s (deployed `29d9f4b`). Register สำเร็จแต่สคริปต์รอคงที่ 15s จึงวัดเวลาจริงไม่ได้.
+  - Code แก้แล้ว (local, ยังไม่ deploy): Hotel `84b6892` `perf(auth): parallelize independent DB round trips on login, register and staff layout` (login rate-limit 2 query พร้อมกัน, register email-check+bcrypt พร้อมกัน, staff layout user+license พร้อมกัน). `pnpm typecheck` ผ่าน.
+  - สาเหตุที่ยังเหลือ (วัด): bcrypt cost 12 ~446ms ไม่ใช่ตัวหลัก; network/Neon latency + cold start Vercel ยังต้องวัดหลัง deploy.
+  - ปิดข้อนี้ได้เมื่อ: deploy `84b6892` แล้ววัดซ้ำว่าเร็วขึ้น หรือเจ้าของตัดสินใจยอมรับ/เปลี่ยน bcrypt cost/infra.
+- **ข้อจำกัดที่ยังไม่ทดสอบจริง (มีผลภายนอก/ต้องคีย์):** ส่ง help จริง, bridge retry หลังมี event จริง, เชื่อม Core ด้วยคีย์ใหม่, screen reader, zoom 200%
+
+### 12.7 หมายเหตุเอกสาร
+- ไฟล์นี้ (`Micro-Business-Hotel-SITEMAP.md`) เป็นจุดอ้างอิงหลักของ Hotel (จำนวนหน้า/สิทธิ์/หลักฐาน/สถานะ)
+- เอกสาร audit ที่ซ้ำซ้อน/ปิดแล้วถูกลบออกจากโฟลเดอร์นี้แล้ว (เก็บประวัติใน git)
