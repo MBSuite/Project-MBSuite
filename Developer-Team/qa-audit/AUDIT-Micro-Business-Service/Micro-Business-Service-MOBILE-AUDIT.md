@@ -6,8 +6,8 @@
 
 ## ผลตัดสิน (สถานะล่าสุด)
 
-- ✅ แก้แล้ว/ยืนยันแล้ว: SVC-M-01, SVC-M-02, SVC-M-03, SVC-M-04, SVC-M-05 (บางส่วน), SVC-M-06, SVC-M-07, SVC-M-08, SVC-M-10
-- ⚠️ ค้างจริง: SVC-M-09 (meta text 12px บางจุด) — ยังไม่แก้
+- ✅ แก้แล้ว/ยืนยันแล้ว: SVC-M-01, SVC-M-02, SVC-M-03, SVC-M-04, SVC-M-05 (บางส่วน), SVC-M-06, SVC-M-07, SVC-M-08, SVC-M-09, SVC-M-10
+- ⚠️ ค้างจริง: ไม่มี (ที่เหลือเป็นการ deploy/retest บน deployed)
 - หมายเหตุ: รายการที่ระบุ "แก้ในโค้ด local รอ deploy/retest" = โค้ดแก้แล้ว (commit local) แต่ยังต้องรีเทสบน deployed จริงหลัง deploy
 
 ## ขอบเขตที่ตรวจ
@@ -56,10 +56,10 @@
 | SVC-M-06 | S4 Polish | ✅ แก้แล้ว | `100dvh` |
 | SVC-M-07 | S4 Polish | ✅ แก้แล้ว | prefers-reduced-motion |
 | SVC-M-08 | S4 Polish | ✅ แก้แล้ว (local, รอ deploy/retest) | text-wrap balance/pretty |
-| SVC-M-09 | S3 Minor | ⚠️ ยังไม่แก้ | meta text 12px บางจุด |
+| SVC-M-09 | S3 Minor | ✅ แก้แล้ว (local, รอ deploy/retest) | เปลี่ยน `text-xs` (12px) เป็น `text-[13px]` ในหน้า staff/public หลัก |
 | SVC-M-10 | S2 Major | ✅ แก้แล้ว | Terms/Privacy/Legal/Help ใน sidebar (ยืนยัน deployed 2026-12-23) |
 
 ## งานค้างจริง
 
-- SVC-M-09: ปรับตัวอักษร meta 12px บางจุดให้เหมาะกับมือถือ
-- รีเทสบน deployed หลัง deploy: SVC-M-01, M-02, M-04, M-05, M-08 (และยืนยัน M-09 ถ้าแก้)
+- ไม่มีบั๊กที่ยังไม่แก้ในโค้ดจากรายการ SVC-M-01..M-10
+- คงค้าง: **รีเทสบน deployed หลัง deploy** (SVC-M-01, M-02, M-04, M-05, M-08, M-09 และการวัดจริง)
