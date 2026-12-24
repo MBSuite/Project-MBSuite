@@ -19,8 +19,8 @@
 ## Phase 2 — วัดผลก่อนแก้ (หลักฐาน)
 | # | งาน | วิธีตรวจปิดงาน | อนุมัติ |
 |---|---|---|---|
-| 2.1 | ติดตั้ง `pg_stat_statements` บน Neon เพื่อวัด latency จริง | slow query list ออกตัวเลข | TOTP |
-| 2.2 | ทบทวน RLS/Views บน Neon branch (ไม่แตะ production) | รายงานผลบน branch: query กรองร้านที่ link แล้วเท่านั้น | MBA ทดสอบบน branch |
+| 2.1 | ติดตั้ง `pg_stat_statements` บน Neon เพื่อวัด latency จริง | ✅ ติดตั้งแล้ว (stats เริ่มfresh ยังไม่มี slow query; รอ traffic สะสม) | TOTP (ทำแล้ว 2026-12-25) |
+| 2.2 | ทบทวน RLS/Views บน Neon branch (ไม่แตะ production) | ✅ POC บน branch: role อ่านอย่างเดียวเห็นเฉพาะร้านที่ link (RHABAAX) ผ่าน filtered view และถูกปฏิเสธจากตารางตรง ๆ; branch ลบแล้ว | MBA ทดสอบบน branch (ทำแล้ว) |
 
 ## Phase 3 — แยกสิทธิ์ CORE (เสี่ยงสูง ทำทีหลังสุด แบบมี rollback)
 | # | งาน | วิธีตรวจปิดงาน | อนุมัติ |
