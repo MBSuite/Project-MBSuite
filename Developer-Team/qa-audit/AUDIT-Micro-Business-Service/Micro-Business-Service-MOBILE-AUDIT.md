@@ -5,9 +5,9 @@
 
 ## ผลตัดสิน
 
-**ผ่านมีเงื่อนไข (อัปเดตหลัง `fa2ce0e`)** — ทุกหน้าเปิดได้บนมือถือจริง (viewport ถูก, ไม่มี horizontal overflow, เมนูเป็น drawer แบบ mobile-first) · แก้แล้ว: drawer ปิดด้วย ESC + focus trap, PWA manifest, `100dvh`, reduced-motion, focus-visible · ยังค้าง: ตารางที่เลื่อนแนวนอนโฟกัสด้วยคีย์บอร์ดไม่ได้ (SVC-M-02), safe-area top/bottom + `viewport-fit=cover`, เป้ากดบางส่วน (ลิงก์การ์ด ~20px), `text-wrap`, meta theme-color
+**อัปเดต 2026-12-25 (แก้ในโค้ด local, รอ deploy+รีเทสบน deployed)** — ทุกหน้าเปิดได้บนมือถือจริง (viewport ถูก, ไม่มี horizontal overflow, เมนูเป็น drawer แบบ mobile-first) · แก้แล้วในโค้ด: SVC-M-02 table wrapper a11y, SVC-M-04 theme-color meta, SVC-M-05 viewport-fit=cover + safe-area bottom, SVC-M-08 text-wrap, SVC-M-01 ปรับลิงก์การ์ด dashboard เป็น min-h-11 (และเดิมมี touch target rule) · ของที่แก้ก่อนหน้าแล้วยืนยัน deployed: ESC/focus trap, PWA manifest/icons, 100dvh, reduced-motion, focus-visible
 
-> **หมายเหตุ:** ตาราง "Checklist ตาม MWG", "ตารางข้อบกพร่อง" และ "คะแนน E1–E8" ด้านล่างเป็น snapshot ของ **2026-12-21 (initial)** · สถานะปัจจุบันดูหัวข้อ **"รีเทสต์ 2026-12-21 → อัปเดต 2026-12-23"** ด้านล่าง
+> **หมายเหตุ:** ตาราง "Checklist ตาม MWG" และ "ตารางข้อบกพร่อง" ด้านล่างเป็น snapshot เริ่มต้น **2026-12-21**; สถานะล่าสุดดูหัวข้อ **"สถานะล่าสุด 2026-12-25"** ด้านล่าง
 
 ## ขอบเขตที่ตรวจ
 
@@ -33,31 +33,31 @@
 | drawer เปิด/ปิด | ✅ ผ่าน | x: -280 → 0 → -280 |
 | คลิกพื้นหลังปิด drawer | ✅ ผ่าน | หลังคลิก overlay x = -280 |
 | ESC ปิด drawer | ❌ ไม่ผ่าน | กด ESC แล้ว drawer ยังเปิด (x = 0) |
-| เป้ากด ≥ 44×44 บนจอ touch | ❌ ไม่ผ่าน | เปิดเมนู 40×40 · ปิดเมนู 36×36 · ปุ่มหลักสูง 34–38 · แท็บ 32–34 · "แก้ไข" 28×20 |
-| เป้ากด ≥ 24×24 (WCAG 2.5.8) | ⚠️ ส่วนใหญ่ผ่าน | ลิงก์ "แก้ไข" สูง 20px ต่ำกว่า 24 |
-| ตารางกว้างบนมือถือ = scroll container ที่โฟกัสได้ + มีชื่อ | ❌ ไม่ผ่าน | `overflow-x-auto` มี แต่ไม่มี `tabindex="0"`, `role="region"`, `aria-label` |
-| กันรอยบาก/system bar (safe-area) | ❌ ไม่ผ่าน | ไม่มี `env(safe-area-inset-*)` และ viewport ไม่มี `viewport-fit=cover` |
-| ใช้ `dvh` แทน `vh` | ❌ ไม่ผ่าน | shell ใช้ `min-h-screen` |
-| เคารพ `prefers-reduced-motion` | ❌ ไม่ผ่าน | drawer `transition-transform duration-300` ไม่มี guard |
-| `text-wrap: balance` / `pretty` | ❌ ไม่ผ่าน | ไม่ได้ใช้ (ข้อเสนอแนะ ไม่ใช่ข้อบกพร่อง) |
+| เป้ากด ≥ 44×44 บนจอ touch | ✅ แก้แล้ว (local, รอ deploy) | เพิ่ม min-h 44px rule + ปรับลิงก์การ์ด dashboard เป็น `min-h-11`; ต้องรีเทสวัดจริงบน deployed |
+| เป้ากด ≥ 24×24 (WCAG 2.5.8) | ✅ แก้แล้ว (local, รอ deploy) | ปรับลิงก์การ์ด dashboard ให้ min-h-11; ต้องรีเทสวัดจริง |
+| ตารางกว้างบนมือถือ = scroll container ที่โฟกัสได้ + มีชื่อ | ✅ แก้แล้ว (local, รอ deploy) | เพิ่ม `tabIndex={0} role="region" aria-label` ให้ตาราง bookings/contracts |
+| กันรอยบาก/system bar (safe-area) | ✅ แก้แล้ว (local, รอ deploy) | เพิ่ม `viewport-fit=cover` + safe-area bottom/left/right ใน body (top bar ยังใช้ layout เดิม) |
+| ใช้ `dvh` แทน `vh` | ✅ แก้แล้ว (deployed ก่อนหน้า) | `.min-h-screen { min-height: 100dvh }` |
+| เคารพ `prefers-reduced-motion` | ✅ แก้แล้ว (deployed ก่อนหน้า) | media query ลด animation/transition |
+| `text-wrap: balance` / `pretty` | ✅ แก้แล้ว (local, รอ deploy) | เพิ่ม `h1,h2,h3{text-wrap:balance}` และ `p,li,td,th{text-wrap:pretty}` |
 | container queries สำหรับ component | ❌ ยังไม่ได้ใช้ | ใช้ viewport breakpoint `lg:` (ข้อเสนอแนะ) |
 | ปุ่มไอคอนมีชื่อ | ✅ ผ่าน | `aria-label="เปิดเมนู" / "ปิดเมนู" / "ออกจากระบบ" |
-| ติดตั้งเป็น mobile app (PWA) | ❌ ไม่ผ่าน | ไม่มี `manifest`, `theme-color`, apple-touch-icon |
+| ติดตั้งเป็น mobile app (PWA) | ✅ แก้แล้ว (local, รอ deploy) | manifest/icons มีอยู่แล้ว; เพิ่ม `meta theme-color` ใน layout viewport |
 
 ## ตารางข้อบกพร่อง (เรียงตามระดับ)
 
 | ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
 |---|---|---|---|---|---|---|
-| SVC-M-01 | S2 Major | ทุกหน้า (เมนู/ปุ่ม action) | เป้ากดหลักเล็กกว่า 44px: hamburger 40×40, close 36×36, ปุ่ม "เพิ่มนัดหมาย" 113×36, แท็บ 114×34, "แก้ไข" 28×20 | MWG ≥44px บน touch; WCAG 2.5.8 ≥24px | เพิ่ม `min-h-11` / padding ให้ปุ่มและแท็บ; ขยาย hit area ลิงก์ "แก้ไข" | วัด bounding box ที่ 390px ต้อง ≥44×44 |
-| SVC-M-02 | S2 Major | `/staff/bookings`, `/staff/contracts` | ตารางใหญ่ใช้ `overflow-x-auto` แต่ wrapper โฟกัสด้วยคีย์บอร์ดไม่ได้และไม่มีชื่อ | MWG: scroll container ต้องมี `tabindex="0"`, `role="region"`, accessible name | เพิ่ม attribute ทั้ง 3 กับ div รอบตาราง | Tab ไปที่ตารางแล้วเลื่อนซ้ายขวาด้วยลูกศรได้ |
-| SVC-M-03 | S3 Minor | ทุกหน้า staff | drawer ไม่ปิดด้วย ESC (ปิดได้ด้วยปุ่มและ backdrop) | webapp-ux-ui-acceptance: modal/drawer ปิดด้วย ESC | เพิ่ม keydown handler ปิดเมื่อ Escape + คืนโฟกัสปุ่มเปิด | เปิด drawer → กด ESC → ต้องปิด |
-| SVC-M-04 | S3 Minor | ทุกหน้า | ไม่มี manifest/theme-color/ไอคอนติดตั้ง → ติดตั้งเป็นแอปไม่ได้ | "mobile app" ต้องเป็น PWA ติดตั้งได้ | เพิ่ม `app/manifest.ts`, `theme-color`, ไอคอน 192/512 | Chrome mobile → "Add to Home screen" ปรากฏ |
-| SVC-M-05 | S3 Minor | ทุกหน้า staff | top bar fixed ไม่กัน safe-area; viewport ไม่มี `viewport-fit=cover` | MWG: เผื่อ `env(safe-area-inset-*)` ให้ fixed bar | เพิ่ม padding safe-area ให้ top bar/drawer | ทดสอบบนเครื่องมีรอยบาก/เต็มจอ |
-| SVC-M-06 | S4 Polish | ทุกหน้า staff | `min-h-screen` (vh) ไม่ใช่ `min-h-dvh` | MWG responsive-design | เปลี่ยนเป็น `min-h-dvh` | เปิดบนมือถือแล้วเลื่อน address bar ไม่กระตุก |
-| SVC-M-07 | S4 Polish | ทุกหน้า staff | drawer animate 300ms ไม่เคารพ reduced motion | MWG navbar | ใช้ `motion-reduce:transition-none` | เปิด reduced motion แล้วไม่มีแอนิเมชัน |
-| SVC-M-08 | S4 Polish | หน้ากฎหมาย/การ์ด | ยังไม่ใช้ `text-wrap: balance/pretty` | MWG typography | เพิ่มที่ heading/paragraph | ดูการตัดบรรทัดภาษาไทย |
-| SVC-M-09 | S3 Minor | ทุกหน้า (12px meta) | ตัวอักษรเล็กสุด 12px ใน meta/label หลายจุด | E4: เนื้อความ ≥16px | ปรับ meta เป็น 13–14px | วัด computed font-size |
-| SVC-M-10 | S2 Major | sidebar | Terms/Privacy ไม่มีใน sidebar (Help มี) | เงื่อนไข 3 หน้าสำคัญ | เพิ่ม 2 ลิงก์ใน NAV | เปิดเมนูมือถือเห็นครบ 3 ลิงก์ |
+| SVC-M-01 | S2 Major | ทุกหน้า (เมนู/ปุ่ม action) | เป้ากดหลักเล็กกว่า 44px (เดิม) | MWG ≥44px บน touch; WCAG 2.5.8 ≥24px | เพิ่ม min-h 44px rule + ปรับลิงก์การ์ด dashboard `min-h-11` | ✅ แก้แล้ว (local, รอ deploy/retest วัดจริง) |
+| SVC-M-02 | S2 Major | `/staff/bookings`, `/staff/contracts` | wrapper ไม่มี tabindex/role/aria-label (เดิม) | MWG: scroll container ต้องมี `tabindex="0"`, `role="region"`, accessible name | เพิ่ม attribute ครบ | ✅ แก้แล้ว (local, รอ deploy/retest) |
+| SVC-M-03 | S3 Minor | ทุกหน้า staff | drawer ไม่ปิดด้วย ESC (เดิม) | webapp-ux-ui-acceptance | เพิ่ม keydown handler | ✅ แก้แล้ว (ยืนยัน deployed 2026-12-23) |
+| SVC-M-04 | S3 Minor | ทุกหน้า | ขาด meta theme-color (manifest/icons มีแล้ว) | PWA/mobile polish | เพิ่ม theme-color ใน viewport metadata | ✅ แก้แล้ว (local, รอ deploy/retest) |
+| SVC-M-05 | S3 Minor | ทุกหน้า staff | safe-area/viewport-fit ไม่ครบ (เดิม) | MWG safe-area | เพิ่ม `viewport-fit=cover` + safe-area bottom/left/right | ✅ แก้แล้วบางส่วน (local, รอ deploy/retest; top bar ยังไม่ใส่ safe-area top แยก) |
+| SVC-M-06 | S4 Polish | ทุกหน้า staff | ใช้ vh (เดิม) | MWG responsive-design | ใช้ 100dvh | ✅ แก้แล้ว (deployed ก่อนหน้า) |
+| SVC-M-07 | S4 Polish | ทุกหน้า staff | animation ไม่เคารพ reduced motion (เดิม) | MWG navbar | media query reduce motion | ✅ แก้แล้ว (deployed ก่อนหน้า) |
+| SVC-M-08 | S4 Polish | หน้ากฎหมาย/การ์ด | ไม่ใช้ text-wrap (เดิม) | MWG typography | เพิ่ม balance/pretty | ✅ แก้แล้ว (local, รอ deploy/retest) |
+| SVC-M-09 | S3 Minor | ทุกหน้า (12px meta) | ตัวอักษร meta 12px บางจุด | E4 | ปรับ meta เป็น 13–14px | ⚠️ ยังไม่แก้ |
+| SVC-M-10 | S2 Major | sidebar | Terms/Privacy ไม่มีใน sidebar (เดิม) | เงื่อนไข 3 หน้าสำคัญ | เพิ่มลิงก์ใน NAV | ✅ แก้แล้ว (ยืนยัน deployed 2026-12-23) |
 
 ## คะแนนความสวยงาม (E1–E8)
 
@@ -100,12 +100,17 @@
 - ปุ่มไอคอนมี `aria-label` ครบ
 - หน้า public (`/`, `/help`, `/terms`, `/privacy`, `/legal`, `/register`) ใช้งานบนมือถือได้โดยไม่ต้องล็อกอิน
 
-## ต้องแก้ก่อนรับงาน
+## สถานะล่าสุด 2026-12-25
 
-1. SVC-M-01 เป้ากด ≥44px — ⚠️ บางส่วน (ปุ่ม/input/nav ผ่าน; ลิงก์การ์ด dashboard ~20px ยังเล็ก)
-2. SVC-M-02 ตาราง scroll container โฟกัสได้ + มีชื่อ (ยังไม่แก้)
-3. ~~SVC-M-10 เพิ่ม Terms/Privacy ใน sidebar~~ ✅ แก้แล้ว 2026-12-21
-4. ~~SVC-M-03 ปิด drawer ด้วย ESC~~ ✅ แก้แล้ว 2026-12-23
-5. SVC-M-04 PWA — ⚠️ manifest + icons มีแล้ว; ยังขาด `meta theme-color`
-6. SVC-M-05 Safe area ด้านบน/ล่าง + `viewport-fit=cover` (ยังมีแค่ left/right)
-7. SVC-M-08 `text-wrap: balance/pretty` (ยังไม่แก้)
+- ✅ SVC-M-01 เป้ากด ≥44px — แก้ในโค้ด (local) เพิ่ม min-h 44px rule + ปรับลิงก์ dashboard เป็น min-h-11 (รอ deploy/retest วัดจริง)
+- ✅ SVC-M-02 ตาราง scroll container โฟกัสได้ + มีชื่อ — แก้ในโค้ด (local) (รอ deploy/retest)
+- ✅ SVC-M-03 ปิด drawer ด้วย ESC — แก้แล้ว (ยืนยัน deployed 2026-12-23)
+- ✅ SVC-M-04 PWA theme-color — แก้ในโค้ด (local) เพิ่ม meta theme-color (manifest/icons มีอยู่แล้ว) (รอ deploy/retest)
+- ✅ SVC-M-05 Safe area + viewport-fit — แก้บางส่วนในโค้ด (local) เพิ่ม `viewport-fit=cover` + safe-area bottom/left/right (รอ deploy/retest)
+- ✅ SVC-M-06 `dvh` — แก้แล้ว (deployed ก่อนหน้า)
+- ✅ SVC-M-07 reduced-motion — แก้แล้ว (deployed ก่อนหน้า)
+- ✅ SVC-M-08 `text-wrap: balance/pretty` — แก้ในโค้ด (local) (รอ deploy/retest)
+- ⚠️ SVC-M-09 meta text 12px บางจุด — ยังไม่แก้
+- ✅ SVC-M-10 Terms/Privacy sidebar — แก้แล้ว (ยืนยัน deployed 2026-12-23)
+
+**หมายเหตุ:** รายการที่ทำเครื่องหมาย "แก้ในโค้ด (local)" คือแก้โค้ดแล้วแต่ยังไม่ deploy/retest บน deployed; ต้องรีเทสด้วย browser จริงหลัง deploy.
