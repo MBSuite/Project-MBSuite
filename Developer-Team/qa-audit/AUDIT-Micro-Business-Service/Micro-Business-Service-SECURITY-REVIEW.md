@@ -10,48 +10,44 @@
 - Exclusions: MBS Core / Admin / โมดูลอื่น, การทดสอบเจาะระบบ (pentest), ค่า secret ใน `.env*`, live authenticated exploitation, dependency license review
 - ทดสอบระบบที่รันอยู่เฉพาะ header/health ที่ไม่ทำลายข้อมูล และเป็นระบบของผู้ใช้เอง
 
-## Summary
+## Summary (อัปเดต 2026-12-25)
 
 ภาพรวมแข็งแรงกว่ามาตรฐาน module ทั่วไป: ทุก API ธุรกิจใช้ `requireRole()` และผูก tenant จาก session, query มี `companyId` ทุกจุด, มี parameterized SQL เท่านั้น, อัปโหลดไฟล์ตรวจ magic bytes + เก็บ private blob + เสิร์ฟเฉพาะรูปที่เป็นของร้าน, และ headers ด้านความปลอดภัยถูกส่งจริงบน deployed
 
-ไม่พบช่องโหว่ระดับ Critical/High ที่ยืนยันได้ พบประเด็น Medium 3 ข้อและ Low/Informational หลายข้อที่ควรแก้ (ส่วนใหญ่เป็นเรื่อง defense-in-depth, rate limit และ session revocation)
+อัปเดต: เพิ่ม CSP baseline ในโค้ด (local), แก้ `/api/auth/me` เป็น `no-store` (local), เพิ่ม max length ใน schema หลัก (local), register/login rate limit เป็น DB-backed ในโค้ด (`mbs_service_rate_limits` / `mbs_service_login_rate_limits`) มี fallback in-memory เมื่อ DB ล่ม. ยังไม่ deploy/retest บน deployed สำหรับ fix เหล่านี้.
+
+ไม่พบช่องโหว่ระดับ Critical/High ที่ยืนยันได้ในขอบเขตนี้. ประเด็นที่ยังค้างจริง: email verification/reset password (พี่ฆังสั่งยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด), session revoke หลังเปลี่ยนรหัส (รอเทสผ่านหมด), และต้องรีเทสบน deployed หลัง deploy.
 
 ## Findings
 
-### [Medium] ไม่มี Content-Security-Policy — Confirmed
+### [Medium] Content-Security-Policy — แก้ในโค้ด (local, รอ deploy/retest)
 - Location: `next.config.ts` (headers)
-- Evidence: ตั้ง `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS แต่ไม่มี `Content-Security-Policy` (ยืนยันจาก response จริง)
-- Preconditions and impact: ต้องมีช่อง XSS ก่อนจึงมีผล; ตอนนี้ไม่พบ `dangerouslySetInnerHTML`/`eval` ในโค้ด จึงยังไม่มีทาง inject ที่รู้จัก แต่ถ้ามี XSS ในอนาคต CSP จะเป็นชั้นกันที่สำคัญ
-- Recommended fix: เพิ่ม CSP แบบจำกัด (`default-src 'self'`; เปิด nonce สำหรับ Next.js inline script ตาม docs ของ Next.js 16) และ `frame-ancestors 'none'`
-- Safe verification: ตรวจ header ด้วย `curl -I` และเปิดทุกหน้าใน browser ดู console ว่าไม่มี resource ถูกบล็อก
+- สถานะเดิม: ไม่มี CSP header
+- การแก้: เพิ่ม CSP baseline (`default-src 'self'`, script/style `unsafe-inline` สำหรับ Next, `img-src self data blob https`, `connect-src self https`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, `upgrade-insecure-requests`) — commit `17ea5a9` (local)
+- ตรวจ local: เปิดหน้า `/login` จริง ไม่พบ CSP violation ใน console
+- คงเหลือ: deploy + ตรวจ header/console บน deployed ทุกหน้าหลัก
 
-### [Medium] Rate limit ของ `/api/register` เป็น in-memory ต่อ instance — Confirmed
-- Location: `app/api/register/route.ts` → `checkRateLimit()` ใน `lib/rate-limit.ts`
-- Evidence: `checkRateLimit` เก็บ bucket ใน memory ของ process; บน serverless หลาย instance จะนับแยกกัน (ต่างจาก login ที่ใช้ Postgres shared counter)
-- Preconditions and impact: ผู้ไม่ล็อกอินยิง POST จำนวนมากสลับ instance เพื่อสร้างร้านจำนวนมาก/ถม DB
-- Recommended fix: ใช้ shared limiter แบบเดียวกับ `lib/login-rate-limit.ts` (Postgres/Upstash) และพิจารณา CAPTCHA หรือ email verification ก่อนสร้างร้าน
-- Safe verification: ส่งคำขอทดสอบใน local/staging แล้วดูว่านับร่วมกันข้าม instance
+### [Medium] Rate limit ของ `/api/register` — แก้ในโค้ดเป็น DB-backed (รอ deploy/retest)
+- Location: `app/api/register/route.ts`, `lib/rate-limit.ts`, `lib/login-rate-limit.ts`
+- สถานะเดิม: in-memory ต่อ instance
+- สถานะปัจจุบัน: โค้ดใช้ Postgres shared store (`mbs_service_rate_limits`) แบบ atomic upsert + fallback in-memory เฉพาะเมื่อ DB ใช้งานไม่ได้; login ใช้ `mbs_service_login_rate_limits` (commit `00a7081` / โค้ดปัจจุบัน). มีบันทึก MBA ว่าสร้างตารางบน Neon แล้ว
+- คงเหลือ: deploy โค้ดและยืนยันพฤติกรรมบน deployed (นโยบาย: ไม่ใช้ in-memory เป็นปลายทาง, ไม่ใช้ Upstash)
 
-### [Medium] Self-registration ไม่ยืนยันความเป็นเจ้าของอีเมล และไม่มี flow รีเซ็ตรหัสผ่าน — Confirmed
+### [Medium] ไม่มี email verification / reset password — ยังไม่ทำ (พี่ฆังสั่งรอ)
 - Location: `app/api/register/route.ts`, `app/register/page.tsx`
-- Evidence: สร้าง shop+user ทันทีหลัง POST สำเร็จ โดยไม่ส่งอีเมลยืนยัน; ไม่มี endpoint reset password ในขอบเขตที่ตรวจ
-- Preconditions and impact: ใครก็สมัครด้วยอีเมลของคนอื่นได้ (ถ้ายังไม่มีในระบบ) หรือกรอกอีเมลผิดแล้วกู้บัญชีไม่ได้; เสี่ยงต่อการยึดชื่ออีเมลของลูกค้าจริง
-- Recommended fix: ส่ง verification link ก่อน activate ร้าน (หรือเปิดใช้ได้แต่จำกัด) และทำ reset-password ที่ผูกกับอีเมลที่ยืนยันแล้ว
-- Safe verification: ทดสอบสมัครใน local ด้วยอีเมลสมมติ แล้วดูว่าร้านยังไม่ active จนกว่าจะยืนยัน
+- Evidence: สร้าง shop+user ทันทีหลัง POST สำเร็จ โดยไม่ส่งอีเมลยืนยัน; ไม่มี endpoint reset password
+- นโยบายพี่ฆัง (บันทึก 2026-12-25): **ยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด ห้ามถามซ้ำ**
+- หมายเหตุ: หน้า `/register` ต้องเปิดไว้ให้เจ้าของร้าน/ลูกค้าสมัครเปิดร้านเองได้ (คนละเรื่องกับ flow แฟรนไชส์/Core)
 
-### [Low] Session JWT อายุ 7 วัน ไม่ถูก revoke เมื่อเปลี่ยนรหัสผ่าน/ออกจากระบบแบบไม่ล้าง token ฝั่ง server — Confirmed
+### [Low] Session revoke หลังเปลี่ยนรหัสผ่าน — ยังไม่ทำ (พี่ฆังสั่งรอ)
 - Location: `lib/auth/session.ts`, `app/api/auth/logout/route.ts`
-- Evidence: logout ล้างแค่ cookie; JWT ไม่มี token version/session id ใน DB และไม่ถูกเพิกถอนเมื่อ PATCH รหัสผ่าน (`app/api/users/[id]/route.ts`)
-- Preconditions and impact: ถ้า token ถูกขโมย (XSS/อุปกรณ์ที่ถูกยึด) ใช้ได้จนหมดอายุ 7 วัน แม้เจ้าของเปลี่ยนรหัสผ่าน; `requireRole` ตรวจ `active` และ role จาก DB ทุกครั้งซึ่งช่วยจำกัดผลกระทบ
-- Recommended fix: เพิ่ม `tokenVersion` ใน user (ฝังใน JWT, ตรวจทุก request) หรือ session table ที่ลบได้ตอน logout/reset
-- Safe verification: เปลี่ยนรหัสผ่านแล้วยิง API ด้วย token เก่า ต้องได้ 401
+- Evidence: logout ล้าง cookie; JWT อายุ 7 วัน ไม่มี token version/session id ใน DB; `requireRole` ตรวจ `active` และ role จาก DB ทุกครั้ง (ลดผลกระทบบางส่วน)
+- นโยบายพี่ฆัง (บันทึก 2026-12-25): **ยังไม่ทำตอนนี้ รอเทสผ่านหมดถึงทำ**
 
-### [Low] `getClientIp()` ใช้ค่าแรกของ `X-Forwarded-For` ที่ client ควบคุมได้ — Potential
+### [Low] `getClientIp()` / XFF trust — ปรับในโค้ดแล้ว (รอยืนยันบน deployed)
 - Location: `lib/rate-limit.ts`
-- Evidence: `xf.split(",")[0].trim()`; ถ้าแพลตฟอร์มไม่ได้เขียนทับ header ที่ client ส่งมา ผู้โจมตีอาจสลับค่าเพื่อหลบ rate limit ของ login/register
-- Preconditions and impact: ต้องยืนยันพฤติกรรมของ Vercel proxy ก่อน; ถ้าปลอมได้จะลดประสิทธิภาพ throttle (ไม่ใช่ bypass การยืนยันตัวตน)
-- Recommended fix: ใช้ IP จาก header ที่ proxy เชื่อถือ (ค่าขวาสุดที่ proxy เติม) หรือ `request.ip` ของแพลตฟอร์ม
-- Safe verification: ส่งคำขอด้วย XFF ปลอมใน staging แล้วดูว่า bucket เดียวกันหรือไม่
+- สถานะปัจจุบัน: โค้ด prefer `x-vercel-forwarded-for` / `x-real-ip` ก่อน แล้วค่อยใช้ hop สุดท้ายของ `x-forwarded-for` (ไม่ใช้ hop แรกที่ client ควบคุมได้)
+- คงเหลือ: ยืนยันพฤติกรรมจริงบน Vercel/production proxy
 
 ### [Low] State-changing API ไม่มี CSRF token (พึ่ง SameSite=Lax) — Informational
 - Location: ทุก route ที่ POST/PATCH/DELETE
@@ -60,12 +56,11 @@
 - Recommended fix: ตรวจ Origin header สำหรับ method ที่เปลี่ยน state (หรือใช้ double-submit token)
 - Safe verification: ทดสอบ POST จาก origin อื่นใน local ต้องถูก reject
 
-### [Low] API ที่ยืนยันตัวตนแล้วตอบ `Cache-Control: public, max-age=0, must-revalidate` — Confirmed
-- Location: response ของ route handlers (ดูตัวอย่าง `/api/auth/me`, `/api/health`)
-- Evidence: header จริงจาก deployed
-- Preconditions and impact: `max-age=0` + must-revalidate ลดความเสี่ยงข้อมูลค้าง แต่ `public` ไม่เหมาะกับข้อมูลร้าน; shared cache อาจเก็บ response ได้
-- Recommended fix: ตั้ง `Cache-Control: private, no-store` สำหรับ API ที่มีข้อมูลผู้ใช้/ร้าน
-- Safe verification: ตรวจ header หลังแก้
+### [Low] `/api/auth/me` Cache-Control — แก้ในโค้ด (local, รอ deploy/retest)
+- Location: `app/api/auth/me/route.ts`
+- สถานะเดิม: ตอบ `public, max-age=0, must-revalidate`
+- การแก้: ตั้ง `Cache-Control: no-store, max-age=0` ทั้งกรณีมี/ไม่มี session (commit `a122895`, local)
+- คงเหลือ: ตรวจ header บน deployed หลัง deploy
 
 ### [Low] Bridge key เข้ารหัสด้วย `SESSION_SECRET` ร่วมกับ JWT signing — Confirmed
 - Location: `lib/bridge-credential.mjs`, `lib/bridge-key.ts`
@@ -74,12 +69,10 @@
 - Recommended fix: แยก `BRIDGE_KEY_SECRET` และรองรับการหมุน key (decrypt ด้วยเก่า, encrypt ด้วยใหม่)
 - Safe verification: unit test เดิม `tests/bridge-credential.test.mjs` ต้องผ่านทั้งสอง secret
 
-### [Low] ฟิลด์ข้อความอิสระบางจุดไม่จำกัดความยาว (bookings/contracts) — Confirmed
-- Location: `app/api/bookings/route.ts` (`customerName`, `note`), `app/api/service-contracts/route.ts`
-- Evidence: zod ใช้ `z.string().min(1)` โดยไม่มี `.max()`
-- Preconditions and impact: ต้องล็อกอินเป็น admin ก่อน; ทำให้ DB บวม/หน้าจอพังได้
-- Recommended fix: ใส่ `.max()` ให้ทุกฟิลด์ข้อความ
-- Safe verification: ส่งค่าสั้น/ยาวสุดขอบใน local แล้วดูผล
+### [Low] ฟิลด์ข้อความไม่จำกัดความยาว — แก้แล้วบางส่วน (local, รอ deploy/retest)
+- Location: bookings, bookings/[id], service-contracts, service-contracts/[id], products, users, auth/login ฯลฯ
+- การแก้: เพิ่ม `.max()`/`.trim()` ใน schema หลัก (booking/service-contract/user/product/login) — commits `a122895`, `085c762` (local)
+- คงเหลือ: ตรวจ route อื่นที่ยังไม่มี max (ถ้ามี) และรีเทสบน deployed หลัง deploy
 
 ### [Informational] จุดอื่นที่ควรทราบ
 - ไม่ได้ใช้ cookie prefix `__Host-` และ `secure` เปิดเฉพาะ production (ปกติของ local) — พิจารณา `__Host-session`
@@ -100,21 +93,21 @@
 - Dependencies: `pnpm audit --prod` → **No known vulnerabilities found**
 - Redirect safety: `safeNextPath()` ปฏิเสธ `//`, `/\`, control chars และ `%2f`/`%5c`
 
-## Retest status 2026-12-23 (หลัง deploy `fa2ce0e`)
+## Retest status 2026-12-23 (หลัง deploy `fa2ce0e`) + อัปเดตโค้ด 2026-12-25
 
 > ตรวจจาก deployed headers จริง + โค้ดที่ `fa2ce0e` · commit นี้เป็น UX/legal/manifest ไม่ได้แตะ logic ความปลอดภัยหลัก
 
 | ประเด็น | สถานะ | หลักฐาน |
 |---|---|---|
-| CSP | ❌ ยังไม่แก้ | ไม่มี header CSP; dev ระบุว่า Next production build (Turbopack) ไม่ใส่ nonce ให้ inline script — เป็นข้อจำกัดของ framework ไม่ใช่ logic ของแอป |
-| Register rate limit (in-memory) | ❌ ยังไม่แก้ (โค้ด) / ❓ ยืนยันสดไม่ได้ | `app/api/register/route.ts:53` ยังเรียก `checkRateLimit` (in-memory, `lib/rate-limit.ts`) · พิสูจน์ข้าม instance จากภายนอกไม่ได้ |
-| Email verification / reset password | ❌ ยังไม่แก้ | ไม่พบ flow ใน `app/` หรือ schema · สมัคร API แล้วใช้งานได้ทันที ไม่มีขั้นยืนยันอีเมล |
-| Session revocation | ❌ ยังไม่แก้ (ยืนยันสด) | เปลี่ยนรหัสผ่านตัวเองผ่าน PATCH `/api/users/<id>` (200) แล้ว cookie เดิมยังเรียก `/api/auth/me` ได้ user เดิม |
-| XFF spoofing | ❓ ยังยืนยันไม่ได้ | ไม่ได้ทดสอบบน Vercel |
+| CSP | ⚠️ แก้ในโค้ด local (รอ deploy/retest) | เพิ่ม CSP baseline ใน `next.config.ts` (`17ea5a9`); ตรวจ local ไม่มี console violation |
+| Register rate limit | ⚠️ โค้ดเป็น DB-backed แล้ว (รอ deploy/retest) | `lib/rate-limit.ts` ใช้ Postgres shared store `mbs_service_rate_limits` + fallback in-memory เมื่อ DB ล่ม; login ใช้ `mbs_service_login_rate_limits` (`00a7081`) |
+| Email verification / reset password | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | ยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด ห้ามถามซ้ำ |
+| Session revocation | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | รอเทสผ่านหมดถึงทำ |
+| XFF spoofing | ⚠️ ปรับโค้ดแล้ว (รอยืนยันบน deployed) | `getClientIp()` prefer platform headers / ไม่ใช้ hop แรก |
 | CSRF token / Origin check | ❓ ยังไม่ได้ทดสอบสด | ไม่ได้ยิงทดสอบ cross-origin; cookie ที่ออกแบบเป็น SameSite=Lax |
-| API Cache-Control | ⚠️ บางส่วน | HTML = `private, no-cache, no-store` · `/api/auth/me` = `public, max-age=0, must-revalidate` (วัดสด) |
+| API Cache-Control (`/api/auth/me`) | ⚠️ แก้ในโค้ด local (รอ deploy/retest) | ตั้ง `no-store, max-age=0` ในโค้ด |
 | Bridge key secret แยกจาก SESSION_SECRET | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึง env/DB ภายใน |
-| จำกัดความยาวฟิลด์ bookings/contracts | ❌ ยังไม่แก้ (ยืนยันสด) | POST booking `customerName` 10,000 ตัวอักษร → 201 และเก็บครบ 10,000 (`z.string().min(1)` ไม่มี `.max()`) |
+| จำกัดความยาวฟิลด์ | ⚠️ แก้แล้วบางส่วน (local, รอ deploy/retest) | เพิ่ม max length ใน booking/contracts/products/users/login schemas |
 | ข้อดีเดิม | ✅ ยังผ่าน | tenant scoping, upload validation, headers หลัก, auth/session design |
 
 ## Limitations
