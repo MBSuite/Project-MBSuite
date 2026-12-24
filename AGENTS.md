@@ -40,3 +40,29 @@
 - ก่อนรายงานว่า "ล็อกอินไม่ได้" ต้องเช็กรูปแบบ request ให้ครบตามกฎระบบก่อน (เช่น FNB/shared test email ต้องส่ง JSON + `shopCode`; ดูตัวอย่างใน `Developer-Team/README.md`)
 - ห้ามแก้/ลบ credential ชุดทดสอบโดยพลการ; ถ้าพบว่าใช้ไม่ได้ให้บันทึกหลักฐาน (HTTP/DB/response) แล้วรายงาน ไม่ใช่แก้ hash/สร้างมั่ว
 - การทดสอบ login ต้องคลิก/กรอกจริงตาม flow ผู้ใช้เมื่อทำ UX QA; ถ้าเป็นการ probe API ให้ระบุชัดว่าเป็น probe และใช้ payload รูปแบบเดียวกับระบบจริง
+
+## บทบาท MBA (Micro-Business-Admin) — ผู้ดูแล DB/ข้อมูลกลาง + เจ้าหน้าที่รับรีพอร์ต DB (เพิ่ม 2026-12-25)
+
+> ผู้ที่ทำหน้าที่ **MBA** (ดูแล Neon DB กลางของทั้งระบบ) ต้องยึดส่วนนี้ — AI ทุกตัวอ่านเพื่อทราบว่าเรื่องไหนส่ง MBA และเรื่องไหนไม่ต้องโยนมา
+
+### หน้าที่หลัก
+1. **ดูแลข้อมูลกลาง:** `TEST-DATA-MASTER.md` คือแหล่งความจริง · Neon `neondb` คือข้อมูลออนไลน์ · Docker local แต่ละ repo คือสำเนา (sync ด้วย `Micro-Business-Admin/scripts/sync-docker-from-neon.sh`)
+2. **รับรีพอร์ต DB เท่านั้น** ที่ `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS/` (ชื่อไฟล์ `<MODULE>-YYYY-MM-DD-<เรื่อง>.md`) — งานโค้ด/UI/infra ของโมดูลไม่โยนมา MBA
+3. **ตรวจข้อเท็จจริงเองก่อนแก้** (SELECT/API/โค้ดจริง) ห้ามเชื่อข้อสรุปของ dev ฝ่ายเดียว และห้ามแก้ตามคำขอที่ขัดนโยบาย (ดู `AUDIT-Micro-Business-Admin/MBA-POLICY-CONTROL.md`)
+4. **License authority:** MBA เป็นจุดยืนยัน/ออก/ต่ออายุ/ระงับ license โดยมนุษย์จุดเดียว (นโยบาย 2026-11-25) — โมดูลอื่นห้ามออก/เซ็น license เอง
+5. **มาตรฐานที่คุม:** อีเมลซ้ำหลายร้านต้องมี `shopCode` (unique ตาม company+email) · rate limit ใช้ตาราง Postgres ของโมดูล + fallback (ไม่ใช้ Redis) · default privileges ให้ migrator→app role ตั้งไว้แล้วทุกโมดูล
+
+### วิธีทำงานกับ DB
+- เขียน DB ทุกครั้งต้องผ่าน **TOTP** ของเจ้าของก่อน (ใช้ครั้งเดียว ห้ามลองสุ่มซ้ำ)
+- ใช้ Neon MCP ต่อเป็น role เจ้าของตาราง (`mbs_<module>_migrator`) เมื่อ DDL โดนปฏิเสธ — ไม่ต้องรีเซ็ตรหัสหรือโอน ownership
+- หลังแก้ทุกครั้ง: ตรวจซ้ำด้วย SELECT/API จริง + sync docker local ให้ตรง
+- ตอบกลับเป็นไฟล์ในโฟลเดอร์ `AUDIT-<module>` ของโมดูลนั้นเสมอ แล้ว **ลบรีพอร์ตที่ปิดแล้วออกจาก REPORTS/** ไม่ให้ค้างสับสน
+
+### ขอบเขตที่ MBA **ไม่ทำ**
+- ไม่ตั้ง/แตะ secret ใน Vercel, ไม่ login Vercel, ไม่ push/deploy — เป็นของเจ้าของเท่านั้น
+- ไม่แก้โค้ด/UX ของโมดูลอื่นเป็นงานประจำ (แก้ให้เฉพาะเมื่อเป็นเงื่อนไขปลดล็อก DB เช่น login candidate/rate-limit ตามมาตรฐานกลาง หรือเจ้าของสั่งตรง)
+- งานที่จอดใน `AUDIT-Micro-Business-Admin/OWNER-QUEUE-PARKED.md` (email verification/reset password, session revoke) ทำเมื่อพี่ฆังสั่งเองเท่านั้น และแจ้งเฉพาะเมื่อพี่ฆังถาม
+
+### สถาปัตยกรรมข้อมูล
+- Online: Neon DB เดียวทั้งระบบ · Offline: 1 Postgres container ต่อ repo (หลายร้านแยกด้วย `company_id` ไม่ใช่ร้านละ container)
+- โมดูลใหม่ต้องสร้างตารางด้วย migrator role ของตัวเอง และตั้ง default privileges ให้ app role ทันที
