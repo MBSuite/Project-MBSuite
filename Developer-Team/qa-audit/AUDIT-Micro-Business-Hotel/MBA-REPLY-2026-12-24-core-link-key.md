@@ -18,3 +18,14 @@ Hotel `/api/core-link` ตอบ 503 `HUB_NOT_CONFIGURED` เพราะ `hubCo
 
 ## หลังเลือกทางแล้ว
 แจ้ง MBA → ออก link code ใหม่ → claim ผ่าน UI/API → ตรวจ `/api/support/message` และ bridge retry ให้ครบ
+
+## อัปเดต 2026-12-24 — เชื่อม Core สำเร็จ (ทาง B, เจ้าของอนุมัติ)
+- Core ออก bridge credential ให้ company 77 แล้วบันทึกเข้ารหัสในร้าน `RHABAAX` (credential id 4, label `RHABAAX hotel`)
+- ออก link code ใหม่และ claim สำเร็จ: `RHABAAX.core_company_id = 77`, `module_links` สถานะ `active`
+- replay รอบแรก: attempted 0 (ไม่มี event ค้างตอนเชื่อม)
+- Docker local: sync จาก Neon แล้ว (`RHABAAX|77`)
+- คีย์จริงไม่ถูกบันทึกในแชท/เอกสารนี้
+
+## ให้ QA รีเทสต่อ
+1. `/api/support/message` ผ่านฟอร์ม help ซ้ำ → ต้องสำเร็จและได้ ticket
+2. Bridge retry สำหรับ event ที่เกิดขึ้นหลังจากนี้
