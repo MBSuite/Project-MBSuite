@@ -15,7 +15,7 @@
   - Contacts create/edit ไม่มี feedback/redirect หลังบันทึก → แก้ `app/contacts/new/page.tsx`, `app/contacts/edit/[id]/EditContactClient.tsx` (replace+refresh ทันที)
   - Contacts ปุ่มลบ icon-only ไม่ทำงาน → เพิ่ม `deleteContact` + `ContactDeleteButton` (`app/actions/contacts.ts`, `app/contacts/ContactDeleteButton.tsx`, `app/contacts/page.tsx`)
   - Promotions สร้างแล้วไม่เห็น feedback/รายการชัด → เพิ่ม success/error notice + await reload (`app/promotions/page.tsx`)
-- ⚠️ รอ DB verify (MBA): Branches POST ซ้ำ `QA01` ได้ 409 (ถูกต้องเมื่อซ้ำ) แต่ UI ไม่แสดงรายการชัด — รายงาน `../AUDIT-Micro-Business-Admin/REPORTS/2026-12-25-core-branches-create-409-list-visibility.md`
+- ✅ ปิดแล้ว (deployed retest 2026-12-25): Branches QA01 แสดงในรายการ, POST ซ้ำได้ 409 และ UI แสดง error ชัดเจน (`_evidence__branches-list-shows-qa01-after-deploy.png`, `_evidence__branches-duplicate-409-error-shown-2026-12-25.png`)
 
 ## หลักฐานบั๊ก
 - `_evidence__contact-new-after-save-still-on-form.png`

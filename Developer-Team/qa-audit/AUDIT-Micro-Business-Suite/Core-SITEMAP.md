@@ -10,7 +10,7 @@
 - **[แก้โค้ดแล้ว รอตรวจ deployed] Contacts create/edit ไม่มี feedback หลังบันทึก**: สาเหตุ UX — redirect ใช้ `setTimeout` + `router.push`. แก้เป็น `router.replace('/contacts') + router.refresh()` ทันทีหลังบันทึกสำเร็จ (`app/contacts/new/page.tsx`, `app/contacts/edit/[id]/EditContactClient.tsx`). หลักฐานเดิม: `screenshots/_evidence__contact-new-after-save-still-on-form.png`, `screenshots/_evidence__contact-edit-after-save-still-on-form.png`.
 - **[แก้โค้ดแล้ว รอตรวจ deployed] Contacts ปุ่มลบไม่ทำงาน**: ปุ่มเดิมเป็น icon-only ไม่มี onClick. เพิ่ม `deleteContact` action + `ContactDeleteButton` (confirm + toast + refresh) (`app/actions/contacts.ts`, `app/contacts/ContactDeleteButton.tsx`, `app/contacts/page.tsx`). หลักฐานเดิม: `screenshots/_evidence__contact-delete-click-no-effect.png`.
 - **[แก้โค้ดแล้ว รอตรวจ deployed] Promotions กดสร้างแล้วไม่เห็น feedback/รายการชัด**: เพิ่ม success/error notice ใน UI และ await reload หลังบันทึก (`app/promotions/page.tsx`). ถ้า deployed แล้วยังไม่ขึ้นรายการ ต้องตรวจ API/DB response. หลักฐานเดิม: `screenshots/_evidence__promotion-create-attempt.png`.
-- **[DB verify] Branches ซ้ำ QA01 ได้ 409 / UI ไม่แสดงรายการชัด**: 500 เดิมปิดแล้ว. 409 เป็นพฤติกรรมถูกต้องเมื่อรหัสซ้ำ; แต่ต้องตรวจ DB ว่าแถว QA01 มีจริงและ GET คืนค่าหรือไม่. รายงานไป MBA: `../AUDIT-Micro-Business-Admin/REPORTS/2026-12-25-core-branches-create-409-list-visibility.md`. หลักฐาน: `screenshots/_evidence__branch-create-500-recheck.png`, `screenshots/_evidence__branch-retest-409-not-listed.png`.
+- **[ปิดแล้ว] Branches ซ้ำ QA01 ได้ 409 / UI แสดง error**: 500 เดิมปิดแล้ว. รีเทสต์ deployed 2026-12-25 พบ QA01 แสดงในรายการ, กดสร้างซ้ำได้ 409 และ UI แสดง "รหัสสาขา \"QA01\" มีอยู่ในบริษัทนี้แล้ว". หลักฐาน: `screenshots/_evidence__branches-list-shows-qa01-after-deploy.png`, `screenshots/_evidence__branches-duplicate-409-error-shown-2026-12-25.png`, MBA reply `MBA-REPLY-2026-12-25-branches-409-list.md` (ลบหลังปิดงาน).
 
 ## Route status
 
@@ -80,7 +80,7 @@
 | [`/admin/coa`](screenshots/admin__coa.png) | ผังบัญชี (COA) | ✅ |
 | [`/ai`](screenshots/ai.png) | AI (หน้าระบบ) | ✅ |
 | [`/billing`](screenshots/billing.png) | Billing | ✅ |
-| [`/branches`](screenshots/branches.png) | สาขา — 500 ปิดแล้ว; POST ซ้ำได้ 409 ถูกต้อง; รายการไม่แสดงชัดต้อง verify DB (รายงาน MBA) | ⚠️ รอ DB verify/retest |
+| [`/branches`](screenshots/branches.png) | สาขา — 500 ปิดแล้ว; รีเทสต์ deployed 2026-12-25: QA01 แสดงในรายการ, POST ซ้ำได้ 409 และ UI แสดง error ชัดเจน | ✅ |
 | [`/calendar`](screenshots/calendar.png) | ปฏิทิน/แผนงาน | ✅ |
 | [`/crm`](screenshots/crm.png) | CRM | ✅ |
 | [`/custom-forms`](screenshots/custom-forms.png) | ปรับแต่งฟอร์ม/รายงาน | ✅ |

@@ -4,7 +4,7 @@
 > superseded by the live verification in Gate 3 that Neon is the deployed Production target.
 > Do not use this historical report to identify the current Production database.
 
-> **อัปเดต 2026-12-25 (DEV):** แก้บั๊ก UX contacts (redirect หลังบันทึก, ปุ่มลบใช้งานได้) และเพิ่ม feedback promotions ใน code (`00-PRODUCTS/Micro-Business-Suite`) — รอตรวจบน deployed; branches 409 แจ้ง MBA REPORTS. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
+> **อัปเดต 2026-12-25 (DEV):** แก้บั๊ก UX contacts (redirect หลังบันทึก, ปุ่มลบใช้งานได้) และเพิ่ม feedback promotions ใน code (`00-PRODUCTS/Micro-Business-Suite`) — รอตรวจบน deployed. Branches 409/รายการ: รีเทสต์ deployed แล้วผ่าน (QA01 แสดง, 409 แสดง error ชัดเจน) ปิดงาน. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
 
 **วันที่ตรวจซ้ำ/แก้ไข:** 2026-10-23
 **วิธีตรวจ:** อ่านไฟล์จริงใน repository + `git diff` (ไม่เชื่อรายงาน `docs/AUDIT.md` เพียงอย่างเดียว) แล้วรัน typecheck/test
