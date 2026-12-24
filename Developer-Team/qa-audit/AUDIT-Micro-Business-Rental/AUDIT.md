@@ -1,3 +1,8 @@
+# AUDIT.md (HISTORICAL) — Micro-Business-Rental
+
+> **สถานะเอกสารนี้: เก็บไว้เป็นประวัติการตรวจรอบเก่า (2026-12-21).**
+> สถานะปัจจุบันที่ตรงกับโค้ด/หลักฐานล่าสุดให้ดู: `Micro-Business-Rental-SITEMAP.md` และ `AUDIT-CONTEXT.md` (อัปเดต 2026-12-25, ปิดประเด็นที่แก้แล้ว)
+
 <!--
 CHECKED BY SEAGLASS 2026-12-12 — DOCS DRIFT / INCORRECT CURRENT STATUS.
 Confirmed stale `Legacy POS/menu` references to verified-removed FNB routes/pages after F2; separate historical vs current.
