@@ -96,7 +96,7 @@
 | [Privacy Policy](screenshots/privacy.png) | ✅ `/privacy` | ✅ มี ("นโยบายความเป็นส่วนตัว") | 11 หัวข้อครบตาม PDPA: ผู้ควบคุมข้อมูล · ข้อมูลที่เก็บ · วัตถุประสงค์ · ฐานทางกฎหมาย · เปิดเผยข้อมูล · ระยะเวลาเก็บ · สิทธิเจ้าของข้อมูล · ความปลอดภัย · Cookies · ติดต่อผู้ควบคุมข้อมูล / DPO · แก้ไขนโยบาย — มีชื่อบริษัท ที่อยู่ และอีเมลจริง |
 | [Help & Support](screenshots/help.png) | ✅ `/help` | ✅ มี ("ช่วยเหลือและสนับสนุน") | อีเมลจริง `grids@microtronic.biz` · ฟอร์มส่งข้อความถึงทีมงาน (แนบข้อมูลร้าน/หน้าอัตโนมัติ) · FAQ 3 ข้อ · เอกสารที่เกี่ยวข้อง (Terms/Privacy/Legal) |
 
-**สรุปให้พี่ฆัง (หลังตรวจซ้ำรอบ 5, 2026-12-23):** ลิงก์ทั้ง 3 หน้า **อยู่ใน sidebar ครบ** · Terms มี IP + คืนเงิน/ยกเลิก · Privacy มีข้อมูลผู้ควบคุมข้อมูลจริง · Help มีช่องทางติดต่อจริงและฟอร์มส่งเรื่อง · `/legal` ไม่มี placeholder แล้ว → **FNB-21-01 ถึง 05 ปิดครบ** ; งานที่ยังเปิดเป็นเรื่อง security/accessibility ตาม §8 และ backlog กลาง
+**สรุปให้พี่ฆัง (หลังตรวจซ้ำรอบ 5, 2026-12-23):** ลิงก์ทั้ง 3 หน้า **อยู่ใน sidebar ครบ** · Terms มี IP + คืนเงิน/ยกเลิก · Privacy มีข้อมูลผู้ควบคุมข้อมูลจริง · Help มีช่องทางติดต่อจริงและฟอร์มส่งเรื่อง · `/legal` ไม่มี placeholder แล้ว → **FNB-21-01 ถึง 05 ปิดครบ** ; (อัปเดต 2026-12-24: security code items ปิดแล้ว เหลือเฉพาะ secrets/env ฝั่งเจ้าของ)
 
 ## 7) UX Acceptance (light pass) — 2026-12-21
 
@@ -134,16 +134,16 @@
 |---|---|---|
 | Security headers | ✅ แก้แล้ว (`f53df8b`) | deployed ส่ง `content-security-policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy`, `permissions-policy` (ตรวจด้วย `curl -sI` จริง 2026-12-23) |
 | Login rate limit | ✅ แก้แล้ว | `app/api/auth/login/route.ts:34-35` — IP 30 ครั้ง/5 นาที, อีเมล 10 ครั้ง/5 นาที |
-| `/api/images` content-type | ✅ แก้แล้ว | allowlist เฉพาะภาพ raster + `nosniff` + `Content-Disposition: inline` (`route.ts:22-36`) ; **auth/tenant scope ยังเปิด** (ดูแถวถัดไป) |
-| `/api/images` auth/tenant scope | ✅ แก้แล้วและ deploy แล้ว `c096ef6` | เพิ่ม `requireRole` + ตรวจ prefix ร้าน + `Cache-Control: private` |
-| Rate limiter in-memory / IP `unknown` | 🟠 ยังเปิด — ส่งต่อ MBA | ต้องมี shared store: `AUDIT-Micro-Business-Admin/FNB-HANDOFF-2026-12-24-security-db-secrets.md` |
-| Session JWT revoke ไม่ได้ | 🟠 ยังเปิด — ต้องมีคอลัมน์ DB | ต้อง `token_version` บน `mbs_fnb_users` (handoff ถึง MBA) |
-| SESSION_SECRET ใช้ร่วมหลายบทบาท | ⚪ ยังเปิด — env | ต้องแยก secret ใน Vercel (handoff) |
+| `/api/images` content-type | ✅ แก้แล้ว | allowlist เฉพาะภาพ raster + `nosniff` + `Content-Disposition: inline` (`app/api/images/[...pathname]/route.ts`) |
+| `/api/images` auth/tenant scope | ✅ แก้แล้วและ deploy แล้ว `c096ef6` | เพิ่ม `requireRole` + ตรวจ prefix ร้าน + `Cache-Control: private` (`app/api/images/[...pathname]/route.ts`) |
+| Rate limiter shared store | ✅ แก้แล้ว (deployed, retest PASS) | Postgres `mbs_fnb_rate_limits` (atomic fixed-window) + fallback in-memory; MBA grant แล้ว; retest 401x10→429x2 และเห็นแถวจริง (FNB `15737d1`, §9-§11) |
+| Session JWT revoke | ✅ แก้แล้ว (deployed, retest PASS) | `tokenVersion` ใน JWT + ตรวจ DB + revoke ตอน logout/เปลี่ยนรหัส/ปิดใช้งาน + `/api/auth/clear` (FNB `f93d28c`,`b84ccac`) |
+| SESSION_SECRET ใช้ร่วมหลายบทบาท | ⚪ ยังเปิด — env (เจ้าของ) | ต้องแยก/rotate secret ใน Vercel (handoff §2-§4) |
 | CSRF token | ✅ เสริมแล้ว `c096ef6` | ปฏิเสธ cross-site Origin/Sec-Fetch-Site บน API writes |
-| intl-sync static token | ⚪ ยังเปิด — env | HMAC optional จนกว่าจะตั้ง `BRANCH_SYNC_HMAC_SECRET` (ปลายทาง fail closed) |
+| intl-sync static token | ⚪ ยังเปิด — env (เจ้าของ) | HMAC optional จนกว่าจะตั้ง `BRANCH_SYNC_HMAC_SECRET` (ปลายทาง fail closed) |
 | `/api/auth/me` role จาก JWT | ⚪ ยังไม่เปลี่ยน | ยังคืนค่าจาก session payload |
 
-> งานที่ยังเปิดทั้งหมดถูกรวมไว้ที่ `Developer-Team/dev-queue/BACKLOG-2026-12-23.md` (commit `3474638`)
+> อัปเดต 2026-12-24: security code items (images auth/tenant, rate-limit shared store, JWT revoke) ปิดแล้วและรีเทสผ่าน. ที่ยังเปิดจริง = env/secrets ฝั่งเจ้าของ (SESSION_SECRET แยก/rotate, BRANCH_SYNC_HMAC_SECRET) ตาม `RESOLUTION-2026-12-24-security-db-secrets.md` §2-§4
 
 ### Findings
 
@@ -161,11 +161,9 @@
 - **Recommended fix:** ใช้ limiter ตาม IP + email (เช่น 10 ครั้ง/10 นาที, ล็อกชั่วคราว) และเก็บใน shared store
 - **Safe verification:** ยิง login ผิดซ้ำใน local/staging แล้วต้องได้ 429 หลังขีดจำกัด
 
-#### [Medium] `/api/images/[...pathname]` เสิร์ฟ blob แบบ private ได้โดยไม่มี auth/tenant scope และสะท้อน content-type ของ blob — Confirmed (โค้ด) / Potential (ผลกระทบจริง) → 🟠 **content-type จำกัดแล้ว ; auth/tenant ยังเปิด**
-- **Location:** `app/api/images/[...pathname]/route.ts:10-27`
-- **Evidence:** `decodeURIComponent(pathname.join("/"))` → `get(decoded, { access: "private" })` → ตอบ `Content-Type: result.blob.contentType` โดยไม่ตรวจ session/company และไม่จำกัดชนิดไฟล์
-- **Preconditions and impact:** ใครรู้ pathname ของ blob ก็อ่านได้ (ไฟล์ร้านอื่น/ไฟล์ที่ไม่ใช่รูป); ถ้า blob มี HTML/SVG ที่ content-type เป็น text/html จะเกิด stored XSS บน origin เดียวกันได้
-- **Recommended fix:** ตรวจ session/tenant และผูก pathname กับร้านก่อน `get()`; allowlist เฉพาะ image content-type และใส่ `X-Content-Type-Options: nosniff`
+#### [Medium] `/api/images/[...pathname]` เสิร์ฟ blob แบบ private ได้โดยไม่มี auth/tenant scope และสะท้อน content-type ของ blob — ✅ **ปิดแล้ว (FNB `c096ef6`, deployed)**
+- **Location:** `app/api/images/[...pathname]/route.ts`
+- **Evidence (โค้ดปัจจุบัน):** มี `requireRole("admin","kitchen","cashier")`; ตรวจ prefix ร้าน (`product-images/<companyId>/...`) ไม่ตรง = 404; allowlist เฉพาะ raster image + `nosniff` + `Content-Disposition: inline` + `Cache-Control: private`
 - **Safe verification:** เรียก path ของอีกร้าน/ไฟล์ที่ไม่ใช่รูปแล้วต้องได้ 403/404
 
 #### [Low] Rate limiter เป็น in-memory + `getClientIp` คืน "unknown" เมื่อไม่มี `request.ip`/ไม่ได้ตั้ง `TRUST_PROXY_HEADERS=1` — Potential
@@ -175,12 +173,10 @@
 - **Recommended fix:** ใช้ shared store (Upstash/Redis), ผูก key กับ IP ที่เชื่อถือได้ และแยก bucket ตาม endpoint/email
 - **Safe verification:** ทดสอบใน staging สอง instance ว่า limit ยังนับร่วมกัน
 
-#### [Low] Session JWT อายุ 7 วันแบบ stateless — logout ไม่ได้ revoke token เดิม
-- **Location:** `lib/auth/session.ts:8,21-37,60-63`
-- **Evidence:** `destroySession()` ลบแค่ cookie; JWT เดิมยัง verify ผ่านจนถึง `exp`; `proxy.ts` ตรวจแค่ signature/kind
-- **Preconditions and impact:** ถ้า cookie รั่ว หรือพนักงานถูกปิดบัญชี หน้า `/staff/*` ยังเปิดได้จนหมดอายุ (API ที่ใช้ `requireRole` ตรวจ DB ทุกครั้งจะกันได้อยู่)
-- **Recommended fix:** เพิ่ม token version/`sessionId` ใน DB ที่ revoke ได้ หรือลดอายุ + refresh rotation
-- **Safe verification:** ออก token, logout แล้วนำ cookie เดิมมาใช้กับ `/staff/dashboard` ต้องถูกปฏิเสธ
+#### [Low] Session JWT อายุ 7 วันแบบ stateless — logout ไม่ได้ revoke token เดิม — ✅ **ปิดแล้ว (FNB `f93d28c`,`b84ccac`, deployed retest PASS)**
+- **Location:** `lib/auth/session.ts`, `app/api/auth/logout/route.ts`, `app/api/auth/clear/route.ts`
+- **สถานะจริง:** มี `tokenVersion` ใน JWT + ตรวจกับ DB (`getSession()`), `revokeUserSessions()` bump ตอน logout/เปลี่ยนรหัส/ปิดใช้งาน, `/api/auth/clear` กัน redirect loop
+- **หลักฐาน retest:** token เก่าหลัง logout → `/api/auth/me` = `{"user":null}` และเข้า `/staff/dashboard` ถูก redirect ไป `/login` (cookie ถูกล้าง) · login ใหม่ผ่าน (RESOLUTION §7)
 
 #### [Informational] SESSION_SECRET ใช้ร่วมกันหลายบทบาท
 - **Location:** `lib/auth/secret.ts:23-41`, `lib/auth/customer-session.ts:30`, `lib/bridge-key.ts:18`
@@ -246,7 +242,7 @@
 ### ปัญหาที่พบจากการคลิกจริง (รอบ 6)
 - **FNB-21-06** 🟡 สะกด "โต๊ะ เค้าเตอร์" / "สั่งกลับบ้านที่เคาน์เตอร์" → ควรเป็น "เคาน์เตอร์" (เห็นในหน้า staff/tables, menu, order; โค้ด `lib/counter-channel.ts:2`)
 - **FNB-21-07** 🟡 ฟอร์มเพิ่มโต๊ะไม่มีปุ่มยกเลิก/Escape ต้องกดปุ่มเดิมซ้ำเพื่อหุบ (ทดสอบจริง: กรอก `99` แล้วกด Escape ไม่ปิด)
-- **FNB-21-08** 🟡 ข้อความกฎหมายขึ้นต้นซ้ำคำ "บริษัท บริษัท ..." (`lib/legal-content.ts:25,101`) — ยังไม่แก้โค้ด (หลักฐานจากโค้ด/บริบทเดิม)
+- **FNB-21-08** 🟡 ข้อความกฎหมายขึ้นต้นซ้ำคำ "บริษัท บริษัท ..." (`lib/legal-content.ts:25,101`) — (อัปเดต: ปิดแล้ว FNB `d150da7` + deployed, ดูรอบ 10/12)
 
 ### ไม่พบปัญหา (รอบ 6)
 - ไม่มีหน้า staff/public ที่เปิดแล้ว crash หรือเจอ error banner ระหว่างการตรวจรอบนี้
@@ -265,7 +261,7 @@
 - คลิก/กรอกจริง: server/cashier เปิด modal สั่ง+กรอกหมายเหตุ, kitchen toggle เสียง, tables เพิ่มโต๊ะ+กรอก `99`+Escape (ยังไม่ปิด) + แสดง QR, products/ingredients/expenses/users/customers/recipes เปิดฟอร์มกรอกแล้วยกเลิก, settings กรอกหมวด+สลับแท็บข้อมูลร้าน/VAT, help กรอกฟอร์ม+เปิด FAQ, customer login/register กรอกข้อมูล
 - หลักฐาน: screenshot ใหม่ทับชื่อเดิมครบ 32 ไฟล์ใน `screenshots/` (รวม login-test-U04..U07/U19/SG01)
 - พบปัญหาเดิม: FNB-21-06, FNB-21-07 ยังเปิด; queue/receipt ID เดิม redirect (ไม่มีออเดอร์จริง) — ไม่พบ crash ใหม่
-- **DEV update (2026-12-23, commit FNB `8a82955`):** แก้ FNB-21-06/07 ในโค้ดแล้ว → สถานะ `FIXED (รอรีเทส)` (ยังไม่รีเทสบน UI จริง/ยังไม่ deploy)
+- **DEV update (2026-12-23, commit FNB `8a82955`):** แก้ FNB-21-06/07 ในโค้ดแล้ว → (อัปเดต: รีเทส+deploy ผ่าน รอบ 8/10 = PASS)
 
 ### รอบ 8 (2026-12-23) — Post-deploy retest
 - ล็อกอินทดสอบครบ 6 account FNB (U04,U05,U06,U07,U19,SG01) ผ่านทุกบัญชี (`/api/auth/me` 200) + ถ่าย screenshot login-test ใหม่ทุกบัญชี
