@@ -92,6 +92,18 @@
 - ✅ (แก้รายงาน) `/inventory/categories` บันทึกได้จริง — ผล "ไม่แสดง" รอบก่อนเป็น false negative จากการตรวจ snapshot; ยืนยันภายหลังว่าหมวดอยู่ในรายการและถูกเลือกในฟอร์มสินค้าได้
 - 🟡 รายการ 404 เมื่อ id ไม่มีข้อมูลยังมี (พฤติกรรมเดิม) — ควรทำ not-found state ให้สม่ำเสมอ
 
+**ทดสอบเพิ่ม (UX/UI จริงต่อเนื่อง):**
+| ฟีเจอร์ | ผล | หลักฐาน |
+|---|---|---|
+| Services `/services` สร้างบริการ (QA-SVC-001) | ✅ สร้างสำเร็จ (แสดงในรายการ) | `_evidence__service-created.png` |
+| Payments `/payments/new` กรอก+บันทึกรับเงิน (RCPT-QA-001, 1500) | ✅ บันทึกสำเร็จ (ปุ่มพิมพ์ใบเสร็จปรากฏ) | `_evidence__payment-saved.png` |
+| Expenses `/expenses` เพิ่มค่าใช้จ่าย (900 บาท) | ✅ บันทึกสำเร็จ (มีแถวรายการใหม่) | `_evidence__expense-created.png` |
+| Branches `/branches` กรอก+เพิ่มสาขา (QA01) | ❌ ไม่ปรากฏหลังบันทึก/รีโหลด (ไม่เห็น error บน UI) | `_evidence__branch-create-attempt.png` |
+| Journals `/journals/new` เปิดฟอร์ม | ✅ ฟอร์มโหลดครบ (ยังไม่ submit เพราะต้องเลือกบัญชี/เดบิตเครดิตให้สมดุล) | (sweep screenshot เดิม) |
+| Vouchers `/vouchers/new` เปิดฟอร์ม | ✅ ฟอร์มโหลดครบ (ยังไม่ submit เต็ม flow) | (sweep screenshot เดิม) |
+
+**ยังค้าง (ไม่ได้ทำครบ 100% ทุกปุ่ม/ทุก CRUD ทุกโมดูล):** submit จริงของ journals/vouchers/bank-reconcile/mrp/payroll; admin actions (members edit/delete/group assign, permissions toggle, modules/plugins/backup/customer/support/bridge actions); delete/edit flow หลายโมดูล; POS/CRM/calendar/promotions/integrations/fb/hotel/pharmacy/rental/service module pages เชิงลึก. สาเหตุ: ขอบเขตใหญ่ + เวลา session. ข้อมูลเป็น test ทั้งหมด ทำต่อได้.
+
 ## ไฟล์อ้างอิง
 - `Core-SITEMAP.md` (รายการ 80 route + ลิงก์ภาพใหม่)
 - `Core-UX-ACCEPTANCE-2026-12-21.md` (ตรวจรับ)
