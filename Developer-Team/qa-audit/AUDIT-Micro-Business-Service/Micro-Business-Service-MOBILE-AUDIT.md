@@ -50,7 +50,7 @@
 | ID | ระดับ | สถานะล่าสุด | หมายเหตุ |
 |---|---|---|---|
 | SVC-M-01 | S2 Major | ✅ ยืนยัน deployed | dashboard links วัด 44px สูงบน deployed (390px) |
-| SVC-M-02 | S2 Major | ✅ แก้ในโค้ด (ต้องยืนยัน deployed บนหน้าที่มีตาราง) | bookings/contracts ใส่ `tabIndex/role/aria-label` แล้ว; หน้าว่างบน deployed ไม่มีตารางให้วัด |
+| SVC-M-02 | S2 Major | ✅ แก้ในโค้ด (รอ deploy+ยืนยัน) | โค้ดใส่ `tabIndex/role/aria-label` แล้ว; บน deployed 2026-12-25 ไม่พบ `overflow-x-auto`/ตารางใน bookings/contracts (หน้าว่าง/markup เปลี่ยน) — ต้องยืนยันอีกครั้งหลัง deploy ล่าสุดบนหน้าที่มีข้อมูล |
 | SVC-M-03 | S3 Minor | ✅ แก้แล้ว | ESC ปิด drawer (ยืนยัน deployed 2026-12-23) |
 | SVC-M-04 | S3 Minor | ✅ ยืนยัน deployed | `meta theme-color=#171717`, `viewport-fit=cover` เห็นบน deployed |
 | SVC-M-05 | S3 Minor | ⚠️ บางส่วน (รอ deploy เต็ม) | viewport-fit=cover deployed แล้ว; safe-area top header อยู่ใน commit `e0022aa` (ยังไม่สะท้อนบน deployed) |
@@ -62,5 +62,5 @@
 
 ## งานค้างจริง
 
-- Deploy ให้ครบ commit ล่าสุด (`e0022aa` ยังไม่สะท้อนบน deployed จากการตรวจจริง) แล้วรีเทส SVC-M-02/05/08/09
-- รีเทสหน้างานที่มีตารางข้อมูลจริง เพื่อยืนยัน SVC-M-02 บน deployed
+- Deploy ให้ครบ commit ล่าสุด (`e0022aa` ยังไม่สะท้อนบน deployed จากการตรวจจริง) แล้วรีเทส SVC-M-05 (safe-area top) / SVC-M-09 (`text-xs` shell)
+- รีเทส SVC-M-02 บนหน้าที่มีข้อมูลตาราง/overflow จริง (deployed ตอนตรวจไม่พบตารางใน bookings/contracts)
