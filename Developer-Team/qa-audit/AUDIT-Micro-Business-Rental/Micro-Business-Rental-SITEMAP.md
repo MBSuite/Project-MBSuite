@@ -420,7 +420,7 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 
 | ID | ระดับ | ปัญหา | หลักฐาน |
 |---|---|---|---|
-| RENTAL-24-PERM-01 | 🟠 UX/สิทธิ์ | U12 (cashier) พิมพ์ URL ตรงเข้า `/staff/users`, `/staff/settings`, `/staff/maintenance` ได้ (หน้าแสดงผล ไม่มี 403/redirect) แม้เมนูซ่อนลิงก์ — การจำกัดสิทธิ์ไม่ครบระดับ route/UI | `screenshots-live/u12-__staff__users.png`, `u12-__staff__settings.png`, `u12-__staff__maintenance.png` |
+| RENTAL-24-PERM-01 | ✅ แก้แล้ว/รีเทสผ่าน (2026-12-24) | เดิม U12 (cashier) เข้า `/staff/users`,`/staff/settings` ตรงได้ · แก้ด้วย server-side role guard layout (`admin` only) ใน `app/staff/users/layout.tsx`, `app/staff/settings/layout.tsx` · รีเทส: U12 เข้า users/settings → redirect `/staff/dashboard`; เข้า maintenance ได้ (ถูกต้องตาม role); U11 เข้า users/settings ได้ปกติ | ก่อนแก้: `screenshots-live/u12-__staff__users.png`, `u12-__staff__settings.png` · หลังแก้: `screenshots-live/retest-u12-users-blocked.png`, `retest-u12-settings-blocked.png` |
 | RENTAL-24-UI-01 | 🟢 หมายเหตุ | การ์ดรายการสัญญาไม่แสดงเบอร์โทร/เงินมัดจำ (เห็นเฉพาะฟอร์มแก้ไข) | `screenshots/staff__contracts.png` |
 
 ### ไม่พบปัญหา DB ใหม่
