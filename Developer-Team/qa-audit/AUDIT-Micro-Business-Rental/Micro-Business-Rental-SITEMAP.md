@@ -478,3 +478,21 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - Production deploy/login/DB จริง, mobile touch device จริง
 - Delete งวดค่าเช่า (ไม่มีปุ่ม/flow ใน UI ที่เห็น), user CRUD เต็ม (ติด seat limit), full API RBAC ทุก endpoint/ทุก method
 - Regression อัตโนมัติ/โหลดจริง/เบราว์เซอร์หลายตัว
+
+## 16) ปิดช่องว่างเพิ่มรอบสุดท้าย (local) — 2026-12-24
+
+| รายการ | ผล | หลักฐาน |
+|---|---|---|
+| User toggle ปิดใช้งาน/เปิดใช้งาน U12 | ✅ toggle ได้จริง (ปิดแล้วเปิดกลับ) | `gap-user-u12-disabled.png`, `gap-user-u12-reenabled.png` |
+| U12 login หลังเปิดกลับ | ✅ login ได้ | ตรวจจริงหลัง re-enable |
+| Rent delete UI | ไม่มีปุ่มลบใน UI (มี API `DELETE /api/rents/[id]` ในโค้ด) — ไม่ได้ทดสอบผ่าน UI | `gap-rents-no-delete-ui.png` |
+| API RBAC (U12 session จริง) | `GET/POST /api/users`=403, `GET /api/settings`=200(read), `GET /api/assets`=200, `POST /api/assets`=400(validation ไม่ใช่ 403), `GET /api/contracts|rents|maintenance`=200 | ตรวจด้วย Playwright request + session U12 |
+
+### สิ่งที่ยังทำไม่ได้ในสภาพแวดล้อมนี้ (ต้องพี่ฆังทำ/อนุมัติ)
+- **Production Vercel + DB จริง + login จริงบน prod** — ผมทำไม่ได้ (กฎห้าม login Vercel/ห้ามแตะ prod DB/ห้าม deploy/push; ต้อง TOTP+คำสั่งชัดเจนสำหรับงานเสี่ยง) → เสี่ยงลูกค้าตีกลับสูงสุดอยู่ตรงนี้
+- Touch device จริง / browser หลายตัว (มี Chromium headless เท่านั้น)
+- Regression อัตโนมัติ (ยังไม่มีชุด test อัตโนมัติ)
+
+### สถานะความชัวร์ (ตรงไปตรงมา)
+- **Local dev:** ผ่านตามเคสที่ทดสอบจริง (มีหลักฐาน) และแก้บั๊กที่เจอแล้ว
+- **Production ส่งลูกค้า:** ยังไม่ชัวร์ 100% จนกว่าจะทดสอบบน production จริง
