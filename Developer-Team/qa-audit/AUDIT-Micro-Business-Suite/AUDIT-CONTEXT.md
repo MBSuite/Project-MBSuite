@@ -11,10 +11,9 @@
 - ✅ สวีป 80 route บน deployed พร้อม screenshot ใหม่ (`screenshots/` อ้างอิง `Core-SITEMAP.md`)
 - ✅ Login U01-U03 / dashboard / settings ตามสิทธิ์ ผ่าน
 - ✅ CRUD จริงผ่าน: contact (สร้าง/แก้ไข/ลบ), category, product, invoice(+preview), quotation(+preview), service, payment, expense
-- ✅ ปิดแล้ว (deployed retest 2026-12-25): Contacts edit redirect ทำงาน, Contacts delete ทำงาน (confirm+ลบจริง) (`_evidence__contact-edit-redirect-works-2026-12-25.png`, `_evidence__contact-delete-works-2026-12-25.png`)
+- ✅ ปิดแล้ว (deployed retest 2026-12-25): Contacts new redirect ทำงาน, Contacts edit redirect ทำงาน, Contacts delete ทำงาน (confirm+ลบจริง) (`_evidence__contact-new-redirect-works-2026-12-25.png`, `_evidence__contact-edit-redirect-works-2026-12-25.png`, `_evidence__contact-delete-works-2026-12-25.png`)
 - ✅ ปิดแล้ว (deployed retest 2026-12-25): Promotions create แสดง success notice + รายการในตาราง (`_evidence__promotions-retest-no-result-2026-12-25.png`, network POST/GET 200)
 - ✅ ปิดแล้ว (deployed retest 2026-12-25): Branches QA01 แสดงในรายการ, POST ซ้ำได้ 409 และ UI แสดง error ชัดเจน (`_evidence__branches-list-shows-qa01-after-deploy.png`, `_evidence__branches-duplicate-409-error-shown-2026-12-25.png`)
-- ⚠️ เปิด: Contacts/new หลังบันทึกยังไม่ redirect บน deployed (ข้อมูลบันทึกจริง) — แก้โค้ดเพิ่ม `window.location.assign('/contacts')` fallback แล้ว รอ deploy/retest (`_evidence__contact-new-retest-still-no-redirect-2026-12-25.png`)
 
 ## หลักฐานบั๊ก
 - `_evidence__contact-new-after-save-still-on-form.png`

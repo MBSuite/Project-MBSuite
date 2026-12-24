@@ -4,7 +4,7 @@
 > superseded by the live verification in Gate 3 that Neon is the deployed Production target.
 > Do not use this historical report to identify the current Production database.
 
-> **อัปเดต 2026-12-25 (DEV+retest):** Contacts edit redirect+delete ใช้งานได้บน deployed, Promotions create แสดง notice+รายการบน deployed, Branches 409 แสดง error ชัดเจนบน deployed (ปิด). คงค้าง: Contacts/new ยังไม่ redirect หลังบันทึกบน deployed (บันทึกจริง) — แก้โค้ดเพิ่ม fallback แล้วรอ deploy/retest. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
+> **อัปเดต 2026-12-25 (DEV+retest ปิดงาน):** Contacts new redirect, edit redirect, delete ใช้งานได้บน deployed; Promotions create แสดง notice+รายการบน deployed; Branches 409 แสดง error ชัดเจนบน deployed. ไม่มีค้างในรายการนี้. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
 
 **วันที่ตรวจซ้ำ/แก้ไข:** 2026-10-23
 **วิธีตรวจ:** อ่านไฟล์จริงใน repository + `git diff` (ไม่เชื่อรายงาน `docs/AUDIT.md` เพียงอย่างเดียว) แล้วรัน typecheck/test
