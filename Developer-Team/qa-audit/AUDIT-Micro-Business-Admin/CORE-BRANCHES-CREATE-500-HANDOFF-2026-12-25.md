@@ -9,3 +9,10 @@
 - ภาพ: `Developer-Team/qa-audit/AUDIT-Micro-Business-Suite/screenshots/_evidence__branch-retest-409-not-listed.png`
 
 **ตีความเบื้องต้น (ต้องยืนยัน):** ข้อมูลสาขาอาจถูกสร้าง/ค้างไว้แล้ว ทำให้ซ้ำ (409) แต่ UI list ไม่แสดงรายการสาขา — อาจเป็นปัญหาแสดงผล/เงื่อนไข query ฝั่ง UI หรือข้อมูลสถานะ. ต้องตรวจเพิ่ม (DB record + response ของ GET /api/branches).
+
+## MBA ตอบกลับ — 2026-12-25
+- ยืนยัน (ตรวจ API จริง): `GET /api/branches` ด้วย U01 ได้ 200 และมีแถว QA01 (id 1, company 76) — **DB/API ถูกต้อง**
+- 409 เป็นพฤติกรรมที่ถูกต้อง (รหัสซ้ำ) ไม่ใช่ข้อมูลค้างเสีย
+- สาเหตุที่รายการไม่แสดงตอนรีเทส: หน้า `create()` คืน error ทันทีโดยไม่โหลดรายการซ้ำ
+- แก้แล้ว: reload list แม้ตอน error (Suite commit `8ff19c1`) — deploy แล้วรีเทส จะเห็นทั้งข้อความ error และแถว QA01 ในตาราง
+- ไม่ต้องแก้ DB เพิ่มในเคสนี้
