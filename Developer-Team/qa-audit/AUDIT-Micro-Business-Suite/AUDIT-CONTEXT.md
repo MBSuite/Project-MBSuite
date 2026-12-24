@@ -80,14 +80,16 @@
 | ฟีเจอร์ | ผล | หลักฐาน |
 |---|---|---|
 | สร้างผู้ติดต่อ `/contacts/new` (กรอกชื่อ/เลขภาษี/อีเมล/โทร/ที่อยู่ + กดบันทึก) | ✅ บันทึกสำเร็จ (มีในรายการ) แต่หน้าไม่ redirect/ไม่แสดง success ชัดหลังบันทึก (UX) | `_evidence__contact-new-filled.png`, `_evidence__contact-created-list.png` |
-| สร้างหมวดหมู่สินค้า `/inventory/categories` (กรอกชื่อ+คำอธิบาย+กด SAVE) | ❌ ไม่ปรากฏในรายการหลังบันทึก/รีโหลด (ไม่พบ error บน UI) | `_evidence__category-add-attempt.png` |
+| สร้างหมวดหมู่สินค้า `/inventory/categories` (กรอกชื่อ+คำอธิบาย+กด SAVE) | ✅ **บันทึกสำเร็จ** (ตรวจภายหลังพบ `QA-TEST-CATEGORY-2026-12-24` ในรายการ/ใน dropdown หน้าเพิ่มสินค้า) — รายงาน "ไม่ปรากฏ" รอบก่อนเป็น false negative จากการเช็ก snapshot ไม่ครบ | `_evidence__category-add-attempt.png`, `_evidence__category-list-shows-created.png` |
+| สร้างสินค้า `/inventory/new` (กรอกชื่อ/ต้นทุน/markup/จำนวน/หมวด + กดบันทึก) | ✅ บันทึกสำเร็จ (มี alert ยืนยัน + redirect ไป `/inventory` และเห็นสินค้าในรายการ) | `_evidence__inventory-product-created.png` |
+| สร้างใบเสนอราคา `/quotations/new` (เลือกผู้ติดต่อ+กรอกรายการ+ราคา + บันทึก) | ✅ สร้างสำเร็จ redirect ไป preview (`/quotations/3/preview`) | `_evidence__quotation-created-preview.png` |
 | สร้างใบแจ้งหนี้ `/invoices/new` (เลือกผู้ติดต่อที่สร้างใหม่, กรอกรายการ+ราคา 1500, กด Create Invoice) | ✅ สร้างสำเร็จ (INV001 ในรายการ) | `_evidence__invoice-new-filled.png`, `_evidence__invoice-created-list.png` |
 | เปิดพรีวิวใบแจ้งหนี้ที่สร้างจริง `/invoices/preview/20` | ✅ เปิดได้ (มีปุ่มพิมพ์/แก้ไข/ใบหัก ณ ที่จ่าย) — ยืนยันว่า 404 เดิมเป็นเพราะ id ไม่มีข้อมูล ไม่ใช่ route พัง | `_evidence__invoice-preview-id20.png` |
 | กรอกฟอร์ม `/help` (หัวข้อ+รายละเอียด) | ✅ กรอกได้ (ไม่กดส่งเพื่อไม่สร้าง ticket ซ้ำ) | `_evidence__help-form-filled.png` (รอบก่อน) |
 
 **ปัญหาที่พบรอบนี้**
 - 🟠 **UX:** `/contacts/new` บันทึกแล้วไม่ redirect/ไม่แสดง feedback ชัดเจน (ข้อมูลบันทึกจริงแต่ผู้ใช้อาจกดซ้ำ)
-- 🟠 **Bug:** `/inventory/categories` กด SAVE แล้วหมวดไม่ถูกสร้าง/ไม่แสดง (ต้องตรวจสาเหตุฝั่งโค้ด/API) — ยังไม่พบว่าเป็น DB mapping; หากตรวจแล้วเป็น DB ให้ส่ง MBA
+- ✅ (แก้รายงาน) `/inventory/categories` บันทึกได้จริง — ผล "ไม่แสดง" รอบก่อนเป็น false negative จากการตรวจ snapshot; ยืนยันภายหลังว่าหมวดอยู่ในรายการและถูกเลือกในฟอร์มสินค้าได้
 - 🟡 รายการ 404 เมื่อ id ไม่มีข้อมูลยังมี (พฤติกรรมเดิม) — ควรทำ not-found state ให้สม่ำเสมอ
 
 ## ไฟล์อ้างอิง

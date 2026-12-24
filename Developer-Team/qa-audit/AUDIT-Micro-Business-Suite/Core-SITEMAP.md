@@ -2,7 +2,7 @@
 
 > ตรวจบน deployed https://micro-business-suite.vercel.app ด้วย browser จริง (คลิก/กรอกข้อมูลจริง) · ภาพเก่าถูกลบและถ่ายใหม่ทั้งชุดใน `screenshots/`
 > บัญชีสวีปหน้า: session `admin@mbsuite.app` (active) · ทดสอบ login จริง: `superadmin@exa.example.test` (U01 master, TEST-DATA-MASTER) ✅
-> รีเทสต์ 2026-12-24 (หลัง MBA แก้ DB): U01-U03 ล็อกอิน+dashboard+settings ผ่าน (U03 ถูกบล็อก settings ตามสิทธิ์ = ถูกต้อง). ทดสอบฟีเจอร์จริง: สร้าง contact ✅, สร้าง invoice+preview ✅, สร้าง category ❌ (ไม่ปรากฏหลัง save), กรอก help ✅. หลักฐาน: `_evidence__retest-2026-12-24-*` และ `_evidence__contact/*invoice/*category*`
+> รีเทสต์ 2026-12-24 (หลัง MBA แก้ DB): U01-U03 ล็อกอิน+dashboard+settings ผ่าน (U03 ถูกบล็อก settings ตามสิทธิ์ = ถูกต้อง). ทดสอบฟีเจอร์จริง: สร้าง contact ✅, สร้าง invoice+preview ✅, สร้าง category ✅ (ยืนยันภายหลังบันทึกจริง) + สร้างสินค้า ✅ + สร้างใบเสนอราคา ✅, กรอก help ✅. หลักฐาน: `_evidence__retest-2026-12-24-*` และ `_evidence__contact/*invoice/*category*`
 
 ## สรุป
 - เปิดตรวจ **80 route** (ตรงรายการ `app/**/page.tsx`) พร้อม screenshot ใหม่ทุกหน้า
