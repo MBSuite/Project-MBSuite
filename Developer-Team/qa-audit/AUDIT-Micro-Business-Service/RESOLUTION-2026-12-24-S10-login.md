@@ -20,3 +20,9 @@
 ## ยังต้องทำ (ลำดับสำคัญ)
 1. **deploy โค้ดชุดนี้ก่อน** — ถ้า seed แถวที่ 2 ก่อน deploy, login เดิมที่ RSUAAAX จะ 401
 2. หลัง deploy แจ้ง MBA → seed user `RSUBBBX` (service_migrator) + ตรวจ login ทั้ง 2 สาขา
+
+## อัปเดต 2026-12-25 — ปิดงาน
+- deploy โค้ด `80ca695` แล้ว (origin ตรง HEAD)
+- seed owner login `RSUBBBX` บน Neon แล้ว (role `mbs_service_migrator`, TOTP ยืนยัน)
+- ทดสอบ deployed: `RSUAAAX` 200, `RSUBBBX` 200 (ทั้งคู่ role admin)
+- Docker local: sync จาก Neon แล้ว ทั้ง 2 สาขา active
