@@ -429,3 +429,25 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 ### ยังไม่ยืนยัน
 - Contrast จาก render จริง / touch target บนอุปกรณ์จริง
 - Production DB / Production login / พฤติกรรม production
+
+## 14) ตรวจ logic เพิ่มเติม (real click/fill) — 2026-12-24
+
+> MODE: TESTER→DEV→TESTER-RETEST (เฉพาะ bug ที่พบ) · local dev `localhost:3108`
+
+### สิ่งที่ตรวจเพิ่มและผล
+
+| รายการ | ผล | หลักฐาน |
+|---|---|---|
+| แก้ไขทรัพย์สิน (เปลี่ยนชื่อแล้วบันทึก) | ❌ พบรอบแรก: API 400 “ข้อมูลทรัพย์สินไม่ถูกต้อง” เพราะ UI ส่ง `price` เป็น string (Decimal จาก API) → แก้แล้ว ✅ รีเทสผ่าน “อัปเดตทรัพย์สินสำเร็จ” | `logic-asset-edit-filled2.png`, `logic-asset-edited2.png`, `retest-asset-edit-filled.png`, `retest-asset-edited.png` |
+| แก้ไขสัญญา (เปลี่ยนเบอร์/มัดจำแล้วบันทึก) | ❌ พบรอบแรก: PATCH API ไม่รับ/ไม่บันทึก `tenantPhone/depositAmount` (หลุดจาก schema/update) → แก้แล้ว ✅ รีเทสผ่าน ค่า persist (`0811119999` / `15000`) | `retest-contract-edit-filled2.png`, `retest-contract-edited2.png`, `retest-contract-edit-persisted.png` |
+| เปลี่ยนสถานะงานบำรุงรักษา | ✅ คลิก “เปลี่ยนสถานะ” ได้ | `logic-maintenance-status.png` |
+| ออกจากระบบ (logout) | ✅ logout สำเร็จ → redirect `/login` และเข้า `/staff/dashboard` ถูกเด้งไป login (หมายเหตุ: ปุ่มถูก Next.js dev overlay บัง pointer ใน automation; ต้องเอา overlay ออกก่อนคลิก — dev-only) | `retest-logout.png`, `retest-after-logout-guard.png` |
+| U12 สร้างงวดค่าเช่า (role ที่อนุญาต) | ✅ ทำได้ | `logic-u12-rent-form.png`, `logic-u12-rent-created.png` |
+
+### Bug ที่แก้ในรอบนี้ (ไม่ใช่ DB)
+- `RENTAL-24-LOGIC-01` (🟠 UI/API logic) — แก้ไขทรัพย์สินล้มเหลวเพราะส่งราคาเป็น string; แก้ไขสัญญาไม่ persist เบอร์/มัดจำเพราะ PATCH ไม่รองรับฟิลด์ → แก้ใน `app/staff/assets/page.tsx`, `app/staff/contracts/page.tsx`, `app/api/contracts/[id]/route.ts` (Rental repo commit `e41bcff`) และรีเทสผ่าน
+
+### ความชัวร์/ขอบเขตที่ยังไม่ครบ (ต้องพูดตรง)
+- ✅ ทดสอบจริงด้วยการคลิก/กรอกบน local dev และมีหลักฐานภาพ + ตรวจ DB บางจุด
+- ❗ ยัง **ไม่ใช่การรับประกัน 100% ส่งมอบลูกค้า** เพราะยังไม่ได้ทดสอบ: delete ทุกชนิด, settings save, user management CRUD, filter/tab ทุกอัน, validation ทุกฟอร์มครบทุก case, mobile touch จริง, **production deploy/login/DB จริง**, API RBAC ทุก endpoint, back/refresh/edge cases, และผลกระทบ Next dev overlay (dev-only)
+- สรุป: “ผ่านบน local dev ตามที่ทดสอบ” ไม่เท่ากับ “ชัวร์ 100% production”
