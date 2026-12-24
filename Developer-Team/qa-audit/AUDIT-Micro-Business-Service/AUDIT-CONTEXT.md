@@ -149,6 +149,12 @@
 - **รีเทส 2026-12-24 หลัง "อัพเดทแล้ว":** S10 (`RSUBBBX`) ยัง login ไม่ผ่าน (API 401 เหมือนเดิม) หลักฐาน `screenshots/retest24-U18-RSUBBBX-login-filled.png`, `retest24-U18-RSUBBBX-after-login.png` → อัปเดตรายงาน MBA แล้ว หยุดตามกฎ DB
 - **รีเทส 2026-12-25 หลัง MBA แก้ DB:** S10 (`RSUBBBX`) ✅ ล็อกอินสำเร็จ (API 200 เข้า `/staff/dashboard`) + ตรวจฟีเจอร์หลักผ่าน (dashboard/bookings create/contracts/reminders/products/users/settings tabs/category/logout) หลักฐาน `screenshots/retest25-s10-*.png`
 - **รีเทส LOGIN-U18 redirect 2026-12-25 (หลัง deploy):** 6/6 ผ่าน (RSUAAAX 3 รอบ + RSUBBBX 3 รอบ เข้า dashboard ทุกครั้ง) → ปิดข้อค้างหน้า login. แต่พบ UX issue ใหม่: ถ้าไม่ใส่ shopCode (email นี้มี 2 ร้าน) API ตอบ 401 generic ไม่แจ้งให้ใส่รหัสร้าน (`LOGIN-U18-NOSHOPCODE`)
-- **แก้ local 2026-12-25 (ยังไม่ deploy):** บังคับรหัสร้านทุกเมล์ (`7709197`, policy+LoginForm) + ชุด UI/a11y/cache/max-length (`a122895`: viewport-fit+theme-color, safe-area bottom, text-wrap, table tabindex/role/aria-label, /api/auth/me no-store, booking schema max length) + ลดซ้ำ session/license ต่อ request (`2343608`, React `cache()`; ลด duplicate แต่ cold start/DB latency ยังอาจเหลือ). typecheck ผ่าน; ตรวจ UI local ด้วย browser จริงได้เฉพาะหน้า login/meta (local DB login 500 จาก env เครื่อง) — ต้องรีเทสบน deployed หลัง deploy
+- **แก้ local 2026-12-25 (ยังไม่ deploy):** บังคับรหัสร้านทุกเมล์ (`7709197`, policy+LoginForm) + ชุด UI/a11y/cache/max-length (`a122895`: viewport-fit+theme-color, safe-area bottom, text-wrap, table tabindex/role/aria-label, /api/auth/me no-store, booking schema max length) + ลดซ้ำ session/license ต่อ request (`2343608`, React `cache()`; ลด duplicate แต่ cold start/DB latency ยังอาจเหลือ) + CSP baseline (`17ea5a9`). typecheck ผ่าน; ตรวจ UI local ด้วย browser จริงได้เฉพาะหน้า login/meta (local DB login 500 จาก env เครื่อง) — ต้องรีเทสบน deployed หลัง deploy
+
+## คำตัดสินพี่ฆัง (บันทึกไว้ — ไม่ต้องถามซ้ำ)
+
+- **Email verification / reset password:** พี่ฆังสั่ง “ยังไม่ทำ จนกว่าจะผ่านเทสทั้งหมด” — ห้ามทำตอนนี้ ห้ามถามซ้ำ
+- **Session revoke หลังเปลี่ยนรหัสผ่าน:** ไม่ทำตอนนี้ — รอเทสผ่านหมดถึงทำ
+- **Register rate limit in-memory:** ไม่ยอมรับ in-memory เป็นปลายทาง · ไม่ใช้ Upstash · **นโยบาย = ย้ายไปเก็บร่วมแบบ DB (มาตรฐานเดียวกับทุกโมดูล)** เมื่อถึงรอบทำ
 
 
