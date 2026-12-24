@@ -15,7 +15,11 @@
 - **DB-Level Isolation ให้ CORE:** สิทธิ์ CORE แบบ Read-Only + Views/RLS กรองเฉพาะร้านที่ผูกคีย์ใต้ CORE — ห้ามแตะร้าน Standalone/DB ส่วนอื่น
 - **ความลับ:** ห้ามคืน password/totp_secret/secret ใน API Response · Backup ต้อง redact ความลับก่อนเก็บ · TLS `sslmode=require` ทุกการต่อ DB · เข้ารหัส token/ข้อมูลอ่อนไหว AES-256-GCM
 - **เว็บ/Session:** ใช้ `proxy.ts` แทน `middleware.ts` · No SSO by Design · CSP ห้าม `unsafe-eval` บน Production
-- **ซิงค์ Online↔Offline:** ทิศทางชัดเจนแบบ Server Pull Sync (Neon → Docker) กันข้อมูลชน + Audit Log ทุกการแก้ไขสำคัญ/ซิงค์ล้มเหลว
+- **ซิงค์ Online↔Offline: Franchise Push Sync** (แก้ไข 2026-12-25 แทน Server Pull Sync เดิม)
+  - ฝั่งแฟรนไชส์/สาขา (Docker Offline) เป็นผู้**ส่งข้อมูลขึ้น** (Push) มายังฐานข้อมูลกลางอัตโนมัติตามรอบเวลาหรือเมื่อต่ออินเทอร์เน็ตได้เท่านั้น
+  - ฝั่ง MBA **ไม่ดึงข้อมูลเองรายวัน (No Manual Pull)** — หน้าที่ MBA คือจัดเตรียม Endpoint/ช่องทางรับข้อมูล, มอนิเตอร์สถานะการซิงค์, ตรวจ Audit Log และแก้เฉพาะเคสส่งล้มเหลว (Error/Alert) เท่านั้น
+  - หมายเหตุ: สคริปต์ dev `sync-docker-from-neon.sh` (Neon→Docker) เป็นเครื่องมือทดสอบ mirror ในเครื่อง dev เท่านั้น **ไม่ใช่กลไกซิงค์ production**
+  - Audit Log ทุกการแก้ไขสำคัญ/ซิงค์ล้มเหลวยังคงบังคับตามเดิม
 
 ## 3. สิ่งที่ต้องรายงานก่อนแก้ (Gap Report 4 หัวข้อ)
 1. จุดที่ตรงตามนโยบายแล้ว (Compliant)

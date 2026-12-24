@@ -4,7 +4,7 @@
 > นโยบายต้นฉบับ: `POLICY-MBA-OPS-SECURITY-v1.0.md`
 
 ## 1. Compliant (ตรงนโยบายแล้ว)
-- **DBA/จุดเดียว:** Neon เป็น DB กลางเครื่องเดียวทุกโมดูล · Docker local 6 container mirror จาก Neon ด้วย `scripts/sync-docker-from-neon.sh` (ทิศทาง Neon→Docker = Server Pull Sync) และตรวจนับแถวตรงกันแล้ว
+- **DBA/จุดเดียว:** Neon เป็น DB กลางเครื่องเดียวทุกโมดูล · Docker local 6 container mirror จาก Neon ด้วย `scripts/sync-docker-from-neon.sh` (เครื่องมือ dev mirror เท่านั้น) และตรวจนับแถวตรงกันแล้ว — **ทิศทาง production เปลี่ยนเป็น Franchise Push Sync ตามนโยบายที่แก้ไข 2026-12-25 แล้ว ดู POLICY-MBA-OPS-SECURITY-v1.0.md ข้อ 2**
 - **License authority อยู่กับ MBA (และเอกสารเดิมทันสมัยแล้ว):** `LICENSE_STANDARD.md` N1 (อัปเดต 2026-12-10) ระบุ MBA เป็น authority เดียวตั้งแต่วันที่ 2026-11-25 · Core `/api/bridge/admin-license` ตอบ **410** สำหรับ ISSUE/RENEW/REVOKE และเหลือเฉพาะ VERIFY — **ไม่ใช่ 501 ตามหมายเหตุในร่างนโยบาย** จึงเป็นจุดที่ตรงแล้ว ไม่ใช่ช่องว่างปัจจุบัน
 - **Dual control ระดับงาน DB:** งานเขียน Neon/Docker ของ MBA ผ่าน TOTP เจ้าของทุกครั้ง (verify.sh ครั้งเดียว) — ใช้จริงต่อเนื่อง 2026-12-23..25
 - **app/migrator roles แยกต่อโมดูล:** มี `mbs_<module>_app` + `mbs_<module>_migrator` ครบ 6 โมดูล ให้สิทธิ์ตารางครบตามจำนวนตารางของโมดูล และตั้ง default privileges (ตารางใหม่ได้สิทธิ์ app อัตโนมัติ)

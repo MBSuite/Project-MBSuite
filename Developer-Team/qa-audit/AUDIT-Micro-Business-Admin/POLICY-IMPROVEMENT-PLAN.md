@@ -39,3 +39,8 @@
 - ทุกข้อที่แตะ Neon ต้องมี TOTP และตรวจหลังแก้ด้วย SELECT/API จริง + sync docker
 - เอกสารที่แก้แล้วให้อัปเดต Gap Report ทุกครั้ง (ย้ายข้อจาก Gap → Compliant พร้อมหลักฐาน)
 - เสร็จแต่ละข้อ: ลบ/ปิดรายการใน Gap Report ไม่ให้ค้างสับสน
+
+## อัปเดตทิศทางการซิงค์ (2026-12-25)
+- นโยบายหลักเปลี่ยนจาก Server Pull Sync → **Franchise Push Sync** แล้ว (ดู POLICY-MBA-OPS-SECURITY-v1.0.md ข้อ 2)
+- Phase 1 ข้อ 1.3 (audit log) ให้ครอบคลุมเหตุการณ์ push จากสาขา + การแก้เคส error โดย MBA
+- งาน implement ฝั่ง production sync (endpoint/monitor/alert) รอเจ้าของอนุมัติเป็นรายข้อตามประตูเดิม — เอกสารอย่างเดียวในรอบนี้
