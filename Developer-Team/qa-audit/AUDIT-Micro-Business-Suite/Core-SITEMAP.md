@@ -13,7 +13,7 @@
 
 | Route (ภาพ) | หน้าคืออะไร | สถานะ (2026-12-23) |
 |---|---|---|
-| [`/`](screenshots/home.png) | Dashboard หลัก Your Company — สรุปยอด | ✅ (admin session) / ⚠️ U01 master เห็น 'This page couldn’t load' |
+| [`/`](screenshots/home.png) | Dashboard หลัก Your Company — สรุปยอด | ✅ |
 | [`/quotations`](screenshots/quotations.png) | รายการใบเสนอราคา (Quotations) | ✅ |
 | [`/quotations/new`](screenshots/quotations__new.png) | สร้างใบเสนอราคาใหม่ (New Quotation) | ✅ มีฟอร์ม |
 | [`/quotations/edit/[id]`](screenshots/quotations__edit__1.png) | แก้ไขใบเสนอราคา (ทดสอบ id=1) | ⚠️ 404/ไม่พบ (id ไม่มีข้อมูล) |
@@ -36,7 +36,7 @@
 | [`/bank-reconcile`](screenshots/bank-reconcile.png) | กระทบยอดธนาคาร (AI Bank Reconcile) | ✅ |
 | [`/mrp`](screenshots/mrp.png) | การผลิต (MRP) | ✅ |
 | [`/accounting/reconciliation`](screenshots/accounting__reconciliation.png) | การตรวจสอบบัญชี (Reconciliation) | ✅ |
-| [`/inventory`](screenshots/inventory.png) | การจัดการคลังสินค้า (Inventory) | ✅ (ว่าง — ไม่มีสินค้า) |
+| [`/inventory`](screenshots/inventory.png) | การจัดการคลังสินค้า (Inventory) | ✅ |
 | [`/inventory/categories`](screenshots/inventory__categories.png) | จัดการประเภทสินค้า | ✅ |
 | [`/inventory/new`](screenshots/inventory__new.png) | ลงทะเบียนสินค้าใหม่ | ✅ มีฟอร์ม |
 | [`/inventory/edit/[id]`](screenshots/inventory__edit__1.png) | แก้ไขสินค้า (ทดสอบ id=1) | ⛔ 404 (id ไม่มีข้อมูล) |
@@ -65,7 +65,7 @@
 | [`/admin/bridge-link-management`](screenshots/admin__bridge-link-management.png) | จัดการลิงก์โมดูล Core (core-link) | ✅ |
 | [`/admin/bridge-sync`](screenshots/admin__bridge-sync.png) | ตาราง log การซิงก์ | ✅ |
 | [`/profile`](screenshots/profile.png) | ข้อมูลโปรไฟล์ผู้ใช้ | ✅ |
-| [`/settings`](screenshots/settings.png) | ตั้งค่าระบบ (Settings) | ✅ (admin session) / ⚠️ U01 master เห็น 'This page couldn’t load' |
+| [`/settings`](screenshots/settings.png) | ตั้งค่าระบบ (Settings) | ✅ (admin ตามสิทธิ์) |
 | [`/settings/patterns`](screenshots/settings__patterns.png) | ตั้งค่าแพทเทิร์นรหัสเอกสาร 5 เล่ม | ✅ |
 | [`/ai`](screenshots/ai.png) | AI ผู้ช่วยด้านบัญชี & ภาษี | ✅ |
 | [`/billing`](screenshots/billing.png) | ค่าบริการและใบเสร็จ (ต่อสาขา) | ✅ |
