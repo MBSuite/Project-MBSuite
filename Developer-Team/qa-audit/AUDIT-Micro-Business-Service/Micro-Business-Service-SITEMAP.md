@@ -187,7 +187,7 @@
 | Account (TEST-DATA-MASTER) | shopCode | ผลล็อกอิน | หมายเหตุ |
 |---|---|---|---|
 | U18 `owner.service@exu.example.test` / `Test@EX2618` | `RSUAAAX` (S09) | ✅ สำเร็จ | เข้า `/staff/dashboard` ได้ |
-| U18 same email | `RSUBBBX` (S10) | ❌ ยังไม่สำเร็จ (401 `อีเมลหรือรหัสผ่านไม่ถูกต้อง`) | **ประเด็นข้อมูล/DB** — รีเทสหลัง "อัพเดทแล้ว" 2026-12-24 ยังล้มเหลือเหมือนเดิม (401). หยุดและอัปเดตรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` · หลักฐาน: [retest-filled](screenshots/retest24-U18-RSUBBBX-login-filled.png) · [retest-after](screenshots/retest24-U18-RSUBBBX-after-login.png) |
+| U18 same email | `RSUBBBX` (S10) | ✅ สำเร็จ (หลัง MBA แก้ DB) | รีเทส 2026-12-25 หลัง MBA แก้แล้ว: login เข้า dashboard ได้ + ตรวจฟีเจอร์หลักผ่าน (ดูตารางด้านล่าง) · หลักฐาน login: [retest25-filled](screenshots/retest25-U18-RSUBBBX-login-filled.png) · [retest25-after](screenshots/retest25-U18-RSUBBBX-after-login.png) |
 
 ### ผลตรวจฟีเจอร์ (U18 / RSUAAAX — คลิก/กรอกจริง)
 
@@ -207,9 +207,25 @@
 | Legal (terms/privacy/legal) | ✅ เปิดได้ | [terms](screenshots/sweep-u18-terms.png) · [privacy](screenshots/sweep-u18-privacy.png) · [legal](screenshots/sweep-u18-legal.png) |
 | Logout | ✅ ออกจากระบบกลับหน้า login | [after-logout](screenshots/sweep-u18-after-logout.png) |
 
+### ผลตรวจฟีเจอร์ (U18 / RSUBBBX S10 — คลิก/กรอกจริง, 2026-12-25 หลัง MBA แก้)
+
+| ฟีเจอร์ | ผล | หลักฐาน |
+|---|---|---|
+| Login U18 RSUBBBX | ✅ | [retest25-login-filled](screenshots/retest25-U18-RSUBBBX-login-filled.png) · [retest25-after-login](screenshots/retest25-U18-RSUBBBX-after-login.png) |
+| Dashboard | ✅ เปิดได้ | [retest25-s10-dashboard](screenshots/retest25-s10-dashboard.png) |
+| Bookings list | ✅ เปิดได้ | [retest25-s10-bookings](screenshots/retest25-s10-bookings.png) |
+| Booking create (กรอกชื่อ/โทร/วันเวลา/หมายเหตุ+บันทึก) | ✅ กรอกและบันทึกได้ | [retest25-s10-booking-form](screenshots/retest25-s10-booking-form.png) · [retest25-s10-booking-filled](screenshots/retest25-s10-booking-filled.png) · [retest25-s10-booking-saved](screenshots/retest25-s10-booking-saved.png) |
+| Contracts list + เปิดฟอร์ม + กรอก | ✅ เปิด/กรอกได้ | [retest25-s10-contracts](screenshots/retest25-s10-contracts.png) · [retest25-s10-contract-form](screenshots/retest25-s10-contract-form.png) · [retest25-s10-contract-filled](screenshots/retest25-s10-contract-filled.png) |
+| Reminders | ✅ เปิดได้ | [retest25-s10-reminders](screenshots/retest25-s10-reminders.png) |
+| Products | ✅ เปิดได้ | [retest25-s10-products](screenshots/retest25-s10-products.png) |
+| Users | ✅ เปิดได้ | [retest25-s10-users](screenshots/retest25-s10-users.png) |
+| Settings + tabs 3 แท็บ | ✅ เปิด/สลับได้ | [retest25-s10-settings](screenshots/retest25-s10-settings.png) · [tab1](screenshots/retest25-s10-settings-tab1.png) · [tab2](screenshots/retest25-s10-settings-tab2.png) · [tab3](screenshots/retest25-s10-settings-tab3.png) |
+| Category create (กรอก “ล้างแอร์ S10 retest” + เพิ่ม) | ✅ | [retest25-s10-category-filled](screenshots/retest25-s10-category-filled.png) · [retest25-s10-category-saved](screenshots/retest25-s10-category-saved.png) |
+| Logout | ✅ ออกจากระบบกลับหน้า login | [retest25-s10-after-logout](screenshots/retest25-s10-after-logout.png) |
+
 ### ปัญหาที่พบรอบนี้
-- ❌ (DB/data) S10 `RSUBBBX` ล็อกอินไม่ได้ด้วย owner email เดียวกันตาม master (401) → ส่ง MBA แล้ว
-- 🟠 LOGIN-U18 redirect ไม่คงที่ (เคยพบ) — รอบนี้ login ผ่าน; fix local ยังไม่ deploy
+- ✅ S10 `RSUBBBX` ล็อกอินได้แล้วหลัง MBA แก้ DB (รีเทส 2026-12-25 ผ่าน)
+- 🟠 LOGIN-U18 redirect ไม่คงที่ (เคยพบ) — fix local `17a1cd6` ยังไม่ deploy (ยังไม่ได้รีเทสหลัง deploy)
 
 ## 12) หมายเหตุ
 

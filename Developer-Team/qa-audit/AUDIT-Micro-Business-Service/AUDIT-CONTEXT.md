@@ -147,5 +147,6 @@
 - U18 / `RSUAAAX` (S09): login + ทุกฟีเจอร์หลักผ่าน (dashboard/bookings/contracts/reminders/products/users/settings/category/help/legal/logout) หลักฐาน `screenshots/sweep-u18-*.png`
 - U18 / `RSUBBBX` (S10, same owner email): **login ไม่ผ่าน 401** (คาด data/DB ไม่ตรง master) → หยุดและส่งรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` (commit แยก)
 - **รีเทส 2026-12-24 หลัง "อัพเดทแล้ว":** S10 (`RSUBBBX`) ยัง login ไม่ผ่าน (API 401 เหมือนเดิม) หลักฐาน `screenshots/retest24-U18-RSUBBBX-login-filled.png`, `retest24-U18-RSUBBBX-after-login.png` → อัปเดตรายงาน MBA แล้ว หยุดตามกฎ DB
+- **รีเทส 2026-12-25 หลัง MBA แก้ DB:** S10 (`RSUBBBX`) ✅ ล็อกอินสำเร็จ (API 200 เข้า `/staff/dashboard`) + ตรวจฟีเจอร์หลักผ่าน (dashboard/bookings create/contracts/reminders/products/users/settings tabs/category/logout) หลักฐาน `screenshots/retest25-s10-*.png`
 
 
