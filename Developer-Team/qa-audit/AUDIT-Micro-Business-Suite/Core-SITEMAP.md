@@ -4,13 +4,13 @@
 > Screenshot ใหม่ทุกหน้าอยู่ใน `screenshots/` (ไฟล์ .png local, ถูก gitignore).
 
 ## สรุป
-- รวม 80 route: ✅ 75 / ⚠️ 5
+- รวม 80 route: ✅ 79 / ⚠️ 1 (contacts/new redirect ยังไม่ redirect บน deployed; แก้โค้ดแล้วรอ deploy)
 
 ## บั๊ก/ข้อผิดพลาดที่พบ (หลักฐาน)
-- **[แก้โค้ดแล้ว รอตรวจ deployed] Contacts create/edit ไม่มี feedback หลังบันทึก**: สาเหตุ UX — redirect ใช้ `setTimeout` + `router.push`. แก้เป็น `router.replace('/contacts') + router.refresh()` ทันทีหลังบันทึกสำเร็จ (`app/contacts/new/page.tsx`, `app/contacts/edit/[id]/EditContactClient.tsx`). หลักฐานเดิม: `screenshots/_evidence__contact-new-after-save-still-on-form.png`, `screenshots/_evidence__contact-edit-after-save-still-on-form.png`.
-- **[แก้โค้ดแล้ว รอตรวจ deployed] Contacts ปุ่มลบไม่ทำงาน**: ปุ่มเดิมเป็น icon-only ไม่มี onClick. เพิ่ม `deleteContact` action + `ContactDeleteButton` (confirm + toast + refresh) (`app/actions/contacts.ts`, `app/contacts/ContactDeleteButton.tsx`, `app/contacts/page.tsx`). หลักฐานเดิม: `screenshots/_evidence__contact-delete-click-no-effect.png`.
-- **[แก้โค้ดแล้ว รอตรวจ deployed] Promotions กดสร้างแล้วไม่เห็น feedback/รายการชัด**: เพิ่ม success/error notice ใน UI และ await reload หลังบันทึก (`app/promotions/page.tsx`). ถ้า deployed แล้วยังไม่ขึ้นรายการ ต้องตรวจ API/DB response. หลักฐานเดิม: `screenshots/_evidence__promotion-create-attempt.png`.
-- **[ปิดแล้ว] Branches ซ้ำ QA01 ได้ 409 / UI แสดง error**: 500 เดิมปิดแล้ว. รีเทสต์ deployed 2026-12-25 พบ QA01 แสดงในรายการ, กดสร้างซ้ำได้ 409 และ UI แสดง "รหัสสาขา \"QA01\" มีอยู่ในบริษัทนี้แล้ว". หลักฐาน: `screenshots/_evidence__branches-list-shows-qa01-after-deploy.png`, `screenshots/_evidence__branches-duplicate-409-error-shown-2026-12-25.png`, MBA reply `MBA-REPLY-2026-12-25-branches-409-list.md` (ลบหลังปิดงาน).
+- **[เปิด] Contacts/new redirect หลังบันทึกยังไม่เกิดบน deployed**: ข้อมูลบันทึกจริง แต่หลัง save ยังอยู่หน้า `/contacts/new` (retest 2026-12-25). แก้โค้ดเพิ่ม `window.location.assign('/contacts')` fallback (`app/contacts/new/page.tsx`, `app/contacts/edit/[id]/EditContactClient.tsx`) — รอ deploy/retest. หลักฐาน: `screenshots/_evidence__contact-new-retest-still-no-redirect-2026-12-25.png`.
+- **[ปิดแล้ว] Contacts edit redirect + delete**: edit redirect กลับ `/contacts` บน deployed และปุ่มลบทำงาน (confirm + ลบจริง). หลักฐาน: `screenshots/_evidence__contact-edit-redirect-works-2026-12-25.png`, `screenshots/_evidence__contact-delete-works-2026-12-25.png`.
+- **[ปิดแล้ว] Promotions create feedback/รายการ**: สร้างสำเร็จ เห็น notice "สร้างโปรโมชันแล้ว" และแถว QA25 ในตาราง (deployed 2026-12-25). หลักฐาน: `screenshots/_evidence__promotions-retest-no-result-2026-12-25.png` (ภาพรวม), network POST 200 / GET 200.
+- **[ปิดแล้ว] Branches ซ้ำ QA01 ได้ 409 / UI แสดง error**: 500 เดิมปิดแล้ว. รีเทสต์ deployed 2026-12-25 พบ QA01 แสดงในรายการ, กดสร้างซ้ำได้ 409 และ UI แสดง "รหัสสาขา \"QA01\" มีอยู่ในบริษัทนี้แล้ว". หลักฐาน: `screenshots/_evidence__branches-list-shows-qa01-after-deploy.png`, `screenshots/_evidence__branches-duplicate-409-error-shown-2026-12-25.png`.
 
 ## Route status
 
@@ -55,9 +55,9 @@
 | [`/settings/patterns`](screenshots/settings__patterns.png) | รูปแบบเอกสาร/ตั้งค่า | ✅ |
 | [`/tax-reports`](screenshots/tax-reports.png) | รายงานภาษี | ✅ |
 | [`/reports/profit-loss`](screenshots/reports__profit-loss.png) | งบกำไรขาดทุน | ✅ |
-| [`/contacts`](screenshots/contacts.png) | ลูกค้า/คู่ค้า — สร้าง+แก้ไขข้อมูลผ่าน; ปุ่มลบเดิมไม่ทำงาน (แก้โค้ดแล้ว รอตรวจ deployed) | ⚠️ รอตรวจ deployed |
-| [`/contacts/new`](screenshots/contacts__new.png) | เพิ่มคู่ค้า — กรอกครบ+บันทึกจริง; feedback/redirect เดิมไม่ชัด (แก้โค้ดแล้ว รอตรวจ deployed) | ⚠️ รอตรวจ deployed |
-| [`/contacts/edit/[id]`](screenshots/contacts__edit__6.png) | แก้ไขคู่ค้า — id จริง (6) แก้ไข+บันทึกจริง; feedback เดิมไม่ชัด (แก้โค้ดแล้ว รอตรวจ deployed) | ⚠️ รอตรวจ deployed |
+| [`/contacts`](screenshots/contacts.png) | ลูกค้า/คู่ค้า — แก้ไข redirect ได้, ปุ่มลบทำงาน (confirm+ลบจริง) บน deployed | ✅ |
+| [`/contacts/new`](screenshots/contacts__new.png) | เพิ่มคู่ค้า — ข้อมูลบันทึกจริง แต่ redirect หลังบันทึกยังไม่เกิดบน deployed (แก้โค้ดเพิ่ม window.location.assign แล้ว รอ deploy/retest) | ⚠️ รอ deploy/retest |
+| [`/contacts/edit/[id]`](screenshots/contacts__edit__6.png) | แก้ไขคู่ค้า — id จริง (7) แก้ไข+บันทึกจริง และ redirect กลับ /contacts บน deployed | ✅ |
 | [`/payments`](screenshots/payments.png) | ประวัติการชำระเงิน | ✅ |
 | [`/payments/new`](screenshots/payments__new.png) | บันทึกการชำระ — ฟอร์มครบ | ✅ |
 | [`/payments/edit/[id]`](screenshots/payments__edit__1.png) | แก้ไขการชำระ — id ไม่มีข้อมูลแสดง not-found state ถูกต้อง (id=1 ทดสอบ) | ✅ |
@@ -92,7 +92,7 @@
 | [`/pharmacy`](screenshots/pharmacy.png) | Pharmacy module | ✅ |
 | [`/pos`](screenshots/pos.png) | POS — โหลดได้มีสินค้า | ✅ |
 | [`/profile`](screenshots/profile.png) | โปรไฟล์ผู้ใช้ | ✅ |
-| [`/promotions`](screenshots/promotions.png) | โปรโมชัน — กรอก+กดสร้างแล้วไม่เห็น feedback/รายการชัด (แก้โค้ดเพิ่ม feedback+reload แล้ว รอตรวจ deployed) | ⚠️ รอตรวจ deployed |
+| [`/promotions`](screenshots/promotions.png) | โปรโมชัน — สร้างจริงแล้วเห็น success notice + รายการในตาราง (deployed 2026-12-25) | ✅ |
 | [`/rental`](screenshots/rental.png) | Rental module | ✅ |
 | [`/service`](screenshots/service.png) | Service module | ✅ |
 | [`/accounting/reconciliation`](screenshots/accounting__reconciliation.png) | Reconciliation | ✅ |

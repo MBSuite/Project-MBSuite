@@ -2,7 +2,7 @@
 
 > **HISTORICAL (2026-10-23 / รอบ 2026-11-21):** รายงานนี้เป็นบันทึกประวัติ ไม่ใช่สถานะปัจจุบันของ CODE · ผลล่าสุดดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md` ในโฟลเดอร์เดียวกัน
 
-> **อัปเดต 2026-12-25 (DEV):** แก้บั๊ก UX contacts (redirect หลังบันทึก, ปุ่มลบใช้งานได้) และเพิ่ม feedback promotions ใน code (`00-PRODUCTS/Micro-Business-Suite`) — รอตรวจบน deployed. Branches 409/รายการ: รีเทสต์ deployed แล้วผ่าน (QA01 แสดง, 409 แสดง error ชัดเจน) ปิดงาน. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
+> **อัปเดต 2026-12-25 (DEV+retest):** Contacts edit redirect+delete ใช้งานได้บน deployed, Promotions create แสดง notice+รายการบน deployed, Branches 409 แสดง error ชัดเจนบน deployed (ปิด). คงค้าง: Contacts/new ยังไม่ redirect หลังบันทึกบน deployed (บันทึกจริง) — แก้โค้ดเพิ่ม fallback แล้วรอ deploy/retest. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
 
 > **สถานะการแก้ไขล่าสุด (2026-10-23):** ดู `AUDIT-CHECKLIST.md` — AUD-01, AUD-02, AUD-03, AUD-04 ตรวจซ้ำและแก้ไขแล้ว (รายละเอียด/ข้อค้างอยู่ในไฟล์นั้น)
 
