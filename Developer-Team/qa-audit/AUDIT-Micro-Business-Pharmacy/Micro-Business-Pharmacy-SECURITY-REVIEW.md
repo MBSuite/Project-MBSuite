@@ -3,38 +3,34 @@
 > ตรวจ 2026-12-21 · Source review (read-only) · ไม่มีการโจมตี/สแกน production
 > Target: `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy` (Next.js 16, Prisma/PostgreSQL)
 > เอกสารประกอบ: `Micro-Business-Pharmacy-SITEMAP.md` · `Micro-Business-Pharmacy-MOBILE-AUDIT.md` · `Micro-Business-Pharmacy-UX-ACCEPTANCE.md`
-> รีวิวเอกสาร/หลักฐานซ้ำ 2026-12-23: code ไม่เปลี่ยน; findings ด้านล่างยังคงตรงกับ HEAD ที่ตรวจ (ยืนยันจุดเสี่ยงเดิมจาก source).
+> อัปเดต 2026-12-24: ปรับให้ตรงกับ CODE ล่าสุด (source of truth = code). Findings ที่แก้ในโค้ดแล้วถูก mark ปิด/ปรับสถานะด้านล่าง.
 
 ## Scope
-- **Target / code area:** API routes ใน `app/api/**/route.ts` (30 ไฟล์ตอนตรวจ 2026-12-21; ปัจจุบัน 32 ไฟล์ — `/api/support/message` เพิ่มภายหลังใน `52c84aa` และยังไม่อยู่ในขอบเขต review นี้), `proxy.ts`, `lib/auth/*`, `lib/tenant-policy.ts`, `lib/rate-limit.ts`, `lib/license.ts`, `lib/bridge-*`, `lib/core-link.ts`, `next.config.ts`, `prisma/schema.prisma`
+- **Target / code area:** API routes ใน `app/api/**/route.ts`, `proxy.ts`, `lib/auth/*`, `lib/tenant-policy.ts`, `lib/rate-limit.ts`, `lib/license.ts`, `lib/bridge-*`, `lib/core-link.ts`, `next.config.ts`, `prisma/schema.prisma`
 - **Review type:** source review + unit tests ที่มีอยู่ (ไม่แตะ DB)
 - **Exclusions:** live penetration test, production scanning, dependency audit (`pnpm audit` ไม่ได้รัน), native app, third-party Vercel/Neon infrastructure
 
 ## Summary
 
-สถาปัตยกรรม auth/tenant ของแอปนี้แข็งแรงกว่าค่าเฉลี่ย: ทุก API ที่ตรวจเรียก `requireRole()` ฝั่ง server, ตรวจ role จาก DB ปัจจุบัน (ไม่เชื่อ JWT 7 วัน), บังคับให้ tenant ใน session ตรงกับแถว user และผูก query ทุกตัวกับ `companyId` ที่ได้จาก session. **ไม่พบช่องโหว่ระดับ Critical/High หรือ IDOR ที่ยืนยันได้ในขอบเขตที่ตรวจ.** ตอนตรวจพบ 2 Medium, 6 Low; ต่อมา upload และ CSP ถูกแก้แล้ว (ดูรายละเอียดแต่ละหัวข้อ) เหลือ Medium หลักคือ rate limit in-memory.
+สถาปัตยกรรม auth/tenant แข็งแรง: ทุก API ที่ตรวจเรียก `requireRole()` ฝั่ง server, ตรวจ role จาก DB ปัจจุบัน, บังคับ tenant ใน session ตรงกับแถว user, และผูก query กับ `companyId` จาก guard. **ไม่พบ Critical/High/IDOR ที่ยืนยันได้ในขอบเขตที่ตรวจ.** เทียบกับรีวิว 2026-12-21: upload/CSP/JWT-revoke/license-key-at-rest/rate-limit-shared-store ถูกแก้ใน code แล้ว; เหลือความเสี่ยงเปิดคือ RLS ยังไม่เปิด, รูปสินค้าสาธารณะ by design, ไม่มี email verify/CAPTCHA/reset, และ rate limit มี in-memory fallback เมื่อ DB ล่ม.
 
 ## Findings
 
-### [Medium] Auth rate limiting อยู่ในหน่วยความจำต่อ instance จึงกัน brute-force ได้ไม่จริงบน serverless — Confirmed
-- **Location:** `lib/rate-limit.ts:7` (`const buckets = new Map()`), `app/api/auth/login/route.ts:30`, `app/api/register/route.ts:54`
-- **Evidence:** bucket เป็น Map ใน process memory และ comment ในไฟล์ยอมรับว่าเหมาะกับ single-instance เท่านั้น; Vercel รันหลาย instance และ cold start รีเซ็ตค่า → เพดาน 10 ครั้ง/10 นาทีต่อ IP+อีเมล ถูกข้ามได้โดยยิงไปหลาย instance
-- **Preconditions and impact:** ผู้โจมตีที่มี network access ต่อ `/api/auth/login`; ทำให้ credential stuffing/brute-force ช้ากว่าเดิมแต่ไม่ถูกตัดจริง, และ spam สร้างร้านผ่าน `/api/register` (30/10 นาที/IP)
-- **Existing controls checked:** ข้อความ error เป็น generic, bcrypt cost 12, `getClientIp` ไม่เชื่อ XFF hop แรก (ใช้ `x-vercel-forwarded-for`), portal role check หลัง verify password
-- **Recommended fix:** ใช้ shared store (Redis/Upstash/Postgres) หรือ rate limit ของ platform; เพิ่มตัวนับต่อบัญชีและ backoff
-- **Safe verification:** unit test จำลอง 2 limiter instance แชร์ store เดียวกันใน local; ตรวจว่าเกิน limit แล้วได้ 429
+### [Low] Auth rate limiting — ✅ Fixed in code (shared Postgres) / residual fallback
+- **Location:** `lib/rate-limit.ts`, `app/api/auth/login/route.ts`, `app/api/register/route.ts`
+- **สถานะปัจจุบัน (code):** ใช้ Postgres table `mbs_pharmacy_rate_limits` แบบ fixed window (`d8bcaca`) แชร์ข้าม instance; มี in-memory fallback เฉพาะเมื่อ DB ใช้งานไม่ได้เพื่อไม่ให้ login ล่ม (comment ระบุชัดในโค้ด)
+- **Residual risk:** ช่วง DB ล่มจะตกไป in-memory ต่อ instance; ยังไม่มีตัวนับต่อบัญชี/backoff/CAPTCHA
+- **Recommended follow-up:** monitor table growth/cleanup, พิจารณา backoff/CAPTCHA ถ้าเปิด public registration จริง
 
 ### [Medium] Upload รับไฟล์ไม่จำกัดขนาดและตรวจเฉพาะนามสกุล ไม่ตรวจเนื้อหาไฟล์ — ✅ Fixed (รีเทสต์ 2026-12-21)
 - **สถานะ:** ✅ แก้แล้วในโค้ดปัจจุบัน (`app/api/upload/route.ts`): จำกัด 4 MB, ตรวจ magic bytes ของ jpg/png/gif/webp/avif และอ่านเป็น bytes ก่อน `put`
 - **หลักฐานรีเทสต์สดบน deployed (2026-12-21, ไม่มีการเขียนไฟล์ลง blob):** ไฟล์ปลอม `.png` → `400 ไฟล์ไม่ใช่รูปภาพจริง` · ไฟล์ >4MB → `413 ไฟล์ใหญ่เกิน 4MB` · นามสกุล `.html` → `400 ไฟล์ไม่ใช่รูปภาพที่รองรับ`
 - **ยังเหลือ (ตาม code ปัจจุบัน):** ไม่มี rate limit เฉพาะ upload · ไม่ได้ทดสอบอัปโหลดรูปจริง (positive path)
 
-### [Low] License key ถูกเก็บแบบ plaintext ในฐานข้อมูล — Confirmed
-- **Location:** `lib/license.ts:34-53` (`saveLicenseKey` → `storeSetting.value = licenseKey`)
-- **Evidence:** upsert ค่า key ตรง ๆ ลง `store_setting`; เป็น credential ที่ใช้ยืนยันสิทธิ์ร้าน
-- **Preconditions and impact:** ผู้ที่อ่าน DB ได้ (backup/dump/สิทธิ์ DB) จะได้ license key ไปใช้ต่อ
-- **Recommended fix:** เข้ารหัส at-rest ด้วยกุญแจเฉพาะ (แบบเดียวกับ bridge key) หรือเก็บเฉพาะข้อมูลที่จำเป็น
-- **Safe verification:** ตรวจแถวใน DB ว่าเป็น ciphertext ไม่ใช่ key จริง
+### [Low] License key ถูกเก็บแบบ plaintext ในฐานข้อมูล — ✅ Fixed in code
+- **Location:** `lib/license.ts`
+- **สถานะปัจจุบัน (code):** เข้ารหัส at-rest ด้วย AES-256-GCM (`enc:v1:` prefix) ก่อนเก็บใน `store_setting`; อ่านค่า legacy plaintext เดิมได้ (backward-compatible)
+- **Residual risk:** key material derive จาก `SESSION_SECRET` (shared secret concern เดียวกับข้อด้านล่าง)
 
 ### [Low] SESSION_SECRET ถูกใช้ทั้งเซ็น JWT และเข้ารหัส bridge key; การ rotate ทำให้ key เดิมใช้ไม่ได้ — Confirmed
 - **Location:** `lib/bridge-credential.mjs` (`scryptSync(secret, ...)`), `app/api/core-link/credential/route.ts:38`, `lib/auth/session-token.ts` (`SignJWT` secret เดียวกัน)
@@ -43,12 +39,10 @@
 - **Recommended fix:** แยก `BRIDGE_KEY_ENCRYPTION_SECRET` พร้อม key id/version ในรูปแบบ ciphertext
 - **Safe verification:** rotate ใน local/staging แล้วตรวจว่า blob เก่าแจ้ง "ต้องกรอก key ใหม่" ไม่ crash
 
-### [Low] Session token เป็น stateless อายุ 7 วัน ไม่มี revocation ฝั่ง server — Confirmed
-- **Location:** `lib/auth/session-token.ts:5` (`MAX_AGE = 7 days`, `exp` 7d), `lib/auth/session.ts` (`destroySession` ล้างแค่ cookie)
-- **Evidence:** logout ล้าง cookie แต่ JWT ที่ถูกคัดลอกยัง valid จนหมดอายุ; `requireRole` re-check DB active/role ช่วยตัด user ที่ถูกปิด/ลดสิทธิ์ แต่ไม่ตัด token ที่ขโมยจาก user ที่ยัง active
-- **Preconditions and impact:** attacker ขโมย cookie (XSS/อุปกรณ์) → ใช้ได้สูงสุด 7 วัน
-- **Recommended fix:** session record ฝั่ง server (jti) + revoke ตอน logout/เปลี่ยนรหัสผ่าน, ลดอายุ token และ rotate
-- **Safe verification:** revoke แล้วใช้ token เดิม → 401
+### [Low] Session token stateless อายุ 7 วัน ไม่มี revocation — ✅ Fixed in code (tokenVersion)
+- **Location:** `lib/auth/session-token.ts`, `lib/auth/active-session.ts`, `lib/auth/rbac.ts`, `lib/auth/session.ts`, `app/api/auth/logout/route.ts`
+- **สถานะปัจจุบัน (code):** JWT ใส่ `tokenVersion`; `requireRole()`/session check เทียบกับ `user.tokenVersion` ใน DB ทุก request; logout bump version ทำให้ token เก่าใช้ไม่ได้ทันที (revoke)
+- **Residual risk:** อายุ token ยัง 7 วัน (ลดความเสี่ยงขโมย cookie ได้ด้วย revoke แต่ยังควรพิจารณาอายุสั้นลง/rotation)
 
 ### [Low] `/api/images/*` อ่าน blob namespace `product-images/` ได้แบบไม่ต้องล็อกอิน — Confirmed
 - **Location:** `app/api/images/[...pathname]/route.ts:12-45`

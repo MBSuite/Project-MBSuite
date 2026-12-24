@@ -5,19 +5,19 @@
 > Viewport: 375×812 และ 320×740 (Playwright/Chromium) · ภาพ: `screenshots/` + `screenshots-mobile/` · แผนที่หน้า: `Micro-Business-Pharmacy-SITEMAP.md`
 > รีเฟรชหลักฐานภาพ 2026-12-23 (ภาพเก่า 2026-12-21 ลบแล้ว) — code ไม่เปลี่ยนในรอบรีเฟรชนี้; ผล finding ด้านล่างยังอ้างอิงรอบ 2026-12-21 + สถานะเทียบ HEAD ตามหมายเหตุ.
 
-> **สถานะเทียบกับ CODE ที่ HEAD `c8f1c82` (เพิ่ม 2026-12-23):** ผลด้านล่างเป็นของ 2026-12-21 หลายข้อถูกแก้ในโค้ดแล้วภายหลัง:
-> - UX-21-01 (reports toolbar) — แก้แล้ว `app/staff/(workspace)/reports/page.tsx` (flex-wrap)
-> - UX-21-04 (drawer) — แก้แล้ว `components/staff/shell.tsx` (focus trap, Escape, aria-expanded, inert)
-> - UX-21-06 (input 16px) — แก้แล้ว `app/globals.css` (`@media max-width:640px`)
-> - UX-21-08 (dvh/safe-area) — แก้บางส่วน: `100dvh` + safe-area left/right (ยังไม่มี top/bottom; ไม่มี `viewport-fit=cover`)
-> - UX-21-02 (contrast) — `#6d8270` ถูกแทนหมด (0 จุด); แต่ปุ่ม "เพิ่ม" `/staff/settings` ยังตก AA จริง (3.65)
-> - UX-21-05 (touch 44px) — มี CSS `@media (pointer: coarse)` ในโค้ด แต่ยืนยันบนจอสัมผัสจริงไม่ได้
-> - UX-21-03 (table scroll semantics) — **ยังไม่แก้ในโค้ด**
-> - UX-21-07 (latency) — วัดจริง 2026-12-23: prescriptions ≈ 3.1s · reports ≈ 4.1s
+> **สถานะเทียบกับ CODE (อัปเดต 2026-12-24, source of truth = code):**
+> - UX-21-01 (reports toolbar) — แก้ใน code (`flex-wrap`/responsive) ✅
+> - UX-21-02 (contrast) — ข้อความรองหลักเปลี่ยนเป็น `text-neutral-600` แล้วในหน้าหลัก ✅ (ยังควรตรวจจุดตก AA ที่เหลือบนจอจริง)
+> - UX-21-03 (table scroll semantics) — แก้ใน code แล้ว (`role="region" aria-label tabIndex=0` บน dashboard table) ✅
+> - UX-21-04 (drawer) — แก้ใน code แล้ว (Escape, aria-expanded/controls, inert, focus return) ✅
+> - UX-21-05 (touch 44px) — มี CSS `@media (pointer: coarse)` ใน code; ยังไม่ยืนยันบนจอสัมผัสจริง
+> - UX-21-06 (input 16px) — มี rule ใน `app/globals.css` (`@media max-width:640px`) ✅ (ยังไม่ทดสอบ iOS จริง)
+> - UX-21-07 (latency) — prescriptions/reports ยังขึ้นกับ cold start; products ลด round-trip แล้ว (`98da67d`, local) แต่ต้อง deploy เพื่อวัดบน deployed
+> - UX-21-08 (dvh/safe-area) — มี `100dvh` + safe-area insets ใน `app/globals.css` ✅ (ยังไม่ทดสอบ iPhone notch จริง)
 
 ## 1) ผลตัดสิน
 
-**ไม่ผ่านตามเกณฑ์เข้มของ checklist (พบ S2 4 ข้อ)** แต่ระบบใช้งานหลักได้จริงทุกหน้า ไม่มี S1: ไม่มีหน้าพัง ไม่มีข้อมูลหาย และไม่มี horizontal overflow ของหน้า (375px = 0 ทุกหน้า, 320px เกิน 1px เฉพาะ `/login`). ปัญหาทั้งหมดเป็นเรื่อง layout/accessibility ที่แก้ได้ในโค้ดชุดเดียว.
+**รอบ 2026-12-21 พบ S2 4 ข้อ** (toolbar overflow, contrast, table semantics, drawer a11y) — ข้อ S2 เหล่านี้ถูกแก้ใน code แล้ว (ดู §3). ระบบใช้งานหลักได้จริงทุกหน้า ไม่มี S1 (ไม่พัง/ไม่ข้อมูลหาย/ไม่ overflow หน้า 375px). คงเหลือหลักคือการยืนยันบนอุปกรณ์จริง/ deployed หลัง deploy และงาน accessibility เชิงลึก (screen reader).
 
 ## 2) ขอบเขตที่ตรวจ
 
@@ -26,20 +26,20 @@
 - **ยังไม่ได้ตรวจ:** screen reader (NVDA/VoiceOver), hover/active/disabled/error states ทั้งหมด, form validation ครบทุกฟอร์ม, LCP/INP จากผู้ใช้จริง (field data), Safari/iOS บนเครื่องจริง, dark mode, การลาก/แตะ gesture, หน้ากดซ้ำ/refresh/back
 - ภาพ Terms/Privacy เป็น viewport แรก (การจับภาพเต็มหน้าของหน้าที่ยาวกว่าจอซ้ำภาพจากตัวจับภาพเอง ไม่ใช่เนื้อหาซ้ำในหน้า)
 
-## 3) ตารางข้อบกพร่อง (S2 → S4)
+## 3) สถานะข้อบกพร่อง (เทียบ code ปัจจุบัน)
 
-| ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
-|---|---|---|---|---|---|---|
-| UX-21-01 | **S2 Major** | `/staff/reports` | แถบวันที่ + ปุ่ม "ดาวน์โหลด CSV" ไม่ wrap: 375px ปุ่ม CSV อยู่ x=351–442 (จอ 375) ถูกตัดครึ่ง; 320px ช่องวันที่สิ้นสุด right=343 ก็ถูกตัด และหน้าไม่มี scroll ไปถึง | WCAG 1.4.10 Reflow · MWG form-factor-adaptation | ให้แถบเป็น `flex flex-wrap`, date input `min-w-0 flex-1`, ปุ่ม CSV ขึ้นบรรทัดใหม่ | เปิดที่ 375/320 แล้วต้องเห็นปุ่ม CSV ทั้งปุ่ม กดได้ |
-| UX-21-02 | **S2 Major** | หลายหน้า | ข้อความรอง Contrast ต่ำกว่า AA: `/owner/dashboard` 3.77–4.14 (14px), `/staff/dashboard` หัวตาราง 3.85 (12px), `/help` 4.14 (14px), ปุ่ม "เพิ่ม" ใน `/staff/settings` ขาวบนพื้นเขียวอ่อน | WCAG 1.4.3 (≥4.5:1 ข้อความปกติ) | เปลี่ยนสีข้อความรองเป็นโทนเข้มขึ้น เช่น `#5b6b60` → `#41574c`; ปุ่ม "เพิ่ม" ใช้พื้นเข้มหรือตัวอักษรเข้ม | วัด contrast ใหม่ทุกคู่ที่ระบุ (DevTools/axe) |
-| UX-21-03 | **S2 Major** | `/staff/dashboard` | ตารางล็อตกว้าง 560px ในกล่อง 326px (`overflow-x:auto`) แต่กล่องไม่มี `tabindex`, `role`, accessible name → คีย์บอร์ดเลื่อนตารางไม่ได้ และไม่มีสัญญาณว่ามีคอลัมน์ซ่อน | WCAG 2.1.1 · MWG responsive-table | ใส่ `tabindex="0" role="region" aria-label="ตารางล็อตยา"` หรือทำ stacked layout บนจอแคบ | กด Tab ไปที่กล่องแล้วเลื่อนด้วยลูกศรได้ |
-| UX-21-04 | **S2 Major** | Drawer เมนูมือถือ (`components/staff/shell.tsx`) | Tab 8 ครั้งแรกเข้าไปที่ลิงก์ใน sidebar ที่ปิดอยู่ (x=8, ไม่มี `aria-expanded/aria-controls`, ไม่มี Escape, ไม่มี focus trap, ไม่ล็อก scroll) แทนที่จะเข้า "เปิดเมนู" | WCAG 2.4.3 · MWG navbar | ใช้ `<dialog>`/popover, `aria-expanded`, ปิดด้วย Escape, trap focus, `inert`/`hidden` เมื่อปิด | กด Tab จากต้นหน้า: focus ต้องไม่เข้าเมนูที่ปิด; เปิดเมนูแล้ว Escape ปิดได้ |
-| UX-21-05 | S3 Minor | ทุกหน้าใน workspace | Touch target < 44×44: เปิดเมนู 40×40, ปิดเมนู 36×36, ออกจากระบบสูง 38, select 41, input 38–42, ปุ่มแก้ไข/ลบสูง 28 (ผ่านขั้นต่ำ WCAG 2.5.8 ที่ 24×24) | WCAG 2.5.5 / MWG แนะนำ 44 บน touch | `min-h-11 min-w-11` และ input/select ≥44px เมื่อ `pointer: coarse` | วัด bounding box ทุก control |
-| UX-21-06 | S3 Minor | `/register`, `/staff/settings`, `/staff/reports` | input/select/date font-size 14px (<16px) → iOS Safari auto-zoom เมื่อโฟกัส | MWG forms / มาตรฐานฟอร์มมือถือ | `text-base` (16px) บนมือถือ | เปิดบน iPhone/emulator แล้วโฟกัสช่องกรอก ต้องไม่ซูม |
-| UX-21-07 | S3 Minor | `/staff/prescriptions`, `/staff/reports` | หน้าแรกขึ้น "กำลังโหลด..." นาน 4–5 วินาทีก่อนแสดงข้อมูล/empty state | Nielsen B1 (สถานะระบบ) | skeleton/spinner ชัดเจน + ลดเวลาโหลด | จับเวลาโหลดซ้ำ |
-| UX-21-08 | S3 Minor | ทุกหน้า | `min-h-screen` (100vh) ไม่ใช่ `dvh`, viewport ไม่มี `viewport-fit=cover` และไม่มี safe-area สำหรับ fixed header | MWG responsive-design / form-factor-adaptation | `min-h-dvh` + `env(safe-area-inset-*)` | ทดสอบบน iPhone ที่มี notch |
-| UX-21-09 | S3 Minor | `/register` | checkbox ยอมรับข้อกำหนด 13×16px เล็กกว่ามาตรฐาน touch | MWG form-factor-adaptation | ขยาย label/เป้ากด ≥44px | วัด label bounding box |
-| UX-21-10 | S4 Polish | `/staff/reports` | label "ถึง" อยู่ชิดช่องวันที่จนอ่านยากเมื่อแถบแคบ | ความประณีตของ layout | จัดกลุ่ม label + input เป็นก้อนเดียว | ดูภาพ 375px |
+| ID | ระดับเดิม | หน้า/จุด | สถานะ (code truth) |
+|---|---|---|---|
+| UX-21-01 | S2 Major | `/staff/reports` toolbar overflow มือถือ | ✅ แก้ใน code (`flex-wrap`, responsive width) |
+| UX-21-02 | S2 Major | contrast ข้อความรอง/ปุ่ม | ✅ ส่วนใหญ่แก้ใน code (`text-neutral-600`); ยังต้องวัด contrast จุดที่เหลือบนหน้าจอจริง |
+| UX-21-03 | S2 Major | ตาราง dashboard scroll semantics | ✅ แก้ใน code (`role="region" aria-label tabIndex=0`) |
+| UX-21-04 | S2 Major | Drawer focus/Escape/aria | ✅ แก้ใน code (Escape, aria-expanded/controls, inert, focus return) |
+| UX-21-05 | S3 Minor | Touch target < 44px | ⚠️ มี `@media (pointer: coarse)` ใน code แต่ยังไม่ยืนยันบนอุปกรณ์สัมผัสจริง |
+| UX-21-06 | S3 Minor | input font-size 14px | ⚠️ มี rule 16px ใน code แต่ยังไม่ยืนยันบน iOS จริง |
+| UX-21-07 | S3 Minor | latency prescriptions/reports/products | ⚠️ products ลด round-trip ใน code (`98da67d`) แล้ว; prescriptions/reports ยังขึ้นกับ cold start — วัด deployed หลัง deploy |
+| UX-21-08 | S3 Minor | `dvh`/safe-area | ⚠️ มีใน code (`100dvh` + safe-area insets) แต่ยังไม่ยืนยันบน iPhone notch จริง |
+| UX-21-09 | S3 Minor | checkbox ยอมรับข้อกำหนดเล็ก | ยังไม่ยืนยันซ้ำหลังแก้รอบล่าสุด |
+| UX-21-10 | S4 Polish | label "ถึง" ชิดช่องวันที่ | ยังไม่ยืนยันซ้ำหลังแก้รอบล่าสุด |
 
 ## 4) คะแนนความสวยงาม E1–E8
 
@@ -64,12 +64,12 @@
 - ปุ่มไอคอนมี `aria-label` และ nav ใช้ `aria-current="page"`
 - ตารางใช้ `<table>/<thead>/<th>` ถูกต้องตาม semantic
 
-## 6) รายการที่ต้องแก้ก่อนรับงาน
+## 6) คงเหลือที่ต้องยืนยัน/เก็บเพิ่ม
 
-1. UX-21-01 reports toolbar (สำคัญสุด)
-2. UX-21-04 drawer focus/Escape/aria
-3. UX-21-03 table scroll region
-4. UX-21-02 contrast ข้อความรอง
-5. UX-21-05/06 touch target + input 16px
+1. ยืนยันบนอุปกรณ์สัมผัสจริง: touch target / input zoom (UX-21-05/06)
+2. วัด latency บน deployed หลัง deploy (`98da67d`) โดยเฉพาะ products/prescriptions/reports
+3. ยืนยัน contrast จุดตก AA ที่เหลือบนจอจริง (ถ้ามี)
+4. ยืนยัน `dvh`/safe-area บน iPhone notch จริง (UX-21-08)
+5. เก็บ screen-reader pass (NVDA/VoiceOver) และ full form/error/hover/disabled states
 
-> หมายเหตุ: S3/S4 และข้อ "ยังไม่ได้ตรวจ" ต้องเก็บเพิ่มก่อนปิดงานรับมอบ
+> SITEMAP ห้ามลบ (เป็นจุดอ้างอิงจำนวนหน้า) — ดู `Micro-Business-Pharmacy-SITEMAP.md`

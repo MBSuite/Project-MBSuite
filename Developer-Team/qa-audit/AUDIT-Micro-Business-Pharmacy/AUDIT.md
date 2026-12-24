@@ -110,14 +110,14 @@ Confirmed conflicts recorded: POST `status=completed`, concurrency, completed/ca
 | Role `pharmacist` ถูกเพิ่มครึ่งเดียว (nav/API/ฟอร์มไม่ครบ) | เพิ่ม pharmacist ใน sidebar, product form fields, และ API ที่เกี่ยวข้อง (products, categories, settings, tables, stock-batches, prescriptions, reports, orders) | [`components/staff/shell.tsx`](./components/staff/shell.tsx), [`app/staff/products/page.tsx`](./app/staff/products/page.tsx), `app/api/**` |
 | ข้อความ UI ของ flow เดิมในหน้าทะเบียนยา | แก้แล้ว: เปลี่ยน "เมนู" → "รายการยา/สินค้า", ไอคอน 💊, แสดงหมวดยา/generic | [`app/staff/products/page.tsx`](./app/staff/products/page.tsx) |
 
-### ยังเปิดอยู่ (ต้องแก้ก่อนเปิดขายจริง)
+### ยังเปิดอยู่ (อัปเดตสถานะให้ตรง code 2026-12-24)
 
 | ระดับ | ประเด็น | หมายเหตุ |
 |---|---|---|
 | 🔴 | **Subscription/billing ยังไม่ implement** | มีแต่ scaffold ที่รันได้ (`examples/subscription/`, 6/6 PASS) — ยังไม่มี plan/trial enforcement ในแอป, payment gateway, webhook signature, operator console, ใบแจ้งหนี้/dunning — ดู README §3.8 |
 | 🟠 | **ยังไม่เปิด Row Level Security** | มีตัวอย่าง policy + helper ที่พิสูจน์แล้ว (`examples/rls/`, ALL PASSED) แต่แอปยังพึ่ง `companyId` ในโค้ดอย่างเดียว; พลาดจุดเดียว = ข้อมูลผู้ป่วยข้ามร้าน. ต้อง adopt `withTenantTransaction()` + app role ที่ไม่ใช่ owner |
 | 🟠 | **รูปสินค้าเป็น public by design** | จำเป็นสำหรับทะเบียน/ค้นหายา; namespace แยก tenant แล้ว แต่ใครมี path ก็เปิดได้ (ไม่ควรใช้เก็บเอกสารส่วนตัว) |
-| 🟠 | **Rate limit เป็น in-memory** | หลาย instance = ไม่จริง; ต้องใช้ Redis/Upstash ก่อนเปิดรับสมัครสาธารณะ |
+| ✅ | ~~Rate limit เป็น in-memory~~ | แก้ใน code แล้ว: shared Postgres `mbs_pharmacy_rate_limits` (fixed window) + in-memory fallback เมื่อ DB ล่ม (`d8bcaca`) |
 | 🟠 | **ไม่มีอีเมลยืนยัน/CAPTCHA/รีเซ็ตรหัสผ่าน** | สมัครร้านได้ไม่จำกัด |
 | 🟢 | **Migration `mbs_pharmacy_gpp_foundation` ยืนยันแล้ว** | `prisma migrate deploy` ผ่านครบ 7 migrations บน PostgreSQL 18.6 (disposable, ไม่มีตารางซ้ำ) และ `down.sql` rollback ผ่านบน DB แยก — 2026-12-03 |
 

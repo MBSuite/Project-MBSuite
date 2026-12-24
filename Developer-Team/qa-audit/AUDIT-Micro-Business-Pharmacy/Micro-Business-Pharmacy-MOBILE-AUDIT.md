@@ -5,34 +5,32 @@
 > มาตรฐานอ้างอิง: Modern Web Guidance — `form-factor-adaptation`, `responsive-design`, `navbar`, `responsive-table`, `forms`
 > รีเฟรชหลักฐานภาพ 2026-12-24 (375×812, บัญชี master U15/RPCDAAX): `screenshots-mobile/home.png`, `staff__dashboard.png`, `staff__pos.png`, `staff__reports.png`, `staff__settings.png`, `owner__dashboard.png` — ผล finding ด้านล่างยังเป็นของรอบ 2026-12-21 + สถานะเทียบ HEAD
 
-> **สถานะเทียบกับ CODE ที่ HEAD `c8f1c82` (เพิ่ม 2026-12-23):** ผลด้านล่างเป็นของ 2026-12-21
-> - MOB-21-01 (reports toolbar) — แก้แล้ว `app/staff/(workspace)/reports/page.tsx`
-> - MOB-21-03 (input 16px) — แก้แล้ว `app/globals.css`
-> - MOB-21-05 (drawer) — แก้แล้ว `components/staff/shell.tsx`
-> - MOB-21-06 (dvh/safe-area) — บางส่วน: `100dvh` + safe-area left/right; ยังไม่มี top/bottom และ `viewport-fit=cover`
-> - MOB-21-08 (contrast) — `#6d8270` = 0 จุดแล้ว; ปุ่ม "เพิ่ม" `/staff/settings` ยังตก (3.65)
-> - MOB-21-02 (touch 44px) — มี CSS `pointer: coarse` แต่ยืนยันบนจอสัมผัสจริงไม่ได้
-> - MOB-21-04 (table scroll semantics) — **ยังไม่แก้**
-> - MOB-21-07 (checkbox register) — ไม่ได้ยืนยันซ้ำ
+> **สถานะเทียบกับ CODE (อัปเดต 2026-12-24, source of truth = code):**
+> - MOB-21-01 reports toolbar — แก้ใน code ✅
+> - MOB-21-02 touch 44px — มี `@media (pointer: coarse)` ใน code; ยังไม่ยืนยันบนจอสัมผัสจริง
+> - MOB-21-03 input 16px — มี rule ใน `app/globals.css`; ยังไม่ยืนยัน iOS จริง
+> - MOB-21-04 table scroll semantics — แก้ใน code (`role/aria-label/tabIndex`) ✅
+> - MOB-21-05 drawer a11y — แก้ใน code (Escape/aria-expanded-controls/inert/focus return) ✅
+> - MOB-21-06 dvh/safe-area — แก้ใน code (`100dvh` + safe-area insets) ✅ (ยังไม่ยืนยัน iPhone notch จริง)
+> - MOB-21-07 checkbox register — ยังไม่ยืนยันซ้ำ
+> - MOB-21-08 contrast — ส่วนใหญ่แก้ใน code (`text-neutral-600`) ✅; ยังต้องวัดจุดที่เหลือบนจอจริง
 
 ## คำตอบสั้น
 
-**ทุกหน้าเป็น "mobile app" ได้จริงหรือไม่?** → **ใช่ในเชิง responsive** ทั้ง 19 หน้า: มี `<meta name="viewport" content="width=device-width, initial-scale=1">`, ใช้ breakpoint `lg` เปิด/ปิด sidebar เป็น drawer, และ **ไม่มี horizontal overflow ของทั้งหน้า** ที่ 375px (ที่ 320px มี 1px ที่ `/login` เท่านั้น) ทุกหน้าอ่านและกดใช้งานได้บนจอแคบ
+**ทุกหน้าเป็น "mobile app" ได้จริงหรือไม่?** → **ใช่ในเชิง responsive** ทั้ง 19 หน้า (viewport meta, drawer breakpoint `lg`, ไม่พบ horizontal overflow หน้า 375px จากรอบตรวจ). Findings S2/Blocker รอบ 2026-12-21 ถูกแก้ใน code แล้ว; คงเหลือเป็นการยืนยันบนอุปกรณ์จริง/ deployed หลัง deploy.
 
-**แต่ยังไม่ผ่านมาตรฐานครบทุกข้อ** → พบ 1 Blocker · 5 Friction · 2 ข้อควรปรับ (รายละเอียดด้านล่าง)
+## Findings (สถานะปัจจุบันเทียบ code)
 
-## Findings
-
-| ID | หน้า | สิ่งที่พบ (วัดจริง) | ระดับ | เกณฑ์ / มาตรฐาน | หลักฐาน |
-|---|---|---|---|---|---|
-| MOB-21-01 | `/staff/reports` | แถบวันที่ + ปุ่ม "ดาวน์โหลด CSV" ไม่ wrap: ที่ 375px ปุ่ม CSV อยู่ที่ x=351–442 (จอ 375) → **ถูกตัดหายครึ่งปุ่ม**; ที่ 320px ช่องวันที่สิ้นสุด (right=343) ก็ถูกตัด และทั้งหน้าไม่มี scroll (ไม่สามารถเลื่อนไปกดได้) | 🔴 Blocker | WCAG 1.4.10 Reflow · MWG `form-factor-adaptation`: toolbar ต้อง wrap ไม่ clip | [staff__reports.png](screenshots-mobile/staff__reports.png) |
-| MOB-21-02 | ทุกหน้าใน staff workspace + owner | touch target ต่ำกว่า 44×44 ที่ guidance แนะนำสำหรับจอสัมผัส: ปุ่ม "เปิดเมนู" 40×40, "ปิดเมนู" 36×36, "ออกจากระบบ" สูง 38, select 41, input 38–42, ปุ่ม "แก้ไข/ลบ" ในตั้งค่า สูง 28 | 🟠 Friction | WCAG 2.5.8 (ขั้นต่ำ 24×24) ผ่าน แต่ WCAG 2.5.5 / MWG แนะนำ 44×44 บน touch | [staff__settings.png](screenshots-mobile/staff__settings.png) · [staff__pos.png](screenshots-mobile/staff__pos.png) |
-| MOB-21-03 | `/register`, `/staff/settings`, `/staff/reports` | ฟอนต์ใน input/select/date เป็น **14px** (< 16px) → iOS Safari จะซูมเข้าอัตโนมัติเมื่อโฟกัสช่องกรอก ทำให้เลย์เอาต์กระโดด | 🟠 Friction | มาตรฐานฟอร์มมือถือ: input ต้อง ≥16px เพื่อไม่ให้ iOS auto-zoom (MWG `forms`) | [register.png](screenshots-mobile/register.png) · [staff__settings.png](screenshots-mobile/staff__settings.png) |
-| MOB-21-04 | `/staff/dashboard` | ตารางล็อตยา กว้าง 560px ในกล่อง 326px (scroll ได้) แต่กล่องไม่มี `tabindex="0"`, `role="region"`, และ accessible name → ผู้ใช้คีย์บอร์ดเลื่อนตารางไม่ได้ และไม่มีสัญญาณว่ามีคอลัมน์ซ่อนอยู่ขวา | 🟠 Friction | MWG `responsive-table` · WCAG 2.1.1 | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
-| MOB-21-05 | Drawer เมนูมือถือ (`components/staff/shell.tsx`) | เป็น off-canvas แบบ `translate-x` ไม่ใช่ `dialog`/popover: ปุ่มเปิดเมนูไม่มี `aria-expanded`/`aria-controls`, ไม่มี Escape ปิด, ไม่มี focus trap, ไม่ล็อกการเลื่อนหลังจอ และลิงก์ในเมนูที่ปิดอยู่ยังอยู่ใน Tab order (ยืนยัน: Tab 8 ครั้งแรกเข้าไปที่ลิงก์ sidebar ไม่ใช่ปุ่ม "เปิดเมนู") | 🟠 Friction | MWG `navbar` (ใช้ popover/dialog + focus management) · WCAG 2.4.3 | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
-| MOB-21-06 | ทุกหน้า | ใช้ `min-h-screen` (100vh) แทน `dvh`; viewport ไม่มี `viewport-fit=cover` และไม่มี `env(safe-area-inset-*)` สำหรับ fixed header | 🟡 ปรับปรุง | MWG `responsive-design` + `form-factor-adaptation` (ใช้ dvh, เผื่อ notch/system bars) | ทุกภาพ |
-| MOB-21-07 | `/register` | checkbox ยอมรับข้อกำหนด 13×16px (แม้อยู่ใน label) เล็กกว่ามาตรฐาน touch มาก | 🟡 ปรับปรุง | MWG `form-factor-adaptation`: วัดที่ label ≥44px | [register.png](screenshots-mobile/register.png) |
-| MOB-21-08 | หลายหน้า | Contrast ข้อความรองต่ำกว่า AA (4.5:1): `/owner/dashboard` 3.77–4.14 · หัวตาราง `/staff/dashboard` 3.85 · `/help` 4.14 (วัดจาก computed style) | 🟠 Friction | WCAG 1.4.3 | [owner__dashboard.png](screenshots-mobile/owner__dashboard.png) · [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
+| ID | หน้า | สถานะ (code truth) | หลักฐานเดิม |
+|---|---|---|---|
+| MOB-21-01 | `/staff/reports` | ✅ แก้ใน code (toolbar wrap) | [staff__reports.png](screenshots-mobile/staff__reports.png) |
+| MOB-21-02 | workspace + owner | ⚠️ มี CSS pointer:coarse แต่ยังไม่ยืนยันจอสัมผัสจริง | [staff__settings.png](screenshots-mobile/staff__settings.png) |
+| MOB-21-03 | form inputs | ⚠️ มี rule 16px แต่ยังไม่ยืนยัน iOS จริง | [register.png](screenshots-mobile/register.png) |
+| MOB-21-04 | `/staff/dashboard` | ✅ แก้ใน code (scroll region semantics) | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
+| MOB-21-05 | Drawer | ✅ แก้ใน code (a11y/focus/Escape/inert) | [staff__dashboard.png](screenshots-mobile/staff__dashboard.png) |
+| MOB-21-06 | ทุกหน้า | ⚠️ แก้ใน code (dvh/safe-area) แต่ยังไม่ยืนยัน iPhone จริง | ทุกภาพ |
+| MOB-21-07 | `/register` | ยังไม่ยืนยันซ้ำ | [register.png](screenshots-mobile/register.png) |
+| MOB-21-08 | หลายหน้า | ✅ ส่วนใหญ่แก้ใน code; เหลือยืนยันจุดตก AA ที่เหลือ | [owner__dashboard.png](screenshots-mobile/owner__dashboard.png) |
 
 ## สิ่งที่ผ่านแล้ว (19/19 หน้า)
 
