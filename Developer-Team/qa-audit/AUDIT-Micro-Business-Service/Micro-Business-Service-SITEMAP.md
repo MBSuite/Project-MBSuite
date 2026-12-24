@@ -178,7 +178,40 @@
 | DRIFT-REGISTER | ℹ️ | `/register` self-signup ยังเปิดใช้งานได้จริง แต่ `AGENTS.md` ระบุเป็น drift รอทบทวน | โค้ด + `00-PRODUCTS/Micro-Business-Service/AGENTS.md` |
 | LOGIN-U18 | 🟠 | ทดสอบล็อกอินด้วย U18 (`owner.service@exu.example.test` / `Test@EX2618` จาก `TEST-DATA-MASTER.md`) บน deployed: พฤติกรรมไม่คงที่ — รอบหนึ่ง API ตอบ 200 แต่หน้าเว็บค้างที่ `/login` ไม่พาเข้า dashboard (ไม่มี error บนจอ) ; รอบถัดมาล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ · **รีเทส 2026-12-24 (หลังแจ้งปรับ DB):** ล็อกอินสำเร็จเข้า `/staff/dashboard` ได้ 1 รอบ (ยังไม่ถือว่าปิด เพราะอาการเดิมไม่คงที่ + fix ยังไม่ deploy) | [u18-login-filled](screenshots/u18-master-login-filled.png) · [u18-stuck-login](screenshots/u18-login-proof.png) · [u18-success-dashboard](screenshots/u18-master-login-after-click.png) · [retest-filled](screenshots/retest-u18-login-filled.png) · [retest-after](screenshots/retest-u18-login-after.png) | FIXED (local, รอ deploy+รีเทสหลายรอบ) |
 
-## 11) หมายเหตุ
+## 11) รีวิวเต็มรอบ 2026-12-24 (TESTER — ทุก account Service ตาม TEST-DATA-MASTER, click/fill จริง)
+
+> วิธี: Playwright real browser บน deployed · กรอก/คลิกจริงผ่าน UI เท่านั้น · ถ้าเจอปัญหา DB ให้หยุดและรายงาน MBA
+
+### บัญชีที่ทดสอบ (Service module)
+
+| Account (TEST-DATA-MASTER) | shopCode | ผลล็อกอิน | หมายเหตุ |
+|---|---|---|---|
+| U18 `owner.service@exu.example.test` / `Test@EX2618` | `RSUAAAX` (S09) | ✅ สำเร็จ | เข้า `/staff/dashboard` ได้ |
+| U18 same email | `RSUBBBX` (S10) | ❌ ไม่สำเร็จ (401 `อีเมลหรือรหัสผ่านไม่ถูกต้อง`) | **ประเด็นข้อมูล/DB** — หยุดและส่งรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` |
+
+### ผลตรวจฟีเจอร์ (U18 / RSUAAAX — คลิก/กรอกจริง)
+
+| ฟีเจอร์ | ผล | หลักฐาน |
+|---|---|---|
+| Login U18 RSUAAAX | ✅ | [sweep-login-filled](screenshots/sweep-U18-RSUAAAX-login-filled.png) · [sweep-after-login](screenshots/sweep-U18-RSUAAAX-after-login.png) |
+| Dashboard | ✅ เปิดได้ | [sweep-u18-dashboard](screenshots/sweep-u18-dashboard.png) |
+| Bookings list | ✅ เปิดได้ | [sweep-u18-bookings](screenshots/sweep-u18-bookings.png) |
+| Booking create (กรอกชื่อ/โทร/วันเวลา/หมายเหตุ+บันทึก) | ✅ กรอกและบันทึกได้ | [booking-form](screenshots/sweep-u18-booking-form.png) · [booking-filled](screenshots/sweep-u18-booking-filled.png) · [booking-saved](screenshots/sweep-u18-booking-saved.png) |
+| Contracts list + เปิดฟอร์ม + กรอก | ✅ เปิด/กรอกได้ | [contracts](screenshots/sweep-u18-contracts.png) · [contract-form](screenshots/sweep-u18-contract-form.png) · [contract-filled](screenshots/sweep-u18-contract-filled.png) |
+| Reminders | ✅ เปิดได้ | [sweep-u18-reminders](screenshots/sweep-u18-reminders.png) |
+| Products | ✅ เปิดได้ | [sweep-u18-products](screenshots/sweep-u18-products.png) |
+| Users | ✅ เปิดได้ | [sweep-u18-users](screenshots/sweep-u18-users.png) |
+| Settings + tabs 3 แท็บ | ✅ เปิด/สลับได้ | [settings](screenshots/sweep-u18-settings.png) · [tab1](screenshots/sweep-u18-settings-tab1.png) · [tab2](screenshots/sweep-u18-settings-tab2.png) · [tab3](screenshots/sweep-u18-settings-tab3.png) |
+| Category create (กรอก “ซ่อมรถ U18” + เพิ่ม) | ✅ | [cat-filled](screenshots/sweep-u18-category-filled.png) · [cat-saved](screenshots/sweep-u18-category-saved.png) |
+| Help | ✅ เปิด/เห็นฟอร์ม | [sweep-u18-help](screenshots/sweep-u18-help.png) |
+| Legal (terms/privacy/legal) | ✅ เปิดได้ | [terms](screenshots/sweep-u18-terms.png) · [privacy](screenshots/sweep-u18-privacy.png) · [legal](screenshots/sweep-u18-legal.png) |
+| Logout | ✅ ออกจากระบบกลับหน้า login | [after-logout](screenshots/sweep-u18-after-logout.png) |
+
+### ปัญหาที่พบรอบนี้
+- ❌ (DB/data) S10 `RSUBBBX` ล็อกอินไม่ได้ด้วย owner email เดียวกันตาม master (401) → ส่ง MBA แล้ว
+- 🟠 LOGIN-U18 redirect ไม่คงที่ (เคยพบ) — รอบนี้ login ผ่าน; fix local ยังไม่ deploy
+
+## 12) หมายเหตุ
 
 - หน้า `/staff/*` ต้องล็อกอินก่อน; `/terms`, `/privacy`, `/legal`, `/help`, `/register` เปิดได้โดยไม่ต้องล็อกอิน; `/login` เมื่อล็อกอินอยู่จะเด้งไป dashboard
 - ภาพชุดนี้ถ่ายใหม่ทั้งหมด 2026-12-23 (ลบภาพเก่าชุดก่อนหน้าออกแล้ว) ด้วย browser จริง (Playwright + Chromium) บน deployed

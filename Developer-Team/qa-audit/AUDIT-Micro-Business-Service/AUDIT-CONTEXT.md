@@ -142,4 +142,9 @@
 - ผล: flow หลักใช้งานได้จริง (สมัคร/ล็อกอิน/สร้างข้อมูล) · ปัญหาที่ยังคงยืนยันได้จาก code+พฤติกรรม = โหลดช้า, table wrapper ไม่ accessible, safe-area ไม่ครบ, ไม่มี theme-color meta, CSP ไม่มี, register limiter in-memory, ไม่มี email verify/reset, session revoke ไม่ทำ, max-length ไม่จำกัด, /register drift ตาม AGENTS.md
 - หลักฐานภาพ: ดู `screenshots/` และตารางใน `Micro-Business-Service-SITEMAP.md` หัวข้อ 10
 
+## รีวิวเต็ม 2026-12-24 (TESTER sweep)
+- ทดสอบทุก account Service ตาม `TEST-DATA-MASTER.md` ผ่าน UI จริงบน deployed
+- U18 / `RSUAAAX` (S09): login + ทุกฟีเจอร์หลักผ่าน (dashboard/bookings/contracts/reminders/products/users/settings/category/help/legal/logout) หลักฐาน `screenshots/sweep-u18-*.png`
+- U18 / `RSUBBBX` (S10, same owner email): **login ไม่ผ่าน 401** (คาด data/DB ไม่ตรง master) → หยุดและส่งรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` (commit แยก)
+
 
