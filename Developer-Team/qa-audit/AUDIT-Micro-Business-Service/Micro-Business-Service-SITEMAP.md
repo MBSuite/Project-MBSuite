@@ -8,7 +8,8 @@
 - **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
 - **รีวิวใหม่ 2026-12-23 (รอบนี้):** เปิดเช็คครบ 14 route บน deployed จริง (`https://micro-business-service.vercel.app`) ด้วย Playwright (real browser) · คลิก/กรอกข้อมูลจริง: สมัครร้านใหม่, ล็อกอิน, เปิด settings tabs, กรอกหมวดหมู่, สร้างนัดหมาย, กรอกฟอร์ม Help · ภาพหลักฐานใหม่อยู่ใน `screenshots/` (ภาพเก่าลบแล้ว)
 - ✅ สมัคร/ล็อกอิน/เข้าหน้า staff ทุกหน้าได้จริง (ร้านทดสอบ `R4WVE83`) · ✅ sidebar มี Terms/Privacy/Legal/Help ครบ · ✅ ไม่มี placeholder ในหน้า legal
-- 🟠 **ปัญหาที่ยังพบ/ยืนยันได้:** หน้า staff โหลดช้า (ต้องรอ ~3s ข้อมูลถึงขึ้น) · เป้ากดบางจุดยังเล็ก (ลิงก์การ์ด dashboard ~20px) · ตาราง scroll wrapper ไม่มี `tabindex`/`role`/`aria-label` · safe-area บน/ล่างยังไม่ครบ + ไม่มี `viewport-fit=cover` · ไม่มี `meta theme-color` · ไม่มี CSP header · register rate limit in-memory · ไม่มี email verification/reset · session ไม่ revoke หลังเปลี่ยนรหัส · API `/api/auth/me` cache-control เป็น `public` · ฟิลด์ข้อความไม่จำกัดความยาว · self-registration ยังเปิดอยู่ (drift ตาม `AGENTS.md`)
+- 🟠 **ปัญหาที่ยังพบ/ยืนยันได้ (เหลือ):** หน้า staff โหลดช้า (ต้องรอ ~3s ข้อมูลถึงขึ้น) · เป้ากดบางจุดยังเล็ก (ลิงก์การ์ด dashboard ~20px) · ไม่มี CSP header · register rate limit in-memory · ไม่มี email verification/reset · session ไม่ revoke หลังเปลี่ยนรหัส · ฟิลด์ข้อความบางส่วนยังไม่จำกัดความยาว (ทำแล้วบาง route เช่น booking) · self-registration ยังเปิดอยู่ (drift ตาม `AGENTS.md`)
+- ✅ แก้ local แล้ว (รอ deploy+รีเทส): SVC-M-02 ตาราง bookings/contracts มี `tabIndex/role/aria-label` · safe-area bottom + `viewport-fit=cover` + `meta theme-color` · `text-wrap balance/pretty` · `/api/auth/me` ตอบ `Cache-Control: no-store` · booking schema ใส่ max length · login บังคับรหัสร้านทุกเมล์ (7709197)
 - มี **29 API route files** ใต้ `app/api/**` (ไม่นับเป็นหน้าเว็บ) — ตัวเลขเดิมในเอกสารบางจุดเคยเขียน 28 (แก้แล้ว)
 
 ## Findings (พบจริงวันนี้)
