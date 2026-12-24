@@ -16,18 +16,18 @@
 | [`/`](screenshots/home.png) | Dashboard หลัก Your Company — สรุปยอด | ✅ |
 | [`/quotations`](screenshots/quotations.png) | รายการใบเสนอราคา (Quotations) | ✅ |
 | [`/quotations/new`](screenshots/quotations__new.png) | สร้างใบเสนอราคาใหม่ (New Quotation) | ✅ มีฟอร์ม |
-| [`/quotations/edit/[id]`](screenshots/quotations__edit__1.png) | แก้ไขใบเสนอราคา (ทดสอบ id=1) | ⚠️ 404/ไม่พบ (id ไม่มีข้อมูล) |
-| [`/quotations/[id]/preview`](screenshots/quotations__1__preview.png) | พรีวิวใบเสนอราคา (ทดสอบ id=1) | ⚠️ หน้าโหลดแต่เนื้อหาไม่สมบูรณ์ (id ไม่มีข้อมูล) |
+| [`/quotations/edit/[id]`](screenshots/quotations__edit__1.png) | แก้ไขใบเสนอราคา (ทดสอบ id=1) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=3) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
+| [`/quotations/[id]/preview`](screenshots/quotations__1__preview.png) | พรีวิวใบเสนอราคา (ทดสอบ id=1) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=3) · id ไม่มีข้อมูลแสดงข้อความไม่พบ (code) |
 | [`/invoices`](screenshots/invoices.png) | รายการใบแจ้งหนี้ (Invoices) | ✅ |
 | [`/invoices/new`](screenshots/invoices__new.png) | Invoice Creation — Billing Day Console | ✅ มีฟอร์ม |
 | [`/invoices/edit/[id]`](screenshots/invoices__edit__19.png) | แก้ไขใบแจ้งหนี้ (ทดสอบ id=19) | ✅ แสดง not-found + ลิงก์กลับ (id ไม่มีข้อมูล) |
-| [`/invoices/preview/[id]`](screenshots/invoices__preview__19.png) | พรีวิวใบแจ้งหนี้ (ทดสอบ id=19) | ⚠️ 404 (id ไม่มีข้อมูล) |
-| [`/invoices/wht50/[id]`](screenshots/invoices__wht50__19.png) | WHT 50 ทวิ (ทดสอบ id=19) | ⚠️ 404 (id ไม่มีข้อมูล) |
+| [`/invoices/preview/[id]`](screenshots/invoices__preview__19.png) | พรีวิวใบแจ้งหนี้ (ทดสอบ id=19) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=20) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
+| [`/invoices/wht50/[id]`](screenshots/invoices__wht50__19.png) | WHT 50 ทวิ (ทดสอบ id=19) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=20) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
 | [`/recurring`](screenshots/recurring.png) | ระบบแจ้งหนี้รายเดือนอัตโนมัติ | ✅ |
 | [`/receipts`](screenshots/receipts.png) | ใบเสร็จรับเงิน (Receipts) | ✅ |
 | [`/reports/sales-analytics`](screenshots/reports__sales-analytics.png) | วิเคราะห์ยอดขาย | ✅ |
 | [`/expenses`](screenshots/expenses.png) | ค่าใช้จ่ายองค์กร (Expenses) | ✅ |
-| [`/expenses/[id]/wht53`](screenshots/expenses__1__wht53.png) | WHT53 (ทดสอบ id=1) | ⛔ 404 (id ไม่มีข้อมูล) |
+| [`/expenses/[id]/wht53`](screenshots/expenses__1__wht53.png) | WHT53 (ทดสอบ id=1) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=1) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
 | [`/payroll`](screenshots/payroll.png) | รายการค่าแรง (HR) | ✅ |
 | [`/vouchers`](screenshots/vouchers.png) | ใบสำคัญจ่าย (Payment Vouchers) | ✅ |
 | [`/vouchers/new`](screenshots/vouchers__new.png) | ออกใบสำคัญจ่ายใหม่ | ✅ มีฟอร์ม |
@@ -39,7 +39,7 @@
 | [`/inventory`](screenshots/inventory.png) | การจัดการคลังสินค้า (Inventory) | ✅ |
 | [`/inventory/categories`](screenshots/inventory__categories.png) | จัดการประเภทสินค้า | ✅ |
 | [`/inventory/new`](screenshots/inventory__new.png) | ลงทะเบียนสินค้าใหม่ | ✅ มีฟอร์ม |
-| [`/inventory/edit/[id]`](screenshots/inventory__edit__1.png) | แก้ไขสินค้า (ทดสอบ id=1) | ⛔ 404 (id ไม่มีข้อมูล) |
+| [`/inventory/edit/[id]`](screenshots/inventory__edit__1.png) | แก้ไขสินค้า (ทดสอบ id=1) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=2) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
 | [`/inventory/variants`](screenshots/inventory__variants.png) | สต็อกแยกสี/ไซส์/ประเภท | ✅ |
 | [`/services`](screenshots/services.png) | ราคากลางบริการ | ✅ |
 | [`/admin/coa`](screenshots/admin__coa.png) | Chart of Accounts | ✅ |
@@ -53,7 +53,7 @@
 | [`/reports/employee-sales`](screenshots/reports__employee-sales.png) | ยอดขายรายพนักงาน | ✅ |
 | [`/admin/members`](screenshots/admin__members.png) | จัดการสมาชิก (Member Management) | ✅ |
 | [`/admin/members/new`](screenshots/admin__members__new.png) | เพิ่มสมาชิกใหม่ | ✅ มีฟอร์ม |
-| [`/admin/members/edit/[id]`](screenshots/admin__members__edit__21.png) | แก้ไขสมาชิก (ทดสอบ id=21) | ⚠️ เปิดได้แต่เนื้อหาหลักไม่ชัด (ต้องตรวจ id จริง) |
+| [`/admin/members/edit/[id]`](screenshots/admin__members__edit__21.png) | แก้ไขสมาชิก (ทดสอบ id=21) | ✅ ใช้งานได้กับ id จริง (ทดสอบ id=22, แสดงฟอร์ม+ข้อมูล) · id ไม่มีข้อมูลให้ notFound ถูกต้อง (code) |
 | [`/admin/groups`](screenshots/admin__groups.png) | จัดการกลุ่มผู้ใช้ (Dynamic RBAC) | ✅ |
 | [`/admin/permissions`](screenshots/admin__permissions.png) | จัดการสิทธิ์การเข้าถึง | ✅ |
 | [`/admin/modules`](screenshots/admin__modules.png) | เปิด/ปิดเมนูและโมดูลตามโครงองค์กร | ✅ |
