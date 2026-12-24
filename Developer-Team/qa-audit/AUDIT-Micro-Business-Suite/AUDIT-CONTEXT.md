@@ -1,23 +1,31 @@
 # Audit Context — Core (Micro-Business-Suite) · อัปเดต 2026-12-25
 
-> ตรวจจริงบน deployed ด้วย browser จริง (คลิก/กรอกข้อมูลจริง) · ไม่เดา
+> ตรวจจริงบน deployed ด้วย browser จริง (คลิก/กรอกจริง) · ไม่เดา
 
 ## ระบบ
 - แอป: Core / Micro-Business-Suite — `00-PRODUCTS/Micro-Business-Suite`
 - URL: https://micro-business-suite.vercel.app
-- บัญชีทดสอบ (TEST-DATA-MASTER): U01 `superadmin@exa.example.test` / `Test@EX2601`, U02 `admin.core@exa.example.test` / `Test@EX2602`, U03 `user.core@exa.example.test` / `Test@EX2603`
+- บัญชีทดสอบ: U01 `superadmin@exa.example.test` / `Test@EX2601`, U02 `admin.core@exa.example.test` / `Test@EX2602`, U03 `user.core@exa.example.test` / `Test@EX2603` (TEST-DATA-MASTER)
 
-## สถานะ (ปิดงาน)
-- ✅ P1/P2 ปิด: U01-U03 ล็อกอินได้ และเข้า `/` dashboard ได้ปกติหลัง MBA แก้ DB mapping; `/settings` ได้ตามสิทธิ์ (U03 ถูกบล็อก = ถูกต้อง). Defensive code จัดการ `CompanyMappingError` แล้ว (`00-PRODUCTS/Micro-Business-Suite/app/page.tsx`, `app/settings/page.tsx`, commit `b54433f`).
-- ✅ ทดสอบสร้างข้อมูลจริงผ่าน UI สำเร็จ: contact, category, product, invoice (+preview), quotation (+preview), service, payment, expense
-- ✅ `/help` ฟอร์มกรอกได้
-- ✅ สวีป 80 route มี screenshot ใน `screenshots/` (อ้างอิง `Core-SITEMAP.md`)
+## สถานะล่าสุด (2026-12-25 QA recheck + DEV fix)
+- ✅ สวีป 80 route บน deployed พร้อม screenshot ใหม่ (`screenshots/` อ้างอิง `Core-SITEMAP.md`)
+- ✅ Login U01-U03 / dashboard / settings ตามสิทธิ์ ผ่าน
+- ✅ CRUD จริงผ่าน: contact (สร้าง/แก้ไข), category, product, invoice(+preview), quotation(+preview), service, payment, expense
+- ⚠️ แก้โค้ดแล้ว รอตรวจ deployed:
+  - Contacts create/edit ไม่มี feedback/redirect หลังบันทึก → แก้ `app/contacts/new/page.tsx`, `app/contacts/edit/[id]/EditContactClient.tsx` (replace+refresh ทันที)
+  - Contacts ปุ่มลบ icon-only ไม่ทำงาน → เพิ่ม `deleteContact` + `ContactDeleteButton` (`app/actions/contacts.ts`, `app/contacts/ContactDeleteButton.tsx`, `app/contacts/page.tsx`)
+  - Promotions สร้างแล้วไม่เห็น feedback/รายการชัด → เพิ่ม success/error notice + await reload (`app/promotions/page.tsx`)
+- ⚠️ รอ DB verify (MBA): Branches POST ซ้ำ `QA01` ได้ 409 (ถูกต้องเมื่อซ้ำ) แต่ UI ไม่แสดงรายการชัด — รายงาน `../AUDIT-Micro-Business-Admin/REPORTS/2026-12-25-core-branches-create-409-list-visibility.md`
 
-## หลักฐานสำคัญ
-- Login/dashboard/settings: `_evidence__retest-2026-12-24-U01-*.png`, `_evidence__retest-2026-12-24-U02-*.png`, `_evidence__retest-2026-12-24-U03-*.png`
-- Feature create: `_evidence__contact-*.png`, `_evidence__category-list-shows-created.png`, `_evidence__inventory-product-created.png`, `_evidence__invoice-*.png`, `_evidence__quotation-created-preview.png`, `_evidence__service-created.png`, `_evidence__payment-saved.png`, `_evidence__expense-created.png`
+## หลักฐานบั๊ก
+- `_evidence__contact-new-after-save-still-on-form.png`
+- `_evidence__contact-edit-after-save-still-on-form.png`
+- `_evidence__contact-list-shows-new-customer.png`
+- `_evidence__contact-delete-click-no-effect.png`
+- `_evidence__promotion-create-attempt.png`
+- `_evidence__branch-create-500-recheck.png`
+- `_evidence__branch-retest-409-not-listed.png`
 
-## ไฟล์อ้างอิง
-- `Core-SITEMAP.md` (80 route + สถานะ)
-- `Core-UX-ACCEPTANCE-2026-12-21.md` (ผลตรวจรับ)
-- `screenshots/` (หลักฐาน)
+## กติกา
+- ทำตาม `AGENTS.md` โฟลเดอร์นี้
+- ห้าม push/ห้ามแตะ DB/ห้ามแก้ secret; ปัญหา DB แจ้ง `../AUDIT-Micro-Business-Admin/REPORTS/`
