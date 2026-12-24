@@ -12,9 +12,9 @@
 ## Phase 1 — ความเสี่ยงต่ำ ทำก่อน (เอกสาร/env/ไฟล์สำรอง)
 | # | งาน | วิธีตรวจปิดงาน | อนุมัติ |
 |---|---|---|---|
-| 1.1 | ตั้ง `sslmode=require` ใน DATABASE_URL ทุก repo | check script ยืนยันทุกไฟล์ + login probe ผ่าน | เจ้าของตั้ง env ใน Vercel |
+| 1.1 | ตั้ง `sslmode=require` ใน DATABASE_URL ทุก repo | ✅ `.env.example` ทุก repo มี/เติมครบแล้ว (ตรวจ 2026-12-25) · ⏳ ค่า env จริงใน Vercel รอเจ้าของเติม `?sslmode=require` | เจ้าของตั้ง env ใน Vercel |
 | 1.2 | Backup ถาวรต้อง redact (password_hash, totp_secret, bridge_key_enc, token) | ใช้กฎ redact ตอน dump เก็บถาวร; ไฟล์ sync ชั่วคราวลบหลังใช้ | MBA (TOTP สำหรับการตั้ง process) |
-| 1.3 | ตาราง audit การซิงค์/แก้ DB (`mba_audit_log`) + ให้สคริปต์เขียน log ทุกครั้ง | มีแถว log ทุกรอบ sync + ตารางอยู่ใน docker mirror | TOTP |
+| 1.3 | ตาราง audit การซิงค์/แก้ DB (`mba_audit_log`) + ให้สคริปต์เขียน log ทุกรอบ sync | ✅ สร้างตารางบน Neon แล้ว + sync script เขียน log จริง (ตรวจแถว log แล้ว) | TOTP (ทำแล้ว 2026-12-25) |
 
 ## Phase 2 — วัดผลก่อนแก้ (หลักฐาน)
 | # | งาน | วิธีตรวจปิดงาน | อนุมัติ |
