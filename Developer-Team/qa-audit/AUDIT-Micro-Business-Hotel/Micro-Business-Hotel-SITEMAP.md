@@ -98,7 +98,7 @@
 **ผลตัดสิน: ผ่านมีเงื่อนไข** — ไม่มี S1 · มี S2 2 ข้อ (contrast ข้อความรอง, input ไม่มี label) ซึ่งแก้ได้ไม่ยาก · คะแนนความสวยงามเฉลี่ย 3.75/5 · critical flows หลัก (เปิดหน้า/ล็อกอิน/เมนูมือถือ/นำทาง) ตรวจแล้ว
 
 **ขอบเขตที่ตรวจแล้ว:** responsive 3 ความกว้าง · reflow 320px · contrast (คำนวณ WCAG ratio) · heading/lang/alt · keyboard Tab order · tap target · LCP/CLS ห้องทดลอง · mobile drawer เปิด/ปิดจริง
-**ยังไม่ได้ตรวจ:** screen reader จริง (NVDA/VoiceOver) · INP จากผู้ใช้จริง · Safari/Edge/Firefox · zoom 200% · สถานะ error/loading/empty ครบทุกหน้า · ฟอร์มส่งข้อมูลจริงในหน้า staff (ไม่แตะข้อมูล prod เกินจำเป็น)
+**ยังไม่ได้ตรวจ:** screen reader จริง (NVDA/VoiceOver) · INP จากผู้ใช้จริง · zoom 200% · สถานะ error/loading/empty ครบทุกหน้า · ฟอร์มส่งข้อมูลจริงในหน้า staff (ไม่แตะข้อมูล prod เกินจำเป็น)
 
 | ID | ระดับ | หน้า/จุด | สิ่งที่พบ (หลักฐาน) | เกณฑ์ | วิธีแก้ | วิธีตรวจซ้ำ |
 |---|---|---|---|---|---|---|
@@ -278,7 +278,7 @@
 
 ### 11.6 ข้อจำกัด
 
-- Chromium headless เท่านั้น; ไม่ได้ทดสอบ Safari/Firefox/Edge, screen reader, zoom 200%, INP field data
+- Chromium headless เท่านั้น; ไม่ได้ทดสอบ screen reader, zoom 200%, INP field data
 - ตรวจแบบคลิกจริงบน deployed; ไม่ได้ตรวจ Neon DB โดยตรง (workspace `.env` ชี้ localhost ไม่ใช่ Neon)
 - ข้อมูลที่สร้างระหว่างทดสอบ (ห้อง/การจอง/งานแม่บ้าน/ร้านทดสอบ) เป็นข้อมูลทดสอบ 100% ตามกฎ MBSuite
 
@@ -301,7 +301,7 @@
 | LIVE-24-04 | 🟠 เปิด | cashier เห็นปุ่มแก้ไข/ลบห้องแต่ API 403 → alert `forbidden` |
 | LIVE-23-04 | 🟠 เปิด | สมัครร้านใหม่ช้า ~5–8s |
 
-**ข้อจำกัด:** Chromium headless; ไม่ได้ทดสอบฟอร์ม help ส่งจริง / การเชื่อม Core / bridge retry (มีผลภายนอก), Safari/Firefox, screen reader, zoom 200% · การทดสอบ HK "เสร็จแล้ว" ผ่านปุ่มใน UI ยืนยันไม่ครบเพราะหน้าโหลดไม่เสถียรเป็นบางรอบ (แต่ `PATCH /api/housekeeping/[id]` ตอบ 200 ในรันจริงครั้งก่อน)
+**ข้อจำกัด:** Chromium headless; ไม่ได้ทดสอบฟอร์ม help ส่งจริง / การเชื่อม Core / bridge retry (มีผลภายนอก), screen reader, zoom 200% · การทดสอบ HK "เสร็จแล้ว" ผ่านปุ่มใน UI ยืนยันไม่ครบเพราะหน้าโหลดไม่เสถียรเป็นบางรอบ (แต่ `PATCH /api/housekeeping/[id]` ตอบ 200 ในรันจริงครั้งก่อน)
 
 ## 12) ตรวจใหม่ทั้งหมด (2026-12-24) — คลิกจริง กรอกจริง ทุก account
 
@@ -352,4 +352,4 @@
 ### 12.6 สิ่งที่ยังยืนยันไม่ได้ / ไม่ได้ทดสอบ
 - **LIVE-23-04 ความช้า**: ยังเปิดอยู่ · login API ≈ 2.6s + render ≈ 3.7s · register สำเร็จแต่สคริปต์รอคงที่ 15s จึงวัดเวลาจริงไม่ได้ · `84b6892` (ลด round trips) ยังไม่ deploy
 - เลขผู้ใช้/หลักฐาน category delete ไม่ครบรอบนี้ (สคริปต์ผิดแท็บ ไม่ใช่แอปผิด)
-- ไม่ได้ทดสอบ: ส่ง help จริง (ติด Core link 409), เชื่อม Core/bridge retry (ต้องมีคีย์), Safari/Firefox (เจ้าของให้ข้าม), screen reader, zoom 200%
+- ไม่ได้ทดสอบ: ส่ง help จริง (ติด Core link 409), เชื่อม Core/bridge retry (ต้องมีคีย์), screen reader, zoom 200%

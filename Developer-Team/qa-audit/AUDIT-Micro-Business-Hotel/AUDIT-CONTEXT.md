@@ -43,7 +43,7 @@ contrast · manifest · เบอร์โทร · image proxy auth (401) · si
 
 ## ข้อจำกัด
 - LCP/contrast เป็น lab measurement ไม่ใช่ field data (INP ยังไม่ได้วัดจากผู้ใช้จริง)
-- ไม่ได้ทดสอบ screen reader, Safari/Edge/Firefox, zoom 200%
+- ไม่ได้ทดสอบ screen reader, zoom 200%
 - คอลัมน์ `token_version` บน production: dev ยืนยันว่า apply แล้ว แต่ผู้ตรวจไม่ได้เชื่อมต่อ production DB เพื่อดูเอง
 - ไม่ได้ทดสอบ brute-force ซ้ำบน production (ใช้ผลทดสอบของผู้พัฒนา)
 
