@@ -333,8 +333,8 @@ dashboard · server · kitchen · cashier · tables · bills/merge · products �
 
 **7) สรุปปัญหา**
 - ไม่พบหน้า crash / error ใหม่ในรอบนี้
-- ยังเปิด: **FNB-21-08** ข้อความกฎหมายซ้ำ “บริษัท บริษัท …” (`lib/legal-content.ts:25,101`) — ยังไม่แก้โค้ด
-- FNB-21-06 / FNB-21-07 = PASS แล้ว (округก่อน)
+- **FNB-21-08** ✅ ปิดแล้ว (FNB commit `d150da7`, deployed) — ตรวจ deployed `/terms` `/privacy` ไม่พบ "บริษัท บริษัท" ซ้ำ (โค้ดปัจจุบัน `lib/legal-content.ts:25,101` ถูกต้อง)
+- FNB-21-06 / FNB-21-07 = PASS แล้ว
 - หมายเหตุ: `/menu/97a04553?t=test` (token อ้างอิงเดิม) แทนด้วย `menu__bf5f1ae6.png` ที่เปิดจาก QR token จริงของร้าน RFAABCX
 
 ### รอบ 10 (2026-12-24) — ปิด FNB-21-06/07/08 หลัง DB + deploy
