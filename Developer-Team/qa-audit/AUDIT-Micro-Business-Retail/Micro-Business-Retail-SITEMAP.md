@@ -100,22 +100,44 @@
 | RETAIL-UX-06 | S3 Minor | ไม่มี rail 72px ที่ 768px | — | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) |
 | ENV note | ℹ️ | local ไม่ตั้งค่า MBA license → แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" (พฤติกรรมตาม env) | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
 
-## 4.2) รีเทสต์ 2026-12-24 หลังอัปเดตข้อมูล (local dev)
+## 4.2) ตรวจสอบเต็ม 2026-12-24 (ทุกบัญชี / ทุกฟีเจอร์ / คลิกจริง กรอกจริง / local dev)
 
-> บริบท: Playwright Chromium 390x844 · `http://localhost:3106` · DB `mbs_master_test` (มียอด/บิลสะสมจากการทดสอบ) · บัญชี master U13/U14/U20
-> ผล: **21/21 ข้อผ่าน** ไม่มี ISSUE
+> บริบท: Playwright Chromium 390x844 (browser จริง) · `http://localhost:3106` · DB `mbs_master_test` @ 127.0.0.1:54329
+> บัญชี (TEST-DATA-MASTER): U13 admin `owner.retail@exc.example.test/RTCCAAX`, U14 staff `staff.retail@exc.example.test/RTCCAAX`, U20 admin standalone `owner.retail.standalone@exu.example.test/RTUAAAX`
 
-| การกระทำ | ผล | หลักฐาน |
-|---|---|---|
-| เปิด public 7 หน้า | ✅ 200 ทุกหน้า | `retest-home/login/register/terms/privacy/legal/help.png` |
-| ล็อกอิน U13 (RTCCAAX) / U14 (RTCCAAX) / U20 (RTUAAAX) | ✅ ผ่านทั้ง 3 | `retest-login-U13.png`, `retest-login-U14.png`, `retest-login-U20.png` |
-| ทางลัด dashboard 4 จุด | ✅ สูง 44px | `retest-staff-dashboard.png` |
-| ฟอร์มเพิ่มสินค้า | ✅ มี label ครบ 9 ช่อง, เพิ่มสินค้าจริงสำเร็จ | `retest-staff-products-form.png`, `retest-staff-products-after-add.png` |
-| ฟอร์มบันทึกสต็อก | ✅ มี label ครบ | `retest-staff-stock-form.png` |
-| POS ชำระเงิน | ✅ modal ยืนยันก่อนตัดบิล + ปุ่มเปิดใบเสร็จหลังชำระ | `retest-staff-pos-confirm-modal.png`, `retest-staff-pos-after-pay.png` |
-| เปิดใบเสร็จจากรายงาน | ✅ | `retest-receipt-8f79fad7.png`, `retest-staff-reports.png` |
-| แท็บตั้งค่า 3 แท็บ | ✅ สลับได้ | `retest-staff-settings-*.png` |
-| ตรวจ DB | ✅ ledger ไม่มียอดติดลบ (query สต็อกคงเหลือ < 0 = ไม่มีแถว) | — |
+### Login ทุกบัญชี (กรอกจริง)
+| บัญชี | รหัสร้าน | บทบาท | ผล | หลักฐาน |
+|---|---|---|---|---|
+| U13 | RTCCAAX | admin | ✅ ผ่าน → /staff/dashboard | `full-login-U13-filled.png`, `full-login-U13-result.png` |
+| U14 | RTCCAAX | staff | ✅ ผ่าน → /staff/dashboard (เมนูจำกัด) | `full-login-U14-filled.png`, `full-login-U14-result.png`, `full-U14-dashboard.png` |
+| U20 | RTUAAAX | admin (standalone) | ✅ ผ่าน → /staff/dashboard | `full-login-U20-filled.png`, `full-login-U20-result.png`, `full-U20-dashboard.png` |
+
+### ตรวจสิทธิ์ตามบทบาท (U14 staff)
+- เมนูที่เห็น: dashboard/pos/stock/reports (+help/terms/legal/privacy) — **ไม่มี** products/promotions/users/settings ✅ (`full-U14-dashboard.png`)
+- เปิด POS ได้ ✅ (`full-U14-pos.png`), เปิด Stock ได้ ✅ (`full-U14-stock.png`)
+- พยายามเข้า `/staff/settings` → ถูกพาไป `/staff/dashboard` (block) ✅ (`full-U14-settings-attempt.png`)
+
+### U13 admin — ทดสอบทุกฟีเจอร์ (คลิก/กรอกจริง)
+| ฟีเจอร์ | การกระทำจริง | ผล | หลักฐาน |
+|---|---|---|---|
+| Public pages | เปิด / /login /register /terms /privacy /legal /help | ✅ 200 ทุกหน้า | `full-home/login/register/terms/privacy/legal/help.png` |
+| Dashboard | เปิดภาพรวม | ✅ | `full-U13-dashboard.png` |
+| Settings-หมวดหมู่ | กรอก “หมวดทดสอบเต็ม” กดเพิ่ม | ✅ เพิ่มสำเร็จ | `full-U13-settings-cat-added.png` |
+| Settings-ข้อมูลร้าน | เปิดแท็บ กรอก/บันทึก | ✅ บันทึกได้ | `full-U13-settings-shop.png`, `full-U13-settings-shop-saved.png` |
+| Settings-Core | เปิดแท็บ | ✅ | `full-U13-settings-core.png` |
+| Settings-License | เปิดแท็บ | ✅ (env local ไม่มี MBA license = แสดงตรวจสอบไม่ได้ชั่วคราว ตาม env) | `full-U13-settings-license.png` |
+| Products | เปิดฟอร์มเพิ่มสินค้า กรอกจริง (ชื่อ/SKU/บาร์โค้ด/ราคา/ต้นทุน/หน่วย/จุดสั่งซื้อ/หมวด) บันทึก | ✅ สินค้า “กาแฟกระป๋อง” แสดงในรายการ | `full-U13-product-form-filled.png`, `full-U13-product-added.png` |
+| Stock | เปิด modal บันทึกการเคลื่อนไหว (รับเข้า) กรอกจำนวน 30 บันทึก | ✅ คงเหลืออัปเดต | `full-U13-stock-modal-coffee.png`, `full-U13-stock-receive-filled.png`, `full-U13-stock-received.png` |
+| POS | เลือกสินค้าเข้าตะกร้า กดชำระเงิน → modal ยืนยัน → ยืนยันรับเงิน | ✅ ตัดบิลสำเร็จ + ปุ่ม “เปิดใบเสร็จ” | `full-U13-pos-cart.png`, `full-U13-pos-confirm.png`, `full-U13-pos-paid.png` |
+| Reports + Receipt | เปิดรายงาน เปิดใบเสร็จ | ✅ ใบเสร็จแสดง | `full-U13-reports.png`, `full-U13-receipt.png` |
+| Promotions | เปิดฟอร์ม สร้างโปรโมชัน กรอก+บันทึก | ✅ | `full-U13-promotion-form.png`, `full-U13-promotion-saved.png` |
+| Users | เปิดหน้าพนักงาน | ✅ | `full-U13-users.png` |
+
+### U20 standalone — smoke
+- dashboard/products/pos/settings เปิดได้ ✅ (`full-U20-products.png`, `full-U20-pos.png`, `full-U20-settings.png`)
+
+### ปัญหา DB
+- **ไม่พบปัญหา DB** ระหว่างการทดสอบ (ไม่มี error relation/column/prisma/P20xx/connection บน UI; flow บันทึก/อ่านข้อมูลทำงาน)
 
 ## 5) 3 หน้าที่สำคัญ (เงื่อนไขเพิ่มเติม) — Terms / Privacy / Help
 
