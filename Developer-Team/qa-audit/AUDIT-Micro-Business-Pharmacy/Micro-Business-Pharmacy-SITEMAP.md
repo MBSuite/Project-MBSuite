@@ -232,9 +232,7 @@
 ### ปัญหาที่พบ + สถานะ
 | ID | ปัญหา | ระดับ | สถานะ |
 |---|---|---|---|
-| PHARM-24-01 | หน้า staff ไม่ตรวจ role ระดับหน้า: cashier เปิด `/staff/users`, `/staff/settings`, `/staff/products`, `/staff/reports` ด้วย URL ได้; pharmacist เปิด `/staff/users`, `/staff/settings`, `/staff/pos` ได้ (API ยังกันอยู่) | 🔴 | ✅ แก้แล้ว `83255ab` (proxy role gate; ทดสอบ local แล้ว) |
-| PHARM-24-02 | รายงาน default ช่วงวันใช้ UTC → หลังเที่ยงคืนถึง 07:00 น. แสดงของเมื่อวานและซ่อนยอดขายวันนี้ | 🟠 | ✅ แก้แล้ว `83255ab` (Asia/Bangkok; ทดสอบ local เห็นยอดวันนี้) |
-| PHARM-24-03 | หน้า `/staff/products` ใช้เวลาโหลด > 2s (จับภาพแรกเจอ "กำลังโหลด...") | 🟠 | เปิดอยู่ (latency) |
+| PHARM-24-03 | หน้า `/staff/products` ใช้เวลาโหลด > 2s (จับภาพแรกเจอ "กำลังโหลด...") เพราะยิง 2 request แยก (`/api/categories` + `/api/products`) = 2x auth DB roundtrip | 🟠 | ✅ แก้แล้ว (local commit ใน Pharmacy repo): รวมเป็น request เดียว `GET /api/products?include=categories` + หน้าโหลดครั้งเดียว; ตรวจ local แล้วโหลดสำเร็จเห็นสินค้าครบ 8 รายการ (ไม่ค้าง "กำลังโหลด...") — ต้อง deploy ถึงจะมีผลบน deployed |
 | PHARM-24-04 | ตารางล็อตยา: `role=region` + aria-label มีจริงบน deployed | ✅ | ปิดแล้ว |
 
 ### หมายเหตุ
