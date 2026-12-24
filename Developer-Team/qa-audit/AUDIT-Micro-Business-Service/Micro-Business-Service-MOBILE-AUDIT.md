@@ -6,8 +6,9 @@
 
 ## ผลตัดสิน (สถานะล่าสุด)
 
-- ✅ แก้แล้ว/ยืนยันแล้ว: SVC-M-01, SVC-M-02, SVC-M-03, SVC-M-04, SVC-M-05 (บางส่วน), SVC-M-06, SVC-M-07, SVC-M-08, SVC-M-09, SVC-M-10
-- ⚠️ ค้างจริง: ไม่มี (ที่เหลือเป็นการ deploy/retest บน deployed)
+- ✅ ยืนยัน deployed แล้ว: SVC-M-01 (ลิงก์ dashboard 44px), SVC-M-03, SVC-M-04 (theme-color/viewport-fit), SVC-M-06, SVC-M-07, SVC-M-10
+- ✅ แก้ในโค้ด local (รอ deploy/retest): SVC-M-02 (ตาราง a11y wrapper), SVC-M-05 (safe-area top header/bottom), SVC-M-08 (text-wrap), SVC-M-09 (`text-xs` ยังเห็นบน deployed ใน shell → commit `e0022aa` ยังไม่สะท้อน)
+- ⚠️ ค้างจริง: ไม่มีบั๊กโค้ดใหม่; ที่เหลือคือ deploy ให้ครบ commit ล่าสุด + รีเทสบน deployed
 - หมายเหตุ: รายการที่ระบุ "แก้ในโค้ด local รอ deploy/retest" = โค้ดแก้แล้ว (commit local) แต่ยังต้องรีเทสบน deployed จริงหลัง deploy
 
 ## ขอบเขตที่ตรวจ
@@ -48,18 +49,18 @@
 
 | ID | ระดับ | สถานะล่าสุด | หมายเหตุ |
 |---|---|---|---|
-| SVC-M-01 | S2 Major | ✅ แก้แล้ว (local, รอ deploy/retest) | touch target rule + dashboard links min-h-11 |
-| SVC-M-02 | S2 Major | ✅ แก้แล้ว (local, รอ deploy/retest) | ตาราง bookings/contracts มี `tabIndex/role/aria-label` |
+| SVC-M-01 | S2 Major | ✅ ยืนยัน deployed | dashboard links วัด 44px สูงบน deployed (390px) |
+| SVC-M-02 | S2 Major | ✅ แก้ในโค้ด (ต้องยืนยัน deployed บนหน้าที่มีตาราง) | bookings/contracts ใส่ `tabIndex/role/aria-label` แล้ว; หน้าว่างบน deployed ไม่มีตารางให้วัด |
 | SVC-M-03 | S3 Minor | ✅ แก้แล้ว | ESC ปิด drawer (ยืนยัน deployed 2026-12-23) |
-| SVC-M-04 | S3 Minor | ✅ แก้แล้ว (local, รอ deploy/retest) | เพิ่ม meta theme-color |
-| SVC-M-05 | S3 Minor | ✅ แก้บางส่วน (local, รอ deploy/retest) | viewport-fit=cover + safe-area bottom/left/right |
+| SVC-M-04 | S3 Minor | ✅ ยืนยัน deployed | `meta theme-color=#171717`, `viewport-fit=cover` เห็นบน deployed |
+| SVC-M-05 | S3 Minor | ⚠️ บางส่วน (รอ deploy เต็ม) | viewport-fit=cover deployed แล้ว; safe-area top header อยู่ใน commit `e0022aa` (ยังไม่สะท้อนบน deployed) |
 | SVC-M-06 | S4 Polish | ✅ แก้แล้ว | `100dvh` |
 | SVC-M-07 | S4 Polish | ✅ แก้แล้ว | prefers-reduced-motion |
-| SVC-M-08 | S4 Polish | ✅ แก้แล้ว (local, รอ deploy/retest) | text-wrap balance/pretty |
-| SVC-M-09 | S3 Minor | ✅ แก้แล้ว (local, รอ deploy/retest) | เปลี่ยน `text-xs` (12px) เป็น `text-[13px]` ในหน้า staff/public หลัก |
+| SVC-M-08 | S4 Polish | ✅ แก้ในโค้ด (รอ deploy/retest) | อยู่ใน commit local; ต้องยืนยันหลัง deploy |
+| SVC-M-09 | S3 Minor | ⚠️ แก้ในโค้ดแต่ยังไม่ขึ้น deployed | `e0022aa` แก้แล้ว แต่ deployed ยังเห็น `text-xs` ใน shell (Suite/role/avatar) |
 | SVC-M-10 | S2 Major | ✅ แก้แล้ว | Terms/Privacy/Legal/Help ใน sidebar (ยืนยัน deployed 2026-12-23) |
 
 ## งานค้างจริง
 
-- ไม่มีบั๊กที่ยังไม่แก้ในโค้ดจากรายการ SVC-M-01..M-10
-- คงค้าง: **รีเทสบน deployed หลัง deploy** (SVC-M-01, M-02, M-04, M-05, M-08, M-09 และการวัดจริง)
+- Deploy ให้ครบ commit ล่าสุด (`e0022aa` ยังไม่สะท้อนบน deployed จากการตรวจจริง) แล้วรีเทส SVC-M-02/05/08/09
+- รีเทสหน้างานที่มีตารางข้อมูลจริง เพื่อยืนยัน SVC-M-02 บน deployed

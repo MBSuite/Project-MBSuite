@@ -99,13 +99,13 @@
 
 | ประเด็น | สถานะ | หลักฐาน |
 |---|---|---|
-| CSP | ⚠️ แก้ในโค้ด local (รอ deploy/retest) | เพิ่ม CSP baseline ใน `next.config.ts` (`17ea5a9`); ตรวจ local ไม่มี console violation |
+| CSP | ✅ ยืนยัน deployed (2026-12-25) | เห็น CSP header บน deployed จริง (baseline policy ครบ) |
 | Register rate limit | ⚠️ โค้ดเป็น DB-backed แล้ว (รอ deploy/retest) | `lib/rate-limit.ts` ใช้ Postgres shared store `mbs_service_rate_limits` + fallback in-memory เมื่อ DB ล่ม; login ใช้ `mbs_service_login_rate_limits` (`00a7081`) |
 | Email verification / reset password | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | ยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด ห้ามถามซ้ำ |
 | Session revocation | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | รอเทสผ่านหมดถึงทำ |
 | XFF spoofing | ⚠️ ปรับโค้ดแล้ว (รอยืนยันบน deployed) | `getClientIp()` prefer platform headers / ไม่ใช้ hop แรก |
 | CSRF token / Origin check | ❓ ยังไม่ได้ทดสอบสด | ไม่ได้ยิงทดสอบ cross-origin; cookie ที่ออกแบบเป็น SameSite=Lax |
-| API Cache-Control (`/api/auth/me`) | ⚠️ แก้ในโค้ด local (รอ deploy/retest) | ตั้ง `no-store, max-age=0` ในโค้ด |
+| API Cache-Control (`/api/auth/me`) | ✅ ยืนยัน deployed (2026-12-25) | fetch `/api/auth/me` ได้ `cache-control: no-store, max-age=0` |
 | Bridge key secret แยกจาก SESSION_SECRET | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึง env/DB ภายใน |
 | จำกัดความยาวฟิลด์ | ⚠️ แก้แล้วบางส่วน (local, รอ deploy/retest) | เพิ่ม max length ใน booking/contracts/products/users/login schemas |
 | ข้อดีเดิม | ✅ ยังผ่าน | tenant scoping, upload validation, headers หลัก, auth/session design |
