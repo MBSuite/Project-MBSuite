@@ -187,7 +187,7 @@
 | Account (TEST-DATA-MASTER) | shopCode | ผลล็อกอิน | หมายเหตุ |
 |---|---|---|---|
 | U18 `owner.service@exu.example.test` / `Test@EX2618` | `RSUAAAX` (S09) | ✅ สำเร็จ | เข้า `/staff/dashboard` ได้ |
-| U18 same email | `RSUBBBX` (S10) | ❌ ไม่สำเร็จ (401 `อีเมลหรือรหัสผ่านไม่ถูกต้อง`) | **ประเด็นข้อมูล/DB** — หยุดและส่งรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` |
+| U18 same email | `RSUBBBX` (S10) | ❌ ยังไม่สำเร็จ (401 `อีเมลหรือรหัสผ่านไม่ถูกต้อง`) | **ประเด็นข้อมูล/DB** — รีเทสหลัง "อัพเดทแล้ว" 2026-12-24 ยังล้มเหลือเหมือนเดิม (401). หยุดและอัปเดตรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` · หลักฐาน: [retest-filled](screenshots/retest24-U18-RSUBBBX-login-filled.png) · [retest-after](screenshots/retest24-U18-RSUBBBX-after-login.png) |
 
 ### ผลตรวจฟีเจอร์ (U18 / RSUAAAX — คลิก/กรอกจริง)
 

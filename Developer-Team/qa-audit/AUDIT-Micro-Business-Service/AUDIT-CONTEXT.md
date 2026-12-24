@@ -146,5 +146,6 @@
 - ทดสอบทุก account Service ตาม `TEST-DATA-MASTER.md` ผ่าน UI จริงบน deployed
 - U18 / `RSUAAAX` (S09): login + ทุกฟีเจอร์หลักผ่าน (dashboard/bookings/contracts/reminders/products/users/settings/category/help/legal/logout) หลักฐาน `screenshots/sweep-u18-*.png`
 - U18 / `RSUBBBX` (S10, same owner email): **login ไม่ผ่าน 401** (คาด data/DB ไม่ตรง master) → หยุดและส่งรายงาน MBA: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/SERVICE-S10-LOGIN-DB-HANDOFF-2026-12-24.md` (commit แยก)
+- **รีเทส 2026-12-24 หลัง "อัพเดทแล้ว":** S10 (`RSUBBBX`) ยัง login ไม่ผ่าน (API 401 เหมือนเดิม) หลักฐาน `screenshots/retest24-U18-RSUBBBX-login-filled.png`, `retest24-U18-RSUBBBX-after-login.png` → อัปเดตรายงาน MBA แล้ว หยุดตามกฎ DB
 
 

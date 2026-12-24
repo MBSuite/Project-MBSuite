@@ -11,13 +11,21 @@
 - S10 (master ระบุ owner คนเดียวกัน): `owner.service@exu.example.test` / `Test@EX2618` / shopCode `RSUBBBX` → **ล็อกอินไม่สำเร็จ**
 
 ## หลักฐาน (browser จริง)
+
+### รอบแรก (2026-12-24 sweep)
 - หน้า login กรอก RSUBBBX: `Developer-Team/qa-audit/AUDIT-Micro-Business-Service/screenshots/sweep-U18-RSUBBBX-login-filled.png`
 - หลังกดเข้าสู่ระบบ: `Developer-Team/qa-audit/AUDIT-Micro-Business-Service/screenshots/sweep-U18-RSUBBBX-after-login.png`
 - API response (จับจาก browser): `HTTP 401` body `{"error":"อีเมลหรือรหัสผ่านไม่ถูกต้อง"}`
 
+### รีเทสหลัง "อัพเดทแล้ว" (2026-12-24)
+- หน้า login กรอก RSUBBBX: `Developer-Team/qa-audit/AUDIT-Micro-Business-Service/screenshots/retest24-U18-RSUBBBX-login-filled.png`
+- หลังกดเข้าสู่ระบบ: `Developer-Team/qa-audit/AUDIT-Micro-Business-Service/screenshots/retest24-U18-RSUBBBX-after-login.png`
+- API response (จับจาก browser): `HTTP 401` body `{"error":"อีเมลหรือรหัสผ่านไม่ถูกต้อง"}`
+- ผล: **ยังล็อกอินไม่ได้เหมือนเดิม** (หน้าเว็บค้างที่ `/login`)
+
 ## การวิเคราะห์เบื้องต้น
 - ไม่ใช่ปัญหา frontend เดิม (U18/RSUAAAX ล็อกอินผ่านได้ในรอบเดียวกัน)
-- เป็นไปได้ว่า shop `RSUBBBX` (S10 "บริการซ่อมแอร์ standalone") หรือ mapping user↔shop ยังไม่ถูก seed ใน DB deployed ตาม `TEST-DATA-MASTER.md` ข้อ 3/4
+- เป็นไปได้ว่า shop `RSUBBBX` (S10 "บริการซ่อมแอร์ standalone") หรือ mapping user↔shop ยังไม่ถูก seed/ผูกใน DB deployed ตาม `TEST-DATA-MASTER.md` ข้อ 3/4
 - เนื่องจากเป็นประเด็นข้อมูล/DB จึงหยุดการทดสอบ account S10 และรายงานให้ MBA ตามคำสั่ง
 
 ## สิ่งที่ต้องการจาก MBA
