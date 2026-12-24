@@ -39,3 +39,8 @@
 
 - ดูสถานะล่าสุดใน 3 ไฟล์หลัก + `AUDIT-CONTEXT.md`
 - ไฟล์ `RESOLUTION-*` / handoff ที่ปิดแล้วให้ลบทิ้ง (อย่าให้กองค้าง) เว้นแต่ยังมีงานค้างจริง
+
+## กฎส่งต่อรายงาน (บังคับ)
+
+- ถ้าตรวจแล้วพบงานที่ต้องแก้ **ฐานข้อมูล (DB) หรือ LICENSE หลัก** → ให้เขียน REPORT ไปที่ `/home/neon13/workspaces/employee1/MBSuite/Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS/` เท่านั้น **ห้ามแก้ DB เองเด็ดขาด**
+- ถ้าเป็นเรื่องเกี่ยวกับ **Core / KEY / เฟรนไชส์** → ให้ส่ง REPORT ไปที่ `/home/neon13/workspaces/employee1/MBSuite/Developer-Team/qa-audit/AUDIT-Micro-Business-Suite/REPORTS/` ให้ **Core จัดการเอง และ Core เป็นคนตัดสิน**
