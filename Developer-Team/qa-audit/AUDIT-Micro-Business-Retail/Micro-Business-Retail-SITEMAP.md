@@ -1,6 +1,6 @@
 # Site Map ละเอียด — Micro-Business-Retail
 
-> รีวิวล่าสุด (คลิกจริง/กรอกจริง): 2026-12-23 · Playwright browser จริง (Chromium headless) viewport 390x844 · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329) · หลักฐานภาพใหม่: `screenshots/<route>.png` (ลบภาพเก่าแล้วถ่ายใหม่ครบ)
+> รีวิจำล่าสุด (คลิกจริง/กรอกจริง): 2026-12-24 · Playwright browser จริง (Chromium headless) viewport 390x844 (ตรวจ overflow ที่ 320/390/768/1280) · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329) · หลักฐานภาพใหม่: `screenshots/<route>.png` (ลบภาพเก่าแล้วถ่ายใหม่ครบ)
 > รอบก่อนหน้า: 2026-12-21 ตรวจด้วย browser 390/768/1280 ที่ `localhost:3011` (db `mbs-retail-dev-pg` port 54332) บัญชี `admin@retail.local` — เก็บเป็นบริบทประวัติด้านล่าง
 > หมายเหตุ: เป็นการตรวจบน local dev ไม่ใช่ deployed Vercel — ยังไม่ถือว่าผ่านบน production จนกว่าจะคลิกยืนยันที่ deployed
 
@@ -341,3 +341,27 @@
 
 **ที่ Dev แก้แล้ว (รีเทสต์ผ่าน):** sidebar มี Terms/Privacy/Legal/Help ครบ · ข้อมูลนิติบุคคลใน Terms/Privacy/Legal · Help มีช่องทางติดต่อและฟอร์มแจ้งปัญหา · drawer focus trap/Escape · contrast ผ่าน AA ทุกหน้าที่ตรวจ · touch 44px บนจอสัมผัส (ปุ่ม/input) · upload magic bytes · image content allowlist · shared login rate limit (DB) · manifest PWA
 **ค้างจริง:** image proxy tenant authorization · JWT revoke · CSP เต็มรูปแบบ · anchor 20px · PWA icons · production `mbs_retail_rate_limits` table (ต้อง TOTP)
+
+## 10) PROMO-01 (โปรโมชันใช้กับ total ของบิล) / CART-OVERSELL-01 (กันตะกร้าเกินสต็อก) — แก้ไขและผลทดสอบ 2026-12-24
+
+### สาเหตุที่พบ (จากการทดสอบมนุษย์)
+- **โปรโมชัน:** สร้าง/จัดการโปรโมชันได้ (รายการใน `/staff/promotions`) แต่ **ยอดรวมของตะกร้า ยืนยัน และใบเสร็จยังไม่รวมส่วนลด** (order total = ผลรวมราคาขั้นสินค้า) → โปรโมชันเป็นแค่รายการ ไม่มีผลต่อยอดขาย
+- **ตะกร้า:** กด `+` ของรายการในตะกร้าได้จนกว่าจะเกิน on-hand (เช่น สต็อกจริง 4 ขวด แต่ qty ขยายไป 5+) — backend บล็อกตอน checkout ด้วย error "สต็อก...ไม่เพียงพอ" แต่พนักงานต้องย้อนกลับแก้ตะกร้าหน้าเคาน์เตอร์ (ประสบการณ์ไม่ใช่มืออาชีพ)
+
+### การแก้ไข (Retail repo)
+- `lib/promotions.ts` (ใหม่): pure `computePromotion(subtotalCents, promos)` — เอาโปรโมชันที่ช่วงวันถูกต้องมาเลือกโปรโมชันที่ให้ออกด้วยมากที่สุด (percent → ตีราคาจำนวนรวม; amount → ลดจำนวนเงินลงจากยอดรวม) คำนวณเป็น integer cents
+- `lib/promotions-server.ts` (ใหม่): `findApplicablePromotions(companyId)` — โปรโมชันที่ `active = true` และช่วงวันถูกต้อง
+- `app/api/promotions/active/route.ts` (ใหม่): staff-readable (staff/admin) list ของโปรโมชันที่ใช้ได้ตอนนี้ (POS ใช้ดู; การจัดการเพิ่ม/แก้ไข/ลบยัง admin-only ที่ `/api/promotions`)
+- `app/api/orders/route.ts`: หลังรวม subtotal จากรายการแล้วห้ามโปรโมชัน → total ของออเดอร์ = subtotal − ส่วนลด (best single promo)
+- `app/staff/pos/page.tsx`: โหลด `/api/promotions/active`; แสดง "ส่วนลดโปรโมชัน ..." ก่อน "รวม" และใน modal ยืนยัน; รวม/ยอดยืนยันใช้ total หลังห้าม (ต้องตรงกับ order total จาก server)
+- `app/staff/promotions/page.tsx`: แก้ข้อความ intro ที่เดิมบอก "ยังไม่ผูกคำนวณยอดขายอัตโนมัติ"
+- กันตะกร้าเกินสต็อก: ปุ่ม `+` ของตะกร้า (แถวตะกร้า) ตรวจกับ on-hand ของสินค้าที่ `trackStock`; ถ้า `qty + 1 > onHand` จะแสดงข้อความ `"X" ไม่เพียงพอ (มี Y <หน่วย>)` และไม่เพิ่ม
+
+### ผลทดสอบ (คลิก/กรอกจริง, local 3106, U13 admin, ร้าน RTCCAAX)
+- สร้างโปรโมชัน "โปรโมชันทดสอบ" (percent 10, ใช้งาน) ผ่าน `/staff/promotions` ด้วยการกรอกจริง — `human-promotion-list.png`
+- POS: เพิ่ม "กาแฟกระป๋อง" (ราคา 20.00) → ตะกร้าแสดง "ส่วนลดโปรโมชัน "โปรโมชันทดสอบ" - ฿2.00" และรวม ฿18.00 (ไม่ใช่ ฿20.00) — `human-pos-promo-cart.png`
+- Modal ยืนยัน: แสดงส่วนลดและ total 18.00 — `human-pos-promo-confirm.png`
+- ชำระเงิน (เงินสด) → ใบเสร็จ total ฿18.00 (รายการยังรวม ฿20.00) — `human-promo-receipt.png`; ตรวจ DB: order total = 18.00, รายการ sum = 20.00
+- ชำระด้วยบัตร (สินค้า ฿50.00) → ใบเสร็จแสดงวิธีชำระ "บัตร", total ฿45.00 (ส่วนลด ฿5.00) — `human-receipt-card.png`
+- ตะกร้าเกินสต็อก: เพิ่ม "กาแฟกระป๋อง (แก้ไข)" (on-hand 4 ขวด) กด `+` จนถึง 4 → กด `+` อีกครั้ง → แสดง `"กาแฟกระป๋อง (แก้ไข)" ไม่เพียงพอ (มี 4 ขวด)` จำนวนยังคง 4 — `human-oversell-blocked.png`
+- ทดสอบ viewport 320/390/768/1280 บน `/staff/pos` (พร้อมตะกร้า) ไม่พบ horizontal overflow

@@ -1,4 +1,4 @@
-# Audit Context — Micro-Business-Retail · 2026-12-23 (อัปเดตหลังรีวิวคลิกจริง)
+# Audit Context — Micro-Business-Retail · 2026-12-24 (อัปเดตหลังรีวิวคลิกจริง)
 
 > ใช้เป็นบริบทตั้งต้นเวลาสานงาน audit ต่อ (ห้ามเดา: ยืนยันสถานะล่าสุดด้วยการคลิก/ทดสอบทุกครั้ง)
 
@@ -28,8 +28,10 @@
 | RETAIL-UX-10 | 🟠 | หลังชำระสำเร็จไม่มีลิงก์/ปุ่มไปใบเสร็จบนหน้าผลลัพธ์ ต้องไปหน้า Reports แล้วกดลิงก์ใบเสร็จ | ✅ แก้แล้ว 2026-12-23 (ปุ่มเปิดใบเสร็จหลังชำระ, คลิกจริงผ่าน) | `screenshots/fix-pos-after-pay-receipt-link.png` |
 | RETAIL-UX-04 | S3 | anchor ทางลัด dashboard 4 จุดสูง 20px (<24px, ไม่อยู่ใน prose) | ✅ แก้แล้ว 2026-12-23 (min-h 44px, วัดจริง 44px) | `screenshots/fix-dashboard-anchors.png` |
 | RETAIL-UX-05 | S3 | 320px internal scroll ใน toolbar/แถวปุ่ม | ค้างเดิม | รอบ 2026-12-21 |
+| RETAIL-CART-OVERSELL-01 | 🟠 | ตะกร้า: กด `+` ของตะกร้าได้จนกว่าจะเกิน on-hand (backend block ทีหลัง) | ✅ แก้แล้ว 2026-12-24 (กด + ถูกต้องไม่เพิ่ม + แสดงข้อความ "ไม่เพียงพอ") | `screenshots/human-oversell-blocked.png` |
 | RETAIL-UX-06 | S3 | ไม่มี rail 72px ที่ 768px | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) | — |
 | RETAIL-UX-07 | S3 | ฟอร์ม staff ใช้ placeholder แทน label หลายช่อง | 🟠 บางส่วน (เพิ่ม label ฟอร์มสินค้า+stock movement; ฟอร์มอื่นค้าง) | `screenshots/fix-products-form-labels.png` |
+| RETAIL-PROMO-01 | 🟠 | โปรโมชันถูกสร้างได้แต่ไม่นำส่วนลดลงยอดรวมของบิล (ตะกร้า/ยืนยัน/ใบเสร็จยังแสดง total = sum ราคาขั้นสินค้า) | ✅ แก้แล้ว 2026-12-24 (server คำนวณ total ของออเดอร์ + แสดง "ส่วนลดโปรโมชัน" ใน POS/modal/ใบเสร็จ) | `screenshots/human-pos-promo-cart.png`, `screenshots/human-pos-promo-confirm.png`, `screenshots/human-promo-receipt.png` |
 | RETAIL-SEC-01 | Medium | upload: magic bytes + size จริงแล้ว แต่ชื่อไฟล์ยัง `Math.random` และ blob namespace เดียวทุก tenant | บางส่วน | โค้ด `app/api/upload/route.ts` |
 | RETAIL-SEC-02 | Medium | `/api/images`: มี content-type allowlist+nosniff แล้ว แต่ยังไม่มี tenant auth | บางส่วน | โค้ด `app/api/images/[...pathname]/route.ts` |
 | RETAIL-SEC-03 | Medium | login rate limit DB-backed (`f3a87a5`) ใช้งานได้ แต่ fail-open ถ้าตารางไม่มี/DB ล่ม, IP จาก `X-Forwarded-For`, ไม่มี cleanup, ตาราง `mbs_retail_rate_limits` ยังไม่ apply production | บางส่วน | โค้ด `lib/shared-rate-limit.ts` |
@@ -50,4 +52,12 @@
 
 ## ไฟล์อ้างอิง
 - `Micro-Business-Retail-SITEMAP.md` (รายละเอียด+ลิงก์ภาพ)
-- `screenshots/` (ภาพหลักฐานใหม่ 2026-12-23)
+- `screenshots/` (ภาพหลักฐานใหม่ 2026-12-24)
+
+## รอบพิจารณาเพิ่มเติม 2026-12-24 (PROMO-01 / CART-OVERSELL-01 / สร้างผู้ใช้)
+
+- **สร้างผู้ใช้พนักงาน (re-check):** ร้าน RTCCAAX มี seat limit 2/2 (เจ้าของ+พนักงานขาย = 2 บัญชี) ดังนั้นเพิ่มผู้ใช้ถูกปปกใช้งานด้วย `SEAT_LIMIT` 403 (ถูกต้องตาม design) แต่บนร้าน standalone U20 (`owner.retail.standalone@exu.example.test`) กรอกฟอร์ม "เพิ่มพนักงาน" จริง (ชื่อ/อีเมล/รหัสผ่าน) → POST /api/users **201**, พนักงานแสดงในรายการหน้า `/staff/users` และมี row ใน DB (`human-user-form-filled3.png`, `human-user-after-add2.png`)
+- **โปรโมชัน (PROMO-01) แก้แล้ว:** สร้างโปรโมชัน "โปรโมชันทดสอบ" (percent 10) ผ่าน `/staff/promotions` → POS แสดง "ส่วนลดโปรโมชัน" และรวม ฿18.00 (จากสินค้า ฿20.00) → ชำระเงิน (เงินสด/บัตร) → ใบเสร็จ total ฿18.00 (รายการยังรวม ฿20.00) (`human-pos-promo-cart.png`, `human-pos-promo-confirm.png`, `human-promo-receipt.png`, `human-receipt-card.png`)
+- **กันตะกร้าเกินสต็อก (CART-OVERSELL-01) แก้แล้ว:** กด `+` ของตะกร้าผ่าน on-hand แล้วแสดง `"... ไม่เพียงพอ (มี 4 ขวด)` จำนวณยังคงที่ on-hand (`human-oversell-blocked.png`)
+- ทดสอบ overflow viewport 320/390/768/1280 บน `/staff/pos` (พร้อมตะกร้า): ไม่พบ horizontal overflow
+- รายละเอียด: `Micro-Business-Retail-SITEMAP.md` §10
