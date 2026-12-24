@@ -17,3 +17,8 @@
 
 ## สรุปให้ทีม Service
 ไม่ต้องเลือกเองระหว่าง DB/Upstash — ใช้ DB ตามมาตรฐานกลางเหมือน Pharmacy/FNB
+
+## อัปเดต 2026-12-25 — สร้างตารางแล้ว
+- สร้าง `mbs_service_rate_limits` บน Neon แล้ว (role `mbs_service_migrator`, TOTP ยืนยัน) พร้อม `GRANT SELECT,INSERT,UPDATE,DELETE TO mbs_service_app`
+- Docker local: sync จาก Neon แล้ว มีตารางเดียวกัน
+- เหลือเพียง deploy โค้ด `00a7081` ฝั่ง Service
