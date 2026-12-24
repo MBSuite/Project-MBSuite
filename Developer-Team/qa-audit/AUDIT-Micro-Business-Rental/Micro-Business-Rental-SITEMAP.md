@@ -374,3 +374,58 @@ Keyboard flow ทั้งหน้าและ modal · screen reader (NVDA/Voi
 - ~~ฟอร์มสัญญาไม่มีช่องเบอร์โทร/เงินมัดจำ~~ → **แก้แล้ว 2026-12-24** (MBA เพิ่ม DB/schema/API/UI) และรีเทสผ่าน: กรอก/บันทึก/แก้ไข/validation ทำงานจริง (RENTAL-23-DATA-01)
 - หมายเหตุเล็ก: การ์ดรายการสัญญาไม่แสดงเบอร์โทร/เงินมัดจำ (เห็นเฉพาะฟอร์มแก้ไข) — RENTAL-24-UI-01
 - ยังไม่ใช่ production deploy จึง “ยังไม่ผ่าน” ตามเกณฑ์ deploy-to-customer; รอบนี้เป็นหลักฐานรีวิวบน dev/local
+
+## 13) รอบ TESTER เต็ม (ทุก account / ทุกฟีเจอร์ / คลิก+กรอกจริง) — 2026-12-24
+
+> MODE: TESTER · สภาพแวดล้อม: local dev `http://localhost:3108` (repo HEAD ขณะทดสอบ `32a0075` + มี commit MBA บน working tree: `294be71`, `5fa38d3`; dev server restart ด้วย env DB `127.0.0.1:54329/mbs_master_test`) — **ไม่ใช่ production deploy** · ข้อมูลทดสอบ 100%
+
+### บัญชีที่ทดสอบ (ครบทุก account ตาม TEST-DATA-MASTER)
+
+| Account | Role | ผลล็อกอิน | สิ่งที่เห็น |
+|---|---|---|---|
+| U11 `owner.rental@exb.example.test` | admin (`ผู้ดูแล`) | ✅ ผ่าน | เข้า `/staff/dashboard` เห็นชื่อ “เจ้าของธุรกิจเช่า EXB” / “ผู้ดูแล” · เมนูครบ (dashboard/ทรัพย์สิน/สัญญาเช่า/งวดค่าเช่า/บำรุงรักษา/ทีมงาน/ตั้งค่าธุรกิจ) |
+| U12 `staff.rental@exb.example.test` | cashier (`แคชเชียร์`) | ✅ ผ่าน | เข้า `/staff/dashboard` เห็นชื่อ “พนักงานเช่า EXB” / “แคชเชียร์” · เมนูซ่อนทีมงาน/ตั้งค่าธุรกิจ (แต่ดูข้อพบปัญหา RENTAL-24-PERM-01) |
+
+หลักฐาน: `screenshots-live/u11-dashboard.png`, `screenshots-live/u12-dashboard.png`, `screenshots-live/tester-login-*.png`
+
+### U11 — ฟีเจอร์ที่ทดสอบจริง (คลิก/กรอก/บันทึก)
+
+| ฟีเจอร์ | การกระทำจริง | ผลที่เห็นบนจอ | หลักฐาน |
+|---|---|---|---|
+| Public pages (`/`, `/login`, `/register`, `/terms`, `/privacy`, `/legal`, `/help`) | เปิดทุกหน้า | เปิดได้ | `screenshots/*.png` |
+| `/staff/login` (ไม่มี session) | เปิดหน้า | อยู่หน้า staff login (มีฟอร์ม) | `screenshots/staff__login.png` |
+| `/staff/login` (มี session) | เปิดหน้า | redirect ไป `/staff/dashboard` | `screenshots/staff__login_redirect.png` |
+| Dashboard | เปิดหลังล็อกอิน | แสดงสรุป | `screenshots-live/u11-dashboard.png` |
+| ทรัพย์สิน — สร้าง | กดเพิ่มทรัพย์สิน กรอก `ห้อง FULLTEST-301` ประเภท/ราคา 7000 กดบันทึก | แสดงรายการใหม่บนหน้า | `screenshots-live/u11-asset-form.png`, `u11-asset-created.png`, `screenshots/staff__assets.png` |
+| สัญญา — สร้าง | กดสัญญาใหม่ เลือกทรัพย์สิน กรอกชื่อ `ผู้เช่า ครบวงจร` เบอร์ `0811112222` วันเริ่ม ค่าเช่า 7000 มัดจำ 14000 กดบันทึก | “เพิ่มสัญญาสำเร็จ” + รายการใหม่ | `screenshots-live/u11-contract-form.png`, `u11-contract-created.png`, `screenshots/staff__contracts.png` |
+| งวดค่าเช่า — สร้าง + บันทึกชำระ | สร้างงวด (เลือกสัญญา/7000/วันครบกำหนด) แล้วกด “บันทึกการชำระ” | งวดถูกสร้างและสถานะเปลี่ยนเป็นชำระแล้ว | `screenshots-live/u11-rent-form.png`, `u11-rent-created.png`, `u11-rent-paid.png`, `screenshots/staff__rents.png` |
+| บำรุงรักษา — สร้าง | กดงานใหม่ เลือกทรัพย์สิน กรอกหัวข้อ/รายละเอียด กดบันทึก | รายการงานใหม่แสดงบนหน้า | `screenshots-live/u11-maintenance-form.png`, `u11-maintenance-created.png`, `u11-maintenance-check.png`, `screenshots/staff__maintenance.png` |
+| ทีมงาน/ผู้ใช้ | เปิดหน้า | เปิดได้ แสดงผู้ใช้ | `screenshots-live/u11-users.png`, `screenshots/staff__users.png` |
+| ตั้งค่าธุรกิจ | เปิดหน้า | เปิดได้ | `screenshots-live/u11-settings.png`, `screenshots/staff__settings.png` |
+| Mobile 390×844 | เปิดหน้าหลัก public+staff หลังล็อกอิน + เปิด drawer | เปิดได้/เมนูเปิดได้ | `screenshots-mobile/*.png` (รวม `staff__menu-drawer.png`) |
+
+### U12 — การเข้าถึงตามบทบาท (ตรวจจริง)
+
+| หน้า | ผลที่เห็น | หลักฐาน |
+|---|---|---|
+| `/staff/dashboard` | เข้าได้ | `screenshots-live/u12-__staff__dashboard.png` |
+| `/staff/assets` | เข้าได้ | `screenshots-live/u12-__staff__assets.png` |
+| `/staff/contracts` | เข้าได้ | `screenshots-live/u12-__staff__contracts.png` |
+| `/staff/rents` | เข้าได้ | `screenshots-live/u12-__staff__rents.png` |
+| `/staff/maintenance` (URL ตรง) | **เข้าได้โดยตรง** (เมนูไม่ได้โชว์ลิงก์) | `screenshots-live/u12-__staff__maintenance.png` |
+| `/staff/users` (URL ตรง) | **เข้าได้โดยตรง** (เมนูไม่ได้โชว์ลิงก์) ไม่มีข้อความ 403/ไม่มีสิทธิ์ | `screenshots-live/u12-__staff__users.png` |
+| `/staff/settings` (URL ตรง) | **เข้าได้โดยตรง** (เมนูไม่ได้โชว์ลิงก์) ไม่มีข้อความ 403/ไม่มีสิทธิ์ | `screenshots-live/u12-__staff__settings.png` |
+
+### ปัญหาที่พบ (รอบนี้)
+
+| ID | ระดับ | ปัญหา | หลักฐาน |
+|---|---|---|---|
+| RENTAL-24-PERM-01 | 🟠 UX/สิทธิ์ | U12 (cashier) พิมพ์ URL ตรงเข้า `/staff/users`, `/staff/settings`, `/staff/maintenance` ได้ (หน้าแสดงผล ไม่มี 403/redirect) แม้เมนูซ่อนลิงก์ — การจำกัดสิทธิ์ไม่ครบระดับ route/UI | `screenshots-live/u12-__staff__users.png`, `u12-__staff__settings.png`, `u12-__staff__maintenance.png` |
+| RENTAL-24-UI-01 | 🟢 หมายเหตุ | การ์ดรายการสัญญาไม่แสดงเบอร์โทร/เงินมัดจำ (เห็นเฉพาะฟอร์มแก้ไข) | `screenshots/staff__contracts.png` |
+
+### ไม่พบปัญหา DB ใหม่
+- ไม่พบ error DB/constraint/migration ระหว่างทดสอบรอบนี้ (สร้าง/บันทึก/ชำระ ทำงานปกติ) — **ไม่มีรายงาน DB ส่ง MBA รอบนี้**
+
+### ยังไม่ยืนยัน
+- Contrast จาก render จริง / touch target บนอุปกรณ์จริง
+- Production DB / Production login / พฤติกรรม production
