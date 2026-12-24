@@ -65,6 +65,31 @@
 
 **สรุปปัญหา:** การยืนยันตัวตน (login) ผ่านทุกบัญชี แต่หน้า dashboard (`/`) โหลดไม่ได้หลัง login สำหรับ U01-U03 (error เดียวกัน "This page couldn’t load") — หน้าอื่นเช่น `/help` ใช้งานได้และแสดง session ถูกต้อง. ถือเป็นปัญหา P1 (กระทบ landing หลัง login) ไม่ใช่ปัญหาล็อกอิน credential.
 
+## รีเทสต์หลัง MBA แก้ DB + ทดสอบฟีเจอร์จริง — 2026-12-24
+
+**บัญชี (ล็อกอินจริงทุกบัญชี):**
+| บัญชี | ล็อกอิน | `/` dashboard | `/settings` | หลักฐาน |
+|---|---|---|---|---|
+| U01 `superadmin@exa.example.test` / `Test@EX2601` | ✅ | ✅ โหลดปกติ | ✅ เข้าได้ (admin) | `_evidence__retest-2026-12-24-U01-dashboard.png`, `_evidence__retest-2026-12-24-U01-settings.png` |
+| U02 `admin.core@exa.example.test` / `Test@EX2602` | ✅ | ✅ โหลดปกติ | ✅ เข้าได้ (admin) | `_evidence__retest-2026-12-24-U02-dashboard.png`, `_evidence__retest-2026-12-24-U02-settings.png` |
+| U03 `user.core@exa.example.test` / `Test@EX2603` | ✅ | ✅ โหลดปกติ | ✅ ถูกบล็อกตามสิทธิ์ ("ไม่มีสิทธิ์เข้าถึงหน้าตั้งค่า") — พฤติกรรมถูกต้อง | `_evidence__retest-2026-12-24-U03-dashboard.png`, `_evidence__retest-2026-12-24-U03-settings-no-access.png` |
+
+**ผล:** ปัญหา P1/P2 เดิม (dashboard/settings โหลดไม่ได้หลังล็อกอิน U01-U03) **หายแล้วหลัง MBA แก้ DB mapping**
+
+**ทดสอบฟีเจอร์ (คลิก/กรอกจริง, U01 superadmin):**
+| ฟีเจอร์ | ผล | หลักฐาน |
+|---|---|---|
+| สร้างผู้ติดต่อ `/contacts/new` (กรอกชื่อ/เลขภาษี/อีเมล/โทร/ที่อยู่ + กดบันทึก) | ✅ บันทึกสำเร็จ (มีในรายการ) แต่หน้าไม่ redirect/ไม่แสดง success ชัดหลังบันทึก (UX) | `_evidence__contact-new-filled.png`, `_evidence__contact-created-list.png` |
+| สร้างหมวดหมู่สินค้า `/inventory/categories` (กรอกชื่อ+คำอธิบาย+กด SAVE) | ❌ ไม่ปรากฏในรายการหลังบันทึก/รีโหลด (ไม่พบ error บน UI) | `_evidence__category-add-attempt.png` |
+| สร้างใบแจ้งหนี้ `/invoices/new` (เลือกผู้ติดต่อที่สร้างใหม่, กรอกรายการ+ราคา 1500, กด Create Invoice) | ✅ สร้างสำเร็จ (INV001 ในรายการ) | `_evidence__invoice-new-filled.png`, `_evidence__invoice-created-list.png` |
+| เปิดพรีวิวใบแจ้งหนี้ที่สร้างจริง `/invoices/preview/20` | ✅ เปิดได้ (มีปุ่มพิมพ์/แก้ไข/ใบหัก ณ ที่จ่าย) — ยืนยันว่า 404 เดิมเป็นเพราะ id ไม่มีข้อมูล ไม่ใช่ route พัง | `_evidence__invoice-preview-id20.png` |
+| กรอกฟอร์ม `/help` (หัวข้อ+รายละเอียด) | ✅ กรอกได้ (ไม่กดส่งเพื่อไม่สร้าง ticket ซ้ำ) | `_evidence__help-form-filled.png` (รอบก่อน) |
+
+**ปัญหาที่พบรอบนี้**
+- 🟠 **UX:** `/contacts/new` บันทึกแล้วไม่ redirect/ไม่แสดง feedback ชัดเจน (ข้อมูลบันทึกจริงแต่ผู้ใช้อาจกดซ้ำ)
+- 🟠 **Bug:** `/inventory/categories` กด SAVE แล้วหมวดไม่ถูกสร้าง/ไม่แสดง (ต้องตรวจสาเหตุฝั่งโค้ด/API) — ยังไม่พบว่าเป็น DB mapping; หากตรวจแล้วเป็น DB ให้ส่ง MBA
+- 🟡 รายการ 404 เมื่อ id ไม่มีข้อมูลยังมี (พฤติกรรมเดิม) — ควรทำ not-found state ให้สม่ำเสมอ
+
 ## ไฟล์อ้างอิง
 - `Core-SITEMAP.md` (รายการ 80 route + ลิงก์ภาพใหม่)
 - `Core-UX-ACCEPTANCE-2026-12-21.md` (ตรวจรับ)
