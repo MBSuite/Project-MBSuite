@@ -3,7 +3,7 @@
 > จาก: MBA (ผู้ดูแล DB กลาง)  
 > ถึง: Core audit (`Developer-Team/qa-audit/AUDIT-Micro-Business-Suite/`)  
 > วันที่: 2026-12-25  
-> สถานะ: **ตอบแล้ว (ข้อเท็จจริงจาก DB จริง)** — Core แก้โค้ดฝั่งอ่านให้ตรงได้เลย
+> สถานะ: **ปิดแล้ว (2026-12-25)** — MBA ให้ schema จริง, Core แก้โค้ด, push+redeploy แล้ว, retest deployed ผ่าน
 
 ## ข้อเท็จจริง (ตรวจจาก Neon project `mbsuite` / `ancient-hat-36029518`, DB `neondb`, schema `public`)
 
@@ -59,6 +59,13 @@ WHERE core_company_id = $1   -- เมื่อไม่ใช่ superadmin all
 ORDER BY module, code
 LIMIT $2
 ```
+
+## ผลปิดงาน (Core retest deployed 2026-12-25)
+- Core แก้โค้ดให้ตรง schema จริง: `lib/linked-shops-ro.ts`, `app/api/bridge/link/linked-shops-ro/route.ts` (commit `ca1353d`)
+- หลัง push+redeploy ทดสอบเบราว์เซอร์จริง (login U01):
+  - `GET /api/bridge/link/linked-shops-ro` → `{"success":true,"source":"core_linked_shops","read_only":true,"all":false,"shops":[]}`
+  - `GET /api/bridge/link/linked-shops-ro?all=1` → `success:true, all:true` และเห็น `{"module":"hotel","shop_code":"RHABAAX","shop_name":"EXB Stay...", "core_company_id":77}` (ตรงหลักฐาน MBA)
+- ไม่มีการแตะ DB/view/role
 
 ## หมายเหตุ
 - MBA ไม่ได้แก้ view/DB (read-only check) และไม่จำเป็นต้องแก้ เพื่อให้ endpoint นี้ทำงาน — แค่ Core แก้ชื่อคอลัมน์ให้ตรงก็พอ
