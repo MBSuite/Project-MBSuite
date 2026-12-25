@@ -1,9 +1,9 @@
 # Phase 4 Design — 2FA Step-up สำหรับ License Actions ใน MBA (2026-12-25)
 
-> สถานะ: **ปิด (design + โค้ดใน repo) — 2026-12-25** / ⏳ คงค้าง: deploy + enroll U01 + ทดสอบบน deployed
+> สถานะ: **ปิด (design + โค้ดใน repo + deploy production) — 2026-12-25** / ⏳ คงค้าง: enroll U01 + ทดสอบบน deployed
 > - เจ้าของอนุมัติให้ทำต่อ 2026-12-25 · เลือกแบบ A (step-up verify ใน MBA) อายุ 5 นาที เฉพาะ license actions
 > - บังคับเฉพาะบัญชีที่ enroll TOTP แล้ว (transition เพื่อไม่ล็อกตัวเอง) — หลัง enroll superadmin ครบค่อยขยาย
-> - **โค้ดมีจริงใน repo แล้ว** (ไม่ใช่แค่ design) แต่ยังไม่ถือว่าบังคับจริงบน production จน deploy + enroll + ทดสอบผ่าน
+> - **โค้ดมีจริงใน repo และ deploy production แล้ว** (2026-12-25, `micro-business-admin` dpl_EnqvZzbpowu47JMym7LLbXQJ88SN) แต่ยังไม่ถือว่าบังคับจริงจน enroll U01 + ทดสอบบน deployed
 > อ้างอิง: `POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 2 · `GAP-REPORT-POLICY-v1.0-2026-12-25.md` ข้อ 4.1 · แผน `POLICY-IMPROVEMENT-PLAN.md` ข้อ 4.1
 
 ## สถานะปัจจุบัน (ตรวจโค้ดจริง ณ 2026-12-25)
@@ -37,7 +37,7 @@
 ## เกณฑ์ปิดงาน (สถานะ)
 - [x] Design อนุมัติ (แบบ A, อายุ 5 นาที, บังคับเฉพาะบัญชีที่ enroll) — 2026-12-25
 - [x] โค้ด step-up/enroll/guard/UI มีใน repo แล้ว — 2026-12-25 (หลักฐาน: ไฟล์ route/lib ข้างต้น)
-- [ ] Deploy ขึ้น Vercel แล้ว (ยังไม่ทำในรอบนี้ — ต้องเจ้าของสั่ง/ทำตาม flow deploy)
+- [x] Deploy ขึ้น Vercel แล้ว — 2026-12-25 ผ่าน Vercel CLI (พี่ฆังสั่ง+TOTP) โปรเจกต์ `micro-business-admin` production READY: https://micro-business-admin.vercel.app (dpl_EnqvZzbpowu47JMym7LLbXQJ88SN)
 - [ ] Enroll U01 บน deployed จริง (เจ้าของสแกน secret เข้า authenticator)
 - [ ] ทดสอบบน deployed: ไม่มี step-up → 403; มี step-up ถูกต้อง → ทำได้ + มี audit; รหัสผิด/หมดอายุ/replay → ถูกปฏิเสธ + rate limit
 - [ ] ยืนยันไม่กระทบการอ่าน/หน้า dashboard และ flow license verify เดิมของ Core

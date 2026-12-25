@@ -32,7 +32,7 @@
 ## Phase 4 — 2FA ในตัวแอป MBA + Dual Control
 | # | งาน | สถานะ | หลักฐาน/สิ่งที่เหลือ |
 |---|---|---|---|
-| 4.1 | บังคับ TOTP step-up เฉพาะ action license (issue/renew/revoke) หลัง enroll + recovery codes | ✅ ปิด (โค้ดใน repo) / ⏳ รอ deploy + enroll + ทดสอบบน deployed | โค้ดมีจริงใน `00-PRODUCTS/Micro-Business-Admin`: `app/api/admin/security/step-up/route.ts`, `enroll/route.ts`, guard ใน `app/api/admin/licenses/route.ts` + `[id]/renew/route.ts` + `[id]/revoke/route.ts`, UI step-up ใน `app/admin/licenses/issue/page.tsx`, logic ใน `lib/api-auth.ts`+`lib/jwt.ts`. **ยังไม่ถือว่าบังคับจริงจน deploy + enroll U01 + ทดสอบผ่าน** |
+| 4.1 | บังคับ TOTP step-up เฉพาะ action license (issue/renew/revoke) หลัง enroll + recovery codes | ✅ ปิด (โค้ดใน repo + deploy production) / ⏳ รอ enroll U01 + ทดสอบบน deployed | โค้ดมีจริงใน `00-PRODUCTS/Micro-Business-Admin` (step-up/enroll route, guard licenses issue/renew/revoke, UI, lib). Deploy production สำเร็จ 2026-12-25 (`micro-business-admin` → https://micro-business-admin.vercel.app, dpl_EnqvZzbpowu47JMym7LLbXQJ88SN). **ยังไม่บังคับจริงจน enroll U01 + ทดสอบบน deployed** |
 | 4.2 | ออกแบบผู้อนุมัติคนที่ 2 (dual control) เป็นกระบวนการ | ⏳ ยังไม่ทำ | ต้องมีเอกสารขั้นตอน + ผู้ถือสิทธิ์คนที่ 2 ที่เจ้าของแต่งตั้ง |
 
 ## กติกาการทำงานตามแผนนี้
@@ -48,5 +48,5 @@
 
 ## สรุปสถานะสั้น (2026-12-25)
 - ปิดแล้ว: Phase 0, 1.2, 1.3, 2.1, 2.2, 4.1 (โค้ดใน repo)
-- ปิดบางส่วน (รอเจ้าของ): 1.1 (env จริงใน Vercel), 4.1 (deploy + enroll + ทดสอบบน deployed)
+- ปิดบางส่วน (รอเจ้าของ): 1.1 (env จริงใน Vercel — ยังไม่แก้เพราะค่าเป็น secret อ่านไม่ได้ผ่าน CLI), 4.1 (deploy แล้ว; รอ enroll U01 + ทดสอบบน deployed)
 - ยังไม่ทำ (รออนุมัติ): 3.1, 3.2, 4.2
