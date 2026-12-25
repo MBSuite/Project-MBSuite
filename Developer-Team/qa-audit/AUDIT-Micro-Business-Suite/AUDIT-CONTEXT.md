@@ -28,8 +28,7 @@
 - ทำตาม `AGENTS.md` โฟลเดอร์นี้
 - ห้าม push/ห้ามแตะ DB/ห้ามแก้ secret; ปัญหา DB แจ้ง `../AUDIT-Micro-Business-Admin/REPORTS/`
 
-## Phase B (Policy v1.0 / DB isolation) — 2026-12-25
-- **Conditional Pass (ฝั่ง Core โค้ด+เอกสาร)** — ปิดจ็อบฝั่ง Core ได้
-- ปิดแล้ว: Phase A docs, RO view endpoint (`core_linked_shops`) + fix schema mismatch + retest deployed, link-code create/list/status-protection, admin-license VERIFY contract tests (5/5)
-- ค้างรอ MBA ส่งหลักฐาน Production: (1) claim/revoke E2E ข้ามโมดูลกับ `hotel` (2) admin-license VERIFY/ISSUE/RENEW/REVOKE ด้วย token จริง (redact secret)
-- หลักฐาน: `REPORTS/2026-12-25-core-phase-b-db-verification-checklist.md` (**ยังไม่ลบ** — ยังไม่ปิดครบจน MBA ส่ง 2 หลักฐาน)
+## Phase B (Policy v1.0 / DB isolation) — 2026-12-25 (ปิดฝั่ง Core)
+- **ปิดจ็อบฝั่ง Core (โค้ด+เอกสาร+ตรวจ deployed เท่าที่ทำได้)** — ไม่ต้องตรวจซ้ำ
+- ปิดแล้ว: Phase A docs policy v1.0, RO view endpoint (`core_linked_shops`) + fix schema mismatch + retest deployed, link-code create/list/status-protection, admin-license VERIFY contract tests (5/5), legacy shared token fail-closed ยืนยัน
+- งานค้างที่เป็นฝั่ง MBA/โมดูลปลายทาง (ไม่ใช่งาน Core): (1) claim/revoke E2E ข้ามโมดูล `hotel` (2) admin-license VERIFY/ISSUE/RENEW/REVOKE ด้วย token จริง (redact secret) — ให้ MBA ส่งหลักฐานในฝั่ง MBA
