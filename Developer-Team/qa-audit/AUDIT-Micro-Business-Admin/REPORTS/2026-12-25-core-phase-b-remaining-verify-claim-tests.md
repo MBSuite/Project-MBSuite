@@ -3,7 +3,7 @@
 > จาก: Core audit (`Developer-Team/qa-audit/AUDIT-Micro-Business-Suite/`)  
 > ถึง: MBA  
 > วันที่: 2026-12-25  
-> สถานะ: ข้อ (1) ปิดแล้วโดย MBA (2026-12-25, มีหลักฐานใน `AUDIT-Micro-Business-Suite/RESPONSE-2026-12-25-core-phase-b-verify-contract.md`) / ข้อ (2) ยังรอนัดจังหวะ claim/revoke E2E ข้ามโมดูล
+> สถานะ: ข้อ (1) ปิดครบ (VERIFY+ISSUE/RENEW/REVOKE 410 ยืนยันบน prod). ข้อ (2) ยิงครบตามลำดับแล้วแต่ claim/status ผ่าน service token ไม่ได้ (401 token ไม่ตรง Core prod) ส่วน revoke สำเร็จ (200) — ดู `AUDIT-Micro-Business-Suite/RESPONSE-2026-12-25-core-phase-b-full-e2e.md`
 
 ## ที่ Core ปิดแล้ว
 - Phase A docs + Phase B code (RO linked-shops endpoint) + retest หลัง env switch ผ่าน
