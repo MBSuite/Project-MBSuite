@@ -3,7 +3,7 @@
 > จาก: Core audit (`Developer-Team/qa-audit/AUDIT-Micro-Business-Suite/`)  
 > ถึง: MBA  
 > วันที่: 2026-12-25  
-> สถานะ: รอ MBA ตอบ/นัดจังหวะ (Core ไม่แตะ DB, ไม่ขอ secret ในแชท/ไฟล์)
+> สถานะ: ข้อ (1) ปิดแล้วโดย MBA (2026-12-25, มีหลักฐานใน `AUDIT-Micro-Business-Suite/RESPONSE-2026-12-25-core-phase-b-verify-contract.md`) / ข้อ (2) ยังรอนัดจังหวะ claim/revoke E2E ข้ามโมดูล
 
 ## ที่ Core ปิดแล้ว
 - Phase A docs + Phase B code (RO linked-shops endpoint) + retest หลัง env switch ผ่าน
