@@ -27,7 +27,7 @@
 - [x] ไม่พบ Application/Internal Server Error ในหน้าหลักที่ทดสอบ
 
 ### B. License (consume/verify only)
-- [~] `POST /api/bridge/admin-license` VERIFY เป็น API contract (POST+service token) — ไม่ได้ทดสอบด้วย script ในรอบนี้เพราะไม่มี token ฝั่ง Core; code/guard เดิมยัง verify-only และ endpoint ยังมีอยู่
+- [x] Contract ฝั่งโค้ด/เทสต์ผ่าน: `node --test tests/admin-license-bridge.test.mjs` => 5/5 pass (fail closed เมื่อไม่มี token, ใช้ token เฉพาะงาน, ISSUE/RENEW/REVOKE = 410, VERIFY path เท่านั้น)
 - [x] ไม่พบ UI ที่ออก/ต่อ/ระงับ license ในหน้าที่ตรวจ; เอกสาร Phase A ย้ำ MBA-only authority
 
 ### C. Link Code / Shop Affiliation (ไม่ใช่ license)
@@ -58,6 +58,7 @@
 - RO endpoint `GET /api/bridge/link/linked-shops-ro` แก้ column mismatch ตาม MBA response (`code/name/core_company_id`) แล้ว retest deployed ผ่าน (`all=false` => `[]` ตาม company scope, `all=1` => เห็น `RHABAAX` hotel) — ปิด
 - `GET /api/bridge/link/list` deployed ตอบ `success:true` — ปิดการตรวจ endpoint ฝั่ง session
 - `GET /api/bridge/link/status` ตอบ `UNAUTHORIZED` เมื่อไม่มี service token — ถูกต้องตาม design (service-token only)
+- `tests/admin-license-bridge.test.mjs` => 5/5 pass (VERIFY-only contract, fail-closed, 410 retired actions) — ปิดหลักฐาน contract ฝั่ง Core
 
 ## รูปแบบรายงานผลทดสอบ (เมื่อทดสอบแล้ว)
 - วันที่/เวลา, environment, account ที่ใช้
