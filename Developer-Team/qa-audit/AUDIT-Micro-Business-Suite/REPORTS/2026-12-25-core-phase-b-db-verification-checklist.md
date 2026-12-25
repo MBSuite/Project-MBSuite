@@ -27,12 +27,14 @@
 - [x] ไม่พบ Application/Internal Server Error ในหน้าหลักที่ทดสอบ
 
 ### B. License (consume/verify only)
-- [ ] `POST /api/bridge/admin-license` ยังตอบ `VERIFY` ได้ตามเดิม (ไม่ได้ทดสอบด้วย API script ในรอบ UX-only นี้; code/guard เดิมยัง verify-only)
+- [~] `POST /api/bridge/admin-license` VERIFY เป็น API contract (POST+service token) — ไม่ได้ทดสอบด้วย script ในรอบนี้เพราะไม่มี token ฝั่ง Core; code/guard เดิมยัง verify-only และ endpoint ยังมีอยู่
 - [x] ไม่พบ UI ที่ออก/ต่อ/ระงับ license ในหน้าที่ตรวจ; เอกสาร Phase A ย้ำ MBA-only authority
 
 ### C. Link Code / Shop Affiliation (ไม่ใช่ license)
 - [x] ออก link code ได้ (flow เดิม) ผ่าน UI `/admin/bridge-link-management` (Retail, สร้างสำเร็จ)
-- [ ] claim/revoke/status/list ยังไม่ได้ทดสอบ end-to-end กับโมดูลจริงในรอบนี้ (Core UI ออกโค้ดผ่าน; ฝั่ง module claim ต้องทดสอบแยก)
+- [x] `GET /api/bridge/link/list` (admin session) ตอบ `success:true` บน deployed
+- [x] `GET /api/bridge/link/status` ถูกป้องกันด้วย service token (browser session ได้ `UNAUTHORIZED` ตาม design) — ไม่ใช่ช่องโหว่
+- [~] claim/revoke end-to-end กับโมดูลจริงยังไม่ทดสอบ (claim ต้อง service token จากโมดูล; revoke ไม่ทดสอบเพื่อไม่กระทบ linkage จริง)
 - [x] UI ใช้คำว่า "รหัสลิงก์/คีย์เชื่อมต่อ" (ไม่ใช่ license)
 
 ### D. ขอบเขตข้อมูลลูกข่าย (ต้องมีหลักฐานจาก MBA + เทสต์ฝั่ง Core)
@@ -50,7 +52,12 @@
 - Environment: deployed `https://micro-business-suite.vercel.app` (หลัง owner/MBA สลับ env + redeploy ตาม MBA reply)
 - หลักฐาน UI: `screenshots/_evidence__phaseb-dashboard-after-env-2026-12-25.png`, `screenshots/_evidence__phaseb-bridge-link-management-2026-12-25.png`, `screenshots/_evidence__phaseb-link-code-created-2026-12-25.png`
 - หลักฐาน DB (MBA): `../MBA-REPLY-2026-12-25-phase3-core-role.md`, `../MBA-REPLY-2026-12-25-phase-b-readonly-design.md`
-- สรุป: A/C ผ่าน (รวม write flow สร้าง link code), D มีหลักฐาน DB จาก MBA ครบตามที่ร้องขอ, B/E ตรวจได้บางส่วน (UX-only/ข้อสังเกต). ไม่พบ regression บนหน้าที่ตรวจ.
+- สรุป: A/C ผ่าน (รวม write flow สร้าง link code, list endpoint OK, status endpoint protected by design), D มีหลักฐาน DB จาก MBA ครบตามที่ร้องขอ, B/E ตรวจได้บางส่วน (API contract ไม่มี token ฝั่ง Core / ข้อสังเกต legacy numeric cleanup แล้วใน code). ไม่พบ regression บนหน้าที่ตรวจ.
+
+## ปิดเพิ่ม (2026-12-25 รอบถัดไป)
+- RO endpoint `GET /api/bridge/link/linked-shops-ro` แก้ column mismatch ตาม MBA response (`code/name/core_company_id`) แล้ว retest deployed ผ่าน (`all=false` => `[]` ตาม company scope, `all=1` => เห็น `RHABAAX` hotel) — ปิด
+- `GET /api/bridge/link/list` deployed ตอบ `success:true` — ปิดการตรวจ endpoint ฝั่ง session
+- `GET /api/bridge/link/status` ตอบ `UNAUTHORIZED` เมื่อไม่มี service token — ถูกต้องตาม design (service-token only)
 
 ## รูปแบบรายงานผลทดสอบ (เมื่อทดสอบแล้ว)
 - วันที่/เวลา, environment, account ที่ใช้
