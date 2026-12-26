@@ -1,12 +1,13 @@
 # Micro-Business-Rental — SITEMAP (สถานะล่าสุด)
 
-> อัปเดต: 2026-12-25 · แหล่งความจริง: โค้ด `00-PRODUCTS/Micro-Business-Rental` HEAD `32a0075` + หลักฐานรีเทสจริง (local dev)
-> สถานะ: **Local dev ผ่านตามเคสที่ทดสอบ** (ยังไม่ใช่การยืนยัน production)
+> อัปเดต: 2026-12-26 · แหล่งความจริง: โค้ด `00-PRODUCTS/Micro-Business-Rental` HEAD `8578bcc` (ตรง `origin/master`) + หลักฐานรีเทสจริง (local dev) + smoke production อ่านอย่างเดียว (MBA, 2026-12-25)
+> สถานะ: **Local dev ผ่านตามเคสที่ทดสอบ** · **prod smoke ผ่าน (login/API/DB columns)** · **ยังไม่ใช่ UAT เต็ม flow บน production**
 
 ## ขอบเขตที่ตรวจ
 
-- รีวิวโค้ด/เอกสารให้ตรงกัน (2026-12-23)
-- รีวิว UI จริงด้วย Playwright + Chromium (คลิก/กรอกจริง) บน local dev `http://localhost:3108`, DB dev `127.0.0.1:54329/mbs_master_test` (2026-12-23–2026-12-24)
+- รีวิวโค้ด/เอกสารให้ตรงกัน (2026-12-26; เทียบ `git log`/route/schema จริง)
+- รีวิว UI จริงด้วย Playwright + Chromium (คลิก/กรอกจริง) บน local dev `http://localhost:3108`, DB dev `127.0.0.1:54329/mbs_master_test` (2026-12-23–2026-12-24; หลักฐาน flow อ้างอิงรอบ `32a0075`→`8f87182`)
+- Smoke production อ่านอย่างเดียวโดย MBA (2026-12-25): login U11/U12 + `GET /api/contracts` = 200, ตรวจคอลัมน์/ร้าน master บน Neon prod (ไม่ใช่ UAT เต็ม flow)
 - บัญชีทดสอบ (TEST-DATA-MASTER): U11 `owner.rental@exb.example.test` / `Test@EX2611` (admin), U12 `staff.rental@exb.example.test` / `Test@EX2612` (cashier)
 
 ## Route map (อ้างอิงโค้ด `app/`)
@@ -58,7 +59,7 @@
 
 ## ค้าง/ข้อจำกัด (ไม่ใช่ DB bug)
 
-- ยังไม่ทดสอบ production Vercel + production DB + login จริงบน prod
+- Production: มี smoke อ่านอย่างเดียวโดย MBA (2026-12-25; login/API/คอลัมน์ DB) แต่ **ยังไม่ใช่ UAT เต็ม flow บน production** และ **ยังไม่ยืนยันสถานะ deploy production** ของ commit ล่าสุด (`8578bcc` อยู่บน origin/master แล้ว) — ต้องยืนยันใน Vercel dashboard โดยเจ้าของ
 - Touch device จริง / browser หลายตัว / regression อัตโนมัติ ยังไม่ทำ
 - Rent delete ไม่มีปุ่มใน UI (มี API) — เรื่อง UX backlog
 - การ์ดรายการสัญญาไม่แสดงเบอร์โทร/มัดจำ (เห็นในฟอร์มแก้ไข) — UX backlog

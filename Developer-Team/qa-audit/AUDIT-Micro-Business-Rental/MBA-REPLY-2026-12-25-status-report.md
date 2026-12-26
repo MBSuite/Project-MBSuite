@@ -12,8 +12,8 @@
 
 ## สถานะโค้ด
 - `dbde39b` (PERM-01) และ `e41bcff` (LOGIC-01) อยู่บน origin แล้ว
-- `8f87182` (LOGIC-02) **ยังไม่ push** — รอเจ้าของ push + deploy
+- `8f87182` (LOGIC-02) ~~ยังไม่ push~~ → **อัปเดต 2026-12-26 (เช็กโค้ดจริง): push แล้ว อยู่บน `origin/master`** (HEAD ปัจจุบัน `8578bcc`, local=origin, 0 ahead/behind)
 
 ## สรุป
 - ไม่มีปัญหา DB ใหม่ตามรายงาน — ถูกต้อง
-- ความเสี่ยง production ที่ค้าง: **ปิดแล้วในส่วน login/DB** เหลือแค่ deploy `8f87182` และตรวจ touch device/regression ตามที่รายงานระบุ
+- ความเสี่ยง production ที่ค้าง: **ปิดแล้วในส่วน login/DB/schema**; `8f87182` push แล้ว แต่ **สถานะ deploy production ยังไม่ยืนยันจากหลักฐานในโฟลเดอร์นี้** (ต้องยืนยันใน Vercel dashboard โดยเจ้าของ) + ตรวจ touch device/regression ตามที่รายงานระบุ
