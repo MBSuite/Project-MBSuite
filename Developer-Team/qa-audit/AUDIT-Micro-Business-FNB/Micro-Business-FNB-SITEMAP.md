@@ -78,7 +78,7 @@
 | [`/staff/expenses`](screenshots/staff__expenses.png) | รายจ่ายจริง — กรองช่วงวันที่ + เพิ่มรายจ่าย | ✅ |
 | [`/staff/users`](screenshots/staff__users.png) | จัดการพนักงาน — รายชื่อ, เปลี่ยนตำแหน่ง, รีเซ็ตรหัสผ่าน, ปิดใช้งาน | ✅ |
 | [`/staff/customers`](screenshots/staff__customers.png) | สมาชิก (CRM) — เพิ่มสมาชิก/คะแนนสะสม | ✅ |
-| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าร้าน — หมวดหมู่เมนู, ข้อมูลร้าน, VAT/ค่าบริการ, รูปลักษณ์, เชื่อมต่อ Core, เพิ่มเกจ | ✅ |
+| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าร้าน — หมวดหมู่เมนู, ข้อมูลร้าน, VAT/ค่าบริการ, รูปลักษณ์, **โหมด / เชื่อม Core** (แสดง Standalone/Franchise + shop code + เตือน `link code ≠ license`; bridge-sync queue ถูก gate เมื่อ Standalone), เพิ่มเกจ | ✅ |
 
 ## 5) หน้าเอกสาร (พิมพ์ / คิว / ใบเสร็จ)
 
@@ -338,4 +338,12 @@ dashboard · server · kitchen · cashier · tables · bills/merge · products �
 - **FNB-21-06** ✅ ปิด: MBA เปลี่ยนชื่อโต๊ะใน Neon เป็น `เคาน์เตอร์` (10 แถว; `เค้าเตอร์` = 0) ตาม `RESOLUTION-2026-12-24-counter-table-legacy-name.md`; โค้ดใช้ `"เคาน์เตอร์"` และคง legacy ไว้เทียบ; รีเทส deployed ด้วยออเดอร์จริง `6650176e-6396-40bd-8f36-cbcb4b1ab4a8` → บัตรคิวแสดง "ช่องทาง เคาน์เตอร์", ใบเสร็จ `INV-20261224-0001` แสดง "โต๊ะ / รหัสรับ เคาน์เตอร์" ไม่พบ "เค้าเตอร์" · หลักฐาน: [queue](screenshots/queue__real-order.png), [receipt](screenshots/receipt__real-order.png)
 - **FNB-21-07** ✅ ปิด (ยืนยัน deployed รอบ 8)
 - **FNB-21-08** ✅ ปิด: แก้ `lib/legal-content.ts` (FNB `d150da7`) แล้ว deploy; ตรวจ deployed `/terms` และ `/privacy` = 0 จุดที่ขึ้นต้น "บริษัท บริษัท" · หลักฐาน: [terms](screenshots/terms.png), [privacy](screenshots/privacy.png)
+
+### รอบ 13 (2026-12-26) — Smoke หลัง F1/F2/F4/F5 (+fix ad9baa9) แยกโหมด Standalone/Franchise
+**สภาพแวดล้อม:** deployed `https://micro-business-fnb.vercel.app` (FNB commits `2fe18ad`, `ad9baa9`) · browser จริง · MODE: TESTER
+
+- **RLBZU6N (Standalone, core_company_id=null)**: Settings → “โหมด / เชื่อม Core” แสดง `Standalone (ร้านเดี่ยว)` + shop code RLBZU6N + `link code ≠ license` ✅; `GET /api/bridge-sync` = 200 `mode:"standalone"` (events ว่าง) ✅; `POST /api/bridge-sync` = 409 gate standalone ✅; `GET /api/core-link` = `mode:"standalone"` ✅
+- **RFAABCX (Franchise, core_company_id=`EX-CO-01`)**: Settings แสดง `Franchise (ผูก Core แล้ว)` + shop code RFAABCX + `link code ≠ license` ✅; `GET /api/core-link` = `mode:"franchise"` ✅; `GET /api/bridge-sync` = 200 `mode:"franchise"` (มี outbox event เก่า, ไม่ถูก gate เป็น standalone) ✅; `POST /api/bridge-sync` (body `{}`) = 400 “ต้องระบุ orderId หรือ all=true” (ผ่าน gate franchise) ✅
+- หลักฐานภาพ: `/tmp/fnb-prod-settings-standalone.png`, `/tmp/fnb-prod-rfa-mode-after-ad9baa9.png` (local screenshot ชั่วคราว)
+- ผล: F1/F2/F4/F5 ตรงกับ code จริงบน production; ไม่มี bug ใหม่ที่พบในขอบเขต smoke นี้
 - **ยังไม่ลบเอกสาร AUDIT** เพราะยังมีรายการเปิดอื่นนอกกลุ่มนี้ (เช่น `/api/images` auth/tenant scope, rate limiter in-memory, JWT revoke) ตาม §security ของเอกสารนี้
