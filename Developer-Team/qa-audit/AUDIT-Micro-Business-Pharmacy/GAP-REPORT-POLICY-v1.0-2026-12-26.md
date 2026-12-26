@@ -3,15 +3,27 @@
 - วันที่ตรวจ: 2026-12-26
 - ผู้ตรวจ: Iceman (OpenCode, read-only audit)
 - ขอบเขต: อ่านโค้ด/เอกสาร/สถานะ git เท่านั้น — ไม่แก้โค้ดแอป, ไม่ทำ migration, ไม่แตะ Production DB, ไม่ push/deploy
-- Repo เป้าหมาย: `00-PRODUCTS/Micro-Business-Pharmacy` (HEAD local: `a9cbc07 docs(agents): align with root MBSuite register/license policy`)
-- Production URL (อ้างอิง master): `https://micro-business-pharmacy.vercel.app/`
+- Repo เป้าหมาย: `00-PRODUCTS/Micro-Business-Pharmacy`
+- HEAD ที่ตรวจรอบแรก (snapshot): `a9cbc07 docs(agents): align with root MBSuite register/license policy`
+- HEAD ปัจจุบันที่รีเช็ก anti-drift (2026-12-26): `e29b238 feat(pharmacy): P1-P4 shop mode gate, core-link UX, no standalone outbox` (`master` = `origin/master`, `98da67d` เป็น ancestor)
+- Production URL (อ้างอิง master): `https://micro-business-pharmacy.vercel.app/` (สถานะ deploy จริงต้องตรวจแยกเมื่อถึงคิว)
 - แหล่งความจริงที่อ่าน: `MBSuite/AGENTS.md`, `TEST-DATA-MASTER.md`, `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md`, เอกสาร/โค้ดใน repo Pharmacy (`AGENTS.md`, `README.md`, `MAINTENANCE.md`, `proxy.ts`, `prisma/schema.prisma`, API/หน้า settings/register/login/core-link/license/bridge)
+
+## Anti-Drift Update (2026-12-26, re-check vs HEAD e29b238)
+
+> อัปเดตนี้เป็น **docs-only** เพื่อกัน drift; ไม่แก้โค้ดแอป/ไม่ migration/ไม่แตะ DB/ไม่ push/deploy
+
+- `AUDIT.md` ในโฟลเดอร์นี้เป็น **เอกสารประวัติ (Source Audit 2026-12-03/04)** — ห้ามใช้เป็นสถานะปัจจุบันเพียงลำพัง ต้องเทียบ `AUDIT-CONTEXT.md` + รายงานนี้ + โค้ดจริง
+- **เคยพบก่อน e29b238 → แก้แล้วที่ e29b238 (ยืนยันจาก `git show e29b238`):** leak ข้อความ `MBS_HUB_URL` ใน settings UI, การแสดง `Company ID` ดิบใน settings UI, และข้อความ login catch ที่ต่อ `errorMsg` ดิบ; เพิ่มข้อความชัดว่า "รหัสเชื่อมต่อ Core (link code) ไม่ใช่ License key"
+- **ยังคงเปิดอยู่/ข้อจำกัดเดิม:** ไม่ได้ยืนยัน coverage ของ license read-only guard ครบทุก write route ในรอบนี้; สถานะ Vercel deploy production จริงยังต้องตรวจแยกเมื่อถึงคิว
+- **Outbox (ตีความให้ตรง):** path ใหม่ของ standalone จะ **ไม่สร้าง/ไม่อัปเดต outbox row** และคืน `skipped` (`lib/bridge-sync.ts` P2; `bridge-sync` route บล็อก standalone). ข้อความเก่าที่กล่าวถึง `awaiting_link` ให้ตีความเป็น **legacy/backward-compat** สำหรับแถวค้างเดิมที่ query/replay ยังรองรับอยู่
+- **DB/migration fact (sync ตามผลตรวจ MBA ที่ user relay):** ใน repo มี 11 migration folders + `migration_lock.toml` (12 รายการ). Neon prod apply แล้ว 10 รายการ และ `20261224_users_unique_per_company_email` **ยังไม่ apply** (ตรวจ/ดำเนินการต่อเฉพาะเมื่ออนุมัติตาม policy)
 
 ## สถานะ Git ก่อนเริ่มงาน (บังคับ)
 
-- `00-PRODUCTS/Micro-Business-Pharmacy`: working tree clean (ไม่มีไฟล์ค้าง/uncommitted)
+- `00-PRODUCTS/Micro-Business-Pharmacy`: working tree clean ตอน snapshot รอบแรก (a9cbc07); รอบ anti-drift นี้รีเช็กที่ HEAD `e29b238` (master=origin/master)
 - `MBSuite` root repo: มี uncommitted changes จำนวนมากที่ **ไม่เกี่ยวข้องกับงานนี้** (มีไฟล์ M/D/?? ตาม `git status --short`) — ไม่ได้แตะ/ลบ/reset/commit ทับ
-- หมายเหตุ: มีเอกสาร audit เดิมในโฟลเดอร์ `Developer-Team/qa-audit/AUDIT-Micro-Business-Pharmacy/` อยู่แล้ว (AUDIT/SITEMAP/UX/SECURITY/RESOLUTION ฯลฯ) — ไม่ได้แก้ไฟล์เหล่านั้น
+- หมายเหตุ: มีเอกสาร audit เดิมในโฟลเดอร์ `Developer-Team/qa-audit/AUDIT-Micro-Business-Pharmacy/` อยู่แล้ว (AUDIT/SITEMAP/UX/SECURITY/RESOLUTION ฯลฯ) — รอบนี้แก้เฉพาะไฟล์ audit ตามที่ได้รับอนุมัติ
 
 ## ผลตรวจเบื้องต้น (read-only)
 
@@ -59,28 +71,29 @@
 
 | จุด | ข้อความ/พฤติกรรม | ความเสี่ยง | ข้อเสนอแนะ (ไม่แก้โค้ดในรอบนี้) |
 |---|---|---|---|
-| Settings tab "เชื่อมต่อ Core" | มีคำว่า `MBS_HUB_URL / คีย์เชื่อมต่อ Core` ในข้อความเตือน unconfigured | **รั่วศัพท์เทคนิค/env var** (`MBS_HUB_URL`) ให้ผู้ใช้เห็น | เปลี่ยนเป็นข้อความคนทั่วไป เช่น "ระบบยังไม่พร้อมเชื่อมต่อ Core ในตอนนี้ กรุณาติดต่อผู้ดูแล" |
-| Settings แสดงสถานะ linked | แสดง `Company ID: ...` | **ศัพท์เทคนิค** (`Company ID`) อาจสับสน/ไม่จำเป็นต่อผู้ใช้ร้าน | ซ่อน ID เทคนิค หรือแสดงเฉพาะชื่อบริษัทที่เข้าใจง่าย + รหัสร้าน |
-| Settings unsupported/unconfigured | มีข้อความ "รหัสบริษัทเดิม..." / "tenant id..." ใน API response บางจุด (`link_supported=false reason`) แต่ UI ใช้ข้อความไทยค่อนข้างดี | API reason มีศัพท์เทคนิค (`tenant id`) | อย่าส่ง reason เทคนิคไป UI โดยตรง; map เป็นข้อความผู้ใช้ |
-| Core-link errors | `thaiCoreError()` map code เป็นไทยได้ดีหลายกรณี แต่ fallback คืน `fallback` ดิบ หรือ "เกิดข้อผิดพลาด" | เสี่ยงข้อความดิบจาก upstream/Core หลุด (อาจมี code/ข้อความเทคนิค) | บังคับ allowlist ข้อความผู้ใช้เท่านั้น; log รายละเอียดฝั่ง server |
-| Core-link API error messages | คืนข้อความเช่น `ยังไม่ได้ตั้งค่า MBS_HUB_URL / MBS_BRIDGE_TOKEN...`, `Core ปฏิเสธการเชื่อมต่อ` | มี env var และศัพท์เชิงระบบ | แยก internal message กับ user message |
+| Settings tab "เชื่อมต่อ Core" | (snapshot a9cbc07) มีคำว่า `MBS_HUB_URL / คีย์เชื่อมต่อ Core` ในข้อความเตือน unconfigured | **เคยพบก่อน e29b238 → แก้แล้วที่ e29b238** | ปัจจุบันใช้ข้อความคนทั่วไป "ระบบยังไม่พร้อมเชื่อมต่อ Core ในตอนนี้ กรุณาติดต่อผู้ดูแล" (ยืนยันจาก `git show e29b238`) |
+| Settings แสดงสถานะ linked | (snapshot a9cbc07) แสดง `Company ID: ...` | **เคยพบก่อน e29b238 → แก้แล้วที่ e29b238** | ปัจจุบันแสดง "บริษัทที่เชื่อมต่อ: ..." และมีข้อความแยก link code vs license key (ยืนยันจาก `git show e29b238`) |
+| Settings unsupported/unconfigured | (snapshot a9cbc07) มีข้อความ "รหัสบริษัทเดิม..." / reason เทคนิคใน API บางจุด | **ลดความเสี่ยงแล้วที่ e29b238** | API `link/status` กรณีไม่รองรับคืน reason ไทยว่า "บัญชีนี้เชื่อมกับระบบกลางอยู่แล้วโดยอัตโนมัติ จึงไม่ต้องใส่รหัสเชื่อมต่อเพิ่ม"; ยังควรรักษาหลัก map เป็นข้อความผู้ใช้เสมอ |
+| Core-link errors | (snapshot a9cbc07) มีความเสี่ยง fallback คืนข้อความดิบ/upstream | **ลดความเสี่ยงแล้วบางส่วนที่ e29b238** (ไม่พบฟังก์ชัน `thaiCoreError` ในโค้ดปัจจุบัน) | API ปัจจุบันคืนข้อความไทย generic หลายกรณี (`ไม่สามารถเชื่อมต่อได้...`, `ไม่สามารถตรวจสอบสถานะ...ชั่วคราว`) แต่ยังควรทำ allowlist สมบูรณ์และ log รายละเอียดฝั่ง server เท่านั้น |
+| Core-link API error messages | (snapshot a9cbc07) คืนข้อความมี env var เช่น `MBS_HUB_URL / MBS_BRIDGE_TOKEN` | **เคยพบก่อน e29b238 → แก้แล้วที่ e29b238** สำหรับข้อความ HUB_NOT_CONFIGURED | ข้อความปัจจุบันเป็น "ระบบยังไม่พร้อมเชื่อมต่อ Core ในตอนนี้ กรุณาติดต่อผู้ดูแล" / "ระบบยังไม่พร้อมยกเลิกการเชื่อมต่อในตอนนี้..."; ยังคงหลักการไม่เปิดเผย env/config ภายในให้ผู้ใช้ |
 | License tab | ใช้คำว่า `License`, `Tier`, `MBS.....` placeholder, แสดง ISO datetime ในวงเล็บ | คำว่า License/Tier อาจเทคนิคเล็กน้อย แต่พอรับได้; ISO datetime เป็นเทคนิค | ใช้คำไทยเสริม เช่น "สิทธิ์ใช้งาน (License)" และซ่อน ISO หากไม่จำเป็น |
-| Login | ข้อความชัดเจนเรื่องรหัสร้าน/อีเมลทดสอบ; มี `เกิดข้อผิดพลาด: + errorMsg` กรณี catch | `errorMsg` จาก browser/runtime อาจหลุดอังกฤษ/เทคนิค | แสดงข้อความไทยมาตรฐาน + เก็บ detail ใน console/log เท่านั้น |
+| Login | (snapshot a9cbc07) มี `เกิดข้อผิดพลาด: + errorMsg` กรณี catch | **เคยพบก่อน e29b238 → แก้แล้วที่ e29b238** | ปัจจุบันใช้ `ไม่สามารถเชื่อมต่อระบบได้ในขณะนี้ กรุณาลองใหม่` (ยืนยันจาก `git show e29b238`) |
 | Register | ข้อความส่วนใหญ่เป็นภาษาไทย เข้าใจง่าย | มี `code` ใน response (ไม่แสดงใน UI) | ok |
 | คำที่ต้องแยกให้ชัด | แท็บแยก "เชื่อมต่อ Core" กับ "License" แล้ว | ยังไม่มีคำอธิบายสั้น ๆ ว่า "รหัสเชื่อมต่อ Core" ไม่ใช่ "License key" | เพิ่มข้อความช่วย 1 บรรทัดใต้หัวข้อทั้งสองแท็บ |
 
 ### สรุป UX Copy Audit
 
 - **ไม่พบคำว่า `outbox/HMAC/401/token/seq` หลุดในหน้า Settings โดยตรง** (จากการค้นในไฟล์ settings page)
-- **พบศัพท์เทคนิคที่หลุดจริง:** `MBS_HUB_URL` (settings UI), `Company ID` (settings UI), `tenant id` (API response reason), ข้อความ error ดิบจาก upstream/fetch อาจหลุด
-- **การแยก link code vs license:** โครงสร้างแท็บแยกชัดแล้ว แต่ยังควรเพิ่มข้อความอธิบายสั้นเพื่อกันสับสนผู้ใช้จริง (ผ่านเกณฑ์ UAT ข้อ 3 ต้องทดสอบหน้าจอจริง)
+- **snapshot a9cbc07 พบศัพท์เทคนิคที่หลุดจริง:** `MBS_HUB_URL` (settings UI), `Company ID` (settings UI), `tenant id` (API response reason), และ login catch ต่อ `errorMsg` ดิบ
+- **สถานะที่ HEAD e29b238:** รายการ `MBS_HUB_URL` / `Company ID` / login `errorMsg` ดิบ **แก้แล้ว** (ยืนยันจาก `git show e29b238`); ยังเหลือข้อควรระวังเชิงแนวทางคือ error ดิบจาก upstream/fetch และ reason เทคนิคบางจุดใน API/internal path — ต้องคงหลัก sanitize/map เป็นข้อความผู้ใช้
+- **การแยก link code vs license:** โครงสร้างแท็บแยกชัด และมีข้อความอธิบายเพิ่มแล้วที่ e29b238; ยังต้องยืนยันด้วย UAT หน้าจอจริง (เกณฑ์ 4 ข้อ)
 
 ## 4) Drift / ช่องว่าง & ความเสี่ยง DB
 
 | รายการ | สิ่งที่พบ | ความเสี่ยง | สิ่งที่ต้องทำต่อ (ไม่ทำใน Phase A) |
 |---|---|---|---|
 | เอกสาร drift (README/MAINTENANCE) | README ระบุ migration 7 ไฟล์ แต่จริงมี 12 โฟลเดอร์ migration; MAINTENANCE บางส่วนยังบอกว่าไม่มีหน้าล็อต/ไม่มีตัดสต็อก/ไม่มีหน้าใบสั่งยา ซึ่งไม่ตรงโค้ดปัจจุบัน | ทีม/AI อ่านผิด ทำงานซ้ำหรือพลาด | **แก้แล้วใน Phase A นี้** (เฉพาะ docs) |
-| Migration ใน repo vs DB จริง | มี migration ใหม่หลัง baseline (bridge_key, terms_consent, unlimited_branches, users_unique_per_company_email) — รอบนี้ไม่ได้ยืนยันบน Neon/Docker | schema drift/runtime error ถ้า DB ไม่ทัน | ให้ MBA/เจ้าของตรวจ migration status บน Neon/Docker แบบ read-only ก่อน apply ใด ๆ |
+| Migration ใน repo vs DB จริง | Repo มี 11 migration folders + `migration_lock.toml` (12 รายการ) รวม migration หลัง baseline (bridge_key, terms_consent, unlimited_branches, users_unique_per_company_email). รอบนี้ไม่ได้ยืนยันบน Neon/Docker โดยตรงจากเครื่องนี้; **ผลตรวจ MBA (user-relayed, 2026-12-26): Neon prod apply แล้ว 10 รายการ และ `20261224_users_unique_per_company_email` ยังไม่ apply** | schema drift/runtime error ถ้า DB ไม่ทัน | ให้เจ้าของ/MBA ตรวจ migration status บน Neon/Docker แบบ read-only และดำเนินการ apply เฉพาะที่อนุมัติตาม policy |
 | ตาราง `mbs_pharmacy_rate_limits` | โค้ดใช้ raw SQL กับตารางนี้ แต่ไม่พบ model ใน Prisma schema และไม่เห็น migration สำหรับตารางนี้ในโฟลเดอร์ migrations | drift สูง: deploy/env ใหม่อาจไม่มีตาราง; พึ่ง fallback in-memory | ตรวจว่า Neon/Docker มีตารางจริงไหม; ถ้าใช้จริงควรเพิ่ม migration/schema source-of-truth ที่เหมาะสม (ผ่านแผนอนุมัติ) |
 | RLS ไม่เปิด | เอกสารระบุชัดว่ายังไม่เปิด RLS พึ่ง companyId ในโค้ด | ความเสี่ยง tenant isolation ถ้า query พลาด | ทำตามแผน RLS/MBA policy โดยแยก phase |
 | Subscription/billing | ยังไม่ implement ในแอป (มี scaffold example เท่านั้น) | ความคาดหวังผิด | ระบุในเอกสาร/roadmap ชัดเจน |
@@ -92,8 +105,8 @@
 ## สรุปสถานะ Phase A
 
 - **Docs drift ที่แก้ในรอบนี้:** `README.md`, `MAINTENANCE.md`, `AGENTS.md` (อัปเดตให้ตรงโค้ดจริง/ยืนยันการอ้างอิง root policy) — ยังไม่ commit จนกว่าจะรันตรวจและจัดชุดไฟล์
-- **Gap Report:** จัดทำไฟล์นี้ตาม 4 หัวข้อที่กำหนด
-- **Code changes:** ไม่มี
+- **Gap Report:** จัดทำไฟล์นี้ตาม 4 หัวข้อที่กำหนด + อัปเดต anti-drift vs HEAD `e29b238`
+- **Code changes:** ไม่มี (docs-only)
 - **Migration/DB/Push/Deploy:** ไม่มี
 
 ## หลักฐานคำสั่งที่ใช้ตรวจ
@@ -106,7 +119,7 @@
 
 ## คำแนะนำก่อน Phase ถัดไป (ต้องรออนุมัติ)
 
-1. ทำ UAT จริงตามเกณฑ์ 4 ข้อ (ห้ามรายงาน "ผ่าน" ถ้าขาด) โดยเฉพาะ flow register/login portal, settings license, settings core-link
-2. ให้ MBA ตรวจ migration/table บน Neon แบบ read-only: migrations 8-11 และตาราง `mbs_pharmacy_rate_limits`
-3. แก้ UX copy ที่หลุดศัพท์เทคนิค (`MBS_HUB_URL`, `Company ID`, error ดิบ) ใน PR/commit แยก (Phase โค้ด) หลังได้รับอนุมัติ
-4. ทบทวน coverage ของ license read-only guard บนทุก write API (audit เชิงลึก)
+1. ทำ UAT จริงตามเกณฑ์ 4 ข้อ (ห้ามรายงาน "ผ่าน" ถ้าขาด) โดยเฉพาะ flow register/login portal, settings license, settings core-link (รวมยืนยันผลแก้ e29b238 บนหน้าจอจริง)
+2. ให้ MBA/เจ้าของตรวจ migration/table บน Neon แบบ read-only: โดยเฉพาะ `20261224_users_unique_per_company_email` (ยังไม่ apply ตามผลตรวจ MBA ที่ relay) และตาราง `mbs_pharmacy_rate_limits` (ไม่มีใน schema/migration ของ repo)
+3. ทบทวน coverage ของ license read-only guard บนทุก write API (audit เชิงลึก) — **ยังไม่ได้ยืนยันครบในรอบนี้**
+4. ตรวจสถานะ Vercel deploy production จริงแยกเมื่อถึงคิว (อย่าสรุปจาก git HEAD อย่างเดียว)
