@@ -2,13 +2,15 @@
 
 > รีวิวใหม่ 2026-12-23 (หลังลบภาพเก่าและถ่ายใหม่) · MODE: TESTER · deployed: https://micro-business-hotel.vercel.app · หลักฐานภาพใหม่: `screenshots/<route>.png` (เดสก์ท็อป) + `screenshots-mobile/<route>.png` (มือถือ) · คลิกจริง/กรอกจริง: สมัครร้านใหม่, ล็อกอิน, เปิดทุกหน้า staff, เปิด modal เพิ่มห้อง/กรอกฟอร์ม, กรอกฟอร์มการจอง/แม่บ้าน/ช่วยเหลือ |
 > URL: https://micro-business-hotel.vercel.app · บัญชีที่ใช้: ร้านทดสอบ `RAH7KZH` (ผู้ดูแล/admin) — `qa.test.hotel` ถูก mark retired ตาม §9
+>
+> **Doc refresh 2026-12-26 (โค้ดจริง vs เอกสาร):** ตรวจ `git log` + โค้ดปัจจุบันของ `00-PRODUCTS/Micro-Business-Hotel` (ล่าสุด `434e5d2`) แล้วอัปเดตสถานะที่ drift. ข้อที่แก้ในโค้ดแล้วแต่ยังไม่ยืนยัน deployed ซ้ำ จะระบุเป็น "แก้ในโค้ด (local) / รอ deploy+retest" ไม่ปิดว่า "ผ่าน deployed" โดยไม่มีหลักฐานใหม่.
 
 ## สรุป
 
 - **13 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น หน้าหลัก/landing 1 · หน้า staff (เมนูใน sidebar) 6 · หน้า public/auth 3 · หน้า legal/help 3
 - เปิดจริงครบทั้ง 13 route (7 หน้าแบบไม่ล็อกอิน + 6 หน้า staff หลังล็อกอินจริงผ่านฟอร์ม)
-- ✅ ใช้งานได้ปกติทั้ง 13 หน้า · ไม่พบ 🔴 Blocker
-- 🟠 พบปัญหาเนื้อหา/ลิงก์ตามเงื่อนไข 3 หน้าที่สำคัญ 4 ข้อ (ดู Findings)
+- สถานะจากการตรวจ deployed รอบ 2026-12-23/24: พบปัญหาเปิด (ดู §11.5/§11.7/§12.6) — **อัปเดต 2026-12-26**: หลายข้อมี fix ในโค้ด local แล้ว แต่ยังต้อง deploy+retest ก่อนปิด
+- 🟠 พบปัญหาเนื้อหา/ลิงก์ตามเงื่อนไข 3 หน้าที่สำคัญ 4 ข้อ (ดู Findings; บางข้อถูกแก้แล้วตาม §9)
 
 ## Findings (พบจริงวันนี้)
 
@@ -180,7 +182,7 @@
 | Image proxy: ไม่ตรวจสิทธิ์/tenant | ✅ **แก้แล้วและ deployed** — `c63b72d` ใช้ `requireRole` + ตรวจ prefix `product-images/<shop>` · ทดสอบไม่ล็อกอิน = 401 | route ปัจจุบัน |
 | CSP / กันฝัง iframe | 🟠 **บางส่วน** — deployed มี `frame-ancestors 'none'`, `X-Frame-Options: DENY` ✅ แต่ CSP ไม่มี `default-src`/`script-src` จึงกัน XSS ได้จำกัด | curl header + `next.config.ts` |
 | รหัสผ่านพนักงานขั้นต่ำ 8 | ✅ **แก้แล้ว** ทั้ง create และ update | `app/api/users/route.ts:63`, `[id]/route.ts:13` |
-| Revoke JWT ตอน logout | 🟠 **API ผ่าน · หน้ายังไม่ผ่าน** — `46ab317`/`token_version` (production column applied) · ทดสอบ `/api/rooms` 200 → 401 หลัง logout · แต่ `/staff/*` ใช้ `getSession()` อย่างเดียว ไม่ตรวจ `tokenVersion` (`requireRole` ใน `lib/auth/rbac.ts` ตรวจให้ API แล้ว) จึงยังเปิดด้วยคุกกี้เก่าได้ | `app/staff/layout.tsx` |
+| Revoke JWT ตอน logout | ✅ **แก้ในโค้ด (local) / เคยยืนยัน API บน deployed** — `46ab317` เพิ่ม `token_version`; `fb79e09` เปลี่ยน `app/staff/layout.tsx` ให้ตรวจ DB (`active/tokenVersion/companyId`) และ redirect `/login?expired=1`; `29d9f4b` กัน redirect loop เมื่อ token ถูก revoke. ผลทดสอบ API เดิม (2026-12-21): `/api/rooms` 200 → 401 หลัง logout. **คงเหลือ:** retest หน้า `/staff/*` บน deployed หลัง deploy commits ล่าสุดเพื่อยืนยัน end-to-end | `app/staff/layout.tsx`, `proxy.ts`, `lib/auth/rbac.ts` |
 | Upload ตรวจ magic bytes | ✅ **แก้แล้ว** — `02bf024` ตรวจ signature + จำกัด 4MB (ตรวจจากโค้ด ยังไม่รัน runtime) | `app/api/upload/route.ts` |
 | แจ้งอีเมลซ้ำ (enumeration) | ❌ ยังไม่แก้ — ต้องมี flow ยืนยันอีเมล | `app/api/register/route.ts` |
 
@@ -267,14 +269,14 @@
 - drawer เมนูเปิด/ปิดได้จริง ✅ · หลักฐาน `screenshots-mobile/staff__menu-open.png`
 - ภาพ mobile ทุกหน้า: `screenshots-mobile/{home,login,register,terms,privacy,legal,help,staff__*}.png`
 
-### 11.5 สรุปปัญหาที่เปิดอยู่
+### 11.5 สรุปปัญหาที่เปิดอยู่ (สถานะ ณ ตรวจรอบนั้น)
 
-| ID | ระดับ | สรุป |
-|---|---|---|
-| LIVE-23-03 | 🔴 | ล็อกอินสำเร็จ (200+cookie) แต่หน้าไม่ redirect ไป `/staff/dashboard` |
-| LIVE-24-01 | 🟠 | หน้า staff ไม่ตรวจ role ที่ระดับหน้า (kitchen/cashier เปิดหน้า admin ได้ผ่าน URL; API 403) |
-| LIVE-24-02 | 🟠 | cashier เพิ่มหมวดหมู่ → alert ดิบ "Failed to fetch" แทนข้อความไม่มีสิทธิ์ |
-| LIVE-23-04 | 🟠 | register รอ ~5–8 วินาที ระหว่างแสดง "กำลังสมัคร..." |
+| ID | ระดับ | สรุป | สถานะโค้ดปัจจุบัน (refresh 2026-12-26) |
+|---|---|---|---|
+| LIVE-23-03 | 🔴 | ล็อกอินสำเร็จ (200+cookie) แต่หน้าไม่ redirect ไป `/staff/dashboard` | **แก้ในโค้ด (local)**: `fb79e09` ใช้ `window.location.assign(next)` ใน `LoginForm` + page role guard/DB-backed session check; `29d9f4b` กัน redirect loop token revoked (`proxy.ts?expired=1`); `2a008e4` รับ JWT ที่ไม่มี `kind` claim. **รอ deploy + retest บน deployed** |
+| LIVE-24-01 | 🟠 | หน้า staff ไม่ตรวจ role ที่ระดับหน้า (kitchen/cashier เปิดหน้า admin ได้ผ่าน URL; API 403) | **แก้ในโค้ด (local)**: `proxy.ts` มี `canOpenStaffPage()` redirect ไป `/staff/dashboard` เมื่อ role ไม่ตรง (users/settings=admin only; rooms/bookings/housekeeping=admin/cashier). **รอ deploy + retest** |
+| LIVE-24-02 | 🟠 | cashier เพิ่มหมวดหมู่ → alert ดิบ "Failed to fetch" แทนข้อความไม่มีสิทธิ์ | **แก้ในโค้ด (local) ระดับ page guard**: proxy บล็อก cashier เข้า `/staff/settings` แล้ว redirect; settings มี `canManage` + friendly error. ยังควร retest deployed ว่าไม่มี path อื่นที่โชว์ `Failed to fetch` ดิบ |
+| LIVE-23-04 | 🟠 | register รอ ~5–8 วินาที ระหว่างแสดง "กำลังสมัคร..." | **ยังเปิด (perf)**: `84b6892` ลด DB round trips ฝั่งโค้ดแล้ว แต่ SITEMAP §12.6 ระบุว่ายังไม่ deploy/ยังต้องวัดซ้ำ |
 
 ### 11.6 ข้อจำกัด
 
@@ -292,14 +294,14 @@
 - mobile 390px: ทุกหน้า staff ไม่มี horizontal overflow; drawer เปิด/ปิดได้
 
 **ยังไม่ปิด (ไม่ผ่านทั้งหมด จึงไม่ลบเอกสาร AUDIT):**
-| ID | สถานะ | หมายเหตุ |
-|---|---|---|
-| LIVE-23-03 | 🔴 เปิด | login 200 แต่บางรอบไม่ redirect (พบซ้ำหลายรอบ) |
-| LIVE-24-01 | 🟠 เปิด | หน้า staff ไม่ตรวจ role ระดับหน้า |
-| LIVE-24-02 | 🟠 เปิด | alert ดิบ `Failed to fetch` เมื่อ API 401/403 (พบทั้ง settings และ users) |
-| LIVE-24-03 | 🟠 code เปิด (DB แก้แล้ว) | PATCH users ไม่กันการปิดบัญชีตัวเอง |
-| LIVE-24-04 | 🟠 เปิด | cashier เห็นปุ่มแก้ไข/ลบห้องแต่ API 403 → alert `forbidden` |
-| LIVE-23-04 | 🟠 เปิด | สมัครร้านใหม่ช้า ~5–8s |
+| ID | สถานะ (ณ 2026-12-24) | หมายเหตุ | สถานะโค้ดปัจจุบัน (refresh 2026-12-26) |
+|---|---|---|---|
+| LIVE-23-03 | 🔴 เปิด | login 200 แต่บางรอบไม่ redirect (พบซ้ำหลายรอบ) | แก้ในโค้ด local (`fb79e09`,`29d9f4b`,`2a008e4`) — รอ deploy+retest |
+| LIVE-24-01 | 🟠 เปิด | หน้า staff ไม่ตรวจ role ระดับหน้า | แก้ในโค้ด local (`fb79e09` proxy role guard) — รอ deploy+retest |
+| LIVE-24-02 | 🟠 เปิด | alert ดิบ `Failed to fetch` เมื่อ API 401/403 (พบทั้ง settings และ users) | proxy บล็อกหน้า settings/users ตาม role แล้ว (`fb79e09`) + settings มี friendly error — รอ deploy+retest path อื่น |
+| LIVE-24-03 | 🟠 code เปิด (DB แก้แล้ว) | PATCH users ไม่กันการปิดบัญชีตัวเอง | แก้ในโค้ด local (`ab285c9`) — รอ deploy+retest |
+| LIVE-24-04 | 🟠 เปิด | cashier เห็นปุ่มแก้ไข/ลบห้องแต่ API 403 → alert `forbidden` | แก้ในโค้ด local (`fb79e09` rooms `canManage` admin-only) — รอ deploy+retest |
+| LIVE-23-04 | 🟠 เปิด | สมัครร้านใหม่ช้า ~5–8s | มี perf fix local (`84b6892`) ยังไม่ deploy/ยังไม่วัดซ้ำ |
 
 **ข้อจำกัด:** Chromium headless; ไม่ได้ทดสอบฟอร์ม help ส่งจริง / การเชื่อม Core / bridge retry (มีผลภายนอก), screen reader, zoom 200% · การทดสอบ HK "เสร็จแล้ว" ผ่านปุ่มใน UI ยืนยันไม่ครบเพราะหน้าโหลดไม่เสถียรเป็นบางรอบ (แต่ `PATCH /api/housekeeping/[id]` ตอบ 200 ในรันจริงครั้งก่อน)
 
@@ -359,3 +361,13 @@
 ### 12.7 หมายเหตุเอกสาร
 - ไฟล์นี้ (`Micro-Business-Hotel-SITEMAP.md`) เป็นจุดอ้างอิงหลักของ Hotel (จำนวนหน้า/สิทธิ์/หลักฐาน/สถานะ)
 - เอกสาร audit ที่ซ้ำซ้อน/ปิดแล้วถูกลบออกจากโฟลเดอร์นี้แล้ว (เก็บประวัติใน git)
+
+## 13) Doc refresh (2026-12-26) — Code vs Doc
+
+- ผู้ตรวจ: Copilot (gpt-5.3-codex) — อ่านโค้ดจริง + `git log` (ไม่แตะ DB/ไม่ deploy/ไม่ push)
+- โค้ดอ้างอิง: `00-PRODUCTS/Micro-Business-Hotel` @ `434e5d2` (local)
+- สิ่งที่อัปเดตให้ตรง:
+  - §9 JWT revoke: เดิมระบุ layout ไม่ตรวจ `tokenVersion` → ปัจจุบันโค้ดตรวจแล้ว (`app/staff/layout.tsx`, `fb79e09`/`29d9f4b`)
+  - §11.5/§11.7: เพิ่มคอลัมน์สถานะโค้ดปัจจุบันสำหรับ LIVE-23-03/24-01/24-02/24-03/24-04 (มี fix ในโค้ด local, รอ deploy+retest)
+  - §12.6 LIVE-23-04: คงสถานะเปิด (มี perf fix `84b6892` ในโค้ด local แต่ยังไม่ deploy/ไม่วัดซ้ำ)
+- ข้อจำกัด: ไม่ได้ยืนยัน deployed/prod DB ในรอบนี้; ห้ามรายงานว่า "ผ่าน deployed" โดยไม่มีหลักฐานใหม่

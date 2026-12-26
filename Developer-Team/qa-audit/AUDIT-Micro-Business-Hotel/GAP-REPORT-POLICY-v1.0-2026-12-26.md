@@ -1,15 +1,32 @@
 # GAP REPORT — Micro-Business-Hotel vs นโยบายแม่ v1.0 (Phase A)
 
 - วันที่ตรวจ: 2026-12-26
+- อัปเดตเอกสารล่าสุด (doc refresh): 2026-12-26 — ตรวจโค้ดจริงล่าสุด + เทียบ `git log` แล้วปรับสถานะให้ตรง (ไม่แก้โค้ด/ไม่แตะ DB/ไม่ push/deploy)
 - ผู้ตรวจ: Copilot (gpt-5.3-codex) — โหมดอ่านโค้ดจริง + ตรวจเอกสาร (Zero Guessing)
 - ขอบเขตคำสั่ง: **ห้ามแก้โค้ด / ห้าม Migration / ห้ามแตะ DB / ห้าม Push/Deploy** (ทำแล้วเฉพาะอัปเดตเอกสารให้ตรงโค้ด)
 - แหล่งอ้างอิงนโยบาย: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` (v1.0, 2026-12-25)
-- โค้ดที่ตรวจ: `00-PRODUCTS/Micro-Business-Hotel` (commit local ล่าสุดที่เห็นใน repo: `c63b72d 2026-12-23 fix(hotel): enforce tenant-scoped image access`)
+- โค้ดที่ตรวจ: `00-PRODUCTS/Micro-Business-Hotel` (commit local ล่าสุดใน repo ณ refresh: `434e5d2 2026-12-26 docs(agents): align with root MBSuite register/license policy`)
 
 ## สิ่งที่ทำในรอบนี้ (เอกสารเท่านั้น)
 - อัปเดตเอกสารให้ตรงโค้ดจริง (แก้ drift): `00-PRODUCTS/Micro-Business-Hotel/README.md`, `00-PRODUCTS/Micro-Business-Hotel/MAINTENANCE.md`
   - ปรับส่วน "ยังไม่ implement" ให้สะท้อนความจริง: มีหน้า/CRUD ห้อง-จอง-แม่บ้าน และหน้าเชื่อม Core แล้ว; ช่องว่างที่เหลือคือรายงานรายได้โรงแรม, booking deposit/refund/check-in events เพิ่มเติม, และ UI retry outbox
 - ไม่แก้โค้ดแอป, ไม่แตะ DB, ไม่ migration, ไม่ push/deploy
+
+## Drift Refresh (2026-12-26) — ตรวจซ้ำโค้ดจริงหลัง commit H1-H4
+
+หลักฐานที่ตรวจ (`00-PRODUCTS/Micro-Business-Hotel`, `git log -10`):
+- `434e5d2` docs(agents): align with root MBSuite register/license policy
+- `a577037` feat(hotel): H1-H4 shop mode, standalone outbox gate, human Core-link UI/API (2026-12-26)
+- `84b6892` perf(auth): parallelize independent DB round trips on login, register and staff layout
+- `29d9f4b` fix(staff): avoid login redirect loop when a revoked token is replayed
+- `2a008e4` fix(proxy): Hotel session has no kind claim; accept any signed staff JWT with userId
+- `fb79e09` fix(staff): page role guard, DB-backed session check, reliable login redirect, non-admin read-only UI
+- `ab285c9` fix(users): block admin from deactivating their own account via PATCH
+
+สิ่งที่ drift และแก้ให้ตรงในเอกสารรอบนี้:
+- GAP header เดิมอ้าง commit ล่าสุด `c63b72d` (เก่า) → ปรับเป็น `434e5d2` พร้อมบันทึก refresh
+- Gap 3.2 ข้อ 1/3/6 และข้อสังเกตบางส่วนถูกแก้ในโค้ดแล้วโดย H1-H4 / commits ถัดมา → เพิ่ม annotation สถานะโค้ดปัจจุบัน (ไม่ลบประวัติ finding เดิม)
+- หมายเหตุ: การยืนยัน "deploy แล้ว" / "prod DB ตรง" ยังนอกขอบเขต (ห้าม deploy/ห้ามแตะ DB) — เอกสารนี้ยืนยันได้ระดับโค้ดใน repo + เอกสารหลักฐานที่มีอยู่
 
 ## 1) แยกบริบท Standalone vs Franchise (ตรวจทุกหน้า/API/logic)
 
@@ -41,10 +58,10 @@
 | Secret/bridge key ไม่รั่วใน API response | **ผ่าน** — credential GET คืนแค่ `{has_key}`; POST/DELETE ไม่คืน key; bridge key เก็บเข้ารหัส (`bridgeKeyEnc`) และถอดเฉพาะฝั่ง server | `app/api/core-link/credential/route.ts` (`GET` คืน `has_key`), `lib/bridge-key.ts`, `lib/bridge-credential.mjs`, `prisma/schema.prisma` (`Shop.bridgeKeyEnc`) |
 | Fail-closed endpoint ที่ใช้ service token / Hub config | **ผ่านบางส่วน** — ถ้า hub/key ไม่พร้อม `hubConfig()` คืน null และ sync ถูก skip; link/replay จะ fail ด้วย error ชัดเจน (`HUB_NOT_CONFIGURED`/503) ไม่ส่งต่อแบบเงียบ | `lib/core-link.ts` (`hubConfig`), `app/api/core-link/route.ts` (503 `HUB_NOT_CONFIGURED`), `lib/bridge-sync.ts` |
 | Read-only เมื่อ license invalid | **ผ่าน (ฝั่ง API + UX แจ้งเตือน)** — proxy ติด `x-mbs-write` สำหรับ POST/PUT/PATCH/DELETE (ยกเว้น `/api/license/*`, `/api/auth/*`); `requireRole()` ตรวจ license และคืน `license_read_only`; staff layout แสดง banner โหมดอ่านอย่างเดียว | `proxy.ts`, `lib/auth/rbac.ts` (`isLicenseReadOnly` -> `license_read_only`), `app/staff/layout.tsx` (banner) |
-| Token revocation | **ผ่านฝั่ง API / มีข้อสังเกตฝั่งหน้า** — JWT มี `tokenVersion`; `requireRole()` เทียบกับ DB ทุก API call; layout ตรวจ tokenVersion/active/companyId แล้ว redirect. แต่ layout ไม่ใช้ `requireRole()` จึงการบังคับ license/read-only ฝั่งหน้าพึ่ง banner+API 403 | `lib/auth/session.ts`, `lib/auth/rbac.ts`, `app/staff/layout.tsx` |
-| Role/page guard | **ผ่านระดับหน้า + API** — proxy กัน `/staff/users`, `/staff/settings` ให้ admin เท่านั้น และ rooms/bookings/housekeeping ให้ admin/cashier; API ก็ตรวจ role ซ้ำ | `proxy.ts` (`canOpenStaffPage`), แต่ละ API route เรียก `requireRole(...)` |
+| Token revocation | **ผ่าน (API + หน้า staff layout)** — JWT มี `tokenVersion`; `requireRole()` เทียบกับ DB ทุก API call; `app/staff/layout.tsx` ตรวจ DB (`active`/`tokenVersion`/`companyId`) แล้ว redirect `/login?expired=1` (parallel กับ license lookup). หมายเหตุ: layout ไม่เรียก `requireRole()` โดยตรง แต่มี DB-backed session check เทียบเท่าด้าน session validity; license/read-only ฝั่งหน้าแสดง banner และ API บังคับจริงผ่าน `requireRole()` + `x-mbs-write` | `lib/auth/session.ts`, `lib/auth/rbac.ts`, `app/staff/layout.tsx` |
+| Role/page guard | **ผ่านระดับหน้า + API** — proxy กัน `/staff/users`, `/staff/settings` ให้ admin เท่านั้น และ rooms/bookings/housekeeping ให้ admin/cashier; หน้า `/login` มีกรณี `expired=1` เพื่อกัน redirect loop; API ก็ตรวจ role ซ้ำ. UI บางหน้าซ่อน action ตาม role (เช่น rooms admin-only manage) | `proxy.ts` (`canOpenStaffPage`), `app/login/LoginForm.tsx`, `app/staff/rooms/page.tsx`, แต่ละ API route เรียก `requireRole(...)` |
 | DB/Role drift (schema vs code) | **พบความเสี่ยงต้องให้ MBA ตรวจบน Neon prod** — โค้ดใช้ `User.tokenVersion`, `Shop.bridgeKeyEnc`, `mbs_hotel_rate_limits` (shared rate limit), terms consent fields, bridge sync events; มี migrations ใน repo 10 ชุด แต่รอบนี้ไม่ได้ต่อ DB ตรวจของจริง | `prisma/schema.prisma`, `prisma/migrations/*` (10 folders), `lib/shared-rate-limit.ts`, `lib/auth/rbac.ts` |
-| UX Copy (Settings/เชื่อมต่อ Core) | **ผ่านโดยส่วนใหญ่** — หน้า settings ใช้คำภาษาคน: "เชื่อมต่อ Core", "รหัสลิงก์", "คีย์เชื่อมต่อ", "ยังไม่เชื่อมต่อ..." ไม่มีการแสดง `company_id/outbox/HMAC/401/token/seq` ใน UI | `app/staff/settings/page.tsx`; ข้อความ error ฝั่ง API บางจุดยังมีศัพท์เทคนิคใน message (เช่น "company_id ไม่ถูกต้อง", "HUB_NOT_CONFIGURED" ใน code) แต่ไม่ถูก render ตรง ๆ เป็นศัพท์ดิบส่วนใหญ่ถูก map เป็นข้อความไทย |
+| UX Copy (Settings/เชื่อมต่อ Core) | **ผ่าน (โค้ดปัจจุบัน, H3)** — หน้า settings ใช้คำภาษาคน: "เชื่อมต่อ Core", "รหัสลิงก์", "คีย์เชื่อมต่อ", "ยังไม่เชื่อมต่อ..." และระบุ `link code ≠ license`; API core-link map error เป็นข้อความไทย (ไม่มีศัพท์ดิบ `company_id/outbox/HMAC/401/token/seq/MBS_HUB_URL` ใน UI path ที่ตั้งใจ). ยังคงต้อง UAT คลิกจริงบน deployed เพื่อยืนยัน UX จริง | `app/staff/settings/page.tsx`, `app/api/core-link/route.ts` |
 
 ## 3) Gap Report (4 หัวข้อ)
 
@@ -62,32 +79,33 @@
 
 ### 3.2 จุดที่ไม่ตรง / ขัดนโยบาย v1.0 (Gaps & Conflicts)
 
-1. **Conflict (นโยบายข้อ 1 / Phase A ข้อ 1): "ไม่เขียน outbox row เมื่อยังไม่ได้ผูก" ไม่ตรงโค้ดทุกกรณี**  
-   - เมื่อ `MBS_HUB_URL` + key ถูกตั้งค่า แต่ `core_company_id` ยังว่าง (`resolveCoreCompanyId` คืน null) โค้ดจะ `create/update BridgeSyncEvent` สถานะ `awaiting_link` พร้อม `lastError` แล้วค่อย return skipped (ไม่ส่ง HTTP).  
-   - ผล: ไม่ส่งข้อมูลออกจริง แต่ **มีการเขียน outbox row** ใน DB โมดูล.  
-   - หลักฐาน: `lib/bridge-sync.ts` (`syncOrderPaid` ~บรรทัด 116-176, `syncBookingCheckedOut` ~บรรทัด 342-403).
+1. **[RESOLVED ในโค้ดโดย H1-H2, `a577037`] Conflict (นโยบายข้อ 1 / Phase A ข้อ 1): "ไม่เขียน outbox row เมื่อยังไม่ได้ผูก" ไม่ตรงโค้ดทุกกรณี**  
+   - พฤติกรรมเดิม (Phase A): เมื่อ hub config ถูกตั้งแต่ `coreCompanyId` ยังว่าง โค้ดเคยสร้าง/อัปเดต `BridgeSyncEvent` เป็น `awaiting_link` (ไม่ส่ง HTTP แต่มี outbox row).
+   - สถานะปัจจุบัน (โค้ด): `lib/bridge-sync.ts` ตรวจ `resolveCoreCompanyId()` + `getShopMode()` แล้วถ้าไม่ใช่ franchise จะ `return { ok:true, skipped:true }` โดย **ไม่สร้าง/ไม่อัปเดต outbox row** (มีคอมเมนต์ policy H2 ในไฟล์). `getShopModeForTenant()` ใช้โดย `GET /api/bridge-sync` เพื่อ gate ตามโหมด.
+   - หลักฐาน: `lib/bridge-sync.ts`, `lib/shop-mode.ts`, `app/api/bridge-sync/route.ts`, commit `a577037`.
+   - คงเหลือ (นอกโค้ด): ตรวจ prod DB ว่ามี row `awaiting_link` ค้างจากก่อนแก้หรือไม่ (งาน MBA/เจ้าของ, ต้อง TOTP + อนุมัติ).
 
-2. **Drift เชิงสถาปัตยกรรม (owner intent/Service note): self-registration ยังเปิดอยู่**  
-   - `/register` สร้างร้านใหม่เองได้ทันที (public) แม้ README ระบุว่าเป็น drift รอทบทวนตามเจตนาเจ้าของ 2026-12-20 ("Core/สำนักงานใหญ่ควรสร้างสาขาและออกคีย์ให้สาขา").  
-   - ไม่ได้ขัดข้อความนโยบาย v1.0 โดยตรง แต่ขัดทิศทางที่บันทึกไว้และเสี่ยงปนบทบาท "สร้างสาขา" กับ Core ในอนาคต.  
+2. **[OPEN - owner decision pending] Drift เชิงสถาปัตยกรรม (owner intent/Service note): self-registration ยังเปิดอยู่**  
+   - `/register` ยังสร้างร้านใหม่เองได้ทันที (public) แม้ README ระบุว่าเป็น drift รอทบทวนตามเจตนาเจ้าของ 2026-12-20 ("Core/สำนักงานใหญ่ควรสร้างสาขาและออกคีย์ให้สาขา").
+   - ไม่ได้ขัดข้อความนโยบาย v1.0 โดยตรง แต่ขัดทิศทางที่บันทึกไว้และเสี่ยงปนบทบาท "สร้างสาขา" กับ Core ในอนาคต.
    - หลักฐาน: `app/api/register/route.ts`, `app/register/page.tsx`, `README.md` หมายเหตุเจตนาเจ้าของ.
 
-3. **Franchise gate ยังไม่แยกชัดเป็น "โหมด" ในเชิง domain flag**  
-   - ระบบใช้เงื่อนไขรวม: มี hub config + มี coreCompanyId => ส่งได้; ไม่มี coreCompanyId => awaiting_link/skip. ไม่มี field/flag โหมด franchise ชัดเจน (นอกจาก `coreCompanyId` และการมี key/hub).  
-   - ความเสี่ยง: การตั้ง env hub ใน standalone environment อาจทำให้เกิด outbox awaiting_link โดยไม่ตั้งใจ (เชื่อมกับ gap ข้อ 1).  
-   - หลักฐาน: `lib/bridge-sync.ts`, `lib/core-link.ts`.
+3. **[RESOLVED ในโค้ดโดย H1-H2, `a577037`] Franchise gate ยังไม่แยกชัดเป็น "โหมด" ในเชิง domain flag**  
+   - สถานะปัจจุบัน: มี `lib/shop-mode.ts` (`normalizeCoreCompanyId`, `getShopMode`) และ bridge-sync ใช้ gate นี้; Settings/UI แสดงโหมดจาก `coreCompanyId` ไม่ว่าง (รองรับทั้งเลขและตัวอักษร เช่น `RFAABCX`/`EX-CO-01`).
+   - หลักฐาน: `lib/shop-mode.ts`, `lib/bridge-sync.ts`, `app/api/core-link/route.ts`, `app/staff/settings/page.tsx`.
 
-4. **AuthN จริงของ endpoint `/api/bridge-sync` เป็นแค่ admin session (ไม่ใช่ service token inbound)**  
-   - นโยบายถามเรื่อง "fail-closed บน endpoint ที่ต้องใช้ service token" — ใน Hotel ไม่มี endpoint รับ bridge inbound จาก Core; `/api/bridge-sync` เป็น endpoint ให้ admin ร้านกดดู/ retry เอง (session+role+tenant) ซึ่งเหมาะสม แต่ควรระบุชัดในเอกสารสถาปัตยกรรมเพื่อกันสับสน.  
+4. **[OBSERVATION - by design] AuthN จริงของ endpoint `/api/bridge-sync` เป็นแค่ admin session (ไม่ใช่ service token inbound)**  
+   - ใน Hotel ไม่มี endpoint รับ bridge inbound จาก Core; `/api/bridge-sync` เป็น endpoint ให้ admin ร้านดู/ retry เอง (session+role+tenant) ซึ่งเหมาะสม แต่ควรระบุชัดในเอกสารสถาปัตยกรรมเพื่อกันสับสน.
    - หลักฐาน: `app/api/bridge-sync/route.ts` (`requireRole("admin")`, ใช้ `getSessionCompanyId`).
 
-5. **เอกสาร drift (แก้แล้วในรอบนี้) — เคยทำให้เข้าใจผิดเรื่องสถานะฟีเจอร์**  
-   - README/MAINTENANCE เคยบอกว่าหน้า rooms/bookings/housekeeping ยังไม่มี/ยังไม่มีหน้าจอเรียกใช้ ทั้งที่โค้ดมีจริง. (แก้แล้วในรอบนี้)  
+5. **[RESOLVED ในเอกสาร] เอกสาร drift (แก้แล้วในรอบนี้ Phase A) — เคยทำให้เข้าใจผิดเรื่องสถานะฟีเจอร์**  
+   - README/MAINTENANCE เคยบอกว่าหน้า rooms/bookings/housekeeping ยังไม่มี/ยังไม่มีหน้าจอเรียกใช้ ทั้งที่โค้ดมีจริง. (แก้แล้วในรอบ Phase A)
    - หลักฐานที่แก้: `00-PRODUCTS/Micro-Business-Hotel/README.md`, `MAINTENANCE.md`.
 
-6. **ข้อสังเกตเล็ก (UX/ความชัดเจน): ข้อความ error บางจุดยังเป็นภาษาเทคนิคในโค้ด**  
-   - เช่น `app/api/core-link/route.ts` มีข้อความ/รหัสอย่าง `INVALID_LINK_CODE`, `company_id ไม่ถูกต้อง` ใน response message; UI settings ส่วนใหญ่ map เป็นข้อความไทยแล้ว แต่ยังมี fallback `data?.error` บางจุด. ไม่ใช่ความลับ แต่ยังไม่ "คุยภาษาคน" 100%.  
+6. **[RESOLVED ในโค้ดโดย H3, `a577037` / ยังต้อง UAT deployed] ข้อสังเกตเล็ก (UX/ความชัดเจน): ข้อความ error บางจุดยังเป็นภาษาเทคนิคในโค้ด**  
+   - H3 ปรับ Settings + core-link API ให้ใช้ข้อความภาษาคนและ map error ไทย (รวม `company_id ไม่ถูกต้อง`/`INVALID_LINK_CODE` path) และแสดงคำเตือน `link code ≠ license`.
    - หลักฐาน: `app/api/core-link/route.ts`, `app/staff/settings/page.tsx`.
+   - คงเหลือ: ยืนยันบน deployed ด้วย UAT คลิกจริง (นอกขอบเขต doc-only).
 
 ### 3.3 ปัญหาทางเทคนิค / ข้อจำกัด (Technical Blockers)
 
@@ -98,22 +116,23 @@
 
 ### 3.4 ข้อเสนอแนวทางแก้ไข (Proposed Fix) — แยกงาน Hotel vs MBA
 
+> สถานะ refresh 2026-12-26: ข้อ 1/2/4 มีการแก้โค้ดแล้วใน `a577037` (H1-H3). ข้อ 3/5 ยังเปิด.
+
 #### A) งานแก้โค้ด Hotel (ต้องรออนุมัติ/คิวงานแยก)
 
-1. **กำหนดพฤติกรรม outbox ให้ตรงนโยบาย (สำคัญสุด)**  
-   - ถ้านโยบายยืนยันว่า "Standalone ที่ยังไม่ผูก Core ต้องไม่เขียน outbox row" จริง: แก้ `lib/bridge-sync.ts` ให้เมื่อ `coreCompanyId` ยัง null **ไม่สร้าง/ไม่อัปเดต** `BridgeSyncEvent` (return skipped + awaitingLink แบบ in-memory log เท่านั้น) หรือสร้างเฉพาะเมื่ออยู่ในโหมด franchise ที่ตั้งใจเปิด.  
-   - ถ้าต้องการคง replay queue: ต้องขอแก้ข้อความนโยบายให้ระบุชัดว่า "ไม่ส่งออก แต่อนุญาตคิว outbox local แบบ awaiting_link ได้เมื่อเปิดโหมดเชื่อมต่อ" (policy clarification).
+1. **[DONE ในโค้ด `a577037` / H2] กำหนดพฤติกรรม outbox ให้ตรงนโยบาย**  
+   - โค้ดปัจจุบัน: เมื่อไม่ใช่ franchise (coreCompanyId ว่าง/โหมด standalone) `syncOrderPaid`/`syncBookingCheckedOut` return skipped และ **ไม่สร้าง/ไม่อัปเดต** `BridgeSyncEvent`.
 
-2. **เพิ่ม "Franchise mode gate" ชัดเจน**  
-   - เช่นเงื่อนไข `isFranchiseLinked = Boolean(coreCompanyId)` และแยก config flag ชัดเจนสำหรับ bridge-enabled environment; ป้องกันการตั้ง hub env แล้วทำให้ standalone สร้าง awaiting_link ไม่ตั้งใจ.
+2. **[DONE ในโค้ด `a577037` / H1-H2] เพิ่ม "Franchise mode gate" ชัดเจน**  
+   - มี `lib/shop-mode.ts` + ใช้ใน bridge-sync/core-link/settings/bridge-sync API.
 
-3. **ทบทวน self-registration (`/register`) ให้สอดคล้องเจตนาเจ้าของ**  
+3. **[OPEN - owner decision pending] ทบทวน self-registration (`/register`) ให้สอดคล้องเจตนาเจ้าของ**  
    - หากยืนยันว่า Core/สำนักงานใหญ่ต้องเป็นคนสร้างสาขา: ปิด/จำกัด `/register` หรือเปลี่ยนเป็น flow รับเชิญ/claim โดย Core-issued key/code เท่านั้น. (กระทบ UX/flow ต้องออกแบบก่อน)
 
-4. **ปรับ UX copy/error mapping ให้คุยภาษาคน 100%**  
-   - map error code จาก `/api/core-link` เป็นข้อความไทยกลางในหน้า settings (ไม่แสดง `company_id`/code ดิบเมื่อไม่จำเป็น).
+4. **[DONE ในโค้ด `a577037` / H3; รอ UAT deployed] ปรับ UX copy/error mapping ให้คุยภาษาคน 100%**  
+   - Settings + `/api/core-link` map error เป็นไทยและซ่อนศัพท์เทคนิคตาม checklist.
 
-5. **เพิ่มเอกสารสถาปัตยกรรมย่อยของ Hotel**  
+5. **[OPEN] เพิ่มเอกสารสถาปัตยกรรมย่อยของ Hotel**  
    - ระบุชัดว่า Hotel มีเฉพาะ outbound bridge (ไม่มี inbound service-token endpoint) และ `/api/bridge-sync` เป็น admin manual retry.
 
 #### B) ข้อเสนอที่ต้องส่งให้ MBA ตรวจ/แก้ DB (ผ่าน Policy + TOTP ก่อนลงมือ)
@@ -159,4 +178,5 @@
 - **Phase A:** Gap Report จัดทำแล้ว (เอกสาร) ✅ — commit `d5763a0`
 - **H1–H4:** `[DONE]` สมบูรณ์ ✅ — แก้โค้ดในเครื่อง + typecheck/build + UAT local + เจ้าของตรวจภาพและยืนยันผ่านครบ 4 ข้อ (2026-12-26) · commit `a577037` (Hotel) · doc commit `8ddb02b` (MBSuite root)
 - **Push:** พี่ฆังแจ้งว่า push `a577037` (Hotel) และ `8ddb02b` (MBSuite root) แล้ว (เจ้าของดำเนินการเอง)
+- **Doc refresh (2026-12-26):** ปรับรายงานนี้ให้ตรงกับโค้ดล่าสุดถึง `434e5d2` (พบ commit ถัดมา: `fb79e09`, `29d9f4b`, `2a008e4`, `ab285c9`, `84b6892`, `434e5d2`) — เป็นการอัปเดตเอกสารเท่านั้น ไม่ได้ทดสอบ deployed/prod DB ใหม่ในรอบนี้
 - **ยังไม่ทำในรอบนี้:** migration / แตะ prod DB / ปิด `/register` / smoke test production หลัง deploy (เจ้าของจะทำต่อ)
