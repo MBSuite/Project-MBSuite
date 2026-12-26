@@ -216,7 +216,7 @@ MBSuite เป็นชุดซอฟต์แวร์ธุรกิจขน
 | `MIGRATE_ENDPOINT_ENABLED`, `SYSTEM_AUDIT_ENABLED` | ops flags | feature flags สำหรับ endpoint migrate/audit (ต้องควบคุมเข้ม) |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_NAME`, `SEED_ADMIN_PASSWORD`, `SEED_ADMIN_ROLE` | bootstrap seed | ใช้ seed admin เริ่มต้น (เฉพาะ flow ที่ตั้งใจ) |
 | `LICENSE_SALT`, `LICENSE_PUBLIC_KEY`, `MBS_LICENSE_KEY` | license | verify/consume license; Core ไม่ใช่ผู้เซ็น key ตามมาตรฐาน N1 |
-| `MBS_BRIDGE_TOKEN`, `MBS_BRIDGE_ALLOW_LEGACY_SHARED_TOKEN`, `MBS_ADMIN_LICENSE_TOKEN`, `MBS_HUB_URL`, `MBS_COMPANY_ID` | bridge/license integration | การเชื่อม bridge/admin license/hub และค่า company id สำหรับบริบทที่กำหนด (ไม่ใช้ scope request) |
+| `MBS_BRIDGE_TOKEN`, `MBS_BRIDGE_TOKEN_MAP`, `MBS_ADMIN_LICENSE_TOKEN`, `MBS_HUB_URL`, `MBS_COMPANY_ID` | bridge/license integration | การเชื่อม bridge/admin license/hub และค่า company id สำหรับบริบทที่กำหนด (sync ต้องมี per-company credential หรือ tenant mapping; ไม่ใช้ค่า company id จาก request เพื่อเลือก tenant) |
 | `BACKUP_ENCRYPTION_KEY` | backup | เข้ารหัส backup |
 | `MBS_REGISTRATION_ALLOWED_ORIGINS`, `MBS_RUN_REGISTRATION_INTEGRATION` | registration/test | CORS/allowlist และ flag integration test registration |
 | `SUPPORT_PRODUCT_KEY`, `SUPPORT_PRODUCT_NAME`, `DISCORD_WEBHOOK_URL`, `LINE_CHANNEL_ID`, `LINE_CHANNEL_SECRET`, `LINE_CHANNEL_ACCESS_TOKEN`, `SUPPORT_TOKEN_ENCRYPTION_KEY` | support/integration | ช่องทาง support (Discord/LINE) และการเข้ารหัส token |
