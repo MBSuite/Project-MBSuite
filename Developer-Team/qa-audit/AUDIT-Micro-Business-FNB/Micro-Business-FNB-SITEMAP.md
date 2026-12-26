@@ -78,7 +78,7 @@
 | [`/staff/expenses`](screenshots/staff__expenses.png) | รายจ่ายจริง — กรองช่วงวันที่ + เพิ่มรายจ่าย | ✅ |
 | [`/staff/users`](screenshots/staff__users.png) | จัดการพนักงาน — รายชื่อ, เปลี่ยนตำแหน่ง, รีเซ็ตรหัสผ่าน, ปิดใช้งาน | ✅ |
 | [`/staff/customers`](screenshots/staff__customers.png) | สมาชิก (CRM) — เพิ่มสมาชิก/คะแนนสะสม | ✅ |
-| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าร้าน — หมวดหมู่เมนู, ข้อมูลร้าน, VAT/ค่าบริการ, รูปลักษณ์, **โหมด / เชื่อม Core** (แสดง Standalone/Franchise + shop code + เตือน `link code ≠ license`; bridge-sync queue ถูก gate เมื่อ Standalone), เพิ่มเกจ | ✅ |
+| [`/staff/settings`](screenshots/staff__settings.png) | ตั้งค่าร้าน — หมวดหมู่เมนู, ข้อมูลร้าน, VAT/ค่าบริการ, รูปลักษณ์, **โหมด / เชื่อม Core** (แสดง Standalone/Franchise + shop code + เตือน `link code ≠ license`; bridge-sync queue ถูก gate เมื่อ Standalone; **F3 local (ยังไม่ deploy):** การ์ด "ส่งข้อมูลขึ้นสำนักงานใหญ่" + ปุ่ม "ลองส่งอีกครั้ง" เฉพาะ Franchise / Standalone แสดงข้อความไม่ต้องส่ง), เพิ่มเกจ | ✅ |
 
 ## 5) หน้าเอกสาร (พิมพ์ / คิว / ใบเสร็จ)
 
