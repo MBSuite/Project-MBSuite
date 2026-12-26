@@ -1,0 +1,67 @@
+{
+  "passed": 11,
+  "failed": 1,
+  "results": [
+    {
+      "name": "Unhappy1 wrong password shows human message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Unhappy1 no technical leak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Happy login -> dashboard",
+      "ok": true,
+      "detail": "http://localhost:3118/staff/dashboard"
+    },
+    {
+      "name": "Settings shows Standalone mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings shows shop code RGW3JCJ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings shows link code != license",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings UX copy no technical leak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Unhappy2 bridge-sync POST blocked for standalone",
+      "ok": true,
+      "detail": "status=403 msg=ร้านโหมดเดี่ยวไม่ต้องส่งข้อมูลขึ้นระบบกลาง"
+    },
+    {
+      "name": "Unhappy2 bridge-sync message human",
+      "ok": true,
+      "detail": "ร้านโหมดเดี่ยวไม่ต้องส่งข้อมูลขึ้นระบบกลาง"
+    },
+    {
+      "name": "Unhappy2 bridge-sync GET blocked for standalone",
+      "ok": true,
+      "detail": "status=403 msg=ร้านโหมดเดี่ยวไม่ต้องส่งข้อมูลขึ้นระบบกลาง"
+    },
+    {
+      "name": "Unhappy3 bad link code shows human message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Unhappy3 no technical leak",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "ts": "2026-12-26T15:46:14.369Z"
+}
