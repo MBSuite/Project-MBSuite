@@ -1,6 +1,7 @@
 # Web Security Review — Micro-Business-Service
 
-> ตรวจ 2026-12-21 · แบบ static source review + live header check · เป้าหมาย: `00-PRODUCTS/Micro-Business-Service` (deployed: https://micro-business-service.vercel.app)
+> อัปเดตเอกสาร 2026-12-26 (เช็กโค้ดจริง + git log service repo; ไม่ได้ทำ pentest/ยิงทดสอบใหม่) · ตรวจเดิม 2026-12-21 แบบ static source review + live header check บางส่วน
+> เป้าหมาย: `00-PRODUCTS/Micro-Business-Service` (deployed: https://micro-business-service.vercel.app)
 > ไม่อ่านค่าความลับ, ไม่ทดสอบเจาะระบบบน production, ไม่แก้ไขข้อมูล
 
 ## Scope
@@ -10,13 +11,20 @@
 - Exclusions: MBS Core / Admin / โมดูลอื่น, การทดสอบเจาะระบบ (pentest), ค่า secret ใน `.env*`, live authenticated exploitation, dependency license review
 - ทดสอบระบบที่รันอยู่เฉพาะ header/health ที่ไม่ทำลายข้อมูล และเป็นระบบของผู้ใช้เอง
 
-## Summary (อัปเดต 2026-12-25)
+## Summary (อัปเดต 2026-12-26)
 
-ภาพรวมแข็งแรงกว่ามาตรฐาน module ทั่วไป: ทุก API ธุรกิจใช้ `requireRole()` และผูก tenant จาก session, query มี `companyId` ทุกจุด, มี parameterized SQL เท่านั้น, อัปโหลดไฟล์ตรวจ magic bytes + เก็บ private blob + เสิร์ฟเฉพาะรูปที่เป็นของร้าน, และ headers ด้านความปลอดภัยถูกส่งจริงบน deployed
+ภาพรวมแข็งแรงกว่ามาตรฐาน module ทั่วไป: ทุก API ธุรกิจใช้ `requireRole()` และผูก tenant จาก session, query มี `companyId` ทุกจุด, มี parameterized SQL เท่านั้น, อัปโหลดไฟล์ตรวจ magic bytes + เก็บ private blob + เสิร์ฟเฉพาะรูปที่เป็นของร้าน, และมี security headers ในโค้ด.
 
-อัปเดต: เพิ่ม CSP baseline ในโค้ด (local), แก้ `/api/auth/me` เป็น `no-store` (local), เพิ่ม max length ใน schema หลัก (local), register/login rate limit เป็น DB-backed ในโค้ด (`mbs_service_rate_limits` / `mbs_service_login_rate_limits`) มี fallback in-memory เมื่อ DB ล่ม. ยังไม่ deploy/retest บน deployed สำหรับ fix เหล่านี้.
+**ยืนยันจากโค้ด service HEAD `ea93d42` (2026-12-26):**
+- CSP baseline มีใน `next.config.ts` (`17ea5a9`)
+- `/api/auth/me` ตอบ `Cache-Control: no-store, max-age=0` (`a122895`)
+- register/login rate limit เป็น DB-backed ในโค้ด (`mbs_service_rate_limits`, `mbs_service_login_rate_limits`) + fallback in-memory เมื่อ DB ล่ม (`00a7081`)
+- login ต้องใส่ `shopCode` ได้/ถูกบังคับตาม flow ปัจจุบัน (`7709197`, `LoginForm.tsx` มีฟิลด์รหัสร้าน required)
+- booking/contracts/products/users/login มี max length บางส่วนใน schema (`a122895`, `085c762`)
 
-ไม่พบช่องโหว่ระดับ Critical/High ที่ยืนยันได้ในขอบเขตนี้. ประเด็นที่ยังค้างจริง: email verification/reset password (พี่ฆังสั่งยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด), session revoke หลังเปลี่ยนรหัส (รอเทสผ่านหมด), และต้องรีเทสบน deployed หลัง deploy.
+**ยังต้องรีเทสบน deployed หลัง deploy:** CSP header จริง, `/api/auth/me` no-store จริง, พฤติกรรม rate-limit บน instance จริง, และผล UX/a11y ที่พึ่ง deploy
+
+ไม่พบช่องโหว่ระดับ Critical/High ที่ยืนยันได้ในขอบเขต static review นี้. ประเด็นที่ยังค้างจริงตามนโยบาย/ข้อเท็จจริง: email verification/reset password (พี่ฆังสั่งยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด), session revoke หลังเปลี่ยนรหัส (รอเทสผ่านหมด).
 
 ## Findings
 
@@ -93,22 +101,27 @@
 - Dependencies: `pnpm audit --prod` → **No known vulnerabilities found**
 - Redirect safety: `safeNextPath()` ปฏิเสธ `//`, `/\`, control chars และ `%2f`/`%5c`
 
-## Retest status 2026-12-23 (หลัง deploy `fa2ce0e`) + อัปเดตโค้ด 2026-12-25
+## Retest status (อ้างอิงรอบก่อน + ยืนยันโค้ด 2026-12-26)
 
-> ตรวจจาก deployed headers จริง + โค้ดที่ `fa2ce0e` · commit นี้เป็น UX/legal/manifest ไม่ได้แตะ logic ความปลอดภัยหลัก
+> อัปเดต 2026-12-26: ยืนยันจากโค้ด service HEAD `ea93d42` เท่านั้นในรอบนี้ (ไม่ได้ยิงทดสอบ deployed ใหม่). สถานะ "ยืนยัน deployed" ด้านล่างคือหลักฐานจากรอบก่อน 2026-12-25 ที่บันทึกไว้.
 
 | ประเด็น | สถานะ | หลักฐาน |
 |---|---|---|
-| CSP | ✅ ยืนยัน deployed (2026-12-25) | เห็น CSP header บน deployed จริง (baseline policy ครบ) |
-| Register rate limit | ⚠️ โค้ดเป็น DB-backed แล้ว (รอ deploy/retest) | `lib/rate-limit.ts` ใช้ Postgres shared store `mbs_service_rate_limits` + fallback in-memory เมื่อ DB ล่ม; login ใช้ `mbs_service_login_rate_limits` (`00a7081`) |
+| CSP | ✅ โค้ดมี + เคยยืนยัน deployed (2026-12-25) | `next.config.ts` มี CSP baseline (`17ea5a9`) · รอบก่อนยืนยัน header บน deployed แล้ว (ไม่ได้รีเทสรอบนี้) |
+| Register/login rate limit | ⚠️ โค้ดเป็น DB-backed แล้ว (รอ deploy/retest พฤติกรรมจริง) | `lib/rate-limit.ts` ใช้ Postgres shared store `mbs_service_rate_limits` + fallback in-memory เมื่อ DB ล่ม; login ใช้ `mbs_service_login_rate_limits` (`00a7081`) |
 | Email verification / reset password | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | ยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด ห้ามถามซ้ำ |
 | Session revocation | ❌ ยังไม่ทำ (พี่ฆังสั่งรอ) | รอเทสผ่านหมดถึงทำ |
 | XFF spoofing | ⚠️ ปรับโค้ดแล้ว (รอยืนยันบน deployed) | `getClientIp()` prefer platform headers / ไม่ใช้ hop แรก |
 | CSRF token / Origin check | ❓ ยังไม่ได้ทดสอบสด | ไม่ได้ยิงทดสอบ cross-origin; cookie ที่ออกแบบเป็น SameSite=Lax |
-| API Cache-Control (`/api/auth/me`) | ✅ ยืนยัน deployed (2026-12-25) | fetch `/api/auth/me` ได้ `cache-control: no-store, max-age=0` |
+| API Cache-Control (`/api/auth/me`) | ✅ โค้ด no-store + เคยยืนยัน deployed (2026-12-25) | `app/api/auth/me/route.ts` ส่ง `no-store` (`a122895`) · รอบก่อนยืนยัน header deployed แล้ว |
 | Bridge key secret แยกจาก SESSION_SECRET | ❓ ยืนยันสดไม่ได้ | ต้องเข้าถึง env/DB ภายใน |
-| จำกัดความยาวฟิลด์ | ⚠️ แก้แล้วบางส่วน (local, รอ deploy/retest) | เพิ่ม max length ใน booking/contracts/products/users/login schemas |
-| ข้อดีเดิม | ✅ ยังผ่าน | tenant scoping, upload validation, headers หลัก, auth/session design |
+| จำกัดความยาวฟิลด์ | ⚠️ แก้แล้วบางส่วนในโค้ด (รอ deploy/retest) | มี max length ใน booking/contracts/products/users/login schemas (`a122895`, `085c762`) |
+| ข้อดีเดิม | ✅ ยังผ่าน (static review) | tenant scoping, upload validation, headers หลัก, auth/session design |
+
+## Drift Report (Code vs Doc) — 2026-12-26
+
+- เอกสาร security เดิมบางส่วนสื่อว่า "แก้ local รอ deploy" แต่ไม่แยกชัดว่าโค้ดปัจจุบันยืนยันแล้วหรือไม่ → รอบนี้ปรับให้แยก "โค้ดยืนยัน" vs "deployed ยืนยันรอบก่อน" ชัดขึ้น.
+- ไม่มี drift ฝั่งความปลอดภัยที่พบจากการเทียบโค้ดจริงในรอบนี้ นอกจากการสื่อสถานะคลุมเครือ.
 
 ## Limitations
 

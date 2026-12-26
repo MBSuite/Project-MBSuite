@@ -3,6 +3,15 @@
 > อัปเดต 2026-12-21 · ใช้เป็นบริบทส่งต่อให้ session/agent อื่นที่ทำ audit ต่อ
 > เอกสารหลัก: [`Micro-Business-Service-SITEMAP.md`](Micro-Business-Service-SITEMAP.md) · [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · [`Micro-Business-Service-SECURITY-REVIEW.md`](Micro-Business-Service-SECURITY-REVIEW.md)
 
+## Drift Report (Code vs Doc) — 2026-12-26 (อัปเดตเอกสาร)
+
+- โค้ดอ้างอิง: `00-PRODUCTS/Micro-Business-Service` (git repo แยก) HEAD `ea93d42` (2026-12-26). Docs อ้างอิง: MBSuite repo commit ล่าสุดขณะตรวจ `df7eb0c`.
+- **SVC-M-09:** เอกสารเดิมระบุแก้ในโค้ดแล้ว แต่ `components/staff/shell.tsx` ยังมี `text-xs` 3 จุด (lines ~80,95,97) → ยังไม่แก้ในโค้ดจริง.
+- **SVC-M-02:** โค้ดมี `tabIndex={0} role="region" aria-label` ที่ bookings/contracts แล้ว; เอกสารบางส่วนเคยเขียนว่าไม่มี → ขัดกันเอง.
+- **PWA/theme-color/safe-area:** โค้ดมี manifest/themeColor/viewportFit/safe-area/text-wrap/dvh/reduced-motion แล้ว; ข้อความ "ยังไม่มี/ขาด meta theme-color" บางจุดในเอกสารเดิมไม่ตรงโค้ด.
+- **CSP / /api/auth/me no-store / DB-backed rate limit / shopCode required / acceptTerms:** โค้ดมีแล้ว; deployed เคยยืนยันบางส่วนรอบ 2026-12-25 แต่รอบนี้ไม่ได้รีเทส.
+- **Commit hash ปะปน repo:** บาง hash (`fa2ce0e`, `9eb5868` ฯลฯ) ไม่พบใน service repo log ปัจจุบัน — ต้องระบุ repo ให้ชัดเมื่ออ้างอิง.
+
 ## 1. เป้าหมายและกติกา
 
 - แอป: `00-PRODUCTS/Micro-Business-Service` (Next.js 16.4 App Router, Prisma 7 + Postgres, Node 26)
@@ -34,13 +43,13 @@
 - **สมัครผ่านหน้า `/register`:** โค้ด HEAD ส่ง `acceptTerms` แล้ว (`app/register/page.tsx:44`, commit `fa2ce0e`) → สมัครได้; **แต่ `AGENTS.md` ของแอประบุ self-registration เป็น "drift under review, not product design"** (เจ้าของวางทิศทางให้ Core/head office สร้างสาขา + ออก key) จึงไม่ใช่ Blocker ที่ต้องรักษาความสามารถนี้ไว้ แต่เป็นจุดที่รอทบทวน/ลบออก
 - สมัครผ่าน API `/api/register` (JSON + `acceptTerms: true`): ✅ `201`
 
-## 4. ผล audit 3 ด้าน
+## 4. ผล audit 3 ด้าน (อัปเดตเอกสาร 2026-12-26 — code truth + รอบ deployed ก่อนหน้า)
 
 | ด้าน | ผล |
 |---|---|
-| Sitemap | ✅ ครบ 14 หน้า ทุกแถวมีลิงก์ภาพ |
-| Mobile / Modern Web Guidance @ 320 · 390 · 1440 | ผ่านมีเงื่อนไข — ไม่มี horizontal overflow ทุกหน้า, drawer เปิด/ปิด/backdrop ได้, แต่ ESC ไม่ปิด, เป้ากด < 44px, ไม่มี PWA manifest |
-| Security (static + live headers) | ไม่พบ Critical/High · Medium 3 · Low 5 · `pnpm audit --prod` ไม่พบช่องโหว่ |
+| Sitemap | ✅ ครบ 14 route + 29 API routes (ยืนยันโค้ด 2026-12-26) · รูปหลักฐานชุดเดิมมีใน `screenshots/` |
+| Mobile / Modern Web Guidance @ 320 · 390 · 1440 | ผ่านมีเงื่อนไข (อ้างอิงรอบ 2026-12-23/25) — โค้ดมี manifest/theme-color/viewport-fit/dvh/reduced-motion/text-wrap/safe-area/table a11y/drawer ESC แล้ว; **ยังค้างโค้ดจริง** SVC-M-09 (`text-xs` ใน shell) และต้องรีเทส deployed สำหรับ tap target/SVC-M-02/SVC-M-05 |
+| Security (static + live headers) | ไม่พบ Critical/High (static review) · โค้ดมี CSP, `/api/auth/me` no-store, DB-backed rate limit แล้ว (deployed เคยยืนยันบางส่วน 2026-12-25; ไม่ได้รีเทสรอบนี้) · ค้างตามนโยบาย: email verification/reset + session revoke (**พี่ฆังสั่งรอ**) |
 
 ## 5. สถานะการแก้ไข (รีเทสต์ 2026-12-21) — HISTORICAL (ก่อน `fa2ce0e` · ถูกแทนที่ด้วยหัวข้อท้ายไฟล์)
 

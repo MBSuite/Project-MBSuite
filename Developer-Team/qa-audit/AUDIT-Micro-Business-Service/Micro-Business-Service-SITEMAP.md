@@ -1,17 +1,23 @@
 # Site Map ละเอียด — Micro-Business-Service
 
-> ตรวจจริงด้วย browser (Playwright, real click/fill) บน deployed 2026-12-23 · MODE: TESTER · หลักฐานภาพใหม่: `screenshots/` ในโฟลเดอร์เดียวกัน (ภาพเก่าถูกลบและถ่ายใหม่ทั้งชุด) · ครบ 14 route + flow สมัคร/ล็อกอิน/กรอกข้อมูล
-> URL: https://micro-business-service.vercel.app · บัญชีทดสอบที่สร้างใหม่ (ข้อมูลทดสอบ 100%): ร้าน `R4WVE83` / `qa.final.438279@test.mbsuite.local` (สมัครผ่าน UI จริง)
+> อัปเดตเอกสาร 2026-12-26 (เช็กโค้ดจริง service repo + git log; **ไม่ได้รีเทส deployed/UI รอบนี้**) · หลักฐานภาพเดิม: `screenshots/` ชุด 2026-12-23 (real click/fill) + screenshot รีเทส 2026-12-24/25 ตามไฟล์ที่อ้างอิง
+> URL: https://micro-business-service.vercel.app · โค้ดอ้างอิง: `00-PRODUCTS/Micro-Business-Service` (git repo แยก) HEAD `ea93d42` (2026-12-26)
 
-## สรุป
+## Drift Report (Code vs Doc) — 2026-12-26
 
-- **14 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวมหน้าแรก `/`)
-- **รีวิวใหม่ 2026-12-23 (รอบนี้):** เปิดเช็คครบ 14 route บน deployed จริง (`https://micro-business-service.vercel.app`) ด้วย Playwright (real browser) · คลิก/กรอกข้อมูลจริง: สมัครร้านใหม่, ล็อกอิน, เปิด settings tabs, กรอกหมวดหมู่, สร้างนัดหมาย, กรอกฟอร์ม Help · ภาพหลักฐานใหม่อยู่ใน `screenshots/` (ภาพเก่าลบแล้ว)
-- ✅ สมัคร/ล็อกอิน/เข้าหน้า staff ทุกหน้าได้จริง (ร้านทดสอบ `R4WVE83`) · ✅ sidebar มี Terms/Privacy/Legal/Help ครบ · ✅ ไม่มี placeholder ในหน้า legal
-- 🟠 **ปัญหาที่ยังพบ/ยืนยันได้ (เหลือ):** หน้า staff โหลดช้า (วัด deployed 2026-12-25: dashboard ~2.9s, bookings ~6.6s networkidle; แก้ dedupe session/license ในโค้ดแล้วแต่ยังไม่ deploy) · register rate limit โค้ดเป็น DB-backed (`mbs_service_rate_limits` + fallback in-memory เมื่อ DB ล่ม) — สอดคล้องนโยบาย DB; ต้องยืนยันตาราง/พฤติกรรมบน deployed หลังเทสผ่าน · ไม่มี email verification/reset (**พี่ฆังสั่ง: ยังไม่ทำ จนกว่าจะผ่านเทสทั้งหมด ห้ามถามซ้ำ**) · session ไม่ revoke หลังเปลี่ยนรหัส (**ยังไม่ทำ รอเทสผ่านหมด**)
-- ✅ ยืนยัน deployed แล้ว (ตรวจ browser จริง 2026-12-25): CSP header มี, `meta theme-color=#171717` + `viewport-fit=cover` มี, `/api/auth/me` = `no-store`, login บังคับรหัสร้าน + เข้า dashboard ได้, dashboard links สูง 44px
-- ⚠️ โค้ดแก้แล้วแต่ยังไม่สะท้อน/ต้องรีเทสบน deployed: `e0022aa` (text-xs→13px + safe-area top header) ยังเห็น `text-xs` ใน shell บน deployed; SVC-M-02 table wrapper ต้องรีเทสบนหน้าที่มีตารางข้อมูลจริง; text-wrap/safe-area bottom ต้องรีเทสหลัง deploy ครบ
-- มี **29 API route files** ใต้ `app/api/**` (ไม่นับเป็นหน้าเว็บ) — ตัวเลขเดิมในเอกสารบางจุดเคยเขียน 28 (แก้แล้ว)
+- **SVC-M-09:** เอกสารเดิมบอก "แก้ในโค้ด local" แต่โค้ดจริง `components/staff/shell.tsx` ยังมี `text-xs` 3 จุด (lines ~80,95,97) — **ยังไม่แก้ในโค้ด**.
+- **SVC-M-02:** โค้ดจริงมี `tabIndex={0} role="region" aria-label` ที่ `bookings/page.tsx:403` และ `contracts/page.tsx:566` แล้ว แต่บางส่วนของเอกสารเดิมยังเขียนว่า "ไม่มี" — **ขัดกันเอง/ไม่ตรงโค้ด**.
+- **PWA/theme-color:** โค้ดจริงมี `manifest.ts` + icons + `viewport.themeColor="#171717"` + `viewportFit="cover"` (`layout.tsx`) — ข้อความ "ขาด theme-color meta" ในบางส่วนของเอกสารเดิมไม่ตรงโค้ด.
+- **Safe-area top header:** โค้ดจริงมี `pt-[env(safe-area-inset-top)]` ใน `shell.tsx` แล้ว; ยังต้องรีเทส deployed/notch จริง.
+- **Commit hash ที่อ้างในเอกสารบางจุด** (เช่น `fa2ce0e`, `9eb5868`) ไม่พบใน service git log ปัจจุบัน (service HEAD `ea93d42`) — อาจเป็น hash จาก MBSuite repo หรือรอบก่อนที่อ้างผิดบริบท; รอบนี้ระบุ repo/HEAD ให้ชัด.
+
+## สรุป (สถานะล่าสุด)
+
+- **14 route patterns** (`app/**/page.tsx`) แบ่งเป็น Staff/Operations 7 · Legal & Support 4 · Auth/Public 3 (รวม `/`)
+- **29 API route files** ใต้ `app/api/**` (ยืนยันจาก code tree 2026-12-26)
+- **ยืนยันจากโค้ด (2026-12-26):** login ส่ง `shopCode` + UI บังคับรหัสร้าน (`LoginForm.tsx`), register ส่ง `acceptTerms` (`register/page.tsx`), `/api/auth/me` no-store, CSP baseline ใน `next.config.ts`, rate limit DB-backed (`mbs_service_rate_limits`/`mbs_service_login_rate_limits` + fallback), manifest/theme-color/viewport-fit/dvh/reduced-motion/text-wrap/safe-area มีในโค้ด
+- **ยืนยันจากรอบ deployed ก่อน (ไม่ได้รีเทสรอบนี้):** สมัคร/ล็อกอิน/เข้าหน้า staff ได้จริง (รอบ 2026-12-23/25), sidebar มี Terms/Privacy/Legal/Help, drawer ESC ปิดได้, CSP/me no-store เคยยืนยัน header จริง (2026-12-25)
+- **ยังค้างจริง (ต้องทำ/รีเทส):** SVC-M-09 `text-xs` ใน shell ยังอยู่ในโค้ด, tap target ลิงก์การ์ด dashboard ยังต้องรีเทส deployed, SVC-M-02 ต้องรีเทสบนหน้าที่มีข้อมูลตารางจริง, safe-area/notch ต้องรีเทสอุปกรณ์จริง, หน้า staff โหลดช้า (ยังไม่ยืนยันหลัง deploy dedupe), email verification/reset (**พี่ฆังสั่ง: ยังไม่ทำจนกว่าจะผ่านเทสทั้งหมด**), session revoke หลังเปลี่ยนรหัส (**ยังไม่ทำ รอเทสผ่านหมด**)
 
 ## Findings (พบจริงวันนี้)
 
@@ -71,7 +77,7 @@
 
 > ตรวจตาม skill `webapp-ux-ui-acceptance` + Modern Web Guidance (`form-factor-adaptation`, `responsive-design`, `navbar`) · รายงานเต็ม: [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · ภาพมือถือ: [`screenshots/mobile-*.png`](screenshots/)
 
-**ผลตัดสิน: ผ่านมีเงื่อนไข** (อัปเดตหลัง `fa2ce0e`) — ใช้งานบนมือถือได้จริงทุกหน้า, PWA manifest มีแล้ว (ยังขาด theme-color meta) · ยังค้าง SVC-M-02 (table wrapper) และ safe-area top/bottom
+**ผลตัดสิน: ผ่านมีเงื่อนไข** (อ้างอิงรอบ 2026-12-23/25; ไม่ได้รีเทส 2026-12-26) — ใช้งานบนมือถือได้จริงในรอบก่อน · โค้ดมี manifest/theme-color/viewport-fit/safe-area/dvh แล้ว · ยังค้าง SVC-M-09 (text-xs ยังอยู่ในโค้ดจริง) และต้องรีเทส deployed สำหรับ SVC-M-01/M-02/M-05
 
 | ตัวชี้วัด | 320px | 390px | 1440px |
 |---|---|---|---|
@@ -79,7 +85,7 @@
 | viewport meta ถูกต้อง | ✅ | ✅ | ✅ |
 | เป้ากดหลัก ≥ 44px บน touch | ⚠️ | ⚠️ | ไม่บังคับ (เมาส์) |
 
-**ข้อบกพร่องเด่น (อัปเดตล่าสุด):** ยังค้าง = ตาราง `overflow-x-auto` โฟกัสคีย์บอร์ดไม่ได้/ไม่มีชื่อ (SVC-M-02) · safe-area top/bottom + `viewport-fit=cover` · `text-wrap` · โหลดช้า · meta theme-color · แก้แล้ว = drawer ESC/focus trap, PWA manifest, sidebar ครบ, dvh, reduced-motion, focus-visible · เป้ากด = บางส่วน (ปุ่ม/nav ผ่าน, ลิงก์การ์ด dashboard ~20px)
+**ข้อบกพร่องเด่น (code truth 2026-12-26):** โค้ดมีแล้ว = manifest/theme-color/viewport-fit, dvh, reduced-motion, text-wrap, safe-area header/body, table a11y wrapper (bookings/contracts), drawer ESC+focus trap, sidebar legal links, focus-visible · **ยังค้างจริง** = SVC-M-09 `text-xs` ยังอยู่ในโค้ด (`shell.tsx`) · **ต้องรีเทส deployed** = SVC-M-01 ลิงก์การ์ด dashboard tap target, SVC-M-02 บนหน้าที่มีข้อมูลจริง, SVC-M-05 notch จริง · โหลดช้า/SEC บางข้อดูหัวข้อสรุปด้านบน
 
 **ยังไม่ได้ตรวจ:** contrast จริง · tab order ทั้งหน้า · screen reader · zoom 200% · Safari/iOS จริง · ตารางข้อมูลจริงบนมือถือ (ใน headless ข้อมูลยังไม่ขึ้นตอนวัด)
 
@@ -169,9 +175,9 @@
 | ID | ระดับ | ปัญหา | หลักฐาน |
 |---|---|---|---|
 | SERVICE-21-01 | 🟠 | หน้า staff โหลดข้อมูลช้า (~3s+) ผู้ใช้เห็นช่วงค้างก่อนข้อมูลขึ้น | สังเกตตอนจับภาพ staff pages (ต้องรอ 3.5s) |
-| SVC-M-02 | 🟠 | ตาราง scroll wrapper ไม่มี `tabindex`/`role="region"`/`aria-label` (โค้ด: `bookings:403`, `contracts:566`) | [mobile-bookings](screenshots/mobile-bookings.png) + โค้ด |
-| SVC-M-05 | 🟡 | safe-area ครบแค่ left/right; ไม่มี `viewport-fit=cover`/top-bottom safe area | โค้ด `globals.css` |
-| SVC-M-08 | 🟡 | ไม่ใช้ `text-wrap: balance/pretty` | โค้ด |
+| SVC-M-02 | 🟠 | ตาราง scroll wrapper: **โค้ดมีแล้ว** `tabIndex/role/aria-label` (`bookings:403`, `contracts:566`) แต่ยังไม่รีเทส deployed บนหน้าที่มีข้อมูลจริง | [mobile-bookings](screenshots/mobile-bookings.png) + โค้ด |
+| SVC-M-05 | ⚠️ บางส่วน | safe-area top header + body left/right/bottom + viewport-fit มีในโค้ดแล้ว; ต้องรีเทส notch/deployed จริง | โค้ด `globals.css`, `shell.tsx` |
+| SVC-M-08 | ✅ (โค้ด) / รอรีเทส deployed | `globals.css` มี `text-wrap: balance/pretty` แล้ว | โค้ด |
 | SEC-01 | 🟠 | ไม่มี CSP header | deployed headers (`next.config.ts`) |
 | SEC-02 | 🟠 | register rate limit in-memory ต่อ instance | โค้ด `app/api/register/route.ts` |
 | SEC-03 | 🟡 | ไม่มี email verification / reset password flow | โค้ด/พฤติกรรมสมัครแล้วใช้งานได้ทันที |
