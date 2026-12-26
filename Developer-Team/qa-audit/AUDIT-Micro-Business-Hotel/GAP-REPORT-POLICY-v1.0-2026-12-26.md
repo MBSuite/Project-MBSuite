@@ -141,6 +141,21 @@
 - `prisma/schema.prisma` L56-107, L248-273: `Shop.coreCompanyId/bridgeKeyEnc`, `User.tokenVersion/terms*`, `BridgeSyncEvent`
 - `prisma/migrations/` (10 โฟลเดอร์): มี migrations รวม `add_bridge_key`, `add_rate_limits`, `add_token_version`, `add_terms_consent`, `add_shops`, `tenant_isolation`
 
+## สถานะการปรับแก้ H1–H4 (2026-12-26, local only)
+
+ตามคำตัดสินนโยบายของเจ้าของระบบ (FNB lesson) — **ไม่ push / ไม่ deploy / ไม่ migration / ไม่แตะ prod DB**:
+
+| รายการ | สถานะ | วันที่ | Commit | ไฟล์ที่แก้จริง |
+| --- | --- | --- | --- | --- |
+| **H1** ตัวแยกโหมด Standalone/Franchise จาก `coreCompanyId` ไม่ว่างทุกแบบ (เลข/ตัวอักษร เช่น `RFAABCX` / `EX-CO-01`) | `[DONE]` | 2026-12-26 | `a577037` | `00-PRODUCTS/Micro-Business-Hotel/lib/shop-mode.ts` |
+| **H2** งดสร้าง/อัปเดต `BridgeSyncEvent` ใน Standalone + gate `GET/POST /api/bridge-sync` ตามโหมด + ส่ง `company_ref` แบบตัวอักษรได้ | `[DONE]` | 2026-12-26 | `a577037` | `00-PRODUCTS/Micro-Business-Hotel/lib/bridge-sync.ts`, `app/api/bridge-sync/route.ts` |
+| **H3** Settings แท็บ "เชื่อมต่อ Core" แสดงโหมด/รหัสโรงแรม/ข้อความ `link code ≠ license` + ผูก `/api/core-link` รับ `core_company_id` ไม่ว่างทุกแบบ + UX Copy และ API error ภาษาคน 100% (ไม่หลุด `INVALID_LINK_CODE`, `company_id`, `outbox`, `HMAC`, `401`, `token`, `seq`, `MBS_HUB_URL`) | `[DONE]` | 2026-12-26 | `a577037` | `00-PRODUCTS/Micro-Business-Hotel/app/staff/settings/page.tsx`, `app/api/core-link/route.ts` |
+| **H4** `pnpm typecheck` + `pnpm build` ผ่าน; UAT มุมมองผู้ใช้จริงบน local dev (Happy + 2 Unhappy + Screenshot) | `[DONE]` (รอเจ้าของตรวจภาพหน้าจอเพิ่มเติม — ดู `Developer-Team/dev-queue/qa-2026-12-26/UAT-H1-H4.md`) | 2026-12-26 | `a577037` | `Developer-Team/dev-queue/qa-2026-12-26/evidence/*.png`, `UAT-H1-H4.md` |
+| **Anti-Drift** อัปเดตเอกสารคู่โค้ดให้ตรง H1–H3 | `[DONE]` | 2026-12-26 | `a577037` | `00-PRODUCTS/Micro-Business-Hotel/README.md`, `MAINTENANCE.md` |
+
+**ยังคงเปิดตามคำสั่งเจ้าของ:** `/register` self-registration ยังไม่ปิดในรอบนี้; รายการ MBA (ตรวจ schema/outbox ค้างบน Neon prod) ยังรอคำสั่ง/อนุมัติแยกต่างหาก
+
 ## สถานะรายงานนี้
-- **Phase A:** Gap Report จัดทำแล้ว (เอกสาร) ✅
-- **ยังไม่ทำ (ตามคำสั่ง):** แก้โค้ด, migration, แตะ DB, push/deploy ❌
+- **Phase A:** Gap Report จัดทำแล้ว (เอกสาร) ✅ — commit `d5763a0`
+- **H1–H4:** แก้โค้ดในเครื่อง + typecheck/build + UAT local + commit local แล้ว ✅ — commit `a577037` (Hotel), ยังไม่ push/deploy/migration/แตะ prod DB
+- **ข้อจำกัด UAT:** โมเดลที่รัน UAT อ่านไฟล์ภาพ screenshot ไม่ได้ → เก็บหลักฐานภาพไว้ครบ แต่ต้องให้เจ้าของระบบคลิก/ดูภาพยืนยันแทนก่อนประกาศ "ผ่าน" เต็มรูปแบบตามเกณฑ์ข้อ 4
