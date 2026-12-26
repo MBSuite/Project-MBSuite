@@ -1,11 +1,13 @@
-# Audit Context — Micro-Business-Retail · 2026-12-24 (อัปเดตหลังรีวิวคลิกจริง)
+# Audit Context — Micro-Business-Retail (อัปเดตเอกสารให้ตรง 2026-12-26)
 
 > ใช้เป็นบริบทตั้งต้นเวลาสานงาน audit ต่อ (ห้ามเดา: ยืนยันสถานะล่าสุดด้วยการคลิก/ทดสอบทุกครั้ง)
+> อัปเดตล่าสุดในเอกสารนี้: 2026-12-26 (จัดให้ตรงกับสถานะโค้ด+หลักฐานที่มี) · รีวิวคลิกจริงล่าสุด: 2026-12-24 (local dev) / 2026-12-23 (local dev)
 
 ## ระบบ
-- แอป: Micro-Business-Retail (โมดูลค้าปลีก/มินิมาร์ท) — repo `Micro-Business-Retail`
+- แอป: Micro-Business-Retail (โมดูลค้าปลีก/มินิมาร์ท) — repo `00-PRODUCTS/Micro-Business-Retail`
 - URL: https://micro-business-retail.vercel.app (deployed) · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329)
-- บัญชีทดสอบ master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test` / `Test@EX2613` / shop `RTCCAAX` (admin), U14 staff, U20 standalone
+- บัญชีทดสอบ master (TEST-DATA-MASTER): U13 `owner.retail@exc.example.test` / `Test@EX2613` / shop `RTCCAAX` (admin), U14 staff (`RTCCAAX`), U20 standalone (`RTUAAAX`)
+- สถานะโค้ดที่ตรวจเทียบ (local repo): HEAD `448e760` (`docs(agents): align with root MBSuite register/license policy`, 2026-12-23) · route จริง 16 หน้า (`app/**/page.tsx`) ตรง sitemap
 
 ## รีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง)
 - วิธี: Playwright browser จริง (Chromium headless) 390x844 · local `http://localhost:3106` (DB `mbs_master_test`)
@@ -43,16 +45,20 @@
 - touch target ปุ่ม/input ≥44px บนจอสัมผัส (`0599a31`/`b929bf0`)
 - legal/help: ข้อมูลนิติบุคคลจริง, ไม่มี `[เบอร์โทร]` (`0599a31`), ฟอร์มแจ้งปัญหา
 - Terms/Privacy/Help อยู่ใน sidebar ครบ
+- POS: modal ยืนยันก่อนชำระ (`8e5a9cd`/หลักฐานรีวิว 2026-12-23) + ปุ่มเปิดใบเสร็จหลังชำระ (`8e5a9cd`)
+- Dashboard: anchor ทางลัด min-h 44px (`8e5a9cd`)
+- โปรโมชันคำนวณลดยอดจริง + กันกดเกิน on-hand ในตะกร้า (`51a00c1`) — ยืนยันคลิกจริง 2026-12-24
 - security: shared login rate limit (DB), upload magic bytes, image content-type allowlist+nosniff (`f3a87a5`)
 
 ## ข้อจำกัดการตรวจ
-- รีวิวนี้ทำบน local dev (ไม่ใช่ production deployed) — ยังไม่ถือว่าผ่านบน production จนกว่าคลิกยืนยันบน deployed
+- รีวิวส่วนใหญ่ทำบน local dev (ไม่ใช่ production deployed) — ยังไม่ถือว่าผ่านบน production จนกว่าคลิกยืนยันบน deployed
 - ไม่ได้วัด Lighthouse/CWV/screen reader/zoom 200% จริง
 - production หลังรีเซ็ตไม่มีข้อมูล — ตามข้อมูลจาก dev/owner ยังไม่ได้วัดเอง
+- เอกสารนี้สรุปจากหลักฐานที่มีในโฟลเดอร์ + ตรวจเทียบโค้ดจริง (static) เมื่อ 2026-12-26 ไม่ใช่การรีเทสต์คลิกใหม่ทุก flow
 
 ## ไฟล์อ้างอิง
 - `Micro-Business-Retail-SITEMAP.md` (รายละเอียด+ลิงก์ภาพ)
-- `screenshots/` (ภาพหลักฐานใหม่ 2026-12-24)
+- `screenshots/` (ภาพหลักฐานรีวิว 2026-12-23/2026-12-24)
 
 ## รอบพิจารณาเพิ่มเติม 2026-12-24 (PROMO-01 / CART-OVERSELL-01 / สร้างผู้ใช้)
 

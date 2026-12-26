@@ -1,15 +1,19 @@
 # Site Map ละเอียด — Micro-Business-Retail
 
-> รีวิจำล่าสุด (คลิกจริง/กรอกจริง): 2026-12-24 · Playwright browser จริง (Chromium headless) viewport 390x844 (ตรวจ overflow ที่ 320/390/768/1280) · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329) · หลักฐานภาพใหม่: `screenshots/<route>.png` (ลบภาพเก่าแล้วถ่ายใหม่ครบ)
+> อัปเดตเอกสารล่าสุด: 2026-12-26 (จัดให้ตรงกับโค้ด/หลักฐานที่มี) · รีวิวคลิกจริงล่าสุด: 2026-12-24 (Playwright Chromium headless 390x844 + overflow 320/390/768/1280) และ 2026-12-23 (คลิก/กรอกจริง) · local dev `http://localhost:3106` (DB `mbs_master_test` @ 127.0.0.1:54329)
+> หลักฐานภาพ: `screenshots/*.png` (มีทั้งชุด `full-*`, `fix-*`, `human-*` และชื่อ route เดิม)
 > รอบก่อนหน้า: 2026-12-21 ตรวจด้วย browser 390/768/1280 ที่ `localhost:3011` (db `mbs-retail-dev-pg` port 54332) บัญชี `admin@retail.local` — เก็บเป็นบริบทประวัติด้านล่าง
 > หมายเหตุ: เป็นการตรวจบน local dev ไม่ใช่ deployed Vercel — ยังไม่ถือว่าผ่านบน production จนกว่าจะคลิกยืนยันที่ deployed
 
 ## สรุป
 
-- **16 route patterns** (นับจาก `app/**/page.tsx`) แบ่งเป็น หน้า public/landing 3 · หน้า workspace พนักงาน 8 · ใบเสร็จ 1 · หน้ากฎหมาย/ช่วยเหลือ 4
+- **16 route patterns** (นับจาก `app/**/page.tsx` — ตรวจเทียบโค้ดจริง 2026-12-26) แบ่งเป็น หน้า public/landing 3 · หน้า workspace พนักงาน 8 · ใบเสร็จ 1 · หน้ากฎหมาย/ช่วยเหลือ 4
 - API routes (32 ไฟล์ใต้ `app/api/**`) ไม่มีหน้าจอ จึงไม่ถูกถ่ายภาพในรายงานนี้
-- ทดสอบด้วย role `admin` เท่านั้น — เมนูที่เห็นจึงครบทุกตัว (role `staff` เห็นเมนูน้อยกว่า: ไม่มีสินค้า/โปรโมชัน/พนักงาน/ตั้งค่าตาม `components/staff/shell.tsx`)
-- ผลรวมรีวิวล่าสุด 2026-12-23 (คลิกจริง/กรอกจริง, local 3106 / DB mbs_master_test): **ล็อกอิน U13 (TEST-DATA-MASTER, RTCCAAX) ผ่าน** · เข้าทุกหน้า staff 8 หน้า + public 7 หน้า + ใบเสร็จ = **16/16 route เปิดได้โดยไม่ error** · คลิก/กรอกจริง: เปิดฟอร์มเพิ่มสินค้า (กรอก+ยกเลิก), เปิดฟอร์มโปรโมชัน (เปิด+ยกเลิก), เปิดฟอร์มบันทึกสต็อก (เปิด+ยกเลิก), POS เลือกสินค้าเข้าตะกร้า+ชำระเงิน (ขายสำเร็จ), เปิดใบเสร็จจากรายงาน, สลับแท็บตั้งค่า 3 แท็บ · แก้แล้ว (คลิกยืนยันจริง): UX-09 modal ยืนยันก่อนชำระ, UX-10 ปุ่มเปิดใบเสร็จหลังชำระ, UX-04 anchor dashboard 44px, UX-07 เพิ่ม label ฟอร์มสินค้า/สต็อก (บางส่วน) · ค้างเดิม: UX-05 (320px scroll), UX-06 (rail 768px ไม่ยืนยัน), UX-07 ฟอร์มอื่นที่เหลือ, security residual
+- ทดสอบด้วย role `admin` เป็นหลัก (มีตรวจ role staff U14 แยก) — เมนู admin เห็นครบทุกตัว (role `staff` เห็นเมนูน้อยกว่า: ไม่มีสินค้า/โปรโมชัน/พนักงาน/ตั้งค่าตาม `components/staff/shell.tsx`)
+- ผลรวมรีวิวล่าสุด (local 3106 / DB `mbs_master_test`):
+  - 2026-12-23 (คลิก/กรอกจริง): ล็อกอิน U13/U14/U20 ผ่าน · เปิด 16/16 route ได้โดยไม่ error · ทดสอบ flow หลัก (สินค้า/โปรโมชัน/สต็อก/POS/ใบเสร็จ/ตั้งค่า) · แก้แล้วและคลิกยืนยัน: UX-09 modal ยืนยันก่อนชำระ, UX-10 ปุ่มเปิดใบเสร็จหลังชำระ, UX-04 anchor dashboard 44px, UX-07 label ฟอร์มสินค้า+สต็อก (บางส่วน)
+  - 2026-12-24 (รีเทสต์/คลิกจริง): 21/21 ข้อผ่านตามบันทึกรีเทสต์, POS modal+ใบเสร็จใช้งานได้, overflow 320/390/768/1280 ไม่พบบน `/staff/pos` (พร้อมตะกร้า), **PROMO-01 แก้แล้ว** (`51a00c1`) ส่วนลดคำนวณจริง, **CART-OVERSELL-01 แก้แล้ว** (`51a00c1`) กันกดเกิน on-hand
+- ค้างเดิม (ไม่ใช่ blocker ตามรีเทสต์ล่าสุด): UX-05 (320px internal scroll บาง toolbar/แถวปุ่ม), UX-06 (rail 72px ที่ 768px ยังไม่ยืนยันกับเจ้าของ), UX-07 (label ฟอร์มอื่นที่เหลือ), security residual (SEC-01..10)
 - **ข้อสรุป 3 หน้าที่สำคัญ (รีเทสต์):** มีทั้ง 3 หน้า (`/terms`, `/privacy`, `/help`) และ **ทั้ง 3 มีลิงก์อยู่ใน sidebar แล้ว** (commit `9689e7b`) → **ผ่านเงื่อนไข**
 
 ## Findings (พบจริงวันนี้)
@@ -99,6 +103,8 @@
 | RETAIL-UX-05 | S3 Minor | 320px internal scroll ใน toolbar/แถวปุ่ม | (รอบ 2026-12-21) | ค้างเดิม |
 | RETAIL-UX-06 | S3 Minor | ไม่มี rail 72px ที่ 768px | — | ค้างเดิม (ยังไม่ยืนยันกับเจ้าของ) |
 | ENV note | ℹ️ | local ไม่ตั้งค่า MBA license → แท็บ License แสดง "ตรวจสอบสิทธิ์ไม่ได้ชั่วคราว" (พฤติกรรมตาม env) | [license](screenshots/staff__settings-License.png) | ข้อมูล env |
+
+> หมายเหตุ: ปัญหาเชิงธุรกิจที่พบ/ปิดในรอบ 2026-12-24 (นอกตารางรอบ 2026-12-23 นี้) = **RETAIL-PROMO-01** (โปรโมชันไม่ลดยอด) และ **RETAIL-CART-OVERSELL-01** (กด + เกิน on-hand) — แก้แล้วในโค้ด `51a00c1` และมีหลักฐานคลิกจริงใน `screenshots/human-*.png` (ดู §10)
 
 ## 4.2) ตรวจสอบเต็ม 2026-12-24 (ทุกบัญชี / ทุกฟีเจอร์ / คลิกจริง กรอกจริง / local dev)
 
@@ -227,7 +233,8 @@
 
 ## 7) Security Review (ตาม skill `web-security-audit` + `mbsuite-security-audit`)
 
-> ตรวจ 2026-12-21 · **Source review เท่านั้น** (ไม่ได้ยิงโจมตี ไม่ได้แตะ production) · branch ปัจจุบัน `08f7448` · ไม่ได้แก้โค้ดใด ๆ
+> ตรวจ source review เดิม 2026-12-21 (ไม่ได้ยิงโจมตี ไม่ได้แตะ production) · branch ที่ตรวจตอนนั้น `08f7448` · ไม่ได้แก้โค้ดใด ๆ
+> อัปเดตเอกสาร 2026-12-26: เทียบกับโค้ด HEAD `448e760` (static) — ไม่พบ commit ด้าน security เพิ่มหลังชุด `f3a87a5/0599a31`; สถานะ findings ด้านล่างยังคงเดิม (ยกเว้นรายละเอียด SEC-01/02/03 ที่สะท้อนโค้ดปัจจุบัน)
 > ขอบเขต: `app/api/**`, `proxy.ts`, `lib/auth/*`, `lib/tenant-policy.ts`, `lib/rate-limit.ts`, `lib/license.ts`, `lib/core-link.ts`, `lib/bridge-*`, `next.config.ts`, `.gitignore`, dependency audit
 > ไม่ได้ตรวจ: Vercel/Neon configuration จริง, penetration test, brute-force จริง, multi-instance behavior, supply chain เชิงลึก
 
@@ -243,9 +250,9 @@
 
 | ID | ระดับ | สถานะ | เรื่อง | หลักฐาน (Location) | ผลกระทบ | วิธีแก้ |
 |---|---|---|---|---|---|---|
-| RETAIL-SEC-01 | **Medium** | Confirmed | อัปโหลดตรวจเฉพาะนามสกุลไฟล์ และจำกัดขนาดจาก `Content-Length` ที่ client ปลอมได้ | `app/api/upload/route.ts:17,32-37,47` | admin อัปโหลดไฟล์ที่ไม่ใช่รูปจริง หรือสตรีมใหญ่เกิน 5MB (chunked) → เปลือง storage/DoS; blob ทุก tenant อยู่ namespace เดียวและชื่อใช้ `Math.random` | ตรวจ magic bytes, จำกัด byte stream จริง, prefix ต่อ tenant, ใช้ `randomUUID` |
-| RETAIL-SEC-02 | **Medium** | Confirmed | `/api/images/[...pathname]` เป็น public proxy อ่าน blob `private` ทั้งหมด ไม่มี auth/tenant scope | `app/api/images/[...pathname]/route.ts:10-28` | ใครรู้ pathname ก็อ่านไฟล์ private ของร้านอื่นได้ (ไม่มี listing ให้ enumerate); `decodeURIComponent` ซ้ำทำให้ URI ผิดรูป → 500 | จำกัด prefix/tenant, ต้อง auth หรือ signed URL, ตรวจ content-type, กัน decode ซ้ำ |
-| RETAIL-SEC-03 | **Medium** | Confirmed | Login ไม่มี per-account throttle; rate limit รวม 120/นาที/IP อ้าง `X-Forwarded-For` ที่ client ปลอมได้ และเก็บใน memory ต่อ instance | `proxy.ts:12-15`, `lib/rate-limit.ts:5-33`, `app/api/auth/login/route.ts` | brute-force ต่อบัญชีได้ง่ายขึ้นในทางเดียวกับที่ attacker หลอก IP ได้และยิงหลาย instance | per-account + IP backoff, shared store, ใช้ IP ที่ platform เชื่อถือ
+| RETAIL-SEC-01 | **Medium** | บางส่วน (ยังเปิด) | อัปโหลดตรวจ magic bytes + จำกัดขนาดจาก byte จริงแล้ว แต่ชื่อไฟล์ยัง `Math.random` และ blob namespace เดียวทุก tenant (`product-images/`) ไม่มี tenant prefix | `app/api/upload/route.ts` (magic bytes ~L48-57, ชื่อไฟล์ ~L42) | ลดความเสี่ยงไฟล์ปลอมได้มากแล้ว แต่ยังเสี่ยงเรื่องการจัดแยก/เดา path ระดับ namespace และชื่อไฟล์ไม่แข็งแรงเท่า `randomUUID` | ใช้ `randomUUID`, prefix ต่อ tenant/company, พิจารณา signed URL/metadata ownership |
+| RETAIL-SEC-02 | **Medium** | บางส่วน (ยังเปิด) | `/api/images/[...pathname]` มี content-type allowlist + `nosniff` แล้ว แต่ยังเป็น public proxy อ่าน blob `private` โดยไม่มี auth/tenant scope | `app/api/images/[...pathname]/route.ts` | ใครรู้ pathname ก็อ่านไฟล์ private ได้ (ไม่มี listing ให้ enumerate) | จำกัด prefix/tenant, ต้อง auth หรือ signed URL |
+| RETAIL-SEC-03 | **Medium** | บางส่วน (ยังเปิด) | Login ใช้ shared rate limit แบบ DB-backed (`lib/shared-rate-limit.ts`) แล้ว แต่ fail-open ถ้าตารางไม่มี/DB ล่ม, อาศัย `X-Forwarded-For`, ไม่มี cleanup, ยังไม่ apply ตาราง `mbs_retail_rate_limits` บน production | `lib/shared-rate-limit.ts`, `proxy.ts`, `app/api/auth/login/route.ts` | ลด brute-force ข้าม instance ได้บางส่วน แต่ยังมีช่องว่างเมื่อ DB/ตารางมีปัญหาหรือ IP ถูก spoof ในบาง topology | per-account + IP backoff, ใช้ IP ที่ platform เชื่อถือ, apply migration/cleanup/monitoring |
 | RETAIL-SEC-04 | **Low** | Confirmed | Session JWT อายุ 7 วันไม่มี revocation; logout ลบแค่ cookie | `lib/auth/session.ts:62-70,99-102` | token ที่ถูกขโมยใช้ได้จนหมดอายุ | token version / TTL สั้น + refresh / revoke list |
 | RETAIL-SEC-05 | **Low** | Confirmed | ไม่มี CSP header | `next.config.ts:5-21` (มี HSTS, XFO DENY, nosniff, Referrer-Policy) | XSS ที่หลุดจะทำงานได้เต็มที่ขึ้น | CSP พร้อม nonce, จำกัด script-src |
 | RETAIL-SEC-06 | **Low** | Confirmed | Dev fallback `SESSION_SECRET` ฝังในโค้ดเมื่อ `NODE_ENV !== production` | `lib/auth/session.ts:12,42-47` | ถ้า deploy โดยไม่ตั้ง `NODE_ENV=production` จะใช้ secret ที่รู้จากโค้ด | ปฏิเสธ fallback เว้นแต่เป็น development ชัดเจน |
@@ -256,8 +263,12 @@
 
 ### การควบคุมที่ดี (ตรวจพบหลักฐานจริง)
 
-- **Tenant isolation:** ทุก query ผูก `companyId` จาก session (เช่น `app/api/orders/route.ts:38`, `app/api/orders/[id]/route.ts:131`), `payments/batch` มี cross-tenant guard ชัดเจน (`:43-52`), `updateMany` ผูก tenant (`app/api/users/[id]/route.ts:61`)
-- **RBAC:** ทุก API ธุรกิจเรียก `requireRole` (24 route) ยกเว้น public ที่ตั้งใจ (auth, health, images, register); ตรวจ role จาก DB ปัจจุบัน ไม่เชื่อ JWT เก่า (`lib/auth/rbac.ts:57-63`) และ session tenant ต้องตรง user row (`:50-53`)
+- **Tenant isolation:** ทุก query ผูก `companyId` จาก session (เช่น `app/api/orders/route.ts` GET/POST ผูก `companyId` จาก guard, `app/api/orders/[id]/route.ts`), `payments/batch` มี cross-tenant guard ชัดเจน, `updateMany` ผูก tenant (`app/api/users/[id]/route.ts`)
+- **RBAC:** ทุก API ธุรกิจเรียก `requireRole` (24 route) ยกเว้น public ที่ตั้งใจ (auth, health, images, register); ตรวจ role จาก DB ปัจจุบัน ไม่เชื่อ JWT เก่า (`lib/auth/rbac.ts`) และ session tenant ต้องตรง user row
+- **Auth/session:** JWT HS256 ผ่าน `jose` (`lib/auth/session.ts`), cookie `httpOnly` + `sameSite=lax` + `secure` ใน production, password hash ด้วย `bcryptjs` (`lib/auth/password.ts`)
+- **Rate limit (อัปเดต):** มี shared rate limit แบบ DB-backed (`lib/shared-rate-limit.ts`, commit `f3a87a5`) และมี in-memory fallback/ของเดิม (`lib/rate-limit.ts`) — แต่ยังมีข้อจำกัดตาม SEC-03
+- **Upload hardened (บางส่วน):** allowlist ชนิดไฟล์ + magic bytes + จำกัดขนาด 5MB (`app/api/upload/route.ts`) — แต่ยังค้างเรื่องชื่อไฟล์/tenant namespace ตาม SEC-01
+- **Image proxy (บางส่วน):** ตรวจ content-type allowlist + `X-Content-Type-Options: nosniff` (`app/api/images/[...pathname]/route.ts`) — แต่ยังไม่มี auth/tenant scope ตาม SEC-02
 - **Session:** JWT HS256, cookie `HttpOnly` + `SameSite=Lax` + `Secure` ใน production (`lib/auth/session.ts:73-79`); production ปฏิเสธ secret อ่อน/สั้น (<32)
 - **Passwords:** bcrypt 12 rounds (`lib/auth/password.ts`)
 - **Bridge key at rest:** AES-256-GCM + scrypt ต่อ record (`lib/bridge-credential.mjs`)
@@ -325,9 +336,9 @@
 | UX | RETAIL-UX-09 POS ไม่มีขั้นยืนยันก่อนตัดบิล (ชำระแล้วตัดทันที) | ✅ แก้แล้ว 2026-12-23 (มี modal ยืนยัน + คลิกทดสอบจริง) |
 | UX | RETAIL-UX-10 หลังชำระไม่มีลิงก์ไปใบเสร็จบนหน้าผลลัพธ์ | ✅ แก้แล้ว 2026-12-23 (มีปุ่มเปิดใบเสร็จ + คลิกทดสอบจริง) |
 | กฎหมาย | RETAIL-21-02 `[เบอร์โทร]` ที่ `/legal` | ✅ ลบแล้ว |
-| Security | RETAIL-SEC-01 Upload validation (Medium) | 🟠 เกือบครบ — magic bytes/ขนาดจริงแล้ว; ชื่อไฟล์/tenant prefix ยัง |
+| Security | RETAIL-SEC-01 Upload validation (Medium) | 🟠 บางส่วน — magic bytes/ขนาดจริงแล้ว; ชื่อไฟล์ยัง `Math.random` + namespace เดียวทุก tenant |
 | Security | RETAIL-SEC-02 `/api/images` public (Medium) | 🟠 บางส่วน — allowlist/nosniff แล้ว; ยังไม่มี tenant auth |
-| Security | RETAIL-SEC-03 Login throttle/IP spoof (Medium) | ✅ แก้แล้ว (DB limiter, 429 ครั้งที่ 11) — residual XFF/fail-open |
+| Security | RETAIL-SEC-03 Login throttle/IP spoof (Medium) | 🟠 บางส่วน — DB limiter ใช้งานได้ (429 ครั้งที่ 11) แต่ยัง fail-open/XFF/ไม่มี cleanup/ตาราง prod ยังไม่ apply |
 | Security | RETAIL-SEC-04 Session ไม่มี revocation | ❌ ยังไม่แก้ |
 | Security | RETAIL-SEC-05 ไม่มี CSP | ❌ ยังไม่แก้ |
 | Security | RETAIL-SEC-06 Dev fallback SESSION_SECRET | ❌ ยังไม่แก้ |
@@ -335,9 +346,9 @@
 | Security | RETAIL-SEC-08 Email enumeration | ❌ ยังไม่แก้ |
 | Security | RETAIL-SEC-09 Password policy 6 vs 8 | ❌ ยังไม่แก้ |
 | Security | RETAIL-SEC-10 Health endpoint เปิดสถานะ DB | ❌ ยังไม่แก้ |
-| ข้อมูล | TEST-DATA-MASTER รหัสร้าน 6 ตัว vs แอป 7 ตัว | 🟠 เอกสารไม่ตรงโค้ด |
-| ข้อมูล | TEST-DATA-MASTER SG03 รหัสผ่านไม่ตรง scenario | 🟠 เอกสารไม่ตรงโค้ด |
-| ข้อมูล | สินค้า/โปรโมชัน/ออเดอร์/สต็อกตาม master ยังไม่มีใน local | ⏳ ต้อง seed เพิ่มถ้าจะทดสอบ |
+| ข้อมูล | TEST-DATA-MASTER รหัสร้าน 6 ตัว vs แอป 7 ตัว | ✅ แก้แล้วใน `TEST-DATA-MASTER.md` (2026-12-23) ให้ตรงโค้ด 7 ตัว |
+| ข้อมูล | TEST-DATA-MASTER SG03 รหัสผ่านไม่ตรง scenario | ✅ แก้แล้วใน `TEST-DATA-MASTER.md` (2026-12-23) |
+| ข้อมูล | สินค้า/โปรโมชัน/ออเดอร์/สต็อกตาม master ยังไม่มีใน local | ⏳ ณ 2026-12-21 local DB ตอนนั้นยังไม่ seed (ต้องยืนยันซ้ำถ้าจะทดสอบ) |
 
 **ที่ Dev แก้แล้ว (รีเทสต์ผ่าน):** sidebar มี Terms/Privacy/Legal/Help ครบ · ข้อมูลนิติบุคคลใน Terms/Privacy/Legal · Help มีช่องทางติดต่อและฟอร์มแจ้งปัญหา · drawer focus trap/Escape · contrast ผ่าน AA ทุกหน้าที่ตรวจ · touch 44px บนจอสัมผัส (ปุ่ม/input) · upload magic bytes · image content allowlist · shared login rate limit (DB) · manifest PWA
 **ค้างจริง:** image proxy tenant authorization · JWT revoke · CSP เต็มรูปแบบ · anchor 20px · PWA icons · production `mbs_retail_rate_limits` table (ต้อง TOTP)
