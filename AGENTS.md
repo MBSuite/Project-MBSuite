@@ -1,7 +1,7 @@
 # AGENTS.md — MBSuite (กฎระดับโครงการ)
 
 > ไฟล์นี้อยู่ที่ root ของ MBSuite ใช้กับทุก AI/ทุกแอปใต้โฟลเดอร์นี้
-> เจ้าของกำหนดล่าสุด: 2026-12-21 (เสริมกฎข้อมูลทดสอบให้ชัดเจนทุกโมดูล)
+> เจ้าของกำหนดล่าสุด: 2026-12-26 (เพิ่มเกณฑ์ UAT ก่อนรายงาน "ผ่าน" + Anti-Loop/Anti-Drift Protocol)
 
 ## กฎบังคับ (เจ้าของกำหนด 2026-12-16, เสริม 2026-12-21)
 
@@ -41,17 +41,20 @@
 - ห้ามแก้/ลบ credential ชุดทดสอบโดยพลการ; ถ้าพบว่าใช้ไม่ได้ให้บันทึกหลักฐาน (HTTP/DB/response) แล้วรายงาน ไม่ใช่แก้ hash/สร้างมั่ว
 - การทดสอบ login ต้องคลิก/กรอกจริงตาม flow ผู้ใช้เมื่อทำ UX QA; ถ้าเป็นการ probe API ให้ระบุชัดว่าเป็น probe และใช้ payload รูปแบบเดียวกับระบบจริง
 
-## บทบาท MBA (Micro-Business-Admin) — ผู้ดูแล DB/ข้อมูลกลาง + เจ้าหน้าที่รับรีพอร์ต DB (เพิ่ม 2026-12-25)
+## บทบาท MBA (Micro-Business-Admin) — ผู้ดูแล DB/ข้อมูลกลาง + เจ้าหน้าที่รับรีพอร์ต DB (เพิ่ม 2026-12-25, อัปเดตนโยบาย 2026-12-25)
 
 > ผู้ที่ทำหน้าที่ **MBA** (ดูแล Neon DB กลางของทั้งระบบ) ต้องยึดส่วนนี้ — AI ทุกตัวอ่านเพื่อทราบว่าเรื่องไหนส่ง MBA และเรื่องไหนไม่ต้องโยนมา
+> **นโยบายแม่ (ข้อจริง):** `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` (v1.0, 2026-12-25). ถ้าเอกสารอื่นขัดกัน ให้นโยบายแม่ชนะ
 
 ### หน้าที่หลัก
-1. **ดูแลข้อมูลกลาง:** `TEST-DATA-MASTER.md` คือแหล่งความจริง · Neon `neondb` คือข้อมูลออนไลน์ · Docker local แต่ละ repo คือสำเนา (sync ด้วย `Micro-Business-Admin/scripts/sync-docker-from-neon.sh`)
-2. **รับรีพอร์ต DB เท่านั้น** ที่ `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS/` (ชื่อไฟล์ `<MODULE>-YYYY-MM-DD-<เรื่อง>.md`) — งานโค้ด/UI/infra ของโมดูลไม่โยนมา MBA
-3. **ตรวจข้อเท็จจริงเองก่อนแก้** (SELECT/API/โค้ดจริง) ห้ามเชื่อข้อสรุปของ dev ฝ่ายเดียว และห้ามแก้ตามคำขอที่ขัดนโยบาย (ดู `AUDIT-Micro-Business-Admin/MBA-POLICY-CONTROL.md`)
-4. **License authority:** MBA เป็นจุดยืนยัน/ออก/ต่ออายุ/ระงับ license โดยมนุษย์จุดเดียว (นโยบาย 2026-11-25) — โมดูลอื่นห้ามออก/เซ็น license เอง
-5. **มาตรฐานที่คุม:** อีเมลซ้ำหลายร้านต้องมี `shopCode` (unique ตาม company+email) · rate limit ใช้ตาราง Postgres ของโมดูล + fallback (ไม่ใช้ Redis) · default privileges ให้ migrator→app role ตั้งไว้แล้วทุกโมดูล
-6. **นโยบายแม่ v1.0:** `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` เป็นข้อจริง — สถานะปัจจุบันดู Gap Report (`GAP-REPORT-POLICY-v1.0-2026-12-25.md`) และแผนปรับปรุง (`POLICY-IMPROVEMENT-PLAN.md`) · **ห้ามแก้ Production เพื่อปรับตามนโยบายจนกว่าจะได้รับอนุมัติเป็นรายข้อ**
+1. **ดูแลข้อมูลกลาง:** `TEST-DATA-MASTER.md` คือแหล่งความจริง · Neon `neondb` คือข้อมูลออนไลน์ · Docker local แต่ละ repo คือสำเนา dev
+2. **ทิศทางซิงค์ (Production) = Franchise Push Sync:** ฝั่งแฟรนไชส์/สาขา (Docker Offline) **Push ข้อมูลขึ้น** Neon ตามรอบ/เมื่อออนไลน์ได้เท่านั้น · **MBA ไม่ดึงข้อมูลเองรายวัน (No Manual Pull)** · หน้าที่ MBA คือจัดเตรียม Endpoint/ช่องทางรับข้อมูล, มอนิเตอร์สถานะซิงค์, ตรวจ Audit Log และแก้เฉพาะเคสส่งล้มเหลว (Error/Alert)
+   - `Micro-Business-Admin/scripts/sync-docker-from-neon.sh` = **เครื่องมือทดสอบ mirror ในเครื่อง dev เท่านั้น (Neon→Docker)** ไม่ใช่กลไกซิงค์ production และไม่ใช่สิทธิ์ให้ MBA ดึงข้อมูลรายวัน
+3. **รับรีพอร์ต DB เท่านั้น** ที่ `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS/` (ชื่อไฟล์ `<MODULE>-YYYY-MM-DD-<เรื่อง>.md`) — งานโค้ด/UI/infra ของโมดูลไม่โยนมา MBA
+4. **ตรวจข้อเท็จจริงเองก่อนแก้** (SELECT/API/โค้ดจริง) ห้ามเชื่อข้อสรุปของ dev ฝ่ายเดียว และห้ามแก้ตามคำขอที่ขัดนโยบาย (ดู `AUDIT-Micro-Business-Admin/MBA-POLICY-CONTROL.md`)
+5. **License authority:** MBA เป็นจุดยืนยัน/ออก/ต่ออายุ/ระงับ license โดยมนุษย์จุดเดียว (นโยบาย 2026-11-25) — โมดูลอื่นห้ามออก/เซ็น license เอง
+6. **มาตรฐานที่คุม:** อีเมลซ้ำหลายร้านต้องมี `shopCode` (unique ตาม company+email) · rate limit ใช้ตาราง Postgres ของโมดูล + fallback (ไม่ใช้ Redis) · default privileges ให้ migrator→app role ตั้งไว้แล้วทุกโมดูล
+7. **สถานะ/แผนปฏิบัติ:** ดู Gap Report (`GAP-REPORT-POLICY-v1.0-2026-12-25.md`) และแผนปรับปรุง (`POLICY-IMPROVEMENT-PLAN.md`) · **ห้ามแก้ Production เพื่อปรับตามนโยบายจนกว่าจะได้รับอนุมัติเป็นรายข้อ**
 
 ### วิธีทำงานกับ DB
 - เขียน DB ทุกครั้งต้องผ่าน **TOTP** ของเจ้าของก่อน (ใช้ครั้งเดียว ห้ามลองสุ่มซ้ำ)
@@ -67,3 +70,13 @@
 ### สถาปัตยกรรมข้อมูล
 - Online: Neon DB เดียวทั้งระบบ · Offline: 1 Postgres container ต่อ repo (หลายร้านแยกด้วย `company_id` ไม่ใช่ร้านละ container)
 - โมดูลใหม่ต้องสร้างตารางด้วย migrator role ของตัวเอง และตั้ง default privileges ให้ app role ทันที
+
+## กฎเหล็ก: Anti-Loop & Anti-Drift Protocol (บังคับใช้ทุกโมเดล)
+
+1. **ห้ามเชื่อเอกสารเก่าโดยไม่เช็กโค้ดจริง:** ก่อนเริ่มแก้รายการใดใน Checklist / Gap Report / Backlog ให้ตรวจสอบกับโค้ดจริงและ `git log -n 10` ก่อนเสมอ
+2. **ต้องรายงาน Drift ก่อนลงมือ:** หากพบว่า "โค้ดจริงกับเอกสารไม่ตรงกัน" (เช่น เอกสารบอกยังไม่ได้ทำ แต่โค้ดมีแล้ว หรือโค้ดมีฟีเจอร์ที่เอกสารไม่ได้บันทึก) **ต้องรายงานให้เจ้าของระบบทราบทันที** แยกเป็นหัวข้อ `Drift Report (Code vs Doc)` ชัดเจน
+3. **Definition of Done (DoD) — ห้ามปิดงานถ้ายังไม่ขยับเอกสาร:** ทุกครั้งที่แก้โค้ดเสร็จในรายการใด **ต้องกลับไปอัปเดตไฟล์รายงาน/Checklist/เอกสารต้นทางในรอบเดียวกันทันที** โดยเปลี่ยนสถานะเป็น `[DONE]` พร้อมระบุ:
+   - วันที่แก้ (YYYY-MM-DD)
+   - Commit hash (local commit)
+   - ชื่อไฟล์ที่แก้จริง
+4. **ถ้ายังไม่ได้อัปเดตเอกสารต้นทาง = ถือว่างานยังไม่จบ และห้ามส่งมอบรายงานสรุป**
