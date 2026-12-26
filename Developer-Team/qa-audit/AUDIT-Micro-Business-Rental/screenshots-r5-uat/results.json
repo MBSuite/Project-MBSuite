@@ -1,0 +1,86 @@
+{
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Franchise login ok",
+      "ok": true,
+      "detail": "http://localhost:3119/staff/dashboard"
+    },
+    {
+      "name": "Franchise has pending rent to pay",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Franchise pay saved (no hang/error)",
+      "ok": true,
+      "detail": "checked page text"
+    },
+    {
+      "name": "Franchise outbox 1 row for idempotency key",
+      "ok": true,
+      "detail": "count=1 status=success"
+    },
+    {
+      "name": "Franchise outbox pushed success",
+      "ok": true,
+      "detail": "status=success"
+    },
+    {
+      "name": "Franchise settings shows mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise settings shows shop code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise settings shows link!=license",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise settings shows sync card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise settings shows retry button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise sync status human (ครบแล้ว/รอส่ง)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Franchise settings no technical leak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone shows mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone shows local-only message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone no retry button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone no technical leak",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
