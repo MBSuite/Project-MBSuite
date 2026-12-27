@@ -2,7 +2,7 @@
 
 - วันที่: 2026-12-27
 - ผู้จัดทำ: MBA (AI)
-- สถานะ: **PLAN ONLY สำหรับ Neon Production (ยังไม่รันบน prod / ยังไม่ขอ TOTP)** | Work B ทำแล้วบน Local Docker
+- สถานะ: **PLAN ONLY สำหรับ Neon Production (ยังไม่รันบน prod / ยังไม่ขอ TOTP)** | Work B ทำแล้วบน Local Docker | **DB-01b เพิ่มในแผนแล้ว (อนุมัติ 2026-12-27, ยังไม่รัน)**
 - อ้างอิง: `PRE-PENTEST-MASTER-REPORT.md` (Phase 5), `REPORTS/2026-12-27-neon-prod-prepentest-m1-m6-readonly.md` (M-1..M-6, commit `30dc370`)
 
 ## Guardrails (ยึดตามคำสั่งงาน)
@@ -23,7 +23,7 @@
 - Grants ปัจจุบัน (prod): `authenticated` มี DELETE/INSERT/SELECT/UPDATE; `mbs_core_app` มี SELECT; `mbs_core_ro` มี SELECT; `neondb_owner` มี ALL
 - เป้าหมายตามคำสั่ง: REVOKE ALL จาก `authenticated` และยืนยัน post-check ว่าเหลือสิทธิ์ SELECT ของ `mbs_core_ro` (และสิทธิ์ที่จำเป็นของ `mbs_core_app` ตามนโยบาย) เท่านั้น ไม่มี role เกินจำเป็นหลงเหลือ
 
-> หมายเหตุ drift เพิ่มเติม (นอก scope คำสั่ง DB-01 แต่พบจากหลักฐาน): 4 ตาราง FNB นี้มี DML grant ให้ `authenticated` ด้วย (เหมือน view) — ไม่ได้ใส่ใน Fix SQL DB-01 ตาม scope ที่สั่ง แต่แนะนำทบทวนแยก.
+> อัปเดต (2026-12-27, พี่ฆังอนุมัติ): drift ที่พบว่า 4 ตาราง FNB มี DML grant ให้ `authenticated` ด้วย ถูกเพิ่มเป็น **DB-01b** ในแผนนี้แล้ว (แผนเท่านั้น ยังไม่รัน prod).
 
 ---
 
@@ -177,6 +177,77 @@ COMMIT;
 
 ---
 
+## DB-01b — REVOKE DML ของ `authenticated` บน 4 ตาราง FNB sync/idempotency (เพิ่มตามอนุมัติ 2026-12-27)
+
+> แผนเท่านั้น (ยังไม่รัน prod). เหตุผล: จากหลักฐาน prod 4 ตารางนี้มี DML grant ให้ role `authenticated` ด้วย (นอกนโยบายแอป); พี่ฆังอนุมัติให้เพิ่มในแผนเพื่อรันพร้อมรอบ TOTP รวม.
+
+### Pre-check SQL (อ่านอย่างเดียว)
+```sql
+SELECT table_name, grantee, privilege_type
+FROM information_schema.role_table_grants
+WHERE table_schema='public'
+  AND table_name IN (
+    'mbs_fnb_idempotency_tracker','mbs_fnb_sync_anomalies',
+    'mbs_fnb_sync_outbox','mbs_fnb_sync_state'
+  )
+  AND grantee='authenticated'
+ORDER BY table_name, privilege_type;
+```
+
+**Expected ก่อนแก้:** `authenticated` มี DELETE/INSERT/SELECT/UPDATE บนทั้ง 4 ตาราง.
+
+### Fix SQL (DB-01b) — รันใน transaction เดียว
+```sql
+BEGIN;
+REVOKE ALL PRIVILEGES ON TABLE public.mbs_fnb_idempotency_tracker FROM authenticated;
+REVOKE ALL PRIVILEGES ON TABLE public.mbs_fnb_sync_anomalies      FROM authenticated;
+REVOKE ALL PRIVILEGES ON TABLE public.mbs_fnb_sync_outbox          FROM authenticated;
+REVOKE ALL PRIVILEGES ON TABLE public.mbs_fnb_sync_state           FROM authenticated;
+COMMIT;
+```
+
+### Post-check SQL (DB-01b)
+```sql
+-- ต้องไม่มี grant เหลือให้ authenticated
+SELECT table_name, grantee, privilege_type
+FROM information_schema.role_table_grants
+WHERE table_schema='public'
+  AND table_name IN (
+    'mbs_fnb_idempotency_tracker','mbs_fnb_sync_anomalies',
+    'mbs_fnb_sync_outbox','mbs_fnb_sync_state'
+  )
+  AND grantee='authenticated'
+ORDER BY table_name, privilege_type;
+
+-- ยืนยัน mbs_fnb_app ยังมี DML ครบ (ไม่กระทบ)
+SELECT t.table_name,
+  has_table_privilege('mbs_fnb_app', t.table_name, 'SELECT') AS fnb_app_sel,
+  has_table_privilege('mbs_fnb_app', t.table_name, 'INSERT') AS fnb_app_ins,
+  has_table_privilege('mbs_fnb_app', t.table_name, 'UPDATE') AS fnb_app_upd,
+  has_table_privilege('mbs_fnb_app', t.table_name, 'DELETE') AS fnb_app_del
+FROM information_schema.tables t
+WHERE t.table_schema='public'
+  AND t.table_name IN (
+    'mbs_fnb_idempotency_tracker','mbs_fnb_sync_anomalies',
+    'mbs_fnb_sync_outbox','mbs_fnb_sync_state'
+  )
+ORDER BY t.table_name;
+```
+
+**Expected หลังแก้:** ไม่มีแถว grant ของ `authenticated`; `mbs_fnb_app` ยังคง DML ครบ.
+
+### Rollback SQL (DB-01b)
+```sql
+BEGIN;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.mbs_fnb_idempotency_tracker TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.mbs_fnb_sync_anomalies      TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.mbs_fnb_sync_outbox          TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.mbs_fnb_sync_state           TO authenticated;
+COMMIT;
+```
+
+---
+
 ## DB-02 — REVOKE DML ของ `authenticated` บน view `core_linked_shops`
 
 ### Pre-check SQL (อ่านอย่างเดียว)
@@ -234,15 +305,16 @@ COMMIT;
 ## ความเสี่ยง / ข้อควรระวังก่อนขอ TOTP
 
 1. **DB-01 ถอนสิทธิ์ `mbs_core_app` จาก 4 ตาราง FNB sync:** ตรวจโค้ด Core แล้วไม่พบการอ้างอิงชื่อ 4 ตารางนี้ (`grep` ว่างใน `00-PRODUCTS/Micro-Business-Suite`) — ความเสี่ยงต่ำ แต่ควร smoke test Core + FNB sync flow หลัง apply.
-2. **`authenticated` ยังมี DML บน 4 ตาราง FNB sync** (นอก scope DB-01 ที่สั่ง): ไม่ได้แตะในแผนนี้; ถ้าจะปิดควรทำเป็น DB-01b แยกหลังยืนยันว่าไม่มี client path ใช้ role นี้.
+2. **`authenticated` บน 4 ตาราง FNB sync**: เดิมนอก scope DB-01 แต่พี่ฆังอนุมัติให้เพิ่มเป็น **DB-01b** ในแผนนี้แล้ว (ยังไม่รัน prod) — ให้รันหลัง DB-01 และ post-check ก่อน DB-02.
 3. **`neondb_owner` ยังเป็น owner/มี ALL บน view หลัง DB-02:** เป็น owner ปกติ ไม่ใช่ role แอป.
 4. **ลำดับ:** ทำ DB-01 และ DB-02 ใน transaction แยกกัน (คนละ BEGIN/COMMIT) เพื่อให้ rollback เฉพาะส่วนได้.
 
 ## คำแนะนำเรื่องการรวมรอบ TOTP (ตอบคำถามท้ายงาน A)
 
-- **แนะนำ: รวมรัน TOTP รอบเดียวกับ Track 2 ได้** ถ้า Track 2 พร้อมแล้ว (migration เพิ่ม `token_version` ให้ Retail+Service และการเคลียร์ dirty record `mbs_retail_tenant_isolation`) เพราะทุกอย่างเป็นการเปลี่ยนแปลง Neon prod ที่ต้อง TOTP เหมือนกัน และ DB-01/DB-02 เป็น grants/owner DDL ที่แยกโดเมนจาก schema migration ของ Retail/Service.
-- **วิธีรวมที่ปลอดภัย:** รันเป็นลำดับขั้นย่อยในรอบ TOTP เดียวกัน แต่ **แยก transaction + post-check ทุกขั้น**: (1) DB-01 → post-check (2) DB-02 → post-check (3) resolve dirty `mbs_retail_tenant_isolation` record (ตามแผน Track 2) → post-check (4) migration token_version Retail/Service → post-check. หยุดทันทีถ้าขั้นใด post-check ไม่ผ่าน.
-- **ถ้า Track 2 ยังไม่พร้อม:** DB-01/DB-02 รันก่อนได้เลยในการขอ TOTP รอบเดียว (งานเล็ก, isolated, reversible) ไม่ควรรอ Track 2 เพียงเพราะอยากรวม.
+- **แนะนำ: รวมรัน TOTP รอบเดียวกับ Track 2 ได้** ถ้า Track 2 พร้อมแล้ว (migration เพิ่ม `token_version` ให้ Retail+Service และการเคลียร์ dirty record `mbs_retail_tenant_isolation`) เพราะทุกอย่างเป็นการเปลี่ยนแปลง Neon prod ที่ต้อง TOTP เหมือนกัน และ DB-01/DB-01b/DB-02 เป็น grants/owner DDL ที่แยกโดเมนจาก schema migration ของ Retail/Service.
+- **วิธีรวมที่ปลอดภัย:** รันเป็นลำดับขั้นย่อยในรอบ TOTP เดียวกัน แต่ **แยก transaction + post-check ทุกขั้น**: (1) DB-01 → post-check (2) DB-01b → post-check (3) DB-02 → post-check (4) resolve dirty `mbs_retail_tenant_isolation` record (ตามแผน Track 2) → post-check (5) migration token_version Retail/Service → post-check. หยุดทันทีถ้าขั้นใด post-check ไม่ผ่าน.
+- **ถ้า Track 2 ยังไม่พร้อม:** DB-01/DB-01b/DB-02 รันก่อนได้เลยในการขอ TOTP รอบเดียว (งานเล็ก, isolated, reversible) ไม่ควรรอ Track 2 เพียงเพราะอยากรวม.
+- **สถานะอนุมัติแผน:** DB-01b ถูกเพิ่มในแผนตามคำอนุมัติพี่ฆัง (2026-12-27) — ยังไม่รันบน prod; รอรวมรอบ TOTP เดียวกับ Track 2.
 
 ---
 
