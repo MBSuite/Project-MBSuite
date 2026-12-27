@@ -3,6 +3,11 @@
 > อัปเดต 2026-12-21 · ใช้เป็นบริบทส่งต่อให้ session/agent อื่นที่ทำ audit ต่อ
 > เอกสารหลัก: [`Micro-Business-Service-SITEMAP.md`](Micro-Business-Service-SITEMAP.md) · [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · [`Micro-Business-Service-SECURITY-REVIEW.md`](Micro-Business-Service-SECURITY-REVIEW.md)
 
+## Phase A (Policy v1.0) — 2026-12-27
+
+- จัดทำ Gap Report เทียบ Policy v1.0: `GAP-REPORT-POLICY-v1.0-2026-12-27.md` (Docs-Only, ไม่แก้โค้ด/ไม่แตะ DB)
+- จุดสำคัญที่พบ: `lib/bridge-sync.ts` อาจสร้าง outbox `awaiting_link` เมื่อ hub config มีแต่ร้านยังไม่ link (ขัดเจตนา standalone no-outbox ในกรณีนั้น) — รออนุมัติ Phase B
+
 ## Drift Report (Code vs Doc) — 2026-12-26 (อัปเดตเอกสาร)
 
 - โค้ดอ้างอิง: `00-PRODUCTS/Micro-Business-Service` (git repo แยก) HEAD `ea93d42` (2026-12-26). Docs อ้างอิง: MBSuite repo commit ล่าสุดขณะตรวจ `df7eb0c`.
