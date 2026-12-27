@@ -3,10 +3,11 @@
 > อัปเดต 2026-12-21 · ใช้เป็นบริบทส่งต่อให้ session/agent อื่นที่ทำ audit ต่อ
 > เอกสารหลัก: [`Micro-Business-Service-SITEMAP.md`](Micro-Business-Service-SITEMAP.md) · [`Micro-Business-Service-MOBILE-AUDIT.md`](Micro-Business-Service-MOBILE-AUDIT.md) · [`Micro-Business-Service-SECURITY-REVIEW.md`](Micro-Business-Service-SECURITY-REVIEW.md)
 
-## Phase A (Policy v1.0) — 2026-12-27
+## Phase A / S1–S5 (Policy v1.0) — 2026-12-27
 
-- จัดทำ Gap Report เทียบ Policy v1.0: `GAP-REPORT-POLICY-v1.0-2026-12-27.md` (Docs-Only, ไม่แก้โค้ด/ไม่แตะ DB)
-- จุดสำคัญที่พบ: `lib/bridge-sync.ts` อาจสร้าง outbox `awaiting_link` เมื่อ hub config มีแต่ร้านยังไม่ link (ขัดเจตนา standalone no-outbox ในกรณีนั้น) — รออนุมัติ Phase B
+- Phase A: จัดทำ Gap Report เทียบ Policy v1.0: `GAP-REPORT-POLICY-v1.0-2026-12-27.md` (Docs-Only)
+- S1–S5 (local, commit `08fefa9` ใน service repo): เพิ่ม `lib/shop-mode.ts`, gate outbox/sync เฉพาะ Franchise, Settings UI แสดงโหมด/รหัสร้าน/คำเตือน Link Code≠License/การ์ดส่งข้อมูล, retry/backoff 30s→2m→5m→15m cap หยุดหลัง 10 ครั้ง, UAT local Docker+mock hub ผ่าน (screenshots ใน `screenshots/uat-s1-s5-2026-12-27/`)
+- ปิด GAP-SVC-SYNC-01 ระดับโค้ด local (ยังไม่ push/deploy)
 
 ## Drift Report (Code vs Doc) — 2026-12-26 (อัปเดตเอกสาร)
 
