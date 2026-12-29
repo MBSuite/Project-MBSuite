@@ -1,6 +1,7 @@
 # EXAMPLE TEST DATA MASTER — MBSuite (ชุดข้อมูลตัวอย่างทั้งระบบ)
 
 > **จัดทำ:** 2026-12-21 · เจ้าของ: พี่ฆัง · ผู้ดูแล: ฌอน
+> **อัปเดตล่าสุด:** 2026-12-30 (เพิ่ม Core `users` +5 accounts → รวม 60 accounts, แมปครบ 57 บริบททดสอบ)
 > **ที่อยู่:** `/home/neon13/workspaces/employee1/MBSuite/TEST-DATA-MASTER.md`
 > **สถานะ:** แหล่งความจริงเดียว (Single Source of Truth) สำหรับ **ชุดข้อมูลตัวอย่างที่ใช้ทดสอบ/พรีเซนต์** ในทุก repo ใต้ `MBSuite/00-PRODUCTS` — AI ทุกตัวให้ใช้ชุดนี้เป็นแนวทางเดียวกัน ห้ามสร้างชุดใหม่แยกอีกชุดโดยไม่เหตุผล
 
@@ -30,7 +31,7 @@
 | 6 | **FNB ต้องมีสูตรก่อนขาย** | เมนูทุกตัวในข้อ 6.1/6.2 **ต้องมี recipe** ก่อนปรากฏใน QR/cashier และก่อนสร้าง order; ไม่มีสูตร = ต้นทุน 0 + ไม่ตัดสต็อก = กำไรผิด (คำสั่งพี่ฆัง 2026-12-17 ห้าม bypass) |
 | 7 | **Waiter role พร้อมใช้งานแล้ว** | migration `mbs_fnb_add_waiter_role` ถูก apply ใน DB ที่ตรวจ 2026-12-13/16 (`mbs_fnb_role` = `admin,kitchen,cashier,waiter`) — ใช้ U07 ได้ปกติ; ถ้าเป็น DB ใหม่ที่ยังไม่ apply ให้ apply migration ก่อน (โค้ด `lib/staff-accounts.ts` มี guard ข้าม role ถ้า enum ขาด) |
 | 8 | **ห้ามเขียนลง DB จริง/retained** | งาน seed แบบเขียนให้ใช้ isolated disposable test DB · ห้ามคัดลอกชุดนี้เข้า production database โดยไม่มีคำสั่งเจ้าของ |
-| 9 | **20 user ถาวร vs 5 signup** | ข้อ 4 = credential ถาวรสำหรับพรีเซนต์/QA **ห้ามลบ** · ข้อ 5 = account สำหรับทดสอบสมัครสมาชิก **ลบทิ้งได้เลยหลังเทสต์** ห้ามนำมาปนกับ 20 ตัวแรก |
+| 9 | **25 user ถาวร (Core/บริบท) vs 5 signup** | ข้อ 4 = credential ถาวร U01–U20 (พรีเซนต์/QA เดิม) + N01–N05 (เพิ่ม 2026-12-30 เพื่อแมปบริบท 57) **ห้ามลบ** · ข้อ 5 = account สำหรับทดสอบสมัครสมาชิก **ลบทิ้งได้เลยหลังเทสต์** ห้ามนำมาปนกับบัญชีถาวร |
 | 10 | **เลขผู้เสียภาษี (TIN)** | ดูข้อ 8 — เลขจำลอง 13 หลักผ่าน checksum สำหรับ 3 บริษัท + 15 เฟรนชาย + 10 standalone · ใช้ทดสอบใบกำกับภาษี/VAT 7%/ภ.ง.ด. 53; **ไม่ใช่เลขจริง** |
 | 11 | **อีเมลเดียวกันหลายร้าน (multi-shop)** | อนุญาตเฉพาะเมื่อโค้ดรองรับ (unique ตาม `company_id + email`) · **login ต้องส่ง `shopCode` เสมอ** · ห้าม seed อีเมลซ้ำก่อนโค้ดที่รองรับถูก deploy (ไม่งั้น login พังทุกสาขา) · หมายเหตุ: กติกานี้ใช้ทุกโมดูล ไม่ใช่แค่ Pharmacy |
 
@@ -138,6 +139,112 @@
 - 20 บัญชีนี้คือ **บัญชีกลาง** ใช้ได้กับทุกโมดูลที่ role ตรงกัน (ไม่มี SSO → ต้อง login แยกแต่ละแอป)
 - ถ้าต้องการทดสอบ role ที่ไม่มีอยู่ (เช่น housekeeping) ให้ใช้ role ใกล้เคียงที่ enum รองรับ แล้วระบุบริบทใน record แทนการเพิ่ม role ใหม่เอง
 - credentials ชุดเดิมใน `Developer-Team/READMEX.md` **ถูกยกเลิกทั้งหมด ห้ามใช้** — เหลือเฉพาะรายชื่อ email เพื่อ cleanup; ใช้ชุดกลางในข้อ 4 เท่านั้น
+
+### 4.1 User account ถาวรเพิ่ม (Core/บริบท 57) — 5 user (**เพิ่ม 2026-12-30 · ห้ามลบ**)
+
+> เพิ่มเพื่อให้ตาราง `users` (Core) ครบ **60 accounts** และแมปบริบท Core/MBA/ลูกค้าสมาชิกให้ครบชุด 57 บริบท (ข้อ 4.2)
+> รหัสผ่านรูปแบบเดียวกับชุดเดิม (`Test@EX26<NN>`) · INSERT ลง Neon DB จริงแล้ว (2026-12-30, TOTP-verified)
+
+| # | Email | Password | ชื่อ | ระบบ | Role | company_id (DB) | บริบทหน้าที่ / ใช้ทดสอบอะไร |
+|---|---|---|---|---|---:|---:|---|
+| N01 | `mba.operator@exa.example.test` | `Test@EX2621` | ผู้ปฏิบัติการ MBA | Core / MBA | `admin` | 1 | 1.2 ผู้ปฏิบัติการ MBA: ดูแล DB กลาง, ออก/ต่ออายุ/ระงับ license_key ตามคำสั่งที่อนุมัติ, SELECT/grants/migration แบบ read-only (เขียน DB เฉพาะเมื่อมี CR+TOTP); ไม่แตะ _prisma_migrations |
+| N02 | `finance.core@exa.example.test` | `Test@EX2622` | ฝ่ายการเงิน บัญชี/สต็อก เครือ EXA | Core | `admin` | 76 | 2.2 แผนกการเงิน บัญชี+สต็อก: รวมงบ/ภาษี/กำไรขาดทุน/ต้นทุนระดับเครือจากข้อมูลสาขาที่ Push ขึ้น; ตรวจ shop_code vs company_id แบบ read-only |
+| N03 | `sales.core@exa.example.test` | `Test@EX2623` | ฝ่ายขาย เครือ EXA | Core | `admin` | 76 | 2.3 แผนกฝ่ายขาย: รับสมัครลูกข่าย/แฟรนไชส์, ส่งต่อคำขอ license_key ให้ MBA; อธิบายว่า link_code ≠ license_key |
+| N04 | `dev.core@exa.example.test` | `Test@EX2624` | Dev ประสานงาน MBA (CORE) | Core | `admin` | 76 | 2.4 Dev ประสานงาน MBA: ดูแล link_code/affiliation, ตรวจสิทธิ์ read-only/View/RLS, คง proxy.ts/กัน CSRF/IDOR; ไม่ก๊อป license logic/ไม่แตะ _prisma_migrations |
+| N05 | `member.customer@exa.example.test` | `Test@EX2625` | ลูกค้าสมาชิก (ทดสอบ) | Core / Customer portal | `user` | 76 | 4.1 ลูกค้าสมาชิก: ล็อกอินพอร์ทัลลูกค้า ดูประวัติ/สิทธิ์/สถานะคำสั่งของตนเองเท่านั้น (แยก session จากพนักงาน/แอดมิน) |
+
+### 4.2 Profile mapping 57 บริบททดสอบ (ครบทุกบริบท · แยกหน้าที่ชัดเจน)
+
+> **หลักสถาปัตยกรรม (บังคับ):** No SSO by Design · Core `users` = ตัวตน Core/MBA · พนักงาน/เจ้าของโมดูล = `mbs_*_users` (แยกตารางต่อโมดูล) · Guest = session/token ไม่ใช่แถว user ถาวร · `link_code` ≠ `license_key` · `shop_code` ≠ `company_id` · ห้าม AI push/deploy · ห้าม DELETE/UPDATE บน `_prisma_migrations` · license_key ออก/ต่อ/ระงับโดย MBA เท่านั้น
+
+#### 1) MBA — Admin (2)
+| บริบท | Account | ชื่อ/ตัวตน | Role | สถานะ |
+|---|---|---|---|---|
+| 1.1 ผู้อนุมัติ (2FA/TOTP ขั้นสุดท้าย DB/License/Release; อนุมัติ CR/Ticket; ไม่ออก License/แก้ DB สดข้าม Dual Control) | `superadmin@exa.example.test` (U01) | ฌอน ผู้ดูแลระบบ | superadmin | มีอยู่แล้ว |
+| 1.2 ผู้ปฏิบัติการ (ดูแล DB กลาง Neon/Docker, ออก/ต่ออายุ/ระงับ license_key ตามที่อนุมัติ, SELECT/grants/migration read-only; ไม่แก้ _prisma_migrations) | `mba.operator@exa.example.test` (N01) | ผู้ปฏิบัติการ MBA | admin | เพิ่ม 2026-12-30 |
+
+#### 2) CORE — สำนักงานใหญ่/เครือ (4)
+| บริบท | Account | ชื่อ/ตัวตน | Role | สถานะ |
+|---|---|---|---|---|
+| 2.1 เจ้าของกิจการ CORE (กำกับเครือ, อนุมัติผูกสาขา; ไม่ออก/ต่ออายุ/ระงับ license_key เอง) | `admin.core@exa.example.test` (U02) | ผู้จัดการบริษัท EXA | admin | มีอยู่แล้ว |
+| 2.2 แผนกการเงิน บัญชี+สต็อก (รวมงบ/ภาษี/ต้นทุนเครือ; ตรวจ shop_code vs company_id; ไม่แก้ตารางต้นทางโมดูล) | `finance.core@exa.example.test` (N02) | ฝ่ายการเงิน บัญชี/สต็อก เครือ EXA | admin | เพิ่ม 2026-12-30 |
+| 2.3 แผนกฝ่ายขาย (รับสมัครลูกข่าย, ส่งต่อคำขอ license ให้ MBA; แจ้งว่า link_code ≠ license_key) | `sales.core@exa.example.test` (N03) | ฝ่ายขาย เครือ EXA | admin | เพิ่ม 2026-12-30 |
+| 2.4 Dev ประสานงาน MBA (link_code/affiliation, Read-Only/View/RLS, proxy.ts/CSRF/IDOR; ไม่ก๊อป license logic/ไม่แตะ _prisma_migrations) | `dev.core@exa.example.test` (N04) | Dev ประสานงาน MBA (CORE) | admin | เพิ่ม 2026-12-30 |
+
+#### 3.1 เจ้าของร้าน Standalone 6 ร้าน (local-only, ไม่มี outbox ไป CORE)
+| บริบท | Account (โมดูล) | ชื่อ/ตัวตน | Role | shop_code | สถานะ |
+|---|---|---|---|---|---|
+| 3.1.1 FNB Standalone (Rxxxxxx, ราคา/VAT/ต้นทุน/คุม staff; ขอ license ตรง MBA) | `owner.fnb.standalone@exu.example.test` (U19) | เจ้าของร้านอาหาร standalone | FNB admin | `RFUAAAX` | มีอยู่แล้ว |
+| 3.1.2 Hotel Standalone (ราคาห้อง/นโยบายเข้าพัก; ตรวจ license กับ MBA; ไม่ส่งออก CORE) | `owner.hotel@exb.example.test` (U08) | เจ้าของโรงแรม EXB | Hotel admin | `RHUAAAX` | มีอยู่แล้ว (shared identity) |
+| 3.1.3 Pharmacy Standalone (FEFO/ล็อต/หมดอายุ/สิทธิ์ผู้รับอนุญาต; ไม่สร้าง bridge outbox) | `owner.pharm@exc.example.test` (U15) | เภสัชกรเจ้าของร้านยา | Pharmacy admin (portal=owner) | `RPUAAAX` | มีอยู่แล้ว (shared identity) |
+| 3.1.4 Rental Standalone (สัญญา/ค่าเช่า/งวดค้าง; local-only) | `owner.rental@exb.example.test` (U11) | เจ้าของธุรกิจเช่า EXB | Rental admin | `RRUAAAX` | มีอยู่แล้ว (shared identity) |
+| 3.1.5 Retail Standalone (SKU/โปรโมชัน/ปิดยอด; ยืนยันไม่มี outbox ค้าง) | `owner.retail.standalone@exu.example.test` (U20) | เจ้าของร้านค้า standalone | Retail admin | `RTUAAAX` | มีอยู่แล้ว |
+| 3.1.6 Service Standalone (แพ็กเกจ/นัดหมาย/สัญญา; ขอ license กับ MBA) | `owner.service@exu.example.test` (U18) | เจ้าของธุรกิจบริการ | Service admin | `RSUAAAX` | มีอยู่แล้ว |
+
+#### 3.2 เจ้าของร้าน Franchise 6 สาขา (ผูก link_code กับ CORE, License ยังอิง MBA)
+| บริบท | Account (โมดูล) | ชื่อ/ตัวตน | Role | shop_code | สถานะ |
+|---|---|---|---|---|---|
+| 3.2.1 FNB Franchise (ผูก link_code, ตรวจ Push Sync order.paid, manual retry เมื่อจำเป็น; ไม่แก้ license_key เอง) | `owner.fnb@exa.example.test` (U04) | เจ้าของร้าน EXA | FNB admin | `RFAABCX` | มีอยู่แล้ว |
+| 3.2.2 Hotel Franchise (ตรวจส่ง hotel.booking.checked_out ไม่บล็อกเช็กเอาต์) | `owner.hotel@exb.example.test` (U08) | เจ้าของโรงแรม EXB | Hotel admin | `RHABAAX` | มีอยู่แล้ว |
+| 3.2.3 Pharmacy Franchise (ตรวจส่ง pharmacy.sale.paid; แยก portal owner/staff) | `owner.pharm@exc.example.test` (U15) | เภสัชกรเจ้าของร้านยา | Pharmacy admin | `RPCDAAX` | มีอยู่แล้ว |
+| 3.2.4 Rental Franchise (ตรวจสัญญา/งวดกับขอบเขตสาขา; แจ้ง MBA เมื่อ drift) | `owner.rental@exb.example.test` (U11) | เจ้าของธุรกิจเช่า EXB | Rental admin | `RRBCAAX` | มีอยู่แล้ว |
+| 3.2.5 Retail Franchise (ตรวจ backoff/retry order.paid; ไม่ปะปน company_id กับ shop_code) | `owner.retail@exc.example.test` (U13) | เจ้าของมินิมาร์ท EXC | Retail admin | `RTCCAAX` | มีอยู่แล้ว |
+| 3.2.6 Service Franchise (ติดตาม service.contract.paid ตามขอบเขต; license อิง MBA) | `owner.service@exu.example.test` (U18) | เจ้าของธุรกิจบริการ | Service admin | `RSUBBBX` | มีอยู่แล้ว (profile reference) |
+
+#### 3.3 พนักงานร้าน Standalone 18 คน (6 ร้าน × 3) — ทำเฉพาะหน้างานในร้านตัวเอง
+| บริบท | Account | ชื่อ/ตัวตน | โมดูล/Role | shop_code |
+|---|---|---|---|---|
+| 3.3.1 FNB-SA รับออเดอร์/โต๊ะ/QR | `staff01.fnb.sa@exu.example.test` | นที รับออเดอร์ (FNB SA) | FNB / waiter | `RFUAAAX` |
+| 3.3.2 FNB-SA ครัว KOT/สต็อกวัตถุดิบ | `staff02.fnb.sa@exu.example.test` | กานต์ ครัว (FNB SA) | FNB / kitchen | `RFUAAAX` |
+| 3.3.3 FNB-SA แคชเชียร์/รับชำระ/ใบเสร็จ | `staff03.fnb.sa@exu.example.test` | มิน แคชเชียร์ (FNB SA) | FNB / cashier | `RFUAAAX` |
+| 3.3.4 Hotel-SA ต้อนรับ/เช็กอิน-เอาต์ | `staff01.hotel.sa@exu.example.test` | พิม ฟรอนต์ (Hotel SA) | Hotel / cashier | `RHUAAAX` |
+| 3.3.5 Hotel-SA แม่บ้าน/ตรวจความสะอาดห้อง | `staff02.hotel.sa@exu.example.test` | แม่บ้าน ศรี (Hotel SA) | Hotel / kitchen* | `RHUAAAX` |
+| 3.3.6 Hotel-SA การเงินหน้าฟรอนต์/สรุปรายวัน | `staff03.hotel.sa@exu.example.test` | บีม การเงินฟรอนต์ (Hotel SA) | Hotel / cashier | `RHUAAAX` |
+| 3.3.7 Pharmacy-SA จัดยา/ตรวจใบสั่ง FEFO | `staff01.pharm.sa@exu.example.test` | ภก. อาร์ม จัดยา (Pharm SA) | Pharmacy / pharmacist (portal=staff) | `RPUAAAX` |
+| 3.3.8 Pharmacy-SA คลังล็อต/วันหมดอายุ | `staff02.pharm.sa@exu.example.test` | ฝน คลังยา (Pharm SA) | Pharmacy / cashier (portal=staff) | `RPUAAAX` |
+| 3.3.9 Pharmacy-SA แคชเชียร์/คำแนะนำเบื้องต้น | `staff03.pharm.sa@exu.example.test` | โบว์ แคชเชียร์ยา (Pharm SA) | Pharmacy / cashier (portal=staff) | `RPUAAAX` |
+| 3.3.10 Rental-SA ดูแลทรัพย์สิน/ทะเบียนห้องเช่า | `staff01.rental.sa@exu.example.test` | ปอนด์ ดูแลทรัพย์สิน (Rental SA) | Rental / cashier | `RRUAAAX` |
+| 3.3.11 Rental-SA ออกบิล/รับชำระค่าเช่า | `staff02.rental.sa@exu.example.test` | แพรว บัญชีเช่า (Rental SA) | Rental / cashier | `RRUAAAX` |
+| 3.3.12 Rental-SA ซ่อมบำรุง/ติดตามงานช่าง | `staff03.rental.sa@exu.example.test` | ช่างต้น ซ่อมบำรุง (Rental SA) | Rental / cashier | `RRUAAAX` |
+| 3.3.13 Retail-SA POS คิดเงิน/บาร์โค้ด | `staff01.retail.sa@exu.example.test` | จูน POS (Retail SA) | Retail / staff | `RTUAAAX` |
+| 3.3.14 Retail-SA เติมสินค้า/ตรวจสต็อกขั้นต่ำ | `staff02.retail.sa@exu.example.test` | เต้ เติมสต็อก (Retail SA) | Retail / staff | `RTUAAAX` |
+| 3.3.15 Retail-SA ดูแลโปรโมชัน/ปิดกะ | `staff03.retail.sa@exu.example.test` | แก้ม โปรโมชัน/ปิดกะ (Retail SA) | Retail / staff | `RTUAAAX` |
+| 3.3.16 Service-SA นัดหมาย/รับคิวลูกค้า | `staff01.service.sa@exu.example.test` | มุก รับคิว (Service SA) | Service / admin* | `RSUAAAX` |
+| 3.3.17 Service-SA ปฏิบัติงานบริการ/ซ่อมตามใบงาน | `staff02.service.sa@exu.example.test` | ช่างบาส บริการ (Service SA) | Service / admin* | `RSUAAAX` |
+| 3.3.18 Service-SA รับชำระ/ออกเอกสารบริการ | `staff03.service.sa@exu.example.test` | ใบตอง รับชำระ (Service SA) | Service / admin* | `RSUAAAX` |
+
+#### 3.4 พนักงานร้าน Franchise 18 คน (6 สาขา × 3) — ทำหน้างาน ไม่แตะ config link/license
+| บริบท | Account | ชื่อ/ตัวตน | โมดูล/Role | shop_code |
+|---|---|---|---|---|
+| 3.4.1 FNB-FR เสิร์ฟ/โต๊ะ/QR | `staff01.fnb.fr@exa.example.test` | ปาล์ม เสิร์ฟ (FNB FR) | FNB / waiter | `RFAABCX` |
+| 3.4.2 FNB-FR ครัว KOT/ตัดวัตถุดิบ | `staff02.fnb.fr@exa.example.test` | อ๊อด ครัว (FNB FR) | FNB / kitchen | `RFAABCX` |
+| 3.4.3 FNB-FR แคชเชียร์/ปิดบิล (ไม่ยุ่ง bridge_key_enc) | `staff03.fnb.fr@exa.example.test` | จิ๋ว แคชเชียร์ (FNB FR) | FNB / cashier | `RFAABCX` |
+| 3.4.4 Hotel-FR ฟรอนต์เช็กอิน-เอาต์ | `staff01.hotel.fr@exb.example.test` | แพท ฟรอนต์ (Hotel FR) | Hotel / cashier | `RHABAAX` |
+| 3.4.5 Hotel-FR แม่บ้าน/อัปเดตสถานะห้อง | `staff02.hotel.fr@exb.example.test` | แม่บ้าน นิด (Hotel FR) | Hotel / kitchen* | `RHABAAX` |
+| 3.4.6 Hotel-FR รับชำระ/ปิดยอดกะ | `staff03.hotel.fr@exb.example.test` | โอ๊ต รับชำระ (Hotel FR) | Hotel / cashier | `RHABAAX` |
+| 3.4.7 Pharmacy-FR จ่ายยา/ตรวจสิทธิ์ portal | `staff01.pharm.fr@exc.example.test` | ภญ. มิ้นท์ จ่ายยา (Pharm FR) | Pharmacy / pharmacist (portal=staff) | `RPCDAAX` |
+| 3.4.8 Pharmacy-FR คุมล็อต/วันหมดอายุ | `staff02.pharm.fr@exc.example.test` | น้ำ คลังยา (Pharm FR) | Pharmacy / cashier (portal=staff) | `RPCDAAX` |
+| 3.4.9 Pharmacy-FR แคชเชียร์/บันทึกการขาย | `staff03.pharm.fr@exc.example.test` | ฝ้าย แคชเชียร์ยา (Pharm FR) | Pharmacy / cashier (portal=staff) | `RPCDAAX` |
+| 3.4.10 Rental-FR ตรวจสภาพทรัพย์สิน/ส่งมอบ | `staff01.rental.fr@exb.example.test` | เติร์ก ส่งมอบทรัพย์สิน (Rental FR) | Rental / cashier | `RRBCAAX` |
+| 3.4.11 Rental-FR บันทึกรับชำระงวด | `staff02.rental.fr@exb.example.test` | แนน รับชำระงวด (Rental FR) | Rental / cashier | `RRBCAAX` |
+| 3.4.12 Rental-FR รับแจ้งซ่อม/อัปเดตสถานะงาน | `staff03.rental.fr@exb.example.test` | ช่างโจ ซ่อมบำรุง (Rental FR) | Rental / cashier | `RRBCAAX` |
+| 3.4.13 Retail-FR POS/สแกนขาย | `staff01.retail.fr@exc.example.test` | กิ๊ฟ POS (Retail FR) | Retail / staff | `RTCCAAX` |
+| 3.4.14 Retail-FR จัดชั้น/เช็กสต็อก | `staff02.retail.fr@exc.example.test` | โดม เช็กสต็อก (Retail FR) | Retail / staff | `RTCCAAX` |
+| 3.4.15 Retail-FR รับชำระ/ปิดกะ (ไม่แก้ตั้งค่า sync) | `staff03.retail.fr@exc.example.test` | มิ้ม ปิดกะ (Retail FR) | Retail / staff | `RTCCAAX` |
+| 3.4.16 Service-FR รับนัดหมาย/คิวสาขา | `staff01.service.fr@exu.example.test` | แยม รับคิว (Service FR) | Service / admin* | `RSUBBBX` |
+| 3.4.17 Service-FR ช่าง/ผู้ให้บริการตามใบงาน | `staff02.service.fr@exu.example.test` | ช่างโอ๊ค บริการ (Service FR) | Service / admin* | `RSUBBBX` |
+| 3.4.18 Service-FR รับชำระ/ยืนยันปิดงาน | `staff03.service.fr@exu.example.test` | พาย รับชำระ (Service FR) | Service / admin* | `RSUBBBX` |
+
+\* หมายเหตุ role ตามข้อจำกัด enum จริง: Hotel ไม่มี housekeeping แยก → ใช้ `kitchen` (ตามข้อ 4) แต่บริบทหน้าที่คือแม่บ้าน/สถานะห้อง; Service enum มีเฉพาะ `admin` → ใช้ `admin` แต่จำกัดหน้าที่ตามบริบทนี้ (ห้ามขยายสิทธิ์เกินหน้าที่). ห้ามเพิ่ม role ใหม่เองโดยพลการ.
+
+#### 4) ลูกค้า (3) — แยก session จากพนักงาน/แอดมิน
+| บริบท | Account / ตัวตน | ประเภท | ขอบเขต | สถานะ |
+|---|---|---|---|---|
+| 4.1 ลูกค้าสมาชิก | `member.customer@exa.example.test` (N05) | Core `users` (user) | ดูประวัติ/สิทธิ์/สถานะคำสั่งของตนเองเท่านั้น | เพิ่ม 2026-12-30 |
+| 4.2 ลูกค้า Guest คนที่ 1 | `GUEST-SESSION-01` | session/token (ไม่ผูกบัญชีถาวร) | สั่งอาหาร QR/ดูบัตรคิว/ดูใบเสร็จเฉพาะบิลตนเอง (scope ตาม token) | ไม่สร้างใน `users` (by design) |
+| 4.3 ลูกค้า Guest คนที่ 2 | `GUEST-SESSION-02` | session/token (ไม่ผูกบัญชีถาวร) | สอบถาม/จอง/ดูใบเสร็จเฉพาะรายการตนเอง แยกจากสมาชิก/Guest อื่น | ไม่สร้างใน `users` (by design) |
+
+**สรุปการนับ (ตรวจจริง 2026-12-30):** Core `users` = **60 accounts** (55 เดิม + N01–N05 ใหม่) · ครอบ 57 บริบททดสอบตามตารางนี้ (รวม 2 บริบท guest แบบ session ซึ่งไม่ใช่แถวในตาราง user โดยออกแบบ)
 
 ---
 
@@ -256,7 +363,8 @@
 - [ ] เลือก company/shop/user ให้ตรงกับโมดูลที่กำลังเทสต์ (ดูตาราง Plan map ในข้อ 0)
 - [ ] ใช้ `shopCode` จากตารางสำหรับ login 6 module (ห้ามใช้ reference ID `EX-CO-xx`)
 - [ ] Pharmacy ส่ง `portal` ทุกครั้ง; FNB ใส่ recipe ทุกเมนูก่อนขาย
-- [ ] 20 user = ถาวร (พรีเซนต์) · 5 signup = ลบทิ้งได้ อย่าปนกัน
+- [ ] บัญชีถาวร = U01–U20 + N01–N05 (ห้ามลบ) · 5 signup (ข้อ 5) = ลบทิ้งได้ อย่าปนกัน
+- [ ] ใช้ mapping ข้อ 4.2 เมื่อต้องทดสอบตาม 57 บริบท (แยก Core `users` / `mbs_*_users` / guest session ให้ถูกระบบ)
 - [ ] หลังสร้าง/ลบข้อมูลจริงใน isolated test DB → บันทึกผลลง `Developer-Team/dev-queue/qa-<วันที่>/` ตามกฎ MBSuite
 - [ ] ทุก record/payload ตัวอย่าง (สูตร ออเดอร์ ห้อง ใบสั่ง ค่าเช่า ใบแจ้งหนี้ Bridge JSON) **มีอยู่แล้วในข้อ 9–17** — ห้ามแต่งชื่อ/เลขที่/ยอดเงินเอง
 - [ ] ถ้าแก้โค้ด/route/schema ต้องอัปเดตไฟล์นี้ให้ตรงกันด้วย (Anti-Drift) แล้ว `git commit` local (ห้าม push)
