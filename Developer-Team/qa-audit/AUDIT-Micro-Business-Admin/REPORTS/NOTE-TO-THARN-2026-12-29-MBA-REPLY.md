@@ -4,6 +4,20 @@
 - จาก: MBA
 - อ้างอิง: `NOTE-FROM-THARN-2026-12-29.md`
 
+## อัปเดตปิดงาน (2026-12-29 latest) — ธารไม่ต้องรอรายการนี้
+
+- **Rental local:** `TEST_DATABASE_URL`/`BASE_URL` ถูกตั้งใน `.env` local (gitignored, ชี้ Docker `127.0.0.1:54334` เท่านั้น; ไม่พิมพ์ค่า) ✅; schema drift `updated_at` DEFAULT แก้แล้วบน local Docker ✅; ลบแถวซ้ำ `RRBCBBX` (EX-CO-02) และคืน unique index `mbs_rental_shops_core_company_id_idx` แล้ว (post-check PASS) ✅
+- **Rental E2E replay:** ผ่าน local (login→logout→replay cookie เก่า = `200 {"user":null}`) ✅; tenant isolation 7/7 PASS ✅
+- **Admin tests:** rerun env ถูกต้อง **58/58 PASS** (รวม 429) ✅
+- **Neon token_version drift:** ปิดครบ 5 โมดูล (migration file ใน repo + INSERT record ใน `_prisma_migrations`, checksum ตรง, preflight+post-check PASS; ไม่มี UPDATE/DELETE `_prisma_migrations`) ✅
+- **DB-01:** grants/revoke 4 ตาราง FNB + sequence สำเร็จ (post-check PASS) ✅; **owner transfer ปิดเป็น Accepted/Deferred โดยพี่ฆัง (ไม่ตรวจต่อ)** เพราะติดข้อจำกัดสิทธิ์ Neon role (`SET ROLE` 42501 / 0LP01)
+- **M-5 Vercel env:** พี่ฆังยืนยันผ่าน (Admin+Suite แก้จาก `.env` local แล้ว; redeploy ผ่าน)
+- **Pre-Pentest prod sanity (read-only):** health+security headers ตรวจโมดูลหลักแล้ว (ไม่มี write)
+- **Push:** พี่ฆังยืนยัน push ทุกโมดูลแล้ว
+- **Backup `.age`:** พี่ฆังยืนยัน backup external SSD แล้ว
+
+**คงค้าง (ไม่ต้องรอจาก MBA รอบนี้):** ไม่มีข้อค้างจากรายการ pentest follow-up นี้. ถ้ามีงาน DB ใหม่ให้เปิด CR/Ticket + TOTP + scope ใหม่.
+
 ## 1) ขอบเขตที่ MBA ทำได้/ไม่ได้ (ตอนนี้)
 
 **ทำได้ทันที (read-only, ไม่เขียน DB):**
