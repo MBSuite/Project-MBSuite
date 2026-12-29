@@ -75,7 +75,7 @@
 | H01 | `RHABAAX` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบห้อง + check-in/out |
 | H02 | `RHABBBX` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ booking ทับกัน |
 | H03 | `RHABCCX` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | Hotel | โรงแรม | — | `owner.hotel@exb.example.test` | pro / active | ทดสอบ housekeeping |
-| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบสัญญา/ค่าเช่า/ซ่อม |
+| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์สำนักงาน | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบสัญญา/ค่าเช่า/ซ่อม |
 | R02 | `RRBCBBX` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | Rental | ให้เช่า | — | `owner.rental@exb.example.test` | pro / active | ทดสอบใบแจ้งค่าเช่า |
 | T01 | `RTCCAAX` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบ POS + ตัดสต็อก |
 | T02 | `RTCCBBX` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | Retail | ค้าปลีก | — | `owner.retail@exc.example.test` | pro / active | ทดสอบโปรโมชัน |
@@ -398,7 +398,7 @@
 | H01 | `RHABAAX` | EXB Stay โรงแรมสี่แยก | `EX-CO-02` | `9-9100-00000-06-8` | `9910000000068` |
 | H02 | `RHABBBX` | EXB Stay โรงแรมแม่น้ำ | `EX-CO-02` | `9-9100-00000-07-7` | `9910000000077` |
 | H03 | `RHABCCX` | EXB Stay โรงแรมสนามบิน | `EX-CO-02` | `9-9100-00000-08-6` | `9910000000086` |
-| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์ ออกการ | `EX-CO-02` | `9-9100-00000-09-5` | `9910000000095` |
+| R01 | `RRBCAAX` | EXB Rent เช่าอุปกรณ์สำนักงาน | `EX-CO-02` | `9-9100-00000-09-5` | `9910000000095` |
 | R02 | `RRBCBBX` | EXB Rent เช่าพื้นที่ ชลบุรี | `EX-CO-02` | `9-9100-00000-10-3` | `9910000000103` |
 | T01 | `RTCCAAX` | EXC มินิมาร์ท สาขาตลาดนัด | `EX-CO-03` | `9-9100-00000-11-2` | `9910000000112` |
 | T02 | `RTCCBBX` | EXC มินิมาร์ท สาขาหมู่บ้าน | `EX-CO-03` | `9-9100-00000-12-1` | `9910000000121` |
@@ -774,6 +774,7 @@ Core ใช้ `{"email":"superadmin@exa.example.test","password":"Test@EX2601"}
 | 2026-12-21 | ฌอน | `Developer-Team/READMEX.md` เปลี่ยนเป็นประกาศแจ้ง Dev ทุกคน: ยกเลิกชุดเดิม + ใช้ไฟล์นี้เป็นแหล่งความจริงเดียว (ชุดเก่าลบจาก DB ได้เลยตามคำสั่งเจ้าของ) |
 | 2026-12-21 | ฌอน | เพิ่มข้อ 9–17: วัตถุดิบ/สูตร/โต๊ะ/ออเดอร์/สต็อก/ปิดวัน FNB · ห้อง/การจอง/housekeeping · ล็อตยา/คนไข้/ใบสั่ง/อุณหภูมิ · ทรัพย์สิน/สัญญา/ค่าเช่า · โปรโมชัน/สต็อก retail · booking/sัญญาบริการ · group/เอกสารการเงิน/Core · JSON login/register/Bridge · cross-module map — ห้าม Dev แต่ง record/payload เอง |
 | 2026-12-21 | ฌอน | แก้ Anti-Drift รอบตรวจความครบ: ชื่อร้าน H01 เป็นภาษาไทยล้วน · credential เก่าถูกยกเลิก (เหลือ email เพื่อ cleanup) · waiter role พร้อมใช้งาน (migration apply 13/16 ธ.ค.) · ปรับยอด VAT ใน hotel/pharmacy/rental/service ให้ตรงกับ payload Bridge · แก้ต้นทุน DailyClose เป็น 36.90 |
+| 2026-12-30 | MBA (AI) | Sync ข้อเท็จจริง: แก้ชื่อ `RRBCAAX` จาก `เช่าอุปกรณ์ ออกการ` → `เช่าอุปกรณ์สำนักงาน` (master+local DB) · คืนแถว `RRBCBBX` ใน local rental DB และปรับ index `core_company_id` เป็น non-unique ให้ตรง migration `mbs_rental_unlimited_branches` (ไม่ใช่ unique) |
 
 ## การแก้ไข 2026-12-21 (โดย SubQ Savant)
 - แก้ `shop_code` ทุกตัวจาก 6 เป็น 7 ตัวอักษร (`R` + 6) ตามรูปแบบจริงที่แอปบังคับ (เติม `X`) — ตรวจแล้วว่าการล็อกอินด้วยรหัส 6 ตัวเดิมจะได้ 401
