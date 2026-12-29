@@ -48,3 +48,19 @@
 - **DB-01 = BLOCKED**: re-preflight พบ `SET ROLE mbs_fnb_migrator` ยัง fail (42501) ใน session `neondb_owner` แม้มี membership ใน pg_auth_members; การแก้ต้องแตะ role membership/ownership path ที่ขัด guardrail "ห้ามแตะ role membership พลการ" — ไม่ดำเนินการ
 - **Pharmacy/FNB token_version migration record drift = OPEN**: ไม่มีไฟล์ migration ใน repo และอยู่นอกขอบเขต INSERT ที่อนุมัติรอบนี้ (ขอบเขตระบุ Retail/Service)
 - ไม่แตะ `_prisma_migrations` แบบ UPDATE/DELETE; ไม่รัน 5a/5b; ไม่หมุน credential
+
+## ผลการดำเนินการ (2026-12-29, TOTP verified OK — รอบ 2, พี่ฆังสั่งข้าม guardrail migrator-of-module)
+
+### ทำแล้ว (DDL ผ่าน neondb_owner, MCP)
+- Preflight read-only: 4 ตาราง FNB sync/idempotency owner=neondb_owner; grants มี mbs_core_app DML (ไม่มี authenticated บนตาราง); sequence `mbs_fnb_sync_outbox_seq_seq` มี grants authenticated+mbs_core_app+neondb_owner
+- Apply (transaction เดียว, 15 statements): REVOKE ALL จาก `mbs_core_app` + `authenticated` บน 4 ตารางและ sequence; GRANT SELECT,INSERT,UPDATE,DELETE บน 4 ตาราง + USAGE,SELECT บน sequence ให้ `mbs_fnb_app`
+- Post-check read-only PASS: เหลือเฉพาะ `mbs_fnb_app` DML บน 4 ตาราง และ `mbs_fnb_app` USAGE บน sequence; ไม่มี grant เหลือให้ `mbs_core_app`/`authenticated`
+
+### ยังทำไม่ได้ (ข้อจำกัด Neon role)
+- **ALTER OWNER → mbs_fnb_migrator** (4 ตาราง + sequence) ยังทำไม่ได้: `neondb_owner` ไม่สามารถ `SET ROLE mbs_fnb_migrator` (42501) และ `GRANT ... TO neondb_owner` ถูกปฏิเสธ (0LP01 ADMIN option cannot be granted back to your own grantor); ลองใน Neon SQL Console ก็ผลเดียวกัน
+- สถานะ owner ปัจจุบันยังเป็น `neondb_owner` (ไม่เปลี่ยน)
+
+### หมายเหตุ
+- ไม่แตะ `_prisma_migrations` (UPDATE/DELETE) ในรอบนี้
+- ไม่รัน 5a/5b
+- Pharmacy/FNB token_version: ไม่ INSERT record ปลอม (ไม่มี migration file ใน repo) — OPEN
