@@ -64,3 +64,14 @@
 - ไม่แตะ `_prisma_migrations` (UPDATE/DELETE) ในรอบนี้
 - ไม่รัน 5a/5b
 - Pharmacy/FNB token_version: ไม่ INSERT record ปลอม (ไม่มี migration file ใน repo) — OPEN
+
+## ผลการดำเนินการ (2026-12-29, TOTP verified OK — รอบ 3)
+
+### Pharmacy/FNB token_version migration files + Neon records
+- สร้าง migration file ใน repo (commit local): `Micro-Business-Pharmacy` `044586b` (`mbs_pharmacy_add_token_version`), `Micro-Business-FNB` `590ca94` (`mbs_fnb_add_token_version`)
+- Preflight Neon: ไม่มี record เดิม 2 ชื่อนี้
+- INSERT `_prisma_migrations` 2 records (checksum ตรงไฟล์ repo) — ไม่ UPDATE/DELETE
+- Post-check PASS: มีครบ 5 records token_version (fnb, pharmacy, rental, retail, service) finished=true, not_rolled_back=true
+
+### M-5 Vercel recheck (read-only)
+- ตรวจผ่าน Vercel CLI (token จาก .env local, ไม่พิมพ์ค่า/ไม่ login interactive): `DATABASE_URL`, `SHOP_RO_DATABASE_URL`, `DATABASE_URL_UNPOOLED` บน Production = `sslmode_require=false` → M-5 ยังไม่ผ่านตามค่าจริงที่ตรวจได้
