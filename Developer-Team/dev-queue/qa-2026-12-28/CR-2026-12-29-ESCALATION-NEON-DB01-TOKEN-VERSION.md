@@ -1,0 +1,38 @@
+# CR / มติเปิดรอบ — Escalation Neon DB-01 + token_version drift
+
+- CR ID: `CR-2026-12-29-ESCALATION-NEON-DB01-TOKEN-VERSION`
+- วันที่: 2026-12-29
+- ผู้อนุมัติ: พี่ฆัง (ในแชท, อนุมัติ "Escalation #5 (Neon/DB) — MCP ขอบเขต full")
+- ผู้ดำเนินการ: AI (MCP Neon) ภายใต้ guardrail
+- สภาพแวดล้อมเป้าหมาย: Neon project `mbsuite` (`ancient-hat-36029518`), DB `neondb` (production-side DB ตามบริบทเดิม) — **ยังไม่ลงมือ write จนกว่าจะผ่าน TOTP ตอนทำจริง**
+- สถานะ: **APPROVED (รอ TOTP ก่อน write)**
+
+## ขอบเขต (full ตามที่อนุมัติ)
+1. **DB-01 (role/owner context / grant blocker)** — ปลดล็อกเฉพาะเท่าที่จำเป็นสำหรับงาน migration/ownership ที่เกี่ยวข้อง โดยไม่แตะ role membership พลการนอกขอบเขต
+2. **token_version migration drift** — ปิด drift ฝั่ง migration record/path สำหรับ Retail/Service เป็นหลัก (`mbs_retail_add_token_version`, `mbs_service_add_token_version`) และตรวจ Pharmacy/FNB drift ที่เกี่ยวข้อง; **ห้ามแก้/DELETE/UPDATE แถวใน `_prisma_migrations`**
+3. ตรวจสอบสภาพก่อน/หลังแบบ read-only ทุกขั้น
+
+## Guardrails (บังคับ)
+- ห้ามแก้ไข/DELETE/UPDATE ตาราง `_prisma_migrations`
+- ห้ามรัน 5a/5b ซ้ำโดยไม่ผ่าน read-only preflight และอนุมัติชัดเจน
+- ห้ามหมุน credential ซ้ำ / ห้ามพิมพ์ secret, token, connection string
+- ห้ามแตะ role membership พลการนอกขอบเขตคำสั่งที่อนุมัติ
+- เคารพขอบเขตตาราง `mbs_<module>_*` ใช้ migrator/owner ที่เหมาะสมของโมดูล
+- ต้อง verify TOTP (`~/.config/opencode/owner-auth/verify.sh <6 หลัก>` = `OK`) ก่อน write ทุกครั้ง; FAIL = หยุด
+- ห้าม push/deploy
+
+## Preflight read-only (ทำแล้ว 2026-12-29)
+- `mbs_fnb_users/mbs_pharmacy_users/mbs_retail_users/mbs_service_users` มีคอลัมน์ `token_version` แล้ว (4/4)
+- `_prisma_migrations` มี `mbs_rental_add_token_version` (finished) เท่านั้น; **ไม่มี** record สำหรับ retail/service/fnb/pharmacy token_version
+- `mbs_retail_tenant_isolation` มีแถว rolled_back แล้วตามด้วย finished row (ไม่ dirty ค้าง)
+- Owners (ตัวอย่าง): `mbs_fnb_idempotency_tracker` owner=`neondb_owner`, `mbs_fnb_sync_outbox_seq_seq` owner=`neondb_owner`; ตาราง fnb อื่นหลายตาราง owner=`mbs_fnb_migrator`
+- Role membership ปัจจุบัน: `neondb_owner` เป็น member ของ `mbs_fnb_migrator` (admin_option ปรากฏ) — **ต่างจาก error รอบก่อน** (`must be able to SET ROLE "mbs_fnb_migrator"`) จึงต้อง preflight ซ้ำก่อน write
+
+## แผน write (รอ TOTP)
+- Re-preflight ทันที: ยืนยัน role/owner/membership/migration state ปัจจุบัน
+- เลือกวิธีขั้นต่ำสุดที่ไม่แตะ `_prisma_migrations` และไม่รัน 5a/5b ซ้ำ
+- ถ้าจำเป็นต้องเขียนที่กระทบ migration history โดยตรง -> **หยุด** และขออนุมัติใหม่ (เพราะขัด guardrail `_prisma_migrations`)
+- Post-check read-only หลัง write + รายงาน PASS/FAIL/BLOCKED
+
+## หมายเหตุความเสี่ยง
+- "ขอบเขต full" อาจชน guardrail "ห้ามแก้ _prisma_migrations" หากการปิด drift ต้อง insert migration record; กรณีนี้จะหยุดและรายงานก่อน ไม่ฝืนทำ
