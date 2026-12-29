@@ -36,3 +36,15 @@
 
 ## หมายเหตุความเสี่ยง
 - "ขอบเขต full" อาจชน guardrail "ห้ามแก้ _prisma_migrations" หากการปิด drift ต้อง insert migration record; กรณีนี้จะหยุดและรายงานก่อน ไม่ฝืนทำ
+
+## ผลการดำเนินการ (2026-12-29, TOTP verified OK)
+
+### ทำแล้ว (write, อนุมัติ INSERT)
+- INSERT `_prisma_migrations` records (เฉพาะ 2 รายการที่ขาด, ไม่ UPDATE/DELETE): `mbs_retail_add_token_version`, `mbs_service_add_token_version`
+- checksum ยืนยันตรงกับไฟล์ migration ใน repo ก่อน INSERT
+- Post-check read-only: ทั้ง 2 records ปรากฏ finished=true, rolled_back_at NULL, applied_steps_count=0 (พร้อม `mbs_rental_add_token_version` ที่มีอยู่เดิม) ✅
+
+### ยัง BLOCKED / ไม่แตะ
+- **DB-01 = BLOCKED**: re-preflight พบ `SET ROLE mbs_fnb_migrator` ยัง fail (42501) ใน session `neondb_owner` แม้มี membership ใน pg_auth_members; การแก้ต้องแตะ role membership/ownership path ที่ขัด guardrail "ห้ามแตะ role membership พลการ" — ไม่ดำเนินการ
+- **Pharmacy/FNB token_version migration record drift = OPEN**: ไม่มีไฟล์ migration ใน repo และอยู่นอกขอบเขต INSERT ที่อนุมัติรอบนี้ (ขอบเขตระบุ Retail/Service)
+- ไม่แตะ `_prisma_migrations` แบบ UPDATE/DELETE; ไม่รัน 5a/5b; ไม่หมุน credential
