@@ -1,0 +1,50 @@
+{
+  "scope": "Local Docker DBs (compose) for 6 modules. No Neon/Prod. No bridge send to real CORE.",
+  "db_evidence": {
+    "FNB_54336_micro_fnb": {
+      "standalone_shops_null_core_company_id": ["RFABDEX","RFACFGX","RFADHJX","RFAEKMX","RFUAAAX","RFUBBBX","RFUCCCX","RXLN7CP"],
+      "bridge_sync_events_by_company": [{"company_id":"R5J9VKV","cnt":1},{"company_id":"R84W374","cnt":1},{"company_id":"RE75U6L","cnt":1},{"company_id":"RFAABCX","cnt":1},{"company_id":"RHRVM3B","cnt":2}],
+      "standalone_shop_outbox_rows": 0
+    },
+    "Retail_54332_micro_retail": {
+      "standalone_shops_null_core_company_id": ["RTUAAAX","RTUBBBX"],
+      "franchise_shops": ["RTCCAAX(EX-CO-03)","RTCCBBX(EX-CO-03)","RTCCDDX(EX-CO-03)"],
+      "bridge_sync_events_by_company": [{"company_id":"R5KUY2F","cnt":1},{"company_id":"RTCCAAX","cnt":4}],
+      "standalone_shop_outbox_rows": 0
+    },
+    "Hotel_54331_micro_hotel": {
+      "standalone_shop_example": "RHUAAAX (core_company_id null)",
+      "franchise_examples": ["RHABAAX(77)","RHABBBX(EX-CO-02)","RHABCCX(EX-CO-02)"],
+      "bridge_sync_events_by_company": [{"company_id":"R4VMJLV","cnt":5},{"company_id":"RHABAAX","cnt":1},{"company_id":"RTR57QX","cnt":1}],
+      "standalone_shop_outbox_rows": 0
+    },
+    "Service_54333_micro_service": {
+      "standalone_shops_null_core_company_id": ["RSUAAAX","RSUBBBX","RSTANDA","RQQN9U5","..."],
+      "bridge_sync_events_by_company": [{"company_id":"RFRANCH","cnt":2}],
+      "standalone_shop_outbox_rows": 0
+    },
+    "Rental_54334_micro_rental": {
+      "standalone_shop_example": "RRUAAAX (core_company_id null)",
+      "franchise_examples": ["RRBCAAX(EX-CO-02)","RRBCBBX(EX-CO-02)"],
+      "bridge_sync_events_by_company": [{"company_id":"R895BC4","cnt":1},{"company_id":"RRBCAAX","cnt":2},{"company_id":"RZU6RT3","cnt":1}],
+      "standalone_shop_outbox_rows": 0
+    },
+    "Pharmacy_54335_micro_pharmacy": {
+      "standalone_shop_example": "RPUAAAX (core_company_id null)",
+      "franchise_examples": ["RPCDAAX(EX-CO-03)","RPCDBBX(EX-CO-03)"],
+      "bridge_sync_events_by_company": [{"company_id":"RHRPFA2","cnt":1},{"company_id":"RPCDAAX","cnt":2},{"company_id":"RYTZ5YJ","cnt":2}],
+      "standalone_shop_outbox_rows": 0
+    }
+  },
+  "live_transaction_test": {
+    "module": "Service",
+    "shop": "RSUAAAX (standalone, core_company_id null)",
+    "action": "POST /api/bookings (pending booking, Pentest Standalone)",
+    "http_status": 201,
+    "booking_id": "b61ba9b9-9f3d-431e-8f25-8f6d523fa67f (created then deleted cleanup)",
+    "outbox_rows_for_RSUAAAX_after": 0,
+    "outbox_rows_total_by_company_after": [{"company_id":"RFRANCH","cnt":2}]
+  },
+  "franchise_scope_note": "Bridge sync events observed only for linked/franchise company_ids per module; no rows for standalone (null core_company_id) shops. No cross-company mixing observed in counts (each row scoped by company_id).",
+  "result": "PASS (DB evidence all 6 modules + live standalone transaction Service). Franchise retry/manual push not executed against real Core (forbidden by scope)."
+}
