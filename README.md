@@ -141,6 +141,40 @@ PY
 
 ---
 
+## สถานะความพร้อมรวม (อัปเดต 2026-12-30 โดย ฌอน)
+
+> **สถานะรวม: `Dev Complete / รอ UAT + decision`** — **ยังไม่ใช่ full pentest pass หรือ production-ready ทั้งระบบ** (`Developer-Team/dev-queue/qa-2026-12-30/security-evidence/PENTEST-RESULT-2026-12-30.md:5,18`)
+> **ขอบเขตหลักฐาน:** Pentest ชุดนี้รันบน **Local Docker / disposable DB เท่านั้น** (`PENTEST-RESULT-2026-12-30.md:3`) — ใช้ยืนยันผล local ได้ แต่ **ยังใช้ยืนยันความปลอดภัยของระบบที่ deploy อยู่ไม่ได้** (ไม่ได้แตะ Neon/Production)
+
+### ⛔ บล็อก 2FA/TOTP (คำสั่งพี่ฆัง 2026-12-30 → ธาร / read-only security review)
+
+- **ห้ามรายงานว่า 2FA / full pentest ผ่าน** จนกว่าจะแก้+retest TOTP ผ่าน หรือเจ้าของรับความเสี่ยงอย่างชัดเจนพร้อม live verification ครบ
+- ผล live local: recovery code race **PASS** (`200:1, 401:14`, ใช้ได้ครั้งเดียว, replay `401`); **TOTP เดียวกันยิงพร้อมกัน 15 คำขอได้ `200:15`** เพราะ `app/api/auth/2fa/verify-login/route.ts` ตรวจแค่ `verifyTotp()` ไม่มี server-side nonce/used-step guard
+- ธารบันทึกบล็อกไว้แล้วใน commit `2dea76e`: `SECURITY-REVIEW.md:7-15`, `qa-2026-12-30/security-evidence/PENTEST-RESULT-2026-12-30.md:7-18`, `qa-2026-12-28/PENTEST-FOLLOWUP-OPEN-ITEMS.md:3-10`, `HANDOFF-2026-12-30-MBA-PENTEST-FOLLOWUP-CLOSED.md:35`
+
+### ความเสี่ยงที่ต้องจัดการก่อนเคลมความพร้อม
+
+| # | ประเด็น | หลักฐาน | สถานะ |
+|---|---|---|---|
+| 1 | **ข้อมูลข้ามร้านปะปนได้ (สำคัญที่สุด):** Bridge outbox idempotency ของ FNB ยอมให้บริษัท A ถูกเขียนทับ payload ของบริษัท B เมื่อใช้ key ซ้ำ; `buildIdempotencyKey()` ไม่มี company/branch และ `idempotencyKey` เป็น `@unique` global; พบ pattern เดียวกัน 6 โมดูล (Suite webhook idempotency ผ่าน แต่คนละเส้นทาง ไม่ได้ลบ finding นี้) | `PENTEST-RESULT-2026-12-30.md:187-212, :235, :273` | **FAIL** — ต้องแก้ contract (namespace key + reject company mismatch) แล้ว retest |
+| 2 | **TOTP replay/race** (ดูบล็อกด้านบน) | `PENTEST-RESULT-2026-12-30.md:7-18, :126-153` | **FINDING / BLOCKED** |
+| 3 | **Tenant authorization ใน Core:** integration test คาด `404` สำหรับแก้ invoice ข้ามบริษัท แต่ได้ `200`; ระบุเป็น pre-existing failure ยังไม่สรุป root cause | `00-PRODUCTS/Micro-Business-Suite/tests/integration-security.test.mjs:579-580`, `PENTEST-RESULT-2026-12-30.md:148, :230` | แยกสอบสวน + ปิดด้วยหลักฐาน |
+| 4 | **Production Push Sync ยังเป็นเป้าหมายนโยบาย:** นโยบายแม่ข้อ 2 = Franchise Push Sync แต่ endpoint รับข้อมูล / monitor / alert / audit log ยังไม่ครบ; `sync-docker-from-neon.sh` = dev mirror เท่านั้น | `POLICY-MBA-OPS-SECURITY-v1.0.md:18-21`, `GAP-REPORT-POLICY-v1.0-2026-12-25.md:8,31`, `POLICY-IMPROVEMENT-PLAN.md:44-47` | รออนุมัติเป็นรายข้อ |
+| 5 | **Core isolation ยังรออนุมัติ/implement:** role `mbs_core_app` แบบ read-only + Views/RLS เฉพาะร้านที่ผูก Core ยังไม่ทำครบ (มีแค่ POC บน branch ที่ถูกลบแล้ว ≠ ใช้งานจริง) | `GAP-REPORT-POLICY-v1.0-2026-12-25.md:18,28-29`, `POLICY-IMPROVEMENT-PLAN.md:24,26-30,37` | ⏳ ยังไม่ทำ |
+| 6 | **2FA ใน MBA ≠ TOTP finding ใน Core/Suite:** โค้ด step-up deploy production แล้ว แต่ยังรอ enroll U01 + ทดสอบบน deployed; แก้เรื่องหนึ่งไม่ได้ปิดอีกเรื่องโดยอัตโนมัติ | `POLICY-IMPROVEMENT-PLAN.md:35`, `PHASE4-2FA-STEPUP-DESIGN-2026-12-25.md:3-6,38-42`, `GAP-REPORT-POLICY-v1.0-2026-12-25.md:19` | ⏳ รอ enroll + deployed test |
+
+### ด้านที่มีหลักฐานดีขึ้น (local)
+- **License authority = MBA เท่านั้น** (จัดการ/แจกจ่าย `license_key`): Core endpoint เดิมตอบ `410 LICENSE_AUTHORITY_MBA` เหลือเฉพาะ VERIFY — `00-PRODUCTS/Micro-Business-Suite/app/api/admin/customers/[id]/license/route.ts:10`, `app/api/bridge/admin-license/route.ts:24,31` · นโยบายแม่ข้อ 1 `POLICY-MBA-OPS-SECURITY-v1.0.md:8-9`
+- **Recovery code ใช้ซ้ำไม่ได้** · **Link Code replay/rate-limit ผ่าน** (51 burst → `429` + `Retry-After`) · **Standalone ไม่สร้าง outbox ครบ 6/6** · **Password-change session replay แก้แล้ว + live retest 6/6 + UAT Retail** — `PENTEST-RESULT-2026-12-30.md:136-138, :159-185, :239-264, :95-124`
+
+### ขอบเขตคำว่า "ปิดครบ" และ Doc drift ที่รอจัดการ
+- `HANDOFF-2026-12-30-MBA-PENTEST-FOLLOWUP-CLOSED.md:4` หมายถึง **ปิดเฉพาะลิสต์เดิมของ `qa-2026-12-28`** ไม่ใช่ปิด Pentest ทั้งหมด (บรรทัด 35 เตือนบล็อก TOTP ไว้แล้ว)
+- ตรวจพบ 2 จุดที่ข้อความในเอกสารเดียวกัน/ต่างไฟล์ยังไม่ตรงกัน (บันทึกไว้ รอเจ้าของ/ธารปรับ — ไม่แก้ไฟล์ของ ธาร ในรอบนี้):
+  1. `PENTEST-RESULT-2026-12-30.md:272` สรุปข้อ 3 ยังเขียน `"no 429 observed on claim"` ขัดกับ `:177-185` ที่บันทึก FIXED + LIVE RETEST PASS (`429` + `Retry-After`)
+  2. `qa-2026-12-30/security-evidence/REPORT-2026-12-30-security-verification.md:116-119` ระบุ FNB/Retail ยังไม่ live-replay ขณะที่ `PENTEST-RESULT-2026-12-30.md:95-124` ทำ retest ครบ 6/6 หลังปรับ local DB mapping — ควร标注ลำดับเวลาให้ชัด
+
+---
+
 ## สิ่งที่ไม่ได้ย้าย (ไม่ใช่ MBSuite)
 
 ยังอยู่ที่ `~/workspace/services/next/00-MAIN-WEB/`:
