@@ -1,0 +1,46 @@
+ POST /api/auth/2fa/verify-login 401 in 67ms (next.js: 31ms, proxy.ts: 9ms, application-code: 28ms)
+ POST /api/auth/2fa/verify-login 401 in 71ms (next.js: 34ms, proxy.ts: 9ms, application-code: 28ms)
+ POST /api/auth/2fa/verify-login 401 in 75ms (next.js: 38ms, proxy.ts: 9ms, application-code: 28ms)
+ POST /api/auth/2fa/verify-login 401 in 80ms (next.js: 42ms, proxy.ts: 9ms, application-code: 28ms)
+ POST /api/auth/2fa/verify-login 401 in 84ms (next.js: 48ms, proxy.ts: 10ms, application-code: 26ms)
+ POST /api/auth/2fa/verify-login 401 in 83ms (next.js: 50ms, proxy.ts: 11ms, application-code: 22ms)
+ POST /api/auth/2fa/verify-login 401 in 80ms (next.js: 54ms, proxy.ts: 8ms, application-code: 18ms)
+ POST /api/auth/2fa/verify-login 401 in 77ms (next.js: 55ms, proxy.ts: 7ms, application-code: 15ms)
+ POST /api/auth/2fa/verify-login 401 in 76ms (next.js: 55ms, proxy.ts: 10ms, application-code: 11ms)
+ POST /api/auth/2fa/verify-login 401 in 73ms (next.js: 51ms, proxy.ts: 14ms, application-code: 8ms)
+ POST /api/auth/2fa/verify-login 401 in 95ms (next.js: 23ms, proxy.ts: 8ms, application-code: 64ms)
+[2fa-race] recovery concurrent statusCounts= { '200': 1, '401': 14 }
+[2fa-race] used_recovery_rows= 1 used_at= 2026-12-30T08:14:38.651Z
+ POST /api/login 200 in 70ms (next.js: 3ms, proxy.ts: 2.0ms, application-code: 65ms)
+ POST /api/auth/2fa/verify-login 401 in 10ms (next.js: 3ms, proxy.ts: 1.9ms, application-code: 5ms)
+[2fa-race] replay_same_recovery_status= 401
+ POST /api/login 200 in 73ms (next.js: 2ms, proxy.ts: 2ms, application-code: 68ms)
+ POST /api/auth/2fa/verify-login 200 in 45ms (next.js: 15ms, proxy.ts: 16ms, application-code: 14ms)
+ POST /api/auth/2fa/verify-login 200 in 49ms (next.js: 17ms, proxy.ts: 17ms, application-code: 15ms)
+ POST /api/auth/2fa/verify-login 200 in 54ms (next.js: 20ms, proxy.ts: 17ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 58ms (next.js: 23ms, proxy.ts: 17ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 62ms (next.js: 27ms, proxy.ts: 18ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 67ms (next.js: 32ms, proxy.ts: 18ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 71ms (next.js: 35ms, proxy.ts: 19ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 76ms (next.js: 39ms, proxy.ts: 19ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 80ms (next.js: 43ms, proxy.ts: 20ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 84ms (next.js: 47ms, proxy.ts: 20ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 88ms (next.js: 50ms, proxy.ts: 20ms, application-code: 17ms)
+ POST /api/auth/2fa/verify-login 200 in 90ms (next.js: 54ms, proxy.ts: 20ms, application-code: 16ms)
+ POST /api/auth/2fa/verify-login 200 in 92ms (next.js: 58ms, proxy.ts: 20ms, application-code: 14ms)
+ POST /api/auth/2fa/verify-login 200 in 93ms (next.js: 62ms, proxy.ts: 20ms, application-code: 10ms)
+ POST /api/auth/2fa/verify-login 200 in 93ms (next.js: 66ms, proxy.ts: 21ms, application-code: 7ms)
+[2fa-race] totp concurrent statusCounts= { '200': 15 }
+✔ 2FA recovery code and TOTP replay/race (concurrent) (575.129141ms)
+ GET /api/vouchers 200 in 95ms (next.js: 82ms, proxy.ts: 2ms, application-code: 11ms)
+✔ cross-company vouchers API returns only own-company vouchers (108.883453ms)
+ GET / 200 in 414ms (next.js: 75ms, proxy.ts: 5ms, application-code: 334ms)
+✔ dashboard does not disclose another company's records (448.069107ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8534.053149
