@@ -7,6 +7,8 @@
 > **อัปเดต 2026-12-14 (Iceman, local/draft เท่านั้น):** เริ่ม Phase 1 F&B PoC แล้วบางส่วน (ไม่ใช่ full architecture). ทำแล้ว: draft schema SQL (`001/002`), outbox helper, wiring `order.paid/receipt.voided/stock.delta/daily_close` แบบ `LOCAL_MODE=true`, sync-agent draft, Core hub intake draft (`INTL_SYNC_HUB_ENABLED`), backup script, e2e-local smoke, regression 62/62 บน disposable DB. ยังไม่ทำ: domain-apply จริง, pull coordinator/mTLS/token lifecycle/rate-limit, app image จริง, full E2E stack, migration apply บน target DB จริง. รายละเอียดหลักฐานดู `PLAN-2026-12-13.md` และ `STATUS-2026-12-14.md`.
 > **เอกสารคู่กัน (Spec & Runbook):** `sync-spec-intl.md`, `onsite-deployment-runbook.md`, `2026-12-13-PLAN-KIRO-Quota-Enforce-Audit.md`
 
+> ⚠️ **SUPERSEDED (นโยบาย 2026-12-25 · ตรวจซ้ำ 2026-12-30):** เนื้อหา “Server Pull Sync” ในแผนนี้เป็นข้อเท็จจริง ณ 2026-12-13 คงไว้เป็นบันทึกประวัติ **ไม่ใช่นโยบาย production ปัจจุบัน** — นโยบายที่มีผลคือ **Franchise Push Sync** (สาขา Push ขึ้น Neon เมื่อออนไลน์; MBA ไม่ดึงรายวัน) ตาม `../qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 2 และ `../../AGENTS.md` · `Micro-Business-Admin/scripts/sync-docker-from-neon.sh` เป็น **dev mirror เท่านั้น** (Neon→Docker)
+
 ---
 
 ## สรุปสถานะปัจจุบัน & กฎเหล็ก

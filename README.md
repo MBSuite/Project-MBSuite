@@ -8,7 +8,7 @@
 ## โครงสร้าง
 
 ```
-MBSuite/   (checkout ปัจจุบัน: /home/neon13/workspaces/employee1/MBSuite)
+MBSuite/   (root ของ checkout นี้; ตัวอย่าง path บนเครื่องนี้ ณ 2026-12-30: /home/neon13/workspaces/employee1/MBSuite — คำสั่งด้านล่างใช้ relative path จาก root ได้)
 ├── 00-PRODUCTS/     10 โปรเจกต์จริง (git repo เดิม พร้อม .git/history)
 ├── 01-DOCS/         เอกสารขาย/พรีเซนท์ที่ทำล่าสุด
 ├── 02-SESSIONS/     ประวัติเซสชั่น OpenCode (snapshot + transcript ที่ค้นได้)
@@ -64,7 +64,7 @@ MBSuite/   (checkout ปัจจุบัน: /home/neon13/workspaces/employee1
 ### วิธีค้นหา
 
 ```bash
-cd /home/neon13/workspaces/employee1/MBSuite   # หรือ path ของ checkout ที่ใช้
+cd <root ของ checkout MBSuite นี้>   # ใช้ relative path จาก root; ตัวอย่างเครื่องนี้: /home/neon13/workspaces/employee1/MBSuite
 
 # 1) ค้นใน transcript (เร็ว อ่านง่าย)
 grep -rin "license authority" 02-SESSIONS/transcripts
@@ -93,7 +93,8 @@ PY
 ประกอบด้วย system map, canonical sources, auth contract, license standard, database, guardrails, micro-admin, data dictionary, verification playbook
 
 > skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `MBSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
-> ⚠️ **นโยบายใหม่ (2026-12-25):** การซิงค์ production = **Franchise Push Sync** (สาขา Push ขึ้น Neon) · `sync-docker-from-neon.sh` เป็น **dev mirror เท่านั้น** ไม่ใช่ production sync. อ่าน `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` ก่อนตีความเอกสาร snapshot เก่า
+> ⚠️ **ตรวจซ้ำ 2026-12-30:** ไม่เหลือ `00-MAIN-WEB` จริง แต่ยังมี **absolute path เก่า** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS` ค้างอยู่ 4 ไฟล์ใน snapshot นี้ (และ 4 ไฟล์ใน live skill) — ให้เทียบกับ `00-PRODUCTS/` ของ checkout ปัจจุบันแทน (ห้ามแก้ snapshot ประวัติ)
+> ⚠️ **นโยบายใหม่ (2026-12-25):** การซิงค์ production = **Franchise Push Sync** (สาขา Push ขึ้น Neon) · `sync-docker-from-neon.sh` เป็น **dev mirror เท่านั้น** ไม่ใช่ production sync · **License authority เดียว = MBA** (snapshot เก่าที่บอก "logic อยู่ที่ Core" ถูก supersede แล้ว) อ่าน `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` และ `AGENTS.md` ก่อนตีความเอกสาร snapshot เก่า
 
 ---
 
@@ -136,7 +137,7 @@ PY
 4. **ไม่แตะ production โดยพลการ:** งาน MBSuite ทั้งหมดยังอยู่ภายใต้กฎ original (ห้าม push/deploy/แตะ prod DB/login Vercel โดยไม่มีคำสั่ง)
 5. **ข้อมูลส่วนตัว:** `02-SESSIONS/` และ `05-SECRETS/` ตั้งสิทธิ์จำกัดแล้ว ห้ามคัดลอกออกนอกเครื่อง
 6. **ENV คือจุดตายของระบบ:** git ไม่ track `.env.*` → ทุกครั้งที่แก้ env ต้องรัน `05-SECRETS/backup-envs.sh` และตรวจ `sha256sum -c` ทันที
-7. **ชุดข้อมูลทดสอบกลาง:** `TEST-DATA-MASTER.md` (root) = แหล่งความจริงเดียวของข้อมูลตัวอย่างทั้งระบบ — บริษัท 3 · เฟรนชาย 15 · standalone 10 · user ถาวร 20 + signup 5 · สินค้า 50 · TIN จำลอง 28 เลข · **ข้อมูลทดสอบ 100% ลบ/แก้/สร้างซ้ำได้ทันที** · AI ทุกตัวใช้ชุดเดียวกัน ห้ามสร้างแยก
+7. **ชุดข้อมูลทดสอบกลาง:** `TEST-DATA-MASTER.md` (root) = แหล่งความจริงเดียวของข้อมูลตัวอย่างทั้งระบบ — บริษัท 3 · เฟรนชาย 15 · standalone 10 · **user ถาวร 25 (U01–U20 + N01–N05)** + signup 5 · Core `users` รวม 60 accounts · mapping 57 บริบท · สินค้า 50 · TIN จำลอง 28 เลข · **ข้อมูลทดสอบ 100% ลบ/แก้/สร้างซ้ำได้ทันที** · AI ทุกตัวใช้ชุดเดียวกัน ห้ามสร้างแยก (อ้างอิง `TEST-DATA-MASTER.md` ข้อ 0.9/4/4.1/4.2 และ `AGENTS.md` บรรทัดชุดข้อมูลตัวอย่าง)
 
 ---
 

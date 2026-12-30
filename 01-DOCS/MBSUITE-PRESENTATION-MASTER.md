@@ -135,6 +135,7 @@
 - Next 16.4.6 + jose + pg + zod; มี typecheck/lint/test/check:env
 - Hardening แล้ว (proxy/jwt/rbac/csrf/permission checks) ตามเอกสาร 2026-11-21
 - License authority direction (2026-11-25): **MBA เป็นจุดยืนยันโดยมนุษย์/authority เดียว**; Core ไม่มีสิทธิ์ออก license — อยู่ระยะเปลี่ยนผ่าน (ต้องพูดตรง)
+  - **อัปเดต 2026-12-30:** ใน checkout โค้ดปัจจุบันผ่านระยะเปลี่ยนผ่านแล้วฝั่ง Core (endpoint ออก/ต่อ license ตอบ `410 LICENSE_AUTHORITY_MBA`) และนโยบายแม่ `../Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` ยืนยัน MBA เป็น authority เดียว; ยังต้องตรวจ production ที่ deploy จริงก่อนเคลมสถานะ live
 - ใช้เป็นจุดขายเชิง “เรามีระบบควบคุม/ตรวจสอบหลังบ้าน” ได้ แต่ต้องระบุว่าเป็นเครื่องมือภายใน
 
 ---
@@ -258,6 +259,7 @@
 ### 12.4 ความขัดแย้งที่ต้องระวัง (พูดตรงเพื่อไม่ให้โดนจับผิด)
 - **DB wording drift:** `.../MBSuite.Dev/docs/PRESENTATION.md` มีข้อความ “Supabase for Production” ขัดกับ `Micro-Business-Suite/AGENTS.md` + `docs/PRESENTATION.md` ที่ระบุ Neon สำหรับ Production ที่ deploy จริง → **ให้ใช้คำว่า “PostgreSQL (Neon ตามหลักฐาน Gate 3)” และตรวจ live ซ้ำก่อนกล่าวในสไลด์**
 - **License authority:** Core AGENTS (ปัจจุบัน) ระบุ MBA เป็น authority เดียว / Core ห้ามออก license; แต่ใน Core ยังมี `lib/license.ts`, `scripts/issue-license.mjs`, `docs/LICENSE_STANDARD.md` และ system knowledge snapshot 2026-11-21 บอก logic อยู่ Core → **อยู่ระหว่างเปลี่ยนผ่าน อย่าพูดว่า “ใครเป็นผู้ออก license ตอนนี้” โดยไม่ยืนยันกับพี่ฆัง**
+  - **อัปเดต 2026-12-30 (supersede ข้อสังเกต 2026-12-09):** ข้อความข้างต้นสะท้อนสถานะ ณ วันที่อ้างอิงของไฟล์นี้ ตรวจโค้ด checkout ปัจจุบันแล้ว: `00-PRODUCTS/Micro-Business-Suite/app/api/admin/customers/[id]/license/route.ts` และ `app/api/bridge/admin-license/route.ts` (ISSUE/RENEW/REVOKE) ตอบ **410 `LICENSE_AUTHORITY_MBA`** เหลือเฉพาะ VERIFY, `docs/LICENSE_STANDARD.md` N1 อัปเดต 2026-12-10, และนโยบายแม่ v1.0 (2026-12-25) + `GAP-REPORT-POLICY-v1.0-2026-12-25.md` §1 Compliant ยืนยัน **MBA เป็น License authority เดียว** — การมี `lib/license.ts` อยู่ใน Core เป็นเรื่องตำแหน่งโค้ด/verify ไม่ใช่อำนาจออก license (และ `scripts/issue-license.mjs` ถูกย้ายไป `_archives/license-cli/issue-license.mjs` แล้วใน checkout ปัจจุบัน); คงคำเตือนให้ตรวจสถานะ production ที่ deploy จริงก่อนพูดเคลมกับลูกค้า
 - **ทางเลือกสมัครสมาชิก:** README ของ modules บางตัวบอก “สมัครเปิดร้านเองที่ `/register`” แต่ deployment checklist 2026-11-09 พบหน้า login ลิงก์ไป Core `/register` แทน → **ต้องตรวจหน้า login จริงวันนี้ก่อนพูดว่า “สมัครในแอปได้เลย”**
 - **Release gates (จาก Core docs/PRESENTATION.md):** Gate 1 (signup/delete จริงบน Dev) ยังไม่ผ่าน; ต้องผ่าน 2FA ก่อนพิจารณา Production → **ห้ามเคลมว่า “production-ready 100%”**
 

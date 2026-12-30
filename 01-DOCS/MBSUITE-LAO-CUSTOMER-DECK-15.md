@@ -302,7 +302,7 @@
 ## ภาคผนวก A — สิ่งที่ต้องยืนยันก่อนส่ง deck ให้ลูกค้า
 1. **ราคา / SLA / RTO-RPO / ระยะสัญญา** (MISSING — ห้ามเดา)
 2. ตรวจ health ซ้ำวันจริง (historical 2026-11-09 ใช้ได้แต่ต้อง label)
-3. ยืนยันสถานะ production ของ license authority: MBA เป็น authority ตาม ADR-0007; งานปิด UI/endpoint เก่าฝั่ง Core เป็น work item — อย่าพูดว่า “ปิดหมดแล้ว 100%”
+3. ยืนยันสถานะ production ของ license authority: MBA เป็น authority ตาม ADR-0007; งานปิด UI/endpoint เก่าฝั่ง Core เป็น work item — อย่าพูดว่า “ปิดหมดแล้ว 100%” *(อัปเดต 2026-12-30: ใน checkout โค้ด Core ปิด endpoint ออก/ต่อแล้วด้วย 410 `LICENSE_AUTHORITY_MBA` ตาม `../Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/GAP-REPORT-POLICY-v1.0-2026-12-25.md` §1 Compliant — ข้อนี้คงไว้เพื่อตรวจ production ที่ deploy จริงก่อนเคลม live)*
 4. ภาษาที่ใช้พรีเซนท์: ไทย / อังกฤษ / ลาว (ถ้าลาว ผมแปลให้)
 5. ชื่อ/ตำแหน่งผู้รับเสนอ + โลโก้บริษัทลูกค้า
 6. ให้ทนาย/ที่ปรึกษากฎหมายลาวตรวจถ้อยคำ PDPA/กฎหมายท้องถิ่นก่อนส่ง — เราไม่ใช่ที่ปรึกษากฎหมาย

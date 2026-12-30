@@ -28,3 +28,22 @@
 - หลังพี่ฆังยืนยัน + รหัส TOTP ใหม่ จึง push ได้เฉพาะ repo/branch ที่ยืนยันเท่านั้น
 - ห้าม push แบบเหมารวมทุก repo และห้าม `--force` (ยกเว้นพี่ฆังสั่งเฉพาะกรณี)
 - เช็คก่อน push เสมอ: working tree สะอาดหรือไม่, มี commit ของ agent อื่นร่วมอยู่หรือไม่ (ระบุให้ชัดเจนในรายการยืนยัน)
+
+## จุดรอตรวจซ้ำ — Drift ในชุดเอกสารนโยบาย MBA (บันทึก 2026-12-30 โดย ฌอน)
+
+> **ลำดับตัดสินตามบรรทัด 3 ของไฟล์นี้:** `POLICY-MBA-OPS-SECURITY-v1.0.md` (นโยบายแม่) > `MBA-POLICY-CONTROL.md` > `GAP-REPORT-POLICY-v1.0-2026-12-25.md`
+> **สถานะ: [DONE] 2026-12-30** — พี่ฆังสั่งให้ปรับให้เป็นปัจจุบันแล้ว (คำสั่ง: *"แก้ให้เป็นปัจจุบันครับ นโยบายที่ถูกต้องคือ MBA เท่านั้นที่เป็นผู้จัดการและแจกจ่าย License ครับ"* และ *"ปรับปรุงให้ตรงตามข้อเท็จจริง"*) · ยังไม่ commit ตามข้อกำหนดงาน (commit hash: N/A — working tree)
+
+| # | ข้อ/บรรทัดที่ขัด | ข้อความที่ล้าสมัย | ความจริงที่ตรวจแล้ว / ข้อแม่ที่ต้องยึด |
+|---|---|---|---|
+| 1 | `POLICY-MBA-OPS-SECURITY-v1.0.md` **ข้อ 1 (Roles & Responsibilities) — หมายเหตุเดิมใต้ข้อ "Single License Authority" บรรทัด 9** | "LICENSE_STANDARD N1 เคยให้ logic อยู่ที่ Core ผ่าน `/api/bridge/admin-license` (501) — ให้ตรวจช่องว่างนี้ใน Gap Report" | **ข้อ 1 บรรทัด 8 ถูกต้องอยู่แล้ว** (MBA = License authority เดียว) · Gap Report §1 Compliant บรรทัด 9 ตรวจแล้วว่า `LICENSE_STANDARD.md` N1 อัปเดต 2026-12-10 และ Core ตอบ **410 `LICENSE_AUTHORITY_MBA`** (ISSUE/RENEW/REVOKE, เหลือ VERIFY) ไม่ใช่ 501 · `POLICY-IMPROVEMENT-PLAN.md` Phase 0 บรรทัด 8 ทำเครื่องหมาย "[x] แก้หมายเหตุ 501 → 410" ไว้ แต่การแก้จริงเกิดที่ Gap Report ไม่ใช่บรรทัด 9 ของนโยบายแม่ |
+| 2 | `GAP-REPORT-POLICY-v1.0-2026-12-25.md` **§3 Technical Blockers บรรทัด 31** | "เปลี่ยนทิศ sync: ปัจจุบันเป็น pull (Neon→Docker) อยู่แล้ว ตรงนโยบาย — งานคือเพิ่ม audit log ไม่ต้องกลับทิศ" | ขัดกับ **นโยบายแม่ ข้อ 2 บรรทัด 18–21** (Franchise Push Sync, MBA ไม่ดึงรายวัน, `sync-docker-from-neon.sh` = dev mirror เท่านั้น) และขัดกับ §1 Compliant บรรทัด 8 ของรายงานเดียวกัน (commit `f9b370a` แก้บรรทัด 8 แต่ไม่ได้แก้บรรทัด 31) |
+
+**การแก้ 2026-12-30 (ไฟล์ที่แก้จริง):**
+1. `POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 1 บรรทัด 8–9 → ระบุชัด **MBA เท่านั้นที่เป็นผู้จัดการและแจกจ่าย License** (ออก/ต่ออายุ/ระงับ/แจกจ่าย `license_key` เพียงระบบเดียว), Core และทุกโมดูลห้ามออกเอง ทำได้แค่ verify/consume, endpoint เดิมฝั่ง Core ตอบ **410 `LICENSE_AUTHORITY_MBA`** (อ้าง `LICENSE_STANDARD.md` N1 อัปเดต 2026-12-10 + Gap Report §1 Compliant)
+2. `GAP-REPORT-POLICY-v1.0-2026-12-25.md` §3 บรรทัด 31 → ปรับจาก "pull ตรงนโยบาย" เป็นอุปสรรคของ **Franchise Push Sync** ตามนโยบายแม่ข้อ 2 บรรทัด 18–21 (ยังต้อง implement endpoint/monitor/alert ฝั่งรับ Push + Audit Log ให้ครอบคลุม push/error; `sync-docker-from-neon.sh` = dev mirror เท่านั้น)
+3. `POLICY-IMPROVEMENT-PLAN.md` Phase 0 บรรทัด 8 → หมายเหตุวันที่แก้จริงในนโยบายแม่ 2026-12-30 ให้ตรงกับเครื่องหมาย `[x]`
+
+**ผลตรวจซ้ำ 2026-12-30:** `grep -n "501\|pull ตรงนโยบาย"` ในโฟลเดอร์นี้ → ไม่เหลือข้อความ "pull ตรงนโยบาย" และไม่มีข้อความใดอ้าง **501 เป็นสถานะปัจจุบัน** ของ license endpoint (ที่พบในนโยบายแม่ `:9`, Gap Report `§1 :9`, Improvement Plan `:8` เป็นการอ้างอิงร่างเดิมแบบปฏิเสธ/เปรียบเทียบ "ไม่ใช่ 501 ตามร่างเดิม" หรือบันทึกการแก้) · 501 ของบริบทอื่นที่ยังมีอยู่ไม่เกี่ยวข้อง: `Micro-Business-Admin-SECURITY-REVIEW.md:85` = `permissions` POST 501, `REPORTS/NOTE-TO-THARN-2026-12-29-MBA-REPLY.md:13` = error SQL 42501/0LP01
+
+> หมายเหตุ: **ตัวนโยบายที่ใช้บังคับอยู่แล้วไม่ได้ขัดกันเอง** — ข้อ 1 บรรทัด 8 (MBA license authority) และข้อ 2 บรรทัด 18–21 (Franchise Push Sync) เป็นข้อจริง; ที่ต้องจัดการคือหมายเหตุ historical ใต้ข้อ 1 บรรทัด 9 กับบรรทัด 31 ของ Gap Report เท่านั้น

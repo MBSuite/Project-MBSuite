@@ -16,7 +16,7 @@
 | **Flint** | Dev | ใช้ email/password/shopCode จากข้อ 4 ของ master ในการเทสต์ทุกโมดูล · ถ้าพบ account เก่าค้างในโค้ด/`.env` ให้แจ้ง ฌอน |
 | **Iceman** | Dev | เหมือน Flint · ห้ามสร้าง QA account ชุดใหม่เอง (ให้ใช้ SG01–SG05 สำหรับทดสอบสมัครสมาชิกแล้วลบทิ้ง) |
 | **Nemotron** | อ่าน/รายงานอย่างเดียว | **ห้ามแก้**ไฟล์นี้/master/DB — อ้างอิงชุดข้อมูลเพื่อตอบคำถามได้เท่านั้น |
-| **QA / AI ทุกตัว** | ทดสอบทุกแอป | อ่าน master ข้อ 0 (กติกา) ก่อน login ทุกครั้ง · ใช้ 20 user ถาวรสำหรับพรีเซนต์ · ใช้ 5 signup สำหรับทดสอบ registration |
+| **QA / AI ทุกตัว** | ทดสอบทุกแอป | อ่าน master ข้อ 0 (กติกา) ก่อน login ทุกครั้ง · ใช้ **25 user ถาวร** (U01–U20 + N01–N05 ตาม master ข้อ 4/4.1) สำหรับพรีเซนต์/QA · ใช้ 5 signup สำหรับทดสอบ registration |
 
 ## 📣 ประกาศนโยบายใหม่ (2026-12-25) — ทุกคนต้องรับทราบ
 
@@ -39,7 +39,7 @@
 - [ ] อ่าน [`../TEST-DATA-MASTER.md`](../TEST-DATA-MASTER.md) ข้อ ⛔ + ข้อ 0 ให้ครบ
 - [ ] **เลิกใช้** email/pass ชุดเก่าในไฟล์นี้ (ถ้าเคย copy ไป `.env` / seed / script ให้ลบออก)
 - [ ] ใช้ `shopCode` จาก master เสมอ — **ห้าม**ใช้ `company_id` หรือ `#id` แทน
-- [ ] Pharmacy ส่ง `portal` ทุกครั้ง · FNB ใส่ recipe ก่อนขาย · 20 user = ถาวร, 5 signup = ลบได้
+- [ ] Pharmacy ส่ง `portal` ทุกครั้ง · FNB ใส่ recipe ก่อนขาย · 25 user (U01–U20 + N01–N05) = ถาวร, 5 signup = ลบได้
 - [ ] ใช้ record/payload ตัวอย่างจาก master **ข้อ 9–17** เท่านั้น (order/recipe/booking/prescription/rent/Bridge JSON) — ห้ามตั้งชื่อ/เลขที่/ยอดเงินเอง
 - [ ] ถ้า login ไม่ผ่าน → เช็กรูปแบบ request (JSON + shopCode) ก่อนสรุปว่า password ผิด
 - [ ] ถ้าต้องการลบข้อมูลเก่าจาก DB → แจ้ง ฌอน เพื่อทำเป็น **รอบ cleanup เดียว** (ดูข้อ 4)
@@ -79,15 +79,15 @@
 ## 3. วิธีทดสอบซ้ำด้วยชุดใหม่ (ตัวอย่าง)
 
 ```bash
-# FNB — user U04 (admin, ร้าน RFAABC)
+# FNB — user U04 (admin, ร้าน RFAABCX)
 curl -s -X POST http://localhost:3010/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABC"}'
+  -d '{"email":"owner.fnb@exa.example.test","password":"Test@EX2604","shopCode":"RFAABCX"}'
 
 # Pharmacy — user U15 (admin, ต้องใส่ portal)
 curl -s -X POST http://localhost:3012/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"owner.pharm@exc.example.test","password":"Test@EX2615","shopCode":"RPCDAA","portal":"owner"}'
+  -d '{"email":"owner.pharm@exc.example.test","password":"Test@EX2615","shopCode":"RPCDAAX","portal":"owner"}'
 ```
 
 > port ในตัวอย่างเป็นเพียงแนวทาง — ดู port จริงของแต่ละแอปใน `../MANIFEST.md` / repo นั้น ๆ
@@ -99,7 +99,7 @@ curl -s -X POST http://localhost:3012/api/auth/login \
 
 1. ตรวจ credential เก่าที่ค้างใน `.env*` / `db/seed.ts` / script — **ห้าม commit secret** ลง repo
 2. ลบ user/shop/company ของชุดเก่าออกจาก isolated test DB ตามรายการข้อ 1
-3. ตรวจซ้ำว่า 20 user ใหม่ login ได้ครบ + 5 signup ถูกใช้/ถูกลบตามสถานการณ์
+3. ตรวจซ้ำว่า 25 user ถาวร (U01–U20 + N01–N05) login ได้ครบ + 5 signup ถูกใช้/ถูกลบตามสถานการณ์
 4. อัปเดต `TEST-DATA-MASTER.md` ข้อ 18 (ประวัติการเปลี่ยนแปลง) ว่า cleanup เสร็จเมื่อไหร่
 5. `git commit` เฉพาะไฟล์ที่เกี่ยวข้อง — **ห้าม push** ตามกฎทีม
 

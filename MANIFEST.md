@@ -1,7 +1,7 @@
 # MANIFEST — บัญชีทรัพย์สิน MBSuite
 
-> วันที่จัดทำ: **2026-12-09** · โดย ฌอน (ผู้แทนพี่ฆัง)
-> การย้าย: `services/next/00-MAIN-WEB/<project>` → ปัจจุบัน `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/<project>`
+> วันที่จัดทำ: **2026-12-09** · โดย ฌอน (ผู้แทนพี่ฆัง) · ตรวจ/อัปเดตหมายเหตุ path: 2026-12-30
+> การย้าย (historical): `services/next/00-MAIN-WEB/<project>` → ปัจจุบัน `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/<project>` (absolute path นี้เป็นตำแหน่งบนเครื่องนี้ ณ วันจัดทำ — งานใน checkout ปัจจุบันให้ใช้ relative path จาก root `00-PRODUCTS/<project>`)
 > วิธี: `mv` บน filesystem เดียวกัน (atomic) — **ไม่มีการคัดลอกซ้ำ ไม่มีการลบข้อมูล**
 
 ---
@@ -69,7 +69,9 @@
 ## 4) Reference (03-REFERENCE)
 
 `mbs-system-knowledge-snapshot-2026-12-09/` — สำเนา skill จาก `~/.config/opencode/skills/mbs-system-knowledge/`
-(11 ไฟล์: SKILL.md + INSTALL.md + references/01–09) — **sync แล้วหลังอัปเดต path ใหม่** (เหมือน live 100%)
+(11 ไฟล์: SKILL.md + INSTALL.md + references/01–09) — **sync แล้วหลังอัปเดต path ใหม่** (เหมือน live 100% ณ 2026-12-09)
+
+> **ตรวจซ้ำ 2026-12-30:** ข้อความ “เหมือน live 100%” ยังตรงเฉพาะสถานะ ณ 2026-12-09 — ทั้ง snapshot และ live skill ยังมี **absolute path เก่า** `/home/neon13/workspace/services/next/MBSuite/00-PRODUCTS` ค้างอยู่ 4 ไฟล์ (`SKILL.md`, `references/01-system-map.md`, `references/07-micro-admin.md`, `references/08-verification-playbook.md`) และเนื้อหา license authority ใน snapshot เป็นของก่อนนโยบาย 2026-11-25 → ดู `README.md` หมวด 03-REFERENCE และ `03-REFERENCE/mbs-system-knowledge-snapshot-2026-12-09/NOTE-POLICY-2026-12-25.md` (คงข้อความเดิมไว้เป็นประวัติ)
 
 
 ### อัปเดต path ใน skill (2026-12-09)
@@ -81,6 +83,8 @@
 ---
 
 ## 5) ตาราง mapping path เก่า → ใหม่
+
+> **historical mapping ณ 2026-12-09/23:** absolute path ทั้ง 2 คอลัมน์เป็นตำแหน่งบนเครื่องต้นทาง ใช้เพื่อแปล transcript/เอกสารประวัติเท่านั้น **ไม่ใช่ path สำหรับรันงานใน checkout ปัจจุบัน** (ให้ใช้ relative path จาก root `MBSuite/` แทน) — ห้ามแก้ path ใน transcript หรือบันทึกประวัติ
 
 ใช้เมื่ออ่าน transcript/เอกสารเก่าที่อ้าง path เดิม:
 
@@ -198,4 +202,4 @@
 | `Micro-Business-Service` | master | `8ea8f67` |
 | `Micro-Business-Suite` | main | `23363d6` |
 
-> Path ของ checkout นี้: `/home/neon13/workspaces/employee1/MBSuite`
+> Path ของ checkout นี้ (ตัวอย่างบนเครื่องนี้ ณ 2026-12-30): `/home/neon13/workspaces/employee1/MBSuite` — ใช้ relative path จาก root ได้

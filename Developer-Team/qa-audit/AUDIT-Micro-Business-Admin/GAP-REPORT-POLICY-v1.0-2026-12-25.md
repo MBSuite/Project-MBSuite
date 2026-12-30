@@ -28,7 +28,7 @@
 - **แยกสิทธิ์ CORE เป็น Read-Only:** ต้องสร้าง DB user เฉพาะ Core + โอนสิทธิ์ตารางของ Core (`companies/users/...` 83 ตารางเป็นของ `neondb_owner`) + แก้ env โปรเจกต์ Core — ทำผิดจังหวะ = Core deployed ล่มทันที ต้องทำแบบมี rollback และนอกชั่วโมงใช้งาน
 - **Views/RLS แยกร้าน Standalone:** ต้องออกแบบนิยาม "ร้านที่ผูกคีย์ใต้ CORE" ให้ชัดก่อน (module_links.status/active + core_company_id เป็นเลข) ไม่งั้น RLS กรองผิด = ข้อมูลหายจากมุมมอง
 - **บังคับ 2FA ในแอป MBA:** ผู้ใช้ปัจจุบัน 55 บัญชีไม่มี TOTP — ต้องมี flow enroll + recovery codes ก่อนบังคับ ไม่งั้น admin ล็อกตัวเองออกจากระบบ (โค้ด+deploy พร้อมแล้ว แต่ยังไม่ enroll/ทดสอบ)
-- **เปลี่ยนทิศ sync:** ปัจจุบันเป็น pull (Neon→Docker) อยู่แล้ว ตรงนโยบาย — งานคือเพิ่ม audit log ไม่ต้องกลับทิศ
+- **Implement ฝั่งรับ Franchise Push Sync ยังไม่ครบ (อัปเดต 2026-12-30):** ทิศทาง production ตามนโยบายแม่ข้อ 2 คือ **Franchise Push Sync** (สาขา Push ขึ้น Neon เมื่อออนไลน์; MBA ไม่ดึงรายวัน · `sync-docker-from-neon.sh` = dev mirror Neon→Docker เท่านั้น **ไม่ใช่** กลไก production sync) · อุปสรรคคือยังต้อง implement endpoint/monitor/alert ฝั่งรับ Push และให้ Audit Log ครอบคลุมเหตุการณ์ push/ส่งล้มเหลว — งานนี้รอเจ้าของอนุมัติเป็นรายข้อตาม `POLICY-IMPROVEMENT-PLAN.md` (ห้ามตีความสคริปต์ dev mirror ว่าทิศทางตรงนโยบายแล้ว)
 - **Redact backup:** dump เพื่อ restore ต้องมี hash/token จริง ไม่งั้น restore แล้ว login ไม่ได้ — ต้องแยกไฟล์ "backup เก็บถาวร (redacted)" ออกจาก "ไฟล์ sync ชั่วคราว"
 
 ## 4. Proposed Fix (เสนอ รออนุมัติ — ยังไม่ลงมือ)
