@@ -1,0 +1,18 @@
+FNB	unauth .php	401	{"error":"unauthorized"}
+FNB	auth .php	401	{"error":"unauthorized"}
+FNB	auth fake.png bytes	401	{"error":"unauthorized"}
+Hotel	unauth .php	401	{"error":"unauthorized"}
+Hotel	auth .php	400	{"error":"ไฟล์ไม่ใช่รูปภาพที่รองรับ"}
+Hotel	auth fake.png bytes	400	{"error":"ไฟล์ไม่ใช่รูปภาพจริง"}
+Retail	unauth .php	401	{"error":"unauthorized"}
+Retail	auth .php	401	{"error":"unauthorized"}
+Retail	auth fake.png bytes	401	{"error":"unauthorized"}
+Service	unauth .php	401	{"error":"unauthorized"}
+Service	auth .php	400	{"error":"ไฟล์ไม่ใช่รูปภาพที่รองรับ"}
+Service	auth fake.png bytes	400	{"error":"เนื้อหาไฟล์ไม่ตรงกับนามสกุลรูปภาพ"}
+Rental	unauth .php	401	{"error":"กรุณาเข้าสู่ระบบใหม่"}
+Rental	auth .php	400	{"error":"ไฟล์ไม่ใช่รูปภาพที่รองรับ"}
+Rental	auth fake.png bytes	400	{"error":"ไฟล์ไม่ใช่รูปภาพจริง"}
+Pharmacy	unauth .php	401	{"error":"unauthorized"}
+Pharmacy	auth .php	400	{"error":"ไฟล์ไม่ใช่รูปภาพที่รองรับ"}
+Pharmacy	auth fake.png bytes	400	{"error":"ไฟล์ไม่ใช่รูปภาพจริง"}

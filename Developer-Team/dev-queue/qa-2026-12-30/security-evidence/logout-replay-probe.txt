@@ -1,0 +1,4 @@
+Hotel	login=200	me_before={"user":{"id":"2a2fc5e6-336c-448d-a5e5-5a94badbf115","name":"เจ้าของโรงแรม EXB","email":"owner.hotel	logout=200	replay_old_cookie=200 {"user":null}
+Service	login=200	me_before={"user":{"id":"9108ec77-7d6f-4687-bff7-5e81e6641f77","name":"เจ้าของธุรกิจบริการ","email":"owner.ser	logout=200	replay_old_cookie=200 {"user":null}
+Rental	login=200	me_before={"user":{"id":"9057cce4-db09-4062-b539-c0b4439349c8","name":"เจ้าของธุรกิจเช่า EXB","email":"owner.r	logout=200	replay_old_cookie=200 {"user":null}
+Pharmacy	login=200	me_before={"user":{"id":"9448cebf-36d8-4229-be8b-79e01f7e20a9","name":"เภสัชกรเจ้าของร้านยา","email":"owner.ph	logout=200	replay_old_cookie=200 {"user":null}
