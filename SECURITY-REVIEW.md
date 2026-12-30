@@ -4,6 +4,16 @@
 **Review type:** Read-only static source/config review
 **Repository:** MBSuite
 
+## 2026-12-30 local 2FA/TOTP block
+
+**Status:** BLOCKED — TOTP replay/race verification is not closed.
+
+Local disposable-harness testing found that a valid TOTP code can be accepted by 15 concurrent verification requests sharing the same pending token (`200:15`). Recovery-code replay is protected: 15 concurrent recovery requests returned `200:1, 401:14`, and replay returned `401`.
+
+`app/api/auth/2fa/verify-login/route.ts` verifies TOTP by calling `verifyTotp(secret, code)` without consuming a server-side TOTP step or nonce. Until the implementation is changed and retested, or the owner explicitly accepts a documented replay risk, 2FA/TOTP must remain a blocker for reporting full pentest completion.
+
+Evidence: `Developer-Team/dev-queue/qa-2026-12-30/security-evidence/2fa-recovery-totp-race.txt`
+
 ## Executive summary
 
 The review inventoried the product modules, performed broad targeted searches over `00-PRODUCTS/`, and deeply read the files listed below. The review identified one confirmed tenant-association issue and one high-risk bridge configuration path. Both findings have been addressed in the current worktree; the original review remains broad static coverage, not a line-by-line review of every source file or a runtime penetration test.
