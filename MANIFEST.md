@@ -39,6 +39,14 @@
 
 ---
 
+## 2.1) นโยบายปฏิบัติการ (อัปเดต 2026-12-25)
+
+- นโยบายแม่ (ข้อจริง): `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md`
+- Production sync = **Franchise Push Sync** (สาขา Push ขึ้น Neon) · MBA ไม่ดึงข้อมูลเองรายวัน (No Manual Pull)
+- `Micro-Business-Admin/scripts/sync-docker-from-neon.sh` = เครื่องมือทดสอบ mirror dev (Neon→Docker) เท่านั้น
+- License authority เดียว = MBA (มนุษย์ยืนยัน) · Core read-only + Views/RLS เฉพาะร้านที่ผูกคีย์ใต้ Core
+- ห้ามแก้ Production เพื่อปรับตามนโยบายจนกว่าจะได้รับอนุมัติเป็นรายข้อ (`POLICY-IMPROVEMENT-PLAN.md`)
+
 ## 3) ประวัติเซสชั่น (02-SESSIONS)
 
 | รายการ | ค่า |

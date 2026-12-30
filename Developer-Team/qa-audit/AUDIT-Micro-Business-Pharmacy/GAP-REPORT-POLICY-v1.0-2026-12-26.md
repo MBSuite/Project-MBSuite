@@ -123,3 +123,9 @@
 2. ให้ MBA/เจ้าของตรวจ migration/table บน Neon แบบ read-only: โดยเฉพาะ `20261224_users_unique_per_company_email` (ยังไม่ apply ตามผลตรวจ MBA ที่ relay) และตาราง `mbs_pharmacy_rate_limits` (ไม่มีใน schema/migration ของ repo)
 3. ทบทวน coverage ของ license read-only guard บนทุก write API (audit เชิงลึก) — **ยังไม่ได้ยืนยันครบในรอบนี้**
 4. ตรวจสถานะ Vercel deploy production จริงแยกเมื่อถึงคิว (อย่าสรุปจาก git HEAD อย่างเดียว)
+
+## Follow-up: Local security remediation (2026-12-28)
+
+- `app/api/auth/logout/route.ts` no longer suppresses a failed `tokenVersion` update; the cookie is cleared only after revocation succeeds.
+- `app/api/auth/me/route.ts` now uses `requireRole()` so revoked, inactive, or tenant-mismatched sessions do not return a user object.
+- Implementation is in the current worktree and remains uncommitted per the task's no-commit constraint. Post-change runtime replay/UAT remain pending; this addendum does not mark the task `[DONE]`.

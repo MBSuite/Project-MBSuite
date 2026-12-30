@@ -1,0 +1,80 @@
+{
+  "stopped": null,
+  "results": [
+    {
+      "name": "login U18-RSUAAAX",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/dashboard api=200 body="
+    },
+    {
+      "name": "dashboard",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/dashboard"
+    },
+    {
+      "name": "bookings list",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/bookings"
+    },
+    {
+      "name": "booking create",
+      "ok": true,
+      "detail": "submitted"
+    },
+    {
+      "name": "contracts list",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/contracts"
+    },
+    {
+      "name": "contract form open",
+      "ok": true,
+      "detail": "opened"
+    },
+    {
+      "name": "reminders",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/reminders"
+    },
+    {
+      "name": "products",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/products"
+    },
+    {
+      "name": "users",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/users"
+    },
+    {
+      "name": "settings",
+      "ok": true,
+      "detail": "tabs clicked"
+    },
+    {
+      "name": "category create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "help",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legal pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "logout",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/login"
+    },
+    {
+      "name": "login U18-RSUBBBX",
+      "ok": false,
+      "detail": "url=https://micro-business-service.vercel.app/login api=401 body={\"error\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\"}"
+    }
+  ]
+}

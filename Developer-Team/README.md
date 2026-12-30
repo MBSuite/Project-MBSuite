@@ -18,6 +18,22 @@
 | **Nemotron** | อ่าน/รายงานอย่างเดียว | **ห้ามแก้**ไฟล์นี้/master/DB — อ้างอิงชุดข้อมูลเพื่อตอบคำถามได้เท่านั้น |
 | **QA / AI ทุกตัว** | ทดสอบทุกแอป | อ่าน master ข้อ 0 (กติกา) ก่อน login ทุกครั้ง · ใช้ 20 user ถาวรสำหรับพรีเซนต์ · ใช้ 5 signup สำหรับทดสอบ registration |
 
+## 📣 ประกาศนโยบายใหม่ (2026-12-25) — ทุกคนต้องรับทราบ
+
+**อ้างอิงนโยบายแม่ (ข้อจริง):** `qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` (v1.0)
+**ประกาศถึง:** **อัล** และ **ธาร** (และทีม Dev ทุกคน) — เพื่อความเข้าใจตรงกัน ไม่เดินคนละทาง
+
+| เรื่อง | นโยบายใหม่ที่ต้องยึด |
+|---|---|
+| ทิศทางซิงค์ (Production) | **Franchise Push Sync** — สาขา/แฟรนไชส์เป็นฝ่าย Push ขึ้น Neon เมื่อออนไลน์ได้ · **MBA ไม่ดึงข้อมูลเองรายวัน (No Manual Pull)** · MBA ทำ Endpoint รับ/มอนิเตอร์/Audit log/แก้เคส error เท่านั้น |
+| สคริปต์ `sync-docker-from-neon.sh` | **เครื่องมือทดสอบ mirror ในเครื่อง dev (Neon→Docker) เท่านั้น** ไม่ใช่กลไก production |
+| License authority | **MBA เป็นผู้มีอำนาจเดียว** ออก/ต่ออายุ/ระงับ license (มนุษย์ยืนยัน) · Core/โมดูลอื่นห้ามออก/เซ็นเอง |
+| สิทธิ์ข้อมูล Core | **DB-level isolation**: Core ต้องเป็น Read-Only + Views/RLS เห็นเฉพาะร้านที่ผูกคีย์ใต้ Core · ห้ามแตะ standalone/DB ส่วนอื่น |
+| งานสำคัญ (license/แก้ข้อมูลสำคัญ) | ต้องผ่าน **TOTP 6 หลัก** + audit log · deploy/env/Vercel เป็นของเจ้าของ |
+| ประตูการแก้ | **ห้ามแก้ Production เพื่อปรับตามนโยบายจนกว่าจะได้รับอนุมัติเป็นรายข้อ** (ดู `POLICY-IMPROVEMENT-PLAN.md`) |
+
+**ผลกระทบเอกสารที่ต้องตรงกัน:** `AGENTS.md` (root), `README.md`, `MANIFEST.md`, `Developer-Team/README.md`, `เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/README.md`+`STATUS.md`+รายงานนี้, และ `01-DOCS/03-REFERENCE/05-SECRETS` (ชี้ไปนโยบายแม่) — ถ้าพบจุดขัดกันให้รายงานที่ `เอกสารการประชุมกับทีมผู้สร้าง (Genesis)/REPORTS/` ห้ามตีความเอง
+
 ### Checklist รับทราบ (ทำทีละข้อ)
 
 - [ ] อ่าน [`../TEST-DATA-MASTER.md`](../TEST-DATA-MASTER.md) ข้อ ⛔ + ข้อ 0 ให้ครบ

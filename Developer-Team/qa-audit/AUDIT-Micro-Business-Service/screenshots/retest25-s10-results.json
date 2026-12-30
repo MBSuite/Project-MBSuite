@@ -1,0 +1,65 @@
+{
+  "stopped": false,
+  "results": [
+    {
+      "name": "login U18-RSUBBBX",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/dashboard api=200 body="
+    },
+    {
+      "name": "dashboard",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/dashboard"
+    },
+    {
+      "name": "bookings list",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/bookings"
+    },
+    {
+      "name": "booking create",
+      "ok": true,
+      "detail": "submitted"
+    },
+    {
+      "name": "contracts",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/contracts"
+    },
+    {
+      "name": "contract form open/fill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reminders",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/reminders"
+    },
+    {
+      "name": "products",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/products"
+    },
+    {
+      "name": "users",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/staff/users"
+    },
+    {
+      "name": "settings tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "category create",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "logout",
+      "ok": true,
+      "detail": "url=https://micro-business-service.vercel.app/login"
+    }
+  ]
+}

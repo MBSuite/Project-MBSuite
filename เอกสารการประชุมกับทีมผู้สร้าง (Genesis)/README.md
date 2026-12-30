@@ -9,6 +9,11 @@
 - ห้ามเปิดงานจากไฟล์ใน `_archive/` โดยไม่สร้าง task/แผนใหม่ที่อ้างอิงชัดเจน
 - งานค้างเชิงเทคนิคให้ยึด `Developer-Team/dev-queue/PLAN-2026-12-13.md` เป็น source of truth
 
+## นโยบายใหม่ที่ต้องรู้ (2026-12-25)
+- นโยบายแม่ (ข้อจริง): `../Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md`
+- ประกาศถึง อัล/ธาร: `REPORTS/2026-12-25-ประกาศนโยบาย-MBA-v1.0-ถึง-อัล-ธาร.md`
+- สรุปสั้น: **Franchise Push Sync** (สาขา Push ขึ้น Neon; MBA ไม่ดึงรายวัน) · `sync-docker-from-neon.sh` = dev mirror เท่านั้น · MBA license authority เดียว · Core ต้อง read-only+Views/RLS เฉพาะร้านผูกคีย์ · ห้ามแก้ production ก่อนอนุมัติรายข้อ
+
 Micro-Business-Suite	Next.js (next build)	LINKED → micro-business-suite (team team_pyUC3...)
 Micro-Business-FNB	Next.js	LINKED → micro-business-fnb.vercel.app
 Micro-Business-Retail	Next.js	LINKED → micro-business-retail.vercel.app

@@ -1,0 +1,74 @@
+[
+  {
+    "label": "RSUAAAX",
+    "round": 1,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "RSUAAAX",
+    "round": 2,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "RSUAAAX",
+    "round": 3,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "RSUBBBX",
+    "round": 1,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "RSUBBBX",
+    "round": 2,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "RSUBBBX",
+    "round": 3,
+    "ok": true,
+    "url": "https://micro-business-service.vercel.app/staff/dashboard",
+    "status": 200,
+    "body": ""
+  },
+  {
+    "label": "NO-SHOPCODE",
+    "round": 1,
+    "ok": false,
+    "url": "https://micro-business-service.vercel.app/login",
+    "status": 401,
+    "body": "{\"error\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\"}"
+  },
+  {
+    "label": "NO-SHOPCODE",
+    "round": 2,
+    "ok": false,
+    "url": "https://micro-business-service.vercel.app/login",
+    "status": 401,
+    "body": "{\"error\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\"}"
+  },
+  {
+    "label": "NO-SHOPCODE",
+    "round": 3,
+    "ok": false,
+    "url": "https://micro-business-service.vercel.app/login",
+    "status": 401,
+    "body": "{\"error\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\"}"
+  }
+]

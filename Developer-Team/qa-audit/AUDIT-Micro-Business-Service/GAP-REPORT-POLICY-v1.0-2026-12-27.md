@@ -167,3 +167,9 @@
 - `git log -n 10 --oneline` (service repo) — HEAD `ea93d42`
 - อ่านโค้ด: `proxy.ts`, `lib/bridge-sync.ts`, `lib/core-link.ts`, `lib/license.ts`, `lib/auth/*`, `app/api/core-link/*`, `app/api/bridge-sync/retry/route.ts`, `app/staff/settings/page.tsx`, `prisma/schema.prisma`, migrations list
 - `pnpm typecheck` + `pnpm build` (service repo) — ดูผลในส่วนสรุปตอบกลับพี่ฆัง (รันหลังเขียนเอกสาร)
+
+## Follow-up: Local security remediation (2026-12-28)
+
+- `app/api/auth/logout/route.ts` no longer suppresses a failed `tokenVersion` update; the cookie is cleared only after revocation succeeds.
+- The `tokenVersion` checks already present in Service session/RBAC code contradict the Phase A statement that the field/check did not exist. `app/api/auth/me/route.ts` already uses `requireRole()` and was not changed.
+- Implementation is in the current worktree and remains uncommitted per the task's no-commit constraint. Post-change runtime replay/UAT remain pending; this addendum does not mark the task `[DONE]`.

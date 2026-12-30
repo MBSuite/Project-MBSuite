@@ -1,5 +1,14 @@
 # แผนแก้ DB-01 / DB-02 (Neon Production) + ผล Sync Schema Local Docker (D-09)
 
+> **สถานะปัจจุบัน — 2026-12-28 (ข้อมูลยืนยันจากพี่ฆัง; เนื้อหาแผนด้านล่างเก็บเป็น historical snapshot ไม่ได้แก้ทับ):**
+> - DB-01b และ DB-02: รัน revoke `authenticated` บน Neon Production แล้ว
+> - DB-01 owner transfer ของ 4 ตาราง FNB: ยัง pending เนื่องจากติด `SET ROLE`
+> - `token_version` ของ Retail/Service (`5a`/`5b`): เพิ่มแล้ว
+> - M-5: `DATABASE_URL` ของ `micro-business-admin` ยังขาด `sslmode=require`; `SHOP_RO_DATABASE_URL` พักไว้ก่อน
+> - Batch 2A–2C: ยังไม่ deploy บน Production
+>
+> หมายเหตุ: สถานะข้างต้นบันทึกตามการยืนยันของเจ้าของ ณ วันที่ระบุ ไม่ใช่การตรวจ Neon/Vercel ซ้ำในรอบแก้เอกสารนี้
+
 - วันที่: 2026-12-27
 - ผู้จัดทำ: MBA (AI)
 - สถานะ: **PLAN ONLY สำหรับ Neon Production (ยังไม่รันบน prod / ยังไม่ขอ TOTP)** | Work B ทำแล้วบน Local Docker | **DB-01b เพิ่มในแผนแล้ว (อนุมัติ 2026-12-27, ยังไม่รัน)**

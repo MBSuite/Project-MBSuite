@@ -1,0 +1,10 @@
+{
+  "stopped": true,
+  "results": [
+    {
+      "name": "login U18-RSUBBBX",
+      "ok": false,
+      "detail": "url=https://micro-business-service.vercel.app/login api=401 body={\"error\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\"}"
+    }
+  ]
+}

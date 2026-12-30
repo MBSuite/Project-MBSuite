@@ -180,3 +180,9 @@
 - **Push:** พี่ฆังแจ้งว่า push `a577037` (Hotel) และ `8ddb02b` (MBSuite root) แล้ว (เจ้าของดำเนินการเอง)
 - **Doc refresh (2026-12-26):** ปรับรายงานนี้ให้ตรงกับโค้ดล่าสุดถึง `434e5d2` (พบ commit ถัดมา: `fb79e09`, `29d9f4b`, `2a008e4`, `ab285c9`, `84b6892`, `434e5d2`) — เป็นการอัปเดตเอกสารเท่านั้น ไม่ได้ทดสอบ deployed/prod DB ใหม่ในรอบนี้
 - **ยังไม่ทำในรอบนี้:** migration / แตะ prod DB / ปิด `/register` / smoke test production หลัง deploy (เจ้าของจะทำต่อ)
+
+## Follow-up: Local security remediation (2026-12-28)
+
+- `app/api/auth/logout/route.ts` now verifies the signed cookie claims without depending on the DB-backed `getSession()` check, increments `tokenVersion`, and only clears the cookie after that update succeeds. A failed update is surfaced instead of returning logout success.
+- The initial review's concern about Hotel `app/api/auth/me/route.ts` was a code-vs-report drift: `getSession()` already checks the active user, tenant, and current `tokenVersion`. That route was not changed.
+- Implementation is in the current worktree and remains uncommitted per the task's no-commit constraint. Post-change runtime replay/UAT remain pending; this addendum does not mark the task `[DONE]`.

@@ -101,3 +101,9 @@
 
 ## รายงานสถานะ
 **Dev Complete (Docs-Only, รอพี่ฆังตรวจ)** — ไม่ใช่ "ผ่าน" งานฟีเจอร์/ความปลอดภัย เพราะเป็น Phase A เอกสารเท่านั้น และยังไม่ได้ UAT คลิกจริงตาม DoD ใหม่
+
+## Follow-up: Local security remediation (2026-12-28)
+
+- `app/api/auth/logout/route.ts` no longer suppresses a failed `tokenVersion` update; the cookie is cleared only after revocation succeeds.
+- `app/api/auth/me/route.ts` now uses `requireRole()` and returns no user for a revoked, inactive, or tenant-mismatched session. This supersedes the Phase A note that session revocation was absent for guarded API routes; the `/api/auth/me` bypass was independently reproduced during Local testing.
+- Implementation is in the current worktree and remains uncommitted per the task's no-commit constraint. Post-change runtime replay/UAT remain pending; this addendum does not mark the task `[DONE]`.

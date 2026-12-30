@@ -93,6 +93,7 @@ PY
 ประกอบด้วย system map, canonical sources, auth contract, license standard, database, guardrails, micro-admin, data dictionary, verification playbook
 
 > skill ตัวจริงอยู่ที่ `~/.config/opencode/skills/mbs-system-knowledge/` — **อัปเดต path เป็น `MBSuite/00-PRODUCTS` แล้ว 2026-12-09** (5 ไฟล์) ไม่เหลือการอ้าง `00-MAIN-WEB`
+> ⚠️ **นโยบายใหม่ (2026-12-25):** การซิงค์ production = **Franchise Push Sync** (สาขา Push ขึ้น Neon) · `sync-docker-from-neon.sh` เป็น **dev mirror เท่านั้น** ไม่ใช่ production sync. อ่าน `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/POLICY-MBA-OPS-SECURITY-v1.0.md` ก่อนตีความเอกสาร snapshot เก่า
 
 ---
 
