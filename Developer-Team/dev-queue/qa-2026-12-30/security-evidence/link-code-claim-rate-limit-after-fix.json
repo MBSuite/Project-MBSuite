@@ -1,0 +1,30 @@
+{
+  "scope": "Core/Suite local disposable harness",
+  "database": "127.0.0.1:54329/mbs_test",
+  "server": "http://127.0.0.1:3199",
+  "productionTouched": false,
+  "migrationTouched": false,
+  "fix": "Per-IP claim limit: 50 attempts per 60 seconds",
+  "test": "bridge link claim rejects burst attempts with 429",
+  "result": "PASS",
+  "steps": {
+    "burstRequests": 51,
+    "statusCounts": {
+      "400": 50,
+      "429": 1
+    },
+    "limitedErrorCode": "RATE_LIMITED",
+    "retryAfterPresent": true,
+    "xRateLimitHeadersPresent": true
+  },
+  "harnessResult": {
+    "tests": 20,
+    "pass": 18,
+    "fail": 2,
+    "item3TestPass": true,
+    "unrelatedFails": [
+      "Bridge metadata allowed_events list drift",
+      "Cross-company invoice edit returns 200 instead of expected 404"
+    ]
+  }
+}
