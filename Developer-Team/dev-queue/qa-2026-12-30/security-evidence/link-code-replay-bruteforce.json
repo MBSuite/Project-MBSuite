@@ -1,0 +1,73 @@
+{
+  "steps": [
+    {
+      "step": "setup",
+      "companyId": 19,
+      "userId": 19
+    },
+    {
+      "step": "login",
+      "status": 200,
+      "hasCookie": true
+    },
+    {
+      "step": "issue_code",
+      "status": 200,
+      "module": "retail",
+      "company_id": 19,
+      "hasCode": true,
+      "expires_at": "2026-12-30T08:40:19.472Z"
+    },
+    {
+      "step": "before_links",
+      "count": 0,
+      "rows": []
+    },
+    {
+      "step": "claim_first",
+      "status": 200,
+      "body": {
+        "success": true,
+        "company_id": 19,
+        "shop_code": "RZ9A9ZX",
+        "idempotent": false
+      }
+    },
+    {
+      "step": "claim_replay_same_code",
+      "status": 409,
+      "body": {
+        "success": false,
+        "error_code": "LINK_CODE_USED",
+        "error": "link code นี้ถูกใช้ไปแล้ว"
+      }
+    },
+    {
+      "step": "after_links",
+      "count": 1,
+      "rows": [
+        {
+          "id": 2,
+          "shop_code": "RZ9A9ZX",
+          "company_id": 19,
+          "status": "active",
+          "revoked_at": null
+        }
+      ]
+    },
+    {
+      "step": "code_row",
+      "used": true,
+      "used_at": "2026-12-30T08:25:19.504Z"
+    },
+    {
+      "step": "bruteforce_invalid_20",
+      "statusCounts": {
+        "400": 20
+      },
+      "sampleErrorCode": "LINK_CODE_INVALID",
+      "sampleError": "link code ไม่ถูกต้องหรือไม่พบ",
+      "leakedSensitive": 0
+    }
+  ]
+}
