@@ -117,3 +117,16 @@ Notes:
 - Protected read: **PASS sample for all 6 modules** (unauthenticated read endpoints return 401/{"user":null}); FNB orders table-scoped flow needs review note.
 - Upload weird file: **PASS for all 6 on unauth gate**; **PASS live-authenticated weird-file rejection for Hotel/Service/Rental/Pharmacy**; FNB/Retail code-verified.
 - "ครบถ้วนทุกโมดูล" for live probe + disposable DB: **partially complete**. DB tenant-isolation covered all 6. Live authenticated replay/upload-rejection covered 4/6 (Hotel/Service/Rental/Pharmacy) + partial for FNB/Retail due to running-instance DB mismatch; no prod/Neon touched.
+
+## 6) Human-click live evidence (FNB/Retail, running local instances 3001/3003)
+
+Date: 2026-12-30 (browser click, TESTER mode)
+
+| Module | Flow | Result (สิ่งที่เห็น) | Evidence |
+|---|---|---|---|
+| FNB (localhost:3001) | เปิดหน้า `/staff/dashboard` โดยไม่ล็อกอิน | ถูกพาไปหน้า login (`/login?next=%2Fstaff%2Fdashboard`) | `fnb-live-02-protected-redirect-to-login.png` |
+| FNB | กรอก login ผิดแล้วกดเข้าสู่ระบบ | เห็นข้อความไทย "อีเมลหรือรหัสผ่านไม่ถูกต้อง..." ไม่เห็น error code/technical leak | `fnb-live-03-wrong-login-filled.png`, `fnb-live-04-wrong-login-error.png` |
+| Retail (localhost:3003) | เปิดหน้า `/staff/dashboard` โดยไม่ล็อกอิน | ถูกพาไปหน้า login (`/login`) | `retail-live-01-protected-redirect-to-login.png` |
+| Retail | กรอก login ผิด (รวมรหัสร้าน) แล้วกดเข้าสู่ระบบ | เห็นข้อความไทย "อีเมลหรือรหัสผ่านไม่ถูกต้อง" ไม่เห็น error code/technical leak | `retail-live-02-wrong-login-error.png` |
+
+ข้อจำกัด: FNB/Retail instance ที่รันอยู่ (3001/3003) ชี้ DB คนละชุดกับ local docker 54336/54332 จึงยังไม่คลิกครบ flow login สำเร็จ → logout → replay cookie บน 2 โมดูลนี้ได้. หลักฐาน replay live ที่ครบอยู่ที่ Hotel/Service/Rental/Pharmacy + code inspection.
