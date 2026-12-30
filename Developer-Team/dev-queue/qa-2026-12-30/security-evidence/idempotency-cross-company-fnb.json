@@ -1,0 +1,57 @@
+{
+  "scope": "FNB local docker DB 127.0.0.1:54336/micro_fnb (live, no Neon/Prod)",
+  "test": "idempotency key cross-company collision (bridge outbox)",
+  "idempotencyKeyPattern": "fnb:order.paid:${orderId} (global unique, NOT namespaced by company/tenant)",
+  "steps": [
+    {
+      "step": "insert_company_A",
+      "row": {
+        "company_id": "PENTEST_A_*",
+        "order_id": "order-a-*",
+        "idempotency_key": "fnb:order.paid:shared-*",
+        "status": "awaiting_link",
+        "payload_marker": "A"
+      }
+    },
+    {
+      "step": "lookup_existing_for_B_same_key",
+      "found": "same row (company A)"
+    },
+    {
+      "step": "update_existing_with_B_payload_as_code_does",
+      "row": {
+        "company_id": "PENTEST_A_*",
+        "order_id": "order-a-*",
+        "status": "awaiting_link",
+        "payload_marker": "B",
+        "payload_company_id": 202,
+        "payload_order_id": "order-b-*"
+      },
+      "note": "payload overwritten to B's data but company_id/order_id columns remained A (cross-company payload contamination)"
+    },
+    {
+      "step": "count_rows_same_key",
+      "count": 1
+    },
+    {
+      "step": "company_B_own_key_sanity",
+      "result": "B can create its own row with its own key (ok)"
+    },
+    {
+      "step": "company_A_rows_for_orderA",
+      "count": 1,
+      "payload_marker": "B",
+      "note": "A's row now carries B's payload"
+    }
+  ],
+  "result": "FAIL",
+  "finding": "Idempotency key is globally unique and not namespaced by company/tenant. When a different company reuses the same key, existing code path updates payload/status but does not verify company ownership and does not keep payload isolated; this overwrites the existing outbox payload (cross-company contamination). Key should be namespaced by company/tenant/module or the code must reject company mismatch.",
+  "affectedPattern": [
+    "Micro-Business-FNB/lib/bridge-sync.ts (buildIdempotencyKey + existing-key update path)",
+    "Micro-Business-Retail/lib/bridge-sync.ts (same pattern)",
+    "Micro-Business-Service/lib/bridge-sync.ts (same pattern)",
+    "Micro-Business-Rental/lib/bridge-sync.ts (same pattern)",
+    "Micro-Business-Hotel/lib/bridge-sync.ts (same pattern)",
+    "Micro-Business-Pharmacy/lib/bridge-sync.ts (same pattern, by code inspection)"
+  ]
+}
