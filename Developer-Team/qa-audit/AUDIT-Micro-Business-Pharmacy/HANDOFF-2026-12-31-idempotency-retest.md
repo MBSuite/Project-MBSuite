@@ -2,7 +2,7 @@
 
 - วันที่: 2026-12-31
 - จาก: งานตรวจ/แก้แบบข้ามโมดูล (local)
-- สถานะ: **Dev Complete (code+typecheck) + DB-level retest simulation PASS / ยังไม่ใช่ full E2E runtime**
+- สถานะ: **Dev Complete (code+typecheck) + E2E runtime PASS (local Docker, real code path)**
 
 ## สิ่งที่แก้แล้ว (code)
 - ปิดช่องโหว่ idempotency cross-company บน bridge outbox: namespace key ด้วย tenant + fallback legacy key + reject เมื่อ `existing.companyId !== tenantId` (ไม่ overwrite payload ข้ามบริษัท)
@@ -11,9 +11,9 @@
 - Typecheck: `npx tsc --noEmit` PASS
 
 ## ผล retest (2026-12-31)
-- DB-level simulation บน local Docker (BEGIN/ROLLBACK): namespaced key ไม่ชนข้ามบริษัท (insert A+B สำเร็จ), legacy key mismatch ถูก guard โดยโค้ดใหม่
+- E2E runtime real code path (local Docker, dummy hub): namespaced key ไม่ชนข้ามบริษัท, legacy key mismatch reject, same-company retry idempotent (ดู evidence)
 - หลักฐาน: `EVIDENCE-2026-12-31-idempotency-cross-company.md` (ในโฟลเดอร์เดียวกัน)
-- คงเหลือ: ถ้าต้องปิดเต็ม ให้ทำ E2E runtime flow จริงของโมดูล + เก็บ log
+- คงเหลือ: ทดสอบผ่าน HTTP endpoint เต็ม/production-like flow หากต้องการหลักฐานระดับสูงขึ้น
 
 ## งานที่ Pharmacy ต้องทำต่อ (แยกโมดูล)
 1. Runtime retest รูปแบบเดียวกับ pentest เดิม (local Docker/disposable DB เท่านั้น): same idempotency key ข้ามบริษัทต้อง **ไม่** overwrite payload/row ของอีกบริษัท; same-company retry ต้องยัง idempotent

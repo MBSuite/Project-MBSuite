@@ -41,11 +41,11 @@
 - Suite: TOTP replay/race fix + harness retest PASS (`200:1/401:14`, replay 401) — local disposable DB
 - Suite: cross-company invoice edit 404 fix + harness PASS — local disposable DB
 - Suite: bridge metadata allowed_events drift แก้แล้ว (test sync กับ contract) + harness รวม **20/20 PASS** (local disposable DB, 2026-12-31)
-- 6 โมดูล outbox (FNB/Retail/Service/Rental/Hotel/Pharmacy): idempotency key namespace + company-mismatch reject แก้ในโค้ด + typecheck PASS + **DB-level retest simulation PASS** (local Docker, BEGIN/ROLLBACK; หลักฐานในโฟลเดอร์ audit แต่ละโมดูล) — ยังไม่ใช่ full E2E runtime
+- 6 โมดูล outbox (FNB/Retail/Service/Rental/Hotel/Pharmacy): idempotency key namespace + company-mismatch reject แก้ในโค้ด + typecheck PASS + **E2E runtime PASS** (local Docker, real code path, dummy hub; หลักฐานในโฟลเดอร์ audit แต่ละโมดูล) — ยังไม่ใช่ HTTP endpoint เต็ม/production flow
 - MBA: OWARP evidence L2 บางส่วน (A01/A07 matrix/results, A03 scan, A02/A08/A09/A10 partial, MCP content-type hardening, audit log evidence) ตาม `OWARP/HANDOFF-2026-12-31-OWASP-L2.md`
 
 ### ยังไม่ผ่าน/ยังค้าง (ห้าม claim L2)
-- Idempotency cross-company 6 โมดูล: ยังขาด **full E2E runtime flow** ต่อโมดูล (มีแต่ DB-level simulation + code evidence)
+- Idempotency cross-company 6 โมดูล: E2E runtime function-level PASS แล้ว แต่ยังขาด **HTTP endpoint เต็ม/production flow** ต่อโมดูล
 - Suite migration `user_totp_used_steps` ยังไม่ apply ใน env เป้าหมาย (ต้องรายงาน/อนุมัติ+TOTP) — REPORT อยู่ที่ `AUDIT-Micro-Business-Admin/REPORTS/REPORT-2026-12-31-suite-totp-used-steps-migration-request.md`
 - MBA L2 ค้าง: L2-3.1 deployed config checklist, L2-1.1 SAFE-PROD probes, L2-1.2 role matrix, L2-2.3 audit viewer leak review, fail-open audit log decision, production verification หลัง deploy
 - Production/Neon verification ส่วนใหญ่ยังไม่ทำ
@@ -81,7 +81,10 @@
 - ดู `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/HANDOFF-2026-12-31-module-dispatch-and-db-report-rule.md`
 - Suite DB migration request: `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS/REPORT-2026-12-31-suite-totp-used-steps-migration-request.md`
 
-## 7) คำจำกัดความสถานะ
+## 7) สถานะรอบล่าสุด
+- ดู `Developer-Team/qa-audit/OWASP-L2-STATUS-2026-12-31-items1-5.md`
+
+## 8) คำจำกัดความสถานะ
 
 - ✅ ผ่าน (มีหลักฐานครบตามเกณฑ์ข้อที่ระบุ)
 - 🔄 กำลังดำเนินการ/มีบางหลักฐาน
