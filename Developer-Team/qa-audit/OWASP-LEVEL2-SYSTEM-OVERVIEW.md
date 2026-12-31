@@ -47,7 +47,7 @@
 ### ยังไม่ผ่าน/ยังค้าง (ห้าม claim L2)
 - Idempotency cross-company 6 โมดูล: E2E runtime function-level PASS แล้ว แต่ยังขาด **HTTP endpoint เต็ม/production flow** ต่อโมดูล
 - Suite migration `user_totp_used_steps` ยังไม่ apply ใน env เป้าหมาย (ต้องรายงาน/อนุมัติ+TOTP) — REPORT อยู่ที่ `AUDIT-Micro-Business-Admin/REPORTS/REPORT-2026-12-31-suite-totp-used-steps-migration-request.md`
-- MBA L2 ค้าง: L2-3.1 deployed config checklist, L2-1.1 SAFE-PROD probes, L2-1.2 role matrix, L2-2.3 audit viewer leak review, fail-open audit log decision, production verification หลัง deploy
+- MBA L2 ค้าง: L2-3.1 deployed config checklist (มีหลักฐานเบื้องต้น 2026-12-31, ยังไม่ full sign-off), L2-1.1 SAFE-PROD probes, L2-1.2 role matrix, L2-2.3 audit viewer leak review, fail-open audit log decision, production verification หลัง deploy
 - Production/Neon verification ส่วนใหญ่ยังไม่ทำ
 - ทุกโมดูลยังไม่มี evidence pack ครบทุกหมวด A01-A10
 - MBSuite.Dev / Contracts ยังไม่ประเมิน L2 เต็ม
