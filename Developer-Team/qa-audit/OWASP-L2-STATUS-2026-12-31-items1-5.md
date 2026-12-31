@@ -21,10 +21,13 @@
 - Migration `user_totp_used_steps` apply แล้ว: local test DB และ env ที่พี่ฆังอนุมัติ (additive RC=0)
 - Prod/env เป้าหมาย: ยังไม่ได้รัน harness ยืนยันบน env นั้น (ต้องทำแบบ owner-controlled/safe)
 
-## 3) A01/A07 access matrix + tenant isolation (เบื้องต้น)
-- Suite: มี integration-security harness ครอบคลุม unauth 401, cross-company invoice/contact/edit no-disclosure, 2FA race/replay — PASS local
-- MBA: มี OWARP evidence ชุด A01/A07 (matrix/results/negative probes) ใน `AUDIT-Micro-Business-Admin/OWARP/` (local evidence ส่วนใหญ่)
-- FNB/Retail/Service/Rental/Hotel/Pharmacy: มี code/typecheck/build + idempotency E2E; ยังขาด access/auth matrix เต็ม (unauth/admin/tenant/CSRF/expired session) เชิง HTTP
+## 3) A01/A07 access matrix + tenant isolation (เบื้องต้น→smoke เพิ่ม)
+- Suite: integration-security harness ครอบคลุม unauth 401, cross-company invoice/contact/edit no-disclosure, 2FA race/replay — PASS local
+- MBA: มี OWARP evidence ชุด A01/A07 ใน `AUDIT-Micro-Business-Admin/OWARP/`
+- FNB/Retail/Service/Rental/Hotel/Pharmacy: เพิ่ม **unauth HTTP smoke matrix** (local Docker + next dev + curl) — endpoint หลักส่วนใหญ่คืน 401; ไม่มี endpoint ในชุดทดสอบที่คืนข้อมูลธุรกิจโดยไม่มี auth
+  - หลักฐาน: `AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
+  - ข้อสังเกต FNB: `GET /api/orders` ไม่มี tableId คืน 400 ก่อน auth (flow QR/table; ไม่พบ data leak แต่ควร review defense-in-depth)
+- ยังขาด: role matrix (admin/user), tenant isolation ข้าม company แบบมี session, CSRF, expired/invalidated session, rate limit, ครอบคลุมทุก endpoint
 
 ## 4) A03 dependency scan (`pnpm audit --prod`, สรุป)
 | โมดูล | info | low | moderate | high | critical |
