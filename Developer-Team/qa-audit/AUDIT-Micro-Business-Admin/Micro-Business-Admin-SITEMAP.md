@@ -2,7 +2,8 @@
 
 > ตรวจจริงด้วย browser (local dev server) ณ 2026-12-21 · MODE: TESTER → DEV(FIX) → TESTER-RETEST · หลักฐานภาพ: `screenshots/<route>.png` ในโฟลเดอร์เดียวกับไฟล์นี้ (ครบ 18/18) · ทุกแถวในตารางมีลิงก์ไปภาพของหน้านั้น
 > **ตรวจซ้ำ 2026-12-23 (รอบล่าสุด):** เปิด deployed `https://micro-business-admin.vercel.app` ด้วย browser จริง คลิกจริง/กรอกข้อมูลจริงทุกหน้า (public + admin หลัง login `superadmin@exa.example.test`) แล้วถ่ายภาพหลักฐานใหม่แทนชุดเดิมครบ 18 ไฟล์ใน `screenshots/` (ชื่อไฟล์คงเดิม ยกเว้น license detail เปลี่ยนจาก ID 2 → ID 1 ตามข้อมูลจริงใน DB)
-> โปรเจกต์: `00-PRODUCTS/Micro-Business-Admin` (Next.js 16 App Router) · URL: `http://localhost:3105` · บัญชีที่ใช้: MBSuite Core test account (superadmin)
+> โปรเจกต์/โค้ดที่เชื่อมโยง: `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` (Next.js 16 App Router) · โฟลเดอร์ audit นี้อยู่ในขอบเขตงานเดียวกัน · URL รอบ snapshot local: `http://localhost:3105` (เป็นพอร์ตที่ตั้งเองของรอบตรวจ 2026-12-21 ไม่ใช่ default — `npm run dev` ปกติเปิด `http://localhost:3000` ตาม `package.json`/`README.md`) · บัญชีที่ใช้: MBSuite Core test account (superadmin)
+> อัปเดตเอกสารล่าสุด 2026-12-30 (รอบ 2): ตรวจซ้ำแบบอ่านโค้ด `401b2e6` + SELECT Neon read-only + `/api/health`/API probe แบบไม่มี credential (ไม่ใช่การคลิก UI หรือ UAT ใหม่) — เนื้อหาตารางหน้า/UX ด้านล่างเป็น **snapshot 2026-12-23** ส่วนประเด็น security/จำนวน API route/2FA/พอร์ตที่เปลี่ยนไปได้เติมหมายเหตุ 2026-12-30 กำกับไว้แล้ว อย่าอ่านตัวเลข snapshot เดิมเป็นข้อมูลวันนี้
 
 ## สรุป
 
@@ -11,7 +12,7 @@
 - ✅ ใช้งานได้ปกติ 17 · ↪ 1 หน้า redirect ตามดีไซน์ (`/login` → `/`) · ℹ️ `/admin/licenses/2` = not-found (ข้อมูลปัจจุบันมีแค่ ID 1)
 - ✅ ปัญหาเดิม MBA-21-01..06 ไม่พบซ้ำในรอบนี้; 🟠 คงค้างนโยบายช่องทางติดต่อ `/help` (อีเมลอย่างเดียว ยังไม่ครบฟอร์ม+Discord ตามนโยบาย)
 - UX/UI Acceptance (WCAG 2.2 AA · Nielsen · design): **ผ่าน** — ไม่มี S1/S2 ค้าง, E เฉลี่ย 3.5/5 · mobile 360/768 ตรวจโดย QA บน deployed (ยังไม่มีภาพหลักฐาน) · automated a11y scan ยังไม่ได้ตรวจ (ดูหัวข้อ 10)
-- Security review (source review): ไม่พบ Critical/High · **อัปเดต 2026-12-23:** แก้แล้ว token compare + login rate limit (DB) · ยังเปิด JWT revoke, CSP unsafe-inline, proxy rate limit, slug `permissions/me`, revoke audit นอก transaction (ดูหัวข้อ 11 + รายงานฉบับเต็ม)
+- Security review (source review): ไม่พบ Critical/High (ขอบเขตรีวิว 2026-12-21) · **อัปเดต 2026-12-23 (snapshot):** แก้แล้ว token compare + login rate limit (DB) · **อัปเดต 2026-12-30 (รอบ 2 ตรวจจากโค้ด `401b2e6` + `/api/health` + probe ไม่ใช่คลิก UI):** JWT revoke ทำบางส่วนแล้ว (`d1a879b` ใช้ `password_changed_at` กัน API `/api/admin/*`+`/api/mcp` แต่ `proxy.ts` และ `PUT users/[id]` ยังไม่ครอบคลุม) · มี API route เพิ่ม `security/step-up` และ `security/enroll` (20 ไฟล์) และ step-up guard บน issue/renew/revoke เมื่อเปิด TOTP (ตอนนี้ `0/60` ยังไม่มีบัญชีเปิด) · **Drift ใหม่:** `/api/license/verify` บน deployed ตอบ 401 เสมอเพราะไม่ได้ตั้ง `MBS_LICENSE_VERIFY_TOKEN` บน Vercel (`verifyTokenConfigured:false`) · ยังเปิด CSP `unsafe-inline`, proxy rate limit in-memory, slug `permissions/me`, revoke event นอก transaction (ดูหัวข้อ 11 + รายงานฉบับเต็ม)
 - ล็อกอิน/ข้อมูล 2026-12-21: `admin@mbsuite.app` ✅ · `superadmin@exa.example.test` (U01) ✅ · companies 1 · users 2 · shops 2 · active license 1 (ดูหัวข้อ 12)
 
 ## Findings (พบจริงวันนี้)

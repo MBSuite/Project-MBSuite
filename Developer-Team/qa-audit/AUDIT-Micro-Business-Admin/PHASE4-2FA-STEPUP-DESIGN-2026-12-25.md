@@ -1,44 +1,58 @@
 # Phase 4 Design — 2FA Step-up สำหรับ License Actions ใน MBA (2026-12-25)
 
-> สถานะ: **ปิด (design + โค้ดใน repo + deploy production) — 2026-12-25** / ⏳ คงค้าง: enroll U01 + ทดสอบบน deployed
-> - เจ้าของอนุมัติให้ทำต่อ 2026-12-25 · เลือกแบบ A (step-up verify ใน MBA) อายุ 5 นาที เฉพาะ license actions
-> - บังคับเฉพาะบัญชีที่ enroll TOTP แล้ว (transition เพื่อไม่ล็อกตัวเอง) — หลัง enroll superadmin ครบค่อยขยาย
-> - **โค้ดมีจริงใน repo และ deploy production แล้ว** (2026-12-25, `micro-business-admin` dpl_EnqvZzbpowu47JMym7LLbXQJ88SN) แต่ยังไม่ถือว่าบังคับจริงจน enroll U01 + ทดสอบบน deployed
-> อ้างอิง: `POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 2 · `GAP-REPORT-POLICY-v1.0-2026-12-25.md` ข้อ 4.1 · แผน `POLICY-IMPROVEMENT-PLAN.md` ข้อ 4.1
+> สถานะ: **ปลด `PROCESS` โดยพี่ฆัง (ยืนยัน 2026-12-31) — พร้อมข้อคงค้างที่ต้องติดตาม** (Google step-up แทน TOTP step-up บน license actions ตามคำสั่งเจ้าของ; ห้ามเขียนเกินหลักฐาน)
+> **อัปเดต 2026-12-30 (implement รอบหลังคำอนุมัติ P1+P2):** พี่ฆังยืนยันให้ใช้ **เมล์จริง + ล็อกอินผ่าน Google** และให้ **Google login/re-auth แทน TOTP step-up เดิม** สำหรับ license actions (issue/renew/revoke) — โค้ด MBA implement แล้ว: Google OAuth (`/api/auth/google*`), JWT `authMethod/googleAuthAt`, `requireGoogleStepUp` (10 นาที) บน issue/renew/revoke, UI ปุ่ม Google + dialog ยืนยัน Google · local UAT ผ่านบางส่วน (Google login จริง, renew end-to-end, Telegram test alert, recovery เมื่อ step-up หมดอายุ) · password login ยังเปิดชั่วคราว, TOTP route/legacy guard ยังอยู่ในโค้ด (ไม่ได้ลบ)
+> **อัปเดต 2026-12-31 (ต่อเนื่องจาก handoff + คำสั่งพี่ฆัง):** โค้ดถูก commit local แล้วที่ MBA repo `503f9a7` (`feat(mba): add Google login/step-up, Telegram alerts, system console`, base ก่อนหน้า `401b2e6`) — **ยังไม่ push/deploy โดย AI** · 4ก ได้รับอนุมัติและ implement เพิ่ม: `lib/audit-log.ts` เขียน `mba_audit_log` แบบ best-effort/non-blocking/redact สำหรับ `google.login.success/failed` และ `alert.test` · local UAT เพิ่ม: admin role console เห็นภาพรวมแต่ test alert ถูกจำกัด (403/superadminOnly) ถูกต้อง, issue (#44) + revoke (#44) ผ่าน Google step-up ใน local (หลักฐานตาม handoff) · **พี่ฆังยืนยันปลด `PROCESS` (2026-12-31)** หลัง UAT deployed จริง: Google login/callback E2E, issue+revoke end-to-end ด้วย Google step-up, admin console guard, และ audit log (`google.login.success`/`ISSUE`/`REVOKE`) มีหลักฐาน (`PLANS/2026-12-30-google-console-handoff.md` + `screenshots/2026-12-30-google-console/16-32`) · **ข้อคงค้างที่ไม่บล็อกการปลด (ต้องติดตาม):** responsive/keyboard ครบทุก breakpoint ยังไม่ตรวจอัตโนมัติเต็มชุด, สถานะ Telegram บน Console deployed recheck 2026-12-31 แสดง “ตั้งค่าแล้ว” (screenshot 32), password login ยังเปิดชั่วคราวตามคำตัดสิน, TOTP legacy ยังอยู่ในโค้ด, 4ก app-side `mba_audit_log` coverage ยัง partial — ห้ามเขียนเกินหลักฐานนี้
+> **บริบทเดิม (2026-12-25):** design แบบ A (step-up verify ใน MBA) อายุ 5 นาที เฉพาะ license actions สำหรับ TOTP; โค้ด TOTP/guard เดิมมีใน repo/deployed แต่ไม่บังคับจริง (0/60 enroll) และมี cross-app `v1:` mismatch — ทิศเจ้าของรอบนี้เปลี่ยนไปใช้ Google step-up แทนสำหรับ license actions
+> ขอบเขตโค้ด: `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` (base commit `503f9a7` บน repo MBA; อาจมี working tree ต่อเนื่องหลัง commit)
+> อ้างอิง: `POLICY-MBA-OPS-SECURITY-v1.0.md` ข้อ 2 · `GAP-REPORT-POLICY-v1.0-2026-12-25.md` §2 ข้อ 2 / §4 ข้อ 2 · แผน `POLICY-IMPROVEMENT-PLAN.md` ข้อ 4.1/5.1 · แผน/แฮนด์ออฟ `PLANS/2026-12-30-2fa-process-alerting-system-console-plan.md`, `PLANS/2026-12-30-google-console-handoff.md`
 
-## สถานะปัจจุบัน (ตรวจโค้ดจริง ณ 2026-12-25)
-- คอลัมน์ `users.totp_enabled / totp_secret / totp_verified_at` มีอยู่แล้ว แต่ **ยังไม่มีบัญชีใดเปิดใช้ (0/55 ตอนตรวจรอบก่อน)**
-- โค้ดเดิมเคยปฏิเสธบัญชีที่เปิด TOTP ให้ไป login ผ่าน Core — แบบ A เปลี่ยนเป็น step-up ใน MBA เองตามที่อนุมัติ
-- การออก license ปัจจุบันป้องกันด้วย permission (`licenses.issue` ฯลฯ) + `confirmed_by_human` + (เมื่อ enroll แล้ว) step-up TOTP
+## สถานะปัจจุบัน (ตรวจโค้ดจริง + SELECT Neon read-only ซ้ำ ณ 2026-12-30; snapshot รอบแรก 2026-12-25)
+- คอลัมน์ `users.totp_enabled / totp_secret / totp_verified_at` มีอยู่แล้วใน `public.users` (ตารางเดียวกับที่ Core ใช้) — SELECT Neon 2026-12-30: **เปิด TOTP 0/60 บัญชี และ `totp_secret IS NOT NULL` จำนวน 0 แถว** (ตัวเลข `0/55` ในฉบับเดิมเป็นค่า ณ 2026-12-25 ก่อนมีการเพิ่ม users; U01 `superadmin@exa.example.test` ก็ `totp_enabled=false`)
+- โค้ดเดิมเคยปฏิเสธบัญชีที่เปิด TOTP ให้ไป login ผ่าน Core — โค้ดปัจจุบัน (`app/api/auth/login/route.ts:89`, `lib/api-auth.ts:80`) **อนุญาต**ให้บัญชีที่เปิด TOTP login เข้า MBA ได้แล้ว (ไม่มีขั้นตอนถาม TOTP ตอน login ของ MBA) และบังคับ step-up เฉพาะ license actions · **Drift ข้อความบนจอ:** หน้า login `app/page.tsx:116` ยังแสดงข้อความ "บัญชีที่เปิด 2FA ต้องเข้าสู่ระบบผ่าน Core" ซึ่งขัดกับพฤติกรรม backend ปัจจุบัน
+- การออก/ต่ออายุ/ระงับ license ปัจจุบันป้องกันด้วย permission (`licenses.issue` / `licenses.renew` / `licenses.revoke`) + `confirmed_by_human` + `requireStepUpIfEnrolled` (ข้าม guard ถ้า `totpEnabled=false`)
 
-## หลักฐานโค้ดที่ implement แล้ว (repo `00-PRODUCTS/Micro-Business-Admin`)
-- `app/api/admin/security/step-up/route.ts` — verify TOTP step-up
-- `app/api/admin/security/enroll/route.ts` — enroll TOTP
-- Guard step-up ใน: `app/api/admin/licenses/route.ts`, `app/api/admin/licenses/[id]/renew/route.ts`, `app/api/admin/licenses/[id]/revoke/route.ts`
-- UI step-up: `app/admin/licenses/issue/page.tsx`
-- Auth/JWT support: `lib/api-auth.ts`, `lib/jwt.ts`
+## หลักฐานโค้ดที่ implement แล้ว (repo `00-PRODUCTS/Micro-Business-Admin` @ `401b2e6`)
+- `app/api/admin/security/step-up/route.ts` — `POST`, guard `licenses.read`, body `code` 6–10 ตัวอักษร (แต่ `verifyTotp` รับเฉพาะตัวเลข 6 หลัก), rate limit ตาราง `login_rate_limits` key `stepup:<userId>` 5 ครั้ง/10 นาที (**fail-open** `catch { return false }`), 429 `'ลองยืนยันบ่อยเกินไป กรุณารอสักครู่'`, ไม่มี secret → 400 `TOTP_NOT_ENROLLED`, รหัสผิด → 401 `STEPUP_INVALID`, กัน replay ด้วย `stepup_step`/`stepup_exp` ใน JWT (`STEPUP_REPLAY`)
+- `app/api/admin/security/enroll/route.ts` — `POST`, guard `licenses.issue`, `action: 'begin'|'confirm'` · `begin` เมื่อเปิด TOTP แล้ว → 409 `TOTP_ALREADY_ENABLED` เก็บ secret **base32 plaintext** ลง `users.totp_secret` (`totp_verified_at = NULL`) แล้วคืน `{ secret, otpauth_uri }` (ยกเว้นโดยตั้งใจสำหรับ enroll ครั้งเดียว — ดูหมายเหตุข้อ "ไม่คืน secret" ด้านล่าง) · `confirm` ตรวจ TOTP แล้วตั้ง `totp_enabled=TRUE, totp_verified_at=NOW()` · **ยังไม่มี UI ใดใน MBA เรียก endpoint นี้** (grep `*.tsx` ไม่พบ caller)
+- Guard step-up (`requireStepUpIfEnrolled`) ใน: `app/api/admin/licenses/route.ts` (POST, L129), `app/api/admin/licenses/[id]/renew/route.ts` (PUT, L12), `app/api/admin/licenses/[id]/revoke/route.ts` (DELETE, L12) — **ไม่มี**ใน `/api/license/verify` หรือ `/api/admin/licenses/[id]/verify` (การ verify อ่านอย่างเดียวไม่ได้อยู่ในขอบเขต step-up)
+- UI step-up (มีช่องกรอก TOTP แล้ว 2 จุด): `app/admin/licenses/issue/page.tsx` (issue) และ `components/license/LicenseActionDialog.tsx` (ใช้ร่วมกันใน renew/revoke) · ทั้งคู่เรียก `/api/admin/security/step-up` **เฉพาะเมื่อกรอก `totpCode` ไม่ว่าง** · **Drift UX Copy:** ถ้า server ตอบ 403 `STEPUP_REQUIRED` (กรณีเปิด TOTP แต่ลืมกรอก) จะถูก `humanizeLicenseError` (`lib/license-display.ts:65-66`) แปลผิดเป็น "สิทธิ์ไม่เพียงพอ (403) — เฉพาะบทบาทที่มีสิทธิ์ด้าน license จึงยืนยันได้" และข้อความใน `humanizeLicenseError` ยังมีศัพท์/รหัสเทคนิคหลุด (`401`, `403`, `400`, `503`, `LICENSE_SALT`, `MBS_CORE_URL / MBS_ADMIN_LICENSE_TOKEN`); ใน `LicenseActionDialog.tsx:205-212` ยังมี `<label>` ซ้อน `<label>` (checkbox ยืนยันอยู่ใน label ของช่อง TOTP)
+- Auth/JWT support: `lib/api-auth.ts` (`requireStepUpIfEnrolled` L97–111), `lib/jwt.ts` (serialize `stepupExp`→`stepup_exp`, `stepupStep`→`stepup_step` ใน JWT payload), `lib/session.ts` (`getSessionClaims` map กลับเป็น `stepupExp`/`stepupStep`) — **claim ใน JWT ชื่อ `stepup_exp` และ `stepup_step` ไม่ใช่ `stepup_expires_at`** (`stepup_expires_at` เป็นเพียง field ใน JSON response ของ step-up)
 
 ## เป้าหมาย (ที่ design กำหนด)
 บังคับยืนยันตัวตนชั้นที่ 2 (TOTP 6 หลัก) **เฉพาะ action สำคัญ**: ออก / ต่ออายุ / ระงับ license (POST licenses, renew, revoke) — ไม่บังคับทุกหน้า เพื่อไม่ขัด flow งานประจำ
 
 ## แบบที่เลือก (อนุมัติแล้ว) — แบบ A: Step-up verify ใน MBA เอง
 - เพิ่ม endpoint `POST /api/admin/security/step-up`: ตรวจรหัส TOTP-6 หลักเทียบ `totp_secret` ของผู้ใช้ปัจจุบัน (RFC 6238, ±1 window, กัน replay/rate limit)
+  - *เทียบโค้ดจริง 2026-12-30:* ทำตามนี้ในระดับ algorithm แต่ rate limit เป็น DB `login_rate_limits` แบบ **fail-open** (DB ล่ม = ไม่จำกัด) และ **ไม่รองรับ recovery code** (`verifyTotp` รับเฉพาะ `/^\d{6}$/`)
 - สำเร็จ → ฝัง claim `stepup_expires_at` ใน session (อายุ 5 นาที) และเขียน audit
+  - *เทียบโค้ดจริง 2026-12-30:* ฝัง claim ชื่อ **`stepup_exp` และ `stepup_step`** (ไม่ใช่ `stepup_expires_at`; อายุคุกกี้ session ยัง 1 วันตาม `SESSION_MAX_AGE` แต่ `requireStepUpIfEnrolled` เช็ก `stepupExp` 5 นาที) · **ไม่ได้เขียน audit ลง DB** (ไม่มี `INSERT` ลง `mba_audit_log` หรือตาราง audit ใด มีเฉพาะ `console.error` ตอน exception) → ข้อความ "เขียน audit" และเกณฑ์ปิดงานข้อ "มี audit" ด้านล่าง **ยังไม่เป็นความจริงในโค้ด**
 - Guard ของ license mutations: ถ้าไม่มี step-up ที่ยังไม่หมดอายุ → 403 `STEPUP_REQUIRED` (UI เด้งช่องกรอก 6 หลักก่อนกดยืนยัน)
+  - *เทียบโค้ดจริง 2026-12-30:* backend ตอบ 403 `STEPUP_REQUIRED` ตรงตามดีไซน์เมื่อ `totpEnabled=true` และไม่มี `stepupExp` · UI มีช่องกรอก TOTP แสดงตลอดบน issue และ `LicenseActionDialog` (ไม่ได้เด้งเฉพาะตอน 403) และเมื่อโดน 403 `STEPUP_REQUIRED` ข้อความที่แสดงผิดเป็น "สิทธิ์ไม่เพียงพอ (403)" (ดูหมายเหตุ UX Copy ด้านบน)
 - จุดแข็ง: ไม่ต้องเชื่อ session ของระบบอื่น, ใช้ตาราง users เดิมร่วมกับ Core ได้เลย
+  - *ข้อเท็จจริงสำคัญ (Drift ระหว่าง Core กับ MBA — พบจากโค้ด 2026-12-30):* แม้ใช้ตาราง `users` เดียวกัน แต่ **รูปแบบ `totp_secret` ไม่เข้ากันในทิศ Core → MBA**
+    - Core (`Micro-Business-Suite` `lib/two-factor.ts`, `/api/auth/2fa/setup` + `/enable`) **เข้ารหัส AES-256-GCM** เป็นรูปแบบ `v1:<iv>:<tag>:<ct>` ด้วย key จาก `MBS_2FA_ENCRYPTION_KEY || GOOGLE_TOKEN_ENCRYPTION_KEY || NEXTAUTH_SECRET || AUTH_SECRET` และมี UI enroll จริง (`components/TwoFactorSettings.tsx`) บน Core
+    - MBA (`lib/totp.ts` `verifyTotp`) ทำ `base32Decode(secret)` **ตรง ๆ ไม่มี `decryptSecret`** → เมื่อเจอ string ขึ้นต้น `v1:` (มีตัวอักษร `'1'` ซึ่งไม่ใช่ base32) จะ throw/catch แล้วคืน `null` = **รหัส TOTP ที่ถูกต้องจาก authenticator ก็ไม่ผ่าน MBA step-up 100%**
+    - ในทิศกลับกัน (MBA → Core): Core `decryptSecret` มี fallback `if (!payload.startsWith("v1:")) return payload` จึงอ่าน plaintext secret ของ MBA ได้ และ Core `verify-login` มีทั้งทางเลือกรหัส TOTP และ `recoveryCode` (ตาราง `user_recovery_codes` — ตารางนี้ **Core ใช้** ใน `/api/auth/2fa/{setup,enable,disable,verify-login}` ส่วน MBA ไม่มีโค้ดใดอ้างถึง)
+    - ปัจจุบันยังไม่เกิดผลกระทบกับผู้ใช้จริงเพราะ SELECT 2026-12-30 พบ `totp_secret IS NOT NULL` = **0 แถว** และ `totp_enabled=true` = **0/60** — แต่หาก U01 ไป enroll ผ่าน UI 2FA ของ Core (ซึ่งเป็นทางเดียวที่มี UI วันนี้) **จะใช้ step-up ใน MBA ไม่ได้และมีความเสี่ยงล็อก license actions** (แก้ได้ทางเดียวคือ code fix ให้ MBA ใช้ `decryptSecret` ร่วมกันหรือทำ secret encryption ให้เข้ากัน + ต้องมี break-glass ระดับ DB ที่ต้องขออนุมัติ/TOTP) — ต้องแก้ก่อน enroll U01 จริง
 - จุดระวัง: ห้ามคืน `totp_secret` ใน API response เด็ดขาด; audit ทุกครั้งที่ใช้
+  - *เทียบโค้ดจริง 2026-12-30:* ไม่พบการคืน `totp_secret` ที่ใช้งานอยู่ใน response อื่น (`toUser` คืนแค่ `totp_enabled`) — **ข้อยกเว้นโดยตั้งใจ:** `POST /api/admin/security/enroll` `begin` คืน `data.secret` (plaintext base32) และ `otpauth_uri` 1 ครั้งเพื่อส่งมอบให้ authenticator และเก็บลง DB เป็น **plaintext ไม่เข้ารหัส AES-256-GCM** ขัดข้อ "เข้ารหัส AES-256-GCM" ในนโยบายแม่ข้อ 2 · ส่วน "audit ทุกครั้งที่ใช้" ยังไม่มีในโค้ด
 
-## แผน enroll (ตามที่ออกแบบ)
+## แผน enroll (ตามที่ออกแบบ — เทียบสถานะจริง 2026-12-30)
 1. เปิดใช้เฉพาะ superadmin ก่อน (U01) — บังคับ enroll ภายในเวลาที่กำหนด ไม่งั้น action license ใช้ไม่ได้ (สำหรับบัญชีที่เข้าเงื่อนไขบังคับ)
+   - *สถานะจริง:* ยังไม่ enroll (`0/60`) และในโค้ด **ไม่มีการบังคับ enroll ภายในเวลา** (`requireStepUpIfEnrolled` ข้ามบัญชีที่ `totp_enabled=false` ตลอดไปจนกว่าจะเปิดเอง) · UI enroll ใน MBA ยังไม่มี (มีแต่ API) · UI 2FA ที่มีอยู่จริงอยู่ฝั่ง Core (`components/TwoFactorSettings.tsx` → `/api/auth/2fa/*`) ซึ่งมีปัญหา secret `v1:` เข้ารหัสตามที่ระบุข้างต้น
 2. มี recovery codes (ใช้ครั้งเดียว, เก็บแบบ hash) สำหรับมือถือหาย
+   - *สถานะจริง:* มีเฉพาะในฝั่ง **Core** (`user_recovery_codes` เก็บ `code_hash` — SELECT 2026-12-30 ตารางมี 0 แถว) · **ฝั่ง MBA ยังไม่มีการสร้าง/แสดง/ใช้ recovery code ใน flow ของ MBA เลย** (ไม่มีใน `enroll`, ไม่มีใน `step-up`, ไม่มี UI) — ข้อนี้จึงยังไม่ปิดใน scope MBA
 3. Break-glass: เจ้าของใช้ TOTP ส่วนกลางของ agent/DB (`verify.sh`) เป็นช่องทางฉุกเฉินนอกแอป — ห้ามมี backdoor ในโค้ด
+   - *สถานะจริง:* ไม่มี backdoor ในโค้ด MBA (ตรงดีไซน์) · การกู้คืนเมื่อ `totp_enabled=true` แล้วใช้รหัสไม่ได้ใน MBA ต้องพึ่งกระบวนการ DB ของเจ้าของ (ต้องอนุมัติ + TOTP) ไม่ใช่ recovery code ในแอป
 4. Dual control คนที่ 2: เป็นกระบวนการอนุมัติก่อน (ยังไม่ใช่ฟีเจอร์โค้ด) → ติดตามต่อในแผนข้อ 4.2
+   - *สถานะจริง:* ยังไม่ทำ (`POLICY-IMPROVEMENT-PLAN.md` ข้อ 4.2 `⏳ ยังไม่ทำ`)
 
 ## เกณฑ์ปิดงาน (สถานะ)
 - [x] Design อนุมัติ (แบบ A, อายุ 5 นาที, บังคับเฉพาะบัญชีที่ enroll) — 2026-12-25
 - [x] โค้ด step-up/enroll/guard/UI มีใน repo แล้ว — 2026-12-25 (หลักฐาน: ไฟล์ route/lib ข้างต้น)
 - [x] Deploy ขึ้น Vercel แล้ว — 2026-12-25 ผ่าน Vercel CLI (พี่ฆังสั่ง+TOTP) โปรเจกต์ `micro-business-admin` production READY: https://micro-business-admin.vercel.app (dpl_EnqvZzbpowu47JMym7LLbXQJ88SN)
-- [ ] Enroll U01 บน deployed จริง (เจ้าของสแกน secret เข้า authenticator)
+- [ ] Enroll TOTP ของบัญชีผู้ดูแล (เดิมระบุ U01 บน deployed) — **⏸️ `PROCESS` / ปรับเป้าหมายตามคำตอบพี่ฆัง 2026-12-30 ข้อ 1:** พี่ฆังเลือกปิดประเด็นด้วย **เมล์จริง + ล็อกอินผ่าน Google** ไม่ใช่การ enroll U01 (`superadmin@exa.example.test` เป็นโดเมน `.test` ไม่ใช่เมล์จริง) — งด enroll U01 ต่อไป · การ enroll TOTP ในขั้นตอนนี้จะทำเฉพาะเมื่อพี่ฆังตัดสินใจว่า **ยังใช้ TOTP step-up สำหรับ license action ควบคู่กับ Google login** และเลือกบัญชีเมล์จริงที่จะ enroll แล้วเท่านั้น (และต้องปิด cross-app `totp_secret` `v1:` blocker ก่อน) · หากพี่ฆังเลือกให้ Google login / Google re-auth แทน TOTP step-up รายการนี้ต้องปรับสถานะยกเลิกพร้อมอัปเดตนโยบาย 4.1 ในคราวเดียวกัน
 - [ ] ทดสอบบน deployed: ไม่มี step-up → 403; มี step-up ถูกต้อง → ทำได้ + มี audit; รหัสผิด/หมดอายุ/replay → ถูกปฏิเสธ + rate limit
 - [ ] ยืนยันไม่กระทบการอ่าน/หน้า dashboard และ flow license verify เดิมของ Core
 
@@ -46,3 +60,5 @@
 1. เลือกแบบ A (step-up verify ใน MBA) ✅
 2. อายุ step-up session: 5 นาที ✅
 3. เริ่มกับบัญชีที่ enroll แล้วก่อน (superadmin เป็นกลุ่มแรก) ✅
+
+> **Correction 2026-12-31 (โค้ดจริง):** license issue/renew/revoke ใช้ `requireTotpStepUp` (commit `d7b971f`) ส่วน console test alert ใช้ `requireGoogleStepUp`; Google login OIDC ยังใช้งาน. ข้อความก่อนหน้าที่ระบุ Google step-up เป็น guard หลักของ license actions เป็นสถานะรอบ `503f9a7` ไม่ใช่สถานะโค้ดล่าสุด.

@@ -5,6 +5,8 @@
 > Do not use this historical report to identify the current Production database.
 
 > **อัปเดต 2026-12-25 (DEV+retest ปิดงาน):** Contacts new redirect, edit redirect, delete ใช้งานได้บน deployed; Promotions create แสดง notice+รายการบน deployed; Branches 409 แสดง error ชัดเจนบน deployed. ไม่มีค้างในรายการนี้. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
+>
+> **อัปเดต 2026-12-31 (ตรวจ drift โค้ด vs เอกสาร + แก้โค้ด):** ตรวจซ้ำ code จริงที่ `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` (git log ล่าสุด `55abc46`) — พบรันไทม์ DDL drift ใน `app/api/intl-sync/push/route.ts` (CREATE TABLE IF NOT EXISTS 3 จุด) และแก้แล้วโดยย้ายไป `migrations/add_intl_sync_tables.sql` + ลงทะเบียน bootstrap + route ใช้ read-only schema check (503 เมื่อขาด). ยังไม่ commit/push/ยังไม่รัน migration บน DB. Typecheck ผ่าน, `tests/intl-sync-gateway-auth.test.ts` 2/2 ผ่าน. Route pages (`page.tsx`) = 80 ไฟล์ ตรงกับ `Core-SITEMAP.md`.
 
 **วันที่ตรวจซ้ำ/แก้ไข:** 2026-10-23
 **วิธีตรวจ:** อ่านไฟล์จริงใน repository + `git diff` (ไม่เชื่อรายงาน `docs/AUDIT.md` เพียงอย่างเดียว) แล้วรัน typecheck/test
@@ -17,7 +19,7 @@
 | ID | รายการ | ตรวจซ้ำแล้ว | แก้ไขแล้ว | หมายเหตุ |
 |---|---|---|---|---|
 | AUD-01 | Footer ไม่มีข้อความ/ลิงก์ Microtronic | ✅ ยืนยันว่ายังไม่แก้ | ✅ แก้แล้ว 7 ไฟล์ | LandingPage มีทั้งข้อความและลิงก์ |
-| AUD-02 | Runtime code ทำ schema changes | ✅ ยืนยันครบ 5 จุด | ✅ แก้ครบ 5 จุด + 6 จุดนอกขอบเขต (รอบ 2) | ไม่เหลือ DDL ใน `app/` และ `lib/` แล้ว |
+| AUD-02 | Runtime code ทำ schema changes | ✅ ยืนยันครบ 5 จุด | ✅ แก้ครบ 5 จุด + 6 จุดนอกขอบเขต (รอบ 2) + แก้ drift intl-sync 2026-12-31 | เดิมไม่เหลือ DDL ในจุด AUD-02; ตรวจซ้ำ 2026-12-31 พบ drift ใน `app/api/intl-sync/push/route.ts` แล้วแก้โค้ดแล้ว (ย้ายไป migration + read-only schema check). ยังไม่ commit/ยังไม่รัน migration บน DB (ดูข้อ 112) |
 | AUD-03 | Migration เปลี่ยนชนิดคอลัมน์ใน bootstrap runner | ✅ ยืนยัน | ✅ แก้แล้ว | ถอดออกจาก runner + เพิ่มสคริปต์ตรวจแบบอ่านอย่างเดียว |
 | AUD-04 | เอกสารบทบาทไม่ตรงกัน | ✅ ยืนยัน | ✅ แก้แล้ว | `CORE_RULES.md` ตรงกับ `docs/RBAC_STANDARD.md` |
 
@@ -109,7 +111,7 @@
 
 - `app/register/page.tsx` — เปลี่ยนข้อความปุ่มจาก "ซ่อมแซม/แก้ตารางใน Neon" เป็น "ตรวจสอบโครงสร้างตาราง users" พร้อมข้อความผลลัพธ์ที่ตรงกับสิ่งที่ทำจริง
 
-**ยืนยัน (ผลตรวจ 2026-10-23):** `grep -rn "CREATE TABLE|ALTER TABLE|ADD COLUMN" app lib --include=*.ts --include=*.tsx` → ไม่พบ DDL ในจุดที่ AUD-02 ตรวจ · **อัปเดต: ปัจจุบัน `app/api/intl-sync/push/route.ts:220,233,250` มี `CREATE TABLE IF NOT EXISTS` 3 ตาราง (`intl_sync_inbox`, `intl_sync_applied`, `intl_sync_projection`) ที่เพิ่มภายหลัง** → ข้อความ "ไม่เหลือ DDL ใน runtime เลย" ใช้ได้เฉพาะ ณ วันที่ตรวจ
+**ยืนยัน (ผลตรวจ 2026-10-23):** `grep -rn "CREATE TABLE|ALTER TABLE|ADD COLUMN" app lib --include=*.ts --include=*.tsx` → ไม่พบ DDL ในจุดที่ AUD-02 ตรวจ · **อัปเดต 2026-12-31:** พบ drift ภายหลังใน `app/api/intl-sync/push/route.ts` (CREATE TABLE IF NOT EXISTS 3 ตาราง `intl_sync_inbox`, `intl_sync_applied`, `intl_sync_projection`) และได้แก้โค้ดแล้วในรอบนี้: เพิ่ม `migrations/add_intl_sync_tables.sql`, ลงทะเบียนใน `scripts/bootstrap-init-db.mjs`, เปลี่ยน route เป็น read-only schema check (`to_regclass`) คืน 503 เมื่อ schema ขาด. **ยังไม่ commit/ยังไม่ push/ยังไม่ได้รัน migration บน DB**. ตรวจขั้นต่ำ: `npm run typecheck` ผ่าน + `tests/intl-sync-gateway-auth.test.ts` ผ่าน 2/2.
 
 ---
 

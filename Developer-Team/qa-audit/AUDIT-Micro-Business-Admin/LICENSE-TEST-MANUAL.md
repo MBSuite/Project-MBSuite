@@ -1,9 +1,11 @@
 # คู่มือทดสอบการออก License ผ่านหน้า MBA (ทำจริง 2026-12-23)
 
 > ขอบเขต: `https://micro-business-admin.vercel.app` (MBA) + `https://micro-business-suite.vercel.app/register` (Core)
-> บัญชีผู้ทดสอบ: `superadmin@exa.example.test` / `Test@EX2601` (U01)
+> โค้ด MBA ที่เกี่ยวข้อง: `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` (โฟลเดอร์ audit นี้อยู่ในขอบเขตงานเดียวกัน)
+> บัญชีผู้ทดสอบ: `superadmin@exa.example.test` / รหัสผ่านดูใน `TEST-DATA-MASTER.md` (U01)
 > ข้อมูลทดสอบที่สร้างแล้ว: `TEST-DATA-MASTER.md` ข้อ 19 (L01–L50) · **ห้ามลบ ใช้ยืนยันผลและทดสอบย้อนหลัง**
 > หลักฐานภาพ: `screenshots/license-test__list.png`, `screenshots/license-test__detail-L01.png`
+> อัปเดตเอกสารล่าสุด 2026-12-30: เพิ่มขอบเขตการเชื่อมโยงโค้ด (ไม่ใช่การรันทดสอบใหม่) — ขั้นตอน/ผลทดสอบด้านล่างเป็น snapshot 2026-12-23
 
 ---
 
@@ -72,7 +74,7 @@
 
 - รายละเอียดเต็มดู `TEST-DATA-MASTER.md` ข้อ 19
 - ครอบ: STANDARD / PROFESSIONAL / ENTERPRISE / AUDIT · subscription/perpetual · Max users 1–100 · Max tx 100–100,000 · วันหมดอายุ 7–1095 วัน
-- Login ของแต่ละ company: `lic.test.NN@license.example.test` / `License@EX26NN`
+- Login ของแต่ละ company: `lic.test.NN@license.example.test` / รหัสผ่านดูใน `TEST-DATA-MASTER.md` (L01–L50 ตามรหัสทดสอบ)
 - Company ID จริงอยู่ที่คอลัมน์ `(ID)` ในตาราง master
 
 ## 6. ปัญหาที่เจอระหว่างทดสอบ (ไว้ให้แก้ต่อ)

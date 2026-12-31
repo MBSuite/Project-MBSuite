@@ -2,6 +2,7 @@
 
 > ตรวจ deployed `https://micro-business-suite.vercel.app` แบบ QA TEST MODE (คลิก/กรอกจริง) ด้วย U01 `superadmin@exa.example.test`.
 > Screenshot ใหม่ทุกหน้าอยู่ใน `screenshots/` (ไฟล์ .png local, ถูก gitignore).
+> ตรวจ drift 2026-12-31: เทียบ code จริง `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` — จำนวน `app/**/page.tsx` = 80 ไฟล์ ตรงรายการ route ด้านล่าง (ไม่ได้ทดสอบ UI ใหม่รอบนี้).
 
 ## สรุป
 - รวม 80 route: ✅ 80 / ⚠️ 0

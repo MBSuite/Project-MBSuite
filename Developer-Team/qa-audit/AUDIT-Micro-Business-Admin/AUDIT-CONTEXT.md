@@ -1,9 +1,14 @@
 # Audit Context — Micro-Business-Admin (MBA) · 2026-12-23 (re-audit)
 
 > ใช้เป็นบริบทตั้งต้นเวลาสานงาน audit ต่อ (ห้ามเดา: ยืนยันสถานะล่าสุดด้วยการคลิก/ทดสอบทุกครั้ง)
+> อัปเดตเอกสารล่าสุด 2026-12-30: เพิ่มขอบเขตโฟลเดอร์นี้เชื่อมโยงโค้ด MBA `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` (ส่วนข้อมูล snapshot ด้านล่างยังเป็นของรอบตรวจ 2026-12-23 ไม่ใช่การคลิกใหม่)
+
+## ขอบเขตโฟลเดอร์นี้ (scope)
+- โฟลเดอร์นี้ (`Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/`) เป็นเอกสาร audit/นโยบาย/รายงานของ MBA และ **เชื่อมโยงโดยตรงกับโค้ดแอป** `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin` — ถือว่าอยู่ในขอบเขตการทำงานเดียวกัน
+- การตรวจ/อ้างอิงความจริงให้ยึดทั้งเอกสารในโฟลเดอร์นี้และโค้ดจริงใน path ข้างต้นร่วมกัน (อ่านโค้ดก่อนสรุปเสมอ ตาม Anti-Loop & Anti-Drift)
 
 ## ระบบ
-- แอป: Micro-Business-Admin (MBA) (ศูนย์ควบคุม/ออก license) — repo `Micro-Business-Admin`
+- แอป: Micro-Business-Admin (MBA) (ศูนย์ควบคุม/ออก license) — repo/source: `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Admin`
 - URL: https://micro-business-admin.vercel.app
 - สภาพแวดล้อม: deployed (Vercel + Neon shared DB)
 - บัญชีทดสอบที่ใช้จริงรอบนี้: `superadmin@exa.example.test` (U01, login สำเร็จบน deployed) · มีผู้ใช้ในระบบอีกบัญชีคือ `admin@mbsuite.app`
