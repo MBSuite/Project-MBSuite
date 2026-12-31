@@ -26,8 +26,9 @@
 - MBA: มี OWARP evidence ชุด A01/A07 ใน `AUDIT-Micro-Business-Admin/OWARP/`
 - FNB/Retail/Service/Rental/Hotel/Pharmacy: เพิ่ม **unauth HTTP smoke matrix** (local Docker + next dev + curl) — endpoint หลักส่วนใหญ่คืน 401; ไม่มี endpoint ในชุดทดสอบที่คืนข้อมูลธุรกิจโดยไม่มี auth
   - หลักฐาน: `AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
+  - FNB เพิ่ม **authenticated tenant-isolation smoke** (session company A): list เห็นเฉพาะบริษัทตัวเอง, delete id ข้ามบริษัทได้ 404 (ไม่ leak/ไม่ลบ) ✅
   - ข้อสังเกต FNB: `GET /api/orders` ไม่มี tableId คืน 400 ก่อน auth (flow QR/table; ไม่พบ data leak แต่ควร review defense-in-depth)
-- ยังขาด: role matrix (admin/user), tenant isolation ข้าม company แบบมี session, CSRF, expired/invalidated session, rate limit, ครอบคลุมทุก endpoint
+- ยังขาด: role matrix (admin/user), tenant isolation แบบมี session ครบทุก resource/ทุกโมดูล, CSRF, expired/invalidated session, rate limit, ครอบคลุมทุก endpoint
 
 ## 4) A03 dependency scan (`pnpm audit --prod`, สรุป)
 | โมดูล | info | low | moderate | high | critical |
