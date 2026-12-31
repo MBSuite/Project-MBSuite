@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS idx_user_totp_used_steps_used_at
 
 ## Env เป้าหมาย
 - Local Docker/disposable test DB (`mbs-integration-pg` / `mbs_test` :54329): **apply แล้ว (idempotent) 2026-12-31** หลัง TOTP verify OK; harness retest 20/20 PASS
-- Neon/Production/สาขาที่เกี่ยวข้องกับ Suite auth: **ยังไม่ apply** — รอเจ้าของอนุมัติ + TOTP + แผน rollback + ระบุ env เป้าหมายชัดเจน
+- DB ตาม `00-PRODUCTS/Micro-Business-Admin/.env` (พี่ฆังระบุเป้าหมาย Neon/Prod, 2026-12-31): **apply แล้ว (idempotent) หลัง TOTP verify OK** (`CREATE TABLE` / `CREATE INDEX`, RC=0) — ไม่เปิดเผย connection string
 
 ## Rollback (ถ้าจำเป็น)
 - `DROP INDEX IF EXISTS idx_user_totp_used_steps_used_at; DROP TABLE IF EXISTS user_totp_used_steps;` (เฉพาะกรณีย้อนโค้ดกลับด้วย)
