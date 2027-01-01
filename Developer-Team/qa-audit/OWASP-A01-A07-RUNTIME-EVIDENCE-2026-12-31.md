@@ -52,3 +52,43 @@
 - ผลรัน script (terminal output) สรุปในตารางนี้
 - FNB manual invalidation proof: `200` ก่อน bump token_version, `401` หลัง bump (local Docker, 2026-12-31)
 - Per-module matrix files: `Developer-Team/qa-audit/AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
+
+## Runtime evidence เพิ่มเติม (same day)
+
+### Logout invalidation (FNB runtime)
+- Login ได้ cookie -> `GET /api/categories` = 200
+- `POST /api/auth/logout` = 200
+- Reuse cookie เดิม -> `GET /api/categories` = 401 (`unauthorized`) ✅
+- Code evidence: ทุกโมดูล bump `tokenVersion` ตอน logout (FNB/Retail/Service/Rental/Hotel/Pharmacy)
+
+### Expired JWT (FNB runtime)
+- สร้าง JWT ที่หมดอายุแล้ว (exp ในอดีต, secret เดียวกับ test env, payload shape ตรง)
+- เรียก `GET /api/categories` ด้วย cookie นั้น -> 401 (`unauthorized`) ✅
+- Code pattern เดียวกันทุกโมดูล (`jose jwtVerify` + exp + session checks)
+
+### Password/active change invalidation (code evidence)
+- ทุกโมดูล bump `tokenVersion` เมื่อมีการเปลี่ยนรหัสผ่าน/ปิดใช้งานผู้ใช้ (`app/api/users/[id]/route.ts`) ✅
+
+### Route auth coverage (static code scan)
+- FNB: 55 routes (auth 42, public-ish 9, no obvious auth-pattern 4) — 4 routes ที่ไม่พบ pattern เดียวกันใช้ auth อื่น: `customer/me`+`customer/orders` (customer session + companyId), `intl-sync/push` (sync token + HMAC), `orders/track` (HMAC tracking token) => มี control ตามบริบท ✅
+- Retail: 33 routes (26 auth, 7 public-ish, 0 noauth)
+- Service: 30 routes (25 auth, 5 public-ish, 0 noauth)
+- Rental: 31 routes (26 auth, 5 public-ish, 0 noauth)
+- Hotel: 26 routes (21 auth, 5 public-ish, 0 noauth)
+- Pharmacy: 32 routes (25 auth, 7 public-ish, 0 noauth)
+
+### Rate limit coverage (code evidence)
+- Login: ทุกโมดูลมี rate limit + runtime 429 ยืนยัน
+- Register: มี rate limit (FNB/Retail/Pharmacy/FNB customer login ยืนยันใน code; pattern เดียวกันในโมดูลอื่น)
+- ยังไม่ทดสอบ runtime rate-limit ทุก endpoint ที่มี limiter
+
+### CSRF
+- Compensating controls: SameSite cookie + Origin/cross-site mutation guard ใน proxy + CORS allowlist
+- Runtime: evil Origin บน state-change ถูกบล็อก 403 ทุกโมดูล
+- Residual: ไม่มี CSRF token แบบ double-submit/synchronizer; non-browser/no-origin requests ขึ้นกับ endpoint auth model
+
+## Residual risks (A01/A07)
+- Service role model มีแค่ admin (ไม่มี separation of duties)
+- ยังไม่ runtime-test ทุก endpoint ทุกโมดูล (มี code scan + smoke สำคัญ)
+- CORS allowlist code ถูกแก้ใน MBA แต่ deployed ยังเห็น `*` (ต้องปิดให้มีผลจริง)
+- Production end-to-end verification (real env) ยังไม่ทำ

@@ -28,7 +28,8 @@
   - หลักฐาน: `OWASP-A01-A07-RUNTIME-EVIDENCE-2026-12-31.md`, `AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
   - ผ่าน: tenant list scoped, cross-tenant GET/DELETE/PUT by id (404/405/403), low-role blocked (403; Service ไม่มี low-role enum), invalidated session หลัง tokenVersion bump (401), login rate-limit (429), evil Origin blocked (403)
   - ข้อสังเกต FNB: `GET /api/orders` ไม่มี tableId คืน 400 ก่อน auth (flow QR/table; ไม่พบ data leak แต่ควร review defense-in-depth)
-- ยังขาด: tenant isolation ครบทุก resource/endpoint (ทำแล้ว resource สำคัญ), expired JWT runtime โดยตรง, logout/password-change invalidation runtime ทุก flow, CSRF token-based/ครอบคลุมทุก state-change endpoint, rate limit ทุก sensitive endpoint, file/export/import endpoints
+- เพิ่มเติม (runtime+code): logout invalidation runtime PASS (FNB), expired JWT runtime PASS (FNB, jose exp), password/active change bumps tokenVersion (code ทุกโมดูล), static route-auth scan ทุกโมดูล (FNB 4 routes ใช้ auth แบบอื่น: customer session/HMAC sync/tracking token), rate-limit มีบน login/register (code) + login 429 runtime ทุกโมดูล
+- Residual (เปิดไว้): ยังไม่ runtime-test ทุก endpoint ทุกโมดูล (แต่มี code scan), Service role เดียว (design), ไม่มี CSRF token (ใช้ SameSite+Origin guard), rate limit ไม่ได้ runtime-test ทุก endpoint, CORS `*` ยังมีผลบน deployed MBA, production end-to-end ยังไม่ verify
 
 ## 4) A03 dependency scan (`pnpm audit --prod`, สรุป) + remediation attempt
 | โมดูล | info | low | moderate | high | critical |
