@@ -47,5 +47,5 @@
 - แก้จริงด้วย pnpm override `mysql2: ">=3.25.0"` ใน `pnpm-workspace.yaml` + `pnpm install` + typecheck/build PASS ใน 6 โมดูล:
   - FNB `b7a41d5`, Retail `4489258`, Service `11004ef`, Rental `fb33d39`, Hotel `1179f3d`, Pharmacy `0e61a0f`
 - ผล: mysql2 ถูก bump เป็น 3.27.0 (transitive) ใน 6 โมดูล
-- **Suite ค้าง:** axios/minimatch/glob/isaacs nonrecursive-glob-match (moderate/low) — override ไม่ถูก apply ในรอบนี้ (pnpm 10 workspace format/behavior ต่างจากโมดูลอื่น) ต้องแก้รอบถัดไป
-- สถานะ A03: **ปิด high (mysql2) ใน 6 โมดูลแล้ว / Suite moderate+low ยังค้าง**
+- Suite: เพิ่ม `pnpm.overrides` ใน `package.json` (pnpm 10) สำหรับ axios/minimatch/glob/@isaacs/nonrecursive-glob-match + install + typecheck/build PASS (commit `3570d4e`)
+- สถานะ A03: **mysql2 high ปิดใน 6 โมดูล; Suite moderate/low ถูก override แล้ว + build ผ่าน** (ยังควรติดตาม advisory ใหม่/lockfile drift)
