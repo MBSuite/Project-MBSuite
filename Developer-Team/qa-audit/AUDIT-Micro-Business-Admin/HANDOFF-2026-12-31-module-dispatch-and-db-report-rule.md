@@ -34,3 +34,14 @@
 - A03 dev-chain remediation decision (accepted ชั่วคราว)
 - Fail-open audit log decision (`lib/audit-log.ts`)
 - Production verification หลัง deploy
+
+## คำสั่งพี่ฆัง (2026-12-31) — MBA Profile/Password UI
+- พี่ฆังสั่งให้ DEV ปรับหน้า Profile ส่วน method เปลี่ยนรหัสผ่าน/ความปลอดภัย (MBA `/admin/profile`) ให้รูปแบบดังนี้:
+  - Password / Configured
+  - Old password
+  - New password
+  - Confirm new password
+  - ข้อความ: `Make sure it's at least 15 characters OR at least 8 characters including a number and a lowercase letter. Learn more.`
+  - ปุ่ม: `Update password` | `I forgot my password`
+- สถานะ: ทำแล้วในโค้ด MBA (local commit `b1765c6`, `app/admin/profile/page.tsx`, typecheck ผ่าน)
+- หมายเหตุ: MBA ยังไม่มีหน้า `/forgot-password` จริง จึงลิงก์ปุ่ม `I forgot my password` ไป `/help` ชั่วคราวเพื่อไม่ให้ 404 (ถ้าพี่ฆังยืนยัน route จริง ค่อยแก้ต่อ)
