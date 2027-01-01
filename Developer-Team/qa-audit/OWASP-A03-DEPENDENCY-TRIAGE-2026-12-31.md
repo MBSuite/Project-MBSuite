@@ -42,7 +42,10 @@
 - ไม่ได้แก้ package.json/lockfile (เพื่อไม่กระทบ build/runtime โดยไม่ทดสอบ)
 - ไม่ได้ยืนยัน advisory ทั้งหมดเทียบ runtime path ลึกทุกโมดูล
 
-## Remediation attempt (2026-12-31)
-- FNB: ทดสอบ bump `prisma/@prisma/client/@prisma/adapter-pg` เป็น 8.0.1 เพื่อตรวจ mysql2 transitive — เป็น major bump และเสี่ยง break; **revert กลับ** (ไม่ commit)
-- ข้อสรุป: `mysql2` เป็น transitive ผ่าน prisma 7.x; remediation จริงต้องวางแผน bump prisma แบบควบคุม + ทดสอบทุกโมดูล หรือรอ upstream ปลด lock chain
-- ระหว่างรอ: ถือเป็น **ยังไม่ปิด A03** (ผู้ใช้เลือก remediate จริง ไม่ใช่ accepted risk) — ต้องทำแผน bump/ทดสอบแยกรอบ
+## Remediation (2026-12-31)
+- FNB: ทดลอง bump prisma 8.0.1 (major) → revert (เสี่ยงแตก)
+- แก้จริงด้วย pnpm override `mysql2: ">=3.25.0"` ใน `pnpm-workspace.yaml` + `pnpm install` + typecheck/build PASS ใน 6 โมดูล:
+  - FNB `b7a41d5`, Retail `4489258`, Service `11004ef`, Rental `fb33d39`, Hotel `1179f3d`, Pharmacy `0e61a0f`
+- ผล: mysql2 ถูก bump เป็น 3.27.0 (transitive) ใน 6 โมดูล
+- **Suite ค้าง:** axios/minimatch/glob/isaacs nonrecursive-glob-match (moderate/low) — override ไม่ถูก apply ในรอบนี้ (pnpm 10 workspace format/behavior ต่างจากโมดูลอื่น) ต้องแก้รอบถัดไป
+- สถานะ A03: **ปิด high (mysql2) ใน 6 โมดูลแล้ว / Suite moderate+low ยังค้าง**
