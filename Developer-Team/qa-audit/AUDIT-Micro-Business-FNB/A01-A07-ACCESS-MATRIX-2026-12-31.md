@@ -23,6 +23,13 @@
 - `DELETE /api/categories/e2e-cat-b` (company B's record, as company A) → `404 ไม่พบหมวดหมู่` (ไม่ leak/ไม่ลบข้ามบริษัท) ✅
 - `GET /api/categories/e2e-cat-b` (as company A) → `405 Method Not Allowed` (ไม่มี GET handler; ไม่ได้คืนข้อมูลข้ามบริษัท) ⚠️ method-level response
 
+## Runtime smoke A01/A07 (2026-12-31, local Docker)
+- Result: **FNB (3211) 24/27* (3 false-negatives: orders tableId flow, wrong promotions path, script bump bug; manual tokenVersion invalidation PASS 200->401)**
+- Resources covered: categories/products/users/settings/expenses/orders(list 400 no-leak)/promotions(path n/a)
+- Checks: login admin/low-role (where exists), tenant list scoping, cross-tenant GET/DELETE/PUT by id (404/405/403), low-role blocked (403), invalidated session after tokenVersion bump (401), login rate-limit (429), evil Origin blocked (403)
+- Evidence: `Developer-Team/qa-audit/OWASP-A01-A07-RUNTIME-EVIDENCE-2026-12-31.md`
+- หมายเหตุ: ยังไม่ครบทุก endpoint/resource/role; expired JWT runtime ยังไม่จำลอง; CSRF ใช้ origin/samesite guard (ยังไม่มี token-based CSRF test)
+
 ## สรุป
 - Endpoint หลักที่ทดสอบส่วนใหญ่คืน **401** เมื่อไม่มี session ✅
 - Tenant isolation smoke (มี session): list/filter และ delete-by-id ไม่ข้ามบริษัท ✅

@@ -24,10 +24,11 @@
 ## 3) A01/A07 access matrix + tenant isolation (เบื้องต้น→smoke เพิ่ม)
 - Suite: integration-security harness ครอบคลุม unauth 401, cross-company invoice/contact/edit no-disclosure, 2FA race/replay — PASS local
 - MBA: มี OWARP evidence ชุด A01/A07 ใน `AUDIT-Micro-Business-Admin/OWARP/`
-- FNB/Retail/Service/Rental/Hotel/Pharmacy: เพิ่ม **unauth HTTP smoke matrix** + **authenticated tenant-isolation smoke** (local Docker + next dev + login จริง) — endpoint หลักส่วนใหญ่คืน 401; list scoped ต่อ company; delete-by-id ข้ามบริษัทคืน 404 (ไม่ leak/ไม่ลบ) ✅ ทุกโมดูล
-  - หลักฐาน: `AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
+- FNB/Retail/Service/Rental/Hotel/Pharmacy: เพิ่ม **unauth HTTP smoke matrix** + **authenticated tenant-isolation smoke** + **A01/A07 runtime smoke** (local Docker + next dev + login จริง) ✅
+  - หลักฐาน: `OWASP-A01-A07-RUNTIME-EVIDENCE-2026-12-31.md`, `AUDIT-Micro-Business-*/A01-A07-ACCESS-MATRIX-2026-12-31.md`
+  - ผ่าน: tenant list scoped, cross-tenant GET/DELETE/PUT by id (404/405/403), low-role blocked (403; Service ไม่มี low-role enum), invalidated session หลัง tokenVersion bump (401), login rate-limit (429), evil Origin blocked (403)
   - ข้อสังเกต FNB: `GET /api/orders` ไม่มี tableId คืน 400 ก่อน auth (flow QR/table; ไม่พบ data leak แต่ควร review defense-in-depth)
-- ยังขาด: role matrix (admin/user), tenant isolation แบบมี session ครบทุก resource, CSRF, expired/invalidated session, rate limit, ครอบคลุมทุก endpoint
+- ยังขาด: tenant isolation ครบทุก resource/endpoint (ทำแล้ว resource สำคัญ), expired JWT runtime โดยตรง, logout/password-change invalidation runtime ทุก flow, CSRF token-based/ครอบคลุมทุก state-change endpoint, rate limit ทุก sensitive endpoint, file/export/import endpoints
 
 ## 4) A03 dependency scan (`pnpm audit --prod`, สรุป) + remediation attempt
 | โมดูล | info | low | moderate | high | critical |
@@ -61,3 +62,5 @@
 
 ## 7) Code changes รอบนี้
 - MBA `175fcd7` `fix(security): fail-closed critical audit log, CORS allowlist, tighten CSP`
+- 6 modules A03 dep override commits: `b7a41d5`,`4489258`,`11004ef`,`fb33d39`,`1179f3d`,`0e61a0f`
+- Suite A03 override commit: `3570d4e`

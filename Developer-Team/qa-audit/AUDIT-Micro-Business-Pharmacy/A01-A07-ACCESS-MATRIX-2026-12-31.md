@@ -17,6 +17,13 @@
 - `GET /api/categories` (as company A) → เห็นเฉพาะ category ของ company A เท่านั้น ✅
 - `DELETE /api/categories/e2e-cat-b` (company B's record, as company A) → `404 ไม่พบหมวดหมู่` (ไม่ leak/ไม่ลบข้ามบริษัท) ✅
 
+## Runtime smoke A01/A07 (2026-12-31, local Docker)
+- Result: **Pharmacy (3216) 22/22 PASS**
+- Resources covered: categories/products/settings/orders/prescriptions/stock-batches
+- Checks: login admin/low-role (where exists), tenant list scoping, cross-tenant GET/DELETE/PUT by id (404/405/403), low-role blocked (403), invalidated session after tokenVersion bump (401), login rate-limit (429), evil Origin blocked (403)
+- Evidence: `Developer-Team/qa-audit/OWASP-A01-A07-RUNTIME-EVIDENCE-2026-12-31.md`
+- หมายเหตุ: ยังไม่ครบทุก endpoint/resource/role; expired JWT runtime ยังไม่จำลอง; CSRF ใช้ origin/samesite guard (ยังไม่มี token-based CSRF test)
+
 ## สรุป
 - Endpoint หลักที่ทดสอบส่วนใหญ่คืน **401** เมื่อไม่มี session ✅
 - Tenant isolation smoke (มี session): list/filter และ delete-by-id ไม่ข้ามบริษัท ✅
