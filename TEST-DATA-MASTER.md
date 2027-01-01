@@ -106,52 +106,48 @@
 
 ---
 
-## 4. User account + password ถาวร — 20 user ชุดเดิม U01–U20 (รวมข้อ 4.1 = 25 user ถาวร · ใช้พรีเซนต์ลูกค้า/QA · **ห้ามลบ**)
+## 4. User account + password ถาวร — 25 user (U01–U20 + N01–N05) (**ห้ามลบ**)
 
 > **รหัสผ่านแต่ละตัวไม่ซ้ำกัน** · รูปแบบ `Test@EX26<NN>` (11 ตัว มีพิมพ์ใหญ่/เล็ก/ตัวเลข/สัญลักษณ์)
 > **วิธีล็อกอิน:** Core ใช้ email+password · 6 module ใช้ JSON + `shopCode` · Pharmacy เพิ่ม `portal`
+> **นโยบายสิทธิ์ (บังคับ):** สิทธิ์ตาม role + tenant scope เท่านั้น · ห้ามข้ามบริษัท/ข้ามร้าน · ไม่มี SSO (login แยกแอป) · Guest ไม่ใช่ user ถาวร
 
-| # | Email | Password | ชื่อ | ระบบ | Role | สังกัด | shopCode | บริบทหน้าที่ / ใช้ทดสอบอะไร |
-|---|---|---|---|---|---|---|---|---|
-| U01 | `superadmin@exa.example.test` | `Test@EX2601` | ฌอน ผู้ดูแลระบบ | Core / MBA | `superadmin` | `EX-CO-01` | — | สิทธิ์สูงสุด: /admin, จัดการ group/permission, ดู license, ตั้งค่าระบบ, สร้าง/ลบ company |
-| U02 | `admin.core@exa.example.test` | `Test@EX2602` | ผู้จัดการบริษัท EXA | Core | `admin` | `EX-CO-01` | — | จัดการสมาชิก/contact/company settings ภายใต้บริษัทตัวเอง; ทดสอบขอบเขต admin |
-| U03 | `user.core@exa.example.test` | `Test@EX2603` | พนักงานทั่วไป EXA | Core | `user` | `EX-CO-01` | — | ทดสอบหน้าที่ member ธรรมดาเห็นได้/หน้า admin ต้องถูกปฏิเสธ 403 |
-| U04 | `owner.fnb@exa.example.test` | `Test@EX2604` | เจ้าของร้าน EXA | FNB | `admin` | `EX-CO-01` | `RFAABCX` | ตั้งค่าเมนู+สูตร โต๊ะ VAT ปิดวัน ดูกำไรขั้นต้น/รายงาน |
-| U05 | `kitchen.fnb@exa.example.test` | `Test@EX2605` | พนักงานครัว EXA | FNB | `kitchen` | `EX-CO-01` | `RFAABCX` | หน้าครัว/KOT: รับออเดอร์ → preparing → ready → served |
-| U06 | `cashier.fnb@exa.example.test` | `Test@EX2606` | แคชเชียร์ EXA | FNB | `cashier` | `EX-CO-01` | `RFAABCX` | รับ order หน้าร้าน/takeaway รับเงิน cash/card/qr ออกใบเสร็จ |
-| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABCX` | สร้างออเดอร์หน้าโต๊ะ/QR ย้ายโต๊ะ · role พร้อมใช้งาน (migration apply 13/16 ธ.ค. ตามข้อ 0.7) |
-| U08 | `owner.hotel@exb.example.test` | `Test@EX2608` | เจ้าของโรงแรม EXB | Hotel | `admin` | `EX-CO-02` | `RHABAAX` | จัดการห้อง/ราคา/การจอง/check-in-out/รายงาน |
-| U09 | `kitchen.hotel@exb.example.test` | `Test@EX2609` | ครัว/เตรียมบริการ EXB | Hotel | `kitchen` | `EX-CO-02` | `RHABAAX` | รับงานครัวของโรงแรม (role จริง `kitchen` ตาม enum) |
-| U10 | `cashier.hotel@exb.example.test` | `Test@EX2610` | พนักงานต้อนรับ/แคชเชียร์ | Hotel | `cashier` | `EX-CO-02` | `RHABAAX` | check-in/out รับชำระ อัปเดต housekeeping |
-| U11 | `owner.rental@exb.example.test` | `Test@EX2611` | เจ้าของธุรกิจเช่า EXB | Rental | `admin` | `EX-CO-02` | `RRBCAAX` | ทรัพย์สิน/สัญญาเช่า/ค่าเช่า/รายงาน |
-| U12 | `staff.rental@exb.example.test` | `Test@EX2612` | พนักงานเช่า EXB | Rental | `cashier` | `EX-CO-02` | `RRBCAAX` | บันทึกค่าเช่า ซ่อมบำรุง รับเงิน (enum มี admin/kitchen/cashier) |
-| U13 | `owner.retail@exc.example.test` | `Test@EX2613` | เจ้าของมินิมาร์ท EXC | Retail | `admin` | `EX-CO-03` | `RTCCAAX` | สต็อก/หมวดหมู่/โปรโมชัน/รายงานยอดขาย |
-| U14 | `staff.retail@exc.example.test` | `Test@EX2614` | พนักงานขาย EXC | Retail | `staff` | `EX-CO-03` | `RTCCAAX` | POS checkout ตัดสต็อก คืนสินค้า (enum มี admin/staff) |
-| U15 | `owner.pharm@exc.example.test` | `Test@EX2615` | เภสัชกรเจ้าของร้านยา | Pharmacy | `admin` | `EX-CO-03` | `RPCDAAX` | `portal=owner` — GPP ข้อมูลยา/ล็อต/วันหมดอายุ/ใบสั่ง/อุณหภูมิ |
-| U16 | `pharmacist@exc.example.test` | `Test@EX2616` | เภสัชกรจ่ายยา | Pharmacy | `pharmacist` | `EX-CO-03` | `RPCDAAX` | `portal=staff` — จ่ายยาตามใบสั่ง ตรวจยาอันตราย/จิตเวช บันทึก ResponseEntity |
-| U17 | `cashier.pharm@exc.example.test` | `Test@EX2617` | แคชเชียร์ร้านยา | Pharmacy | `cashier` | `EX-CO-03` | `RPCDAAX` | `portal=staff` — รับเงิน ออกบิล ค้นหาสินค้า/ล็อต |
-| U18 | `owner.service@exu.example.test` | `Test@EX2618` | เจ้าของธุรกิจบริการ | Service | `admin` | — (standalone) | `RSUAAAX` | บริการ/ค่าบริการ/ticket/Bridge key (enum มีเฉพาะ `admin`) |
-| U19 | `owner.fnb.standalone@exu.example.test` | `Test@EX2619` | เจ้าของร้านอาหาร standalone | FNB | `admin` | — (standalone) | `RFUAAAX` | ทดสอบ `core_company_id=null` + license แยก + register ใหม่ |
-| U20 | `owner.retail.standalone@exu.example.test` | `Test@EX2620` | เจ้าของร้านค้า standalone | Retail | `admin` | — (standalone) | `RTUAAAX` | ทดสอบ shared email+shopCode, standalone license, ตัดสต็อก |
+### 4.A ตาราง 25 user ถาวร (บริบท + สิทธิ์ชัดเจน)
+
+| # | Email | Password | ชื่อ (ตัวตน) | ระบบ/แอป | Role | สังกัด (company/shop) | shopCode / portal | บริบทการใช้งาน | ทำได้ (อนุญาต) | ทำไม่ได้ (ห้าม) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| U01 | `superadmin@exa.example.test` | `Test@EX2601` | ฌอน ผู้ดูแลระบบ | Core / MBA | `superadmin` | `EX-CO-01` (company 1) | — | 1.1 ผู้อนุมัติสูงสุด (2FA/TOTP, CR/Ticket, release gate) | เข้า /admin, จัดการ group/permission, ดู license/audit, ตั้งค่าระบบ, สร้าง/ลบ company, อนุมัติงานเสี่ยง | ห้ามแก้ `_prisma_migrations`; ห้ามออก license เองนอก flow ที่อนุมัติ; ห้ามใช้สิทธิ์ข้ามนโยบายโดยไม่มี TOTP/อนุมัติ |
+| U02 | `admin.core@exa.example.test` | `Test@EX2602` | ผู้จัดการบริษัท EXA | Core | `admin` | `EX-CO-01` | — | 2.1 เจ้าของกิจการ CORE | จัดการสมาชิก/contact/company settings ภายในบริษัทตัวเอง, ดูรายงานบริษัทตัวเอง, อนุมัติผูกสาขาในขอบเขตบริษัท | ห้ามออก/ต่ออายุ/ระงับ license_key เอง (MBA เท่านั้น); ห้ามเห็น/แก้ข้อมูลบริษัทอื่น |
+| U03 | `user.core@exa.example.test` | `Test@EX2603` | พนักงานทั่วไป EXA | Core | `user` | `EX-CO-01` | — | พนักงานทั่วไป Core | ดูข้อมูล/หน้าที่ได้รับสิทธิ์ในบริษัทตัวเอง, แก้ข้อมูลส่วนตัวที่ระบบอนุญาต | ห้ามเข้า /admin, ห้ามจัดการ user/group/permission, ห้ามเห็นข้อมูลบริษัทอื่น |
+| U04 | `owner.fnb@exa.example.test` | `Test@EX2604` | เจ้าของร้าน EXA | FNB | `admin` | `EX-CO-01` | `RFAABCX` | เจ้าของร้าน FNB (ร้านอาหาร) | ตั้งค่าเมนู/สูตร/โต๊ะ/VAT, ปิดวัน, ดูรายงาน/กำไร, จัดการพนักงานร้านตัวเอง | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง, ห้ามแก้ DB/backoffice นอกหน้าที่ระบบ |
+| U05 | `kitchen.fnb@exa.example.test` | `Test@EX2605` | พนักงานครัว EXA | FNB | `kitchen` | `EX-CO-01` | `RFAABCX` | ครัว FNB | ดูคิวครัว/KOT, เปลี่ยนสถานะ preparing/ready/served ตามงานครัว | ห้ามแก้เมนู/ราคา/ตั้งค่า/ผู้ใช้, ห้ามดูรายงานการเงินระดับเจ้าของ, ห้ามเข้าร้านอื่น |
+| U06 | `cashier.fnb@exa.example.test` | `Test@EX2606` | แคชเชียร์ EXA | FNB | `cashier` | `EX-CO-01` | `RFAABCX` | แคชเชียร์ FNB | เปิดออเดอร์, รับเงิน cash/card/qr, ออกใบเสร็จ, ปิดบิลตาม flow | ห้ามแก้สูตร/ต้นทุน/ตั้งค่าระบบ/สิทธิ์ผู้ใช้, ห้ามเข้าร้านอื่น |
+| U07 | `waiter.fnb@exa.example.test` | `Test@EX2607` | พนักงานเสิร์ฟ EXA | FNB | `waiter` | `EX-CO-01` | `RFAABCX` | เสิร์ฟ FNB | สร้าง/แก้ออเดอร์หน้าร้าน/โต๊ะ, ย้ายโต๊ะ, ส่งออเดอร์เข้าครัว | ห้ามแก้ราคา/เมนู/ตั้งค่า/ผู้ใช้, ห้ามปิดวัน/ดูรายงานลึกระดับเจ้าของ, ห้ามเข้าร้านอื่น |
+| U08 | `owner.hotel@exb.example.test` | `Test@EX2608` | เจ้าของโรงแรม EXB | Hotel | `admin` | `EX-CO-02` | `RHABAAX` | เจ้าของโรงแรม | จัดการห้อง/ราคา/การจอง/check-in-out/รายงาน, จัดการพนักงานโรงแรม | ห้ามเข้าข้อมูลโรงแรมอื่น, ห้ามแก้ license โดยตรง |
+| U09 | `kitchen.hotel@exb.example.test` | `Test@EX2609` | ครัว/เตรียมบริการ EXB | Hotel | `kitchen` | `EX-CO-02` | `RHABAAX` | ครัว/บริการโรงแรม | รับงานที่มอบหมายตาม role kitchen, อัปเดตสถานะงานครัว | ห้ามจัดการราคา/ห้อง/ผู้ใช้/รายงานการเงิน, ห้ามเข้าร้านอื่น |
+| U10 | `cashier.hotel@exb.example.test` | `Test@EX2610` | พนักงานต้อนรับ/แคชเชียร์ EXB | Hotel | `cashier` | `EX-CO-02` | `RHABAAX` | ฟรอนต์/แคชเชียร์โรงแรม | check-in/out, รับชำระ, อัปเดตสถานะ housekeeping ตามที่ระบบอนุญาต | ห้ามแก้ตั้งค่าระบบ/สิทธิ์ผู้ใช้/ราคาหลัก, ห้ามเข้าร้านอื่น |
+| U11 | `owner.rental@exb.example.test` | `Test@EX2611` | เจ้าของธุรกิจเช่า EXB | Rental | `admin` | `EX-CO-02` | `RRBCAAX` | เจ้าของธุรกิจเช่า | จัดการทรัพย์สิน/สัญญาเช่า/รับเงิน/รายงาน/พนักงาน | ห้ามเข้าข้อมูลบริษัท/ร้านอื่น, ห้ามแก้ license โดยตรง |
+| U12 | `staff.rental@exb.example.test` | `Test@EX2612` | พนักงานเช่า EXB | Rental | `cashier` | `EX-CO-02` | `RRBCAAX` | พนักงานเช่า (ปฏิบัติการ) | บันทึกค่าเช่า/รับเงิน/งานซ่อมบำรุงตามสิทธิ์ cashier | ห้ามแก้ตั้งค่าธุรกิจ/ผู้ใช้/รายงานเชิงบริหาร, ห้ามเข้าร้านอื่น |
+| U13 | `owner.retail@exc.example.test` | `Test@EX2613` | เจ้าของมินิมาร์ท EXC | Retail | `admin` | `EX-CO-03` | `RTCCAAX` | เจ้าของร้านค้าปลีก | จัดการสินค้า/หมวด/สต็อก/โปรโมชัน/รายงาน/พนักงาน | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง |
+| U14 | `staff.retail@exc.example.test` | `Test@EX2614` | พนักงานขาย EXC | Retail | `staff` | `EX-CO-03` | `RTCCAAX` | พนักงานขาย POS | ขายสินค้า/checkout/รับเงิน/ตัดสต็อก/คืนสินค้าตาม flow | ห้ามแก้ตั้งค่าร้าน/ผู้ใช้/รายงานบริหาร, ห้ามเข้าร้านอื่น |
+| U15 | `owner.pharm@exc.example.test` | `Test@EX2615` | เภสัชกรเจ้าของร้านยา | Pharmacy | `admin` | `EX-CO-03` | `RPCDAAX` / `portal=owner` | เจ้าของร้านยา (GPP) | จัดการข้อมูลยา/ล็อต/วันหมดอายุ/ใบสั่ง/อุณหภูมิ/รายงาน/ผู้ใช้ร้าน | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง |
+| U16 | `pharmacist@exc.example.test` | `Test@EX2616` | เภสัชกรจ่ายยา | Pharmacy | `pharmacist` | `EX-CO-03` | `RPCDAAX` / `portal=staff` | เภสัชกรปฏิบัติการ | จ่ายยาตามใบสั่ง, ตรวจยาอันตราย/จิตเวช, บันทึกข้อมูลการจ่ายตามระบบ | ห้ามแก้ตั้งค่าร้าน/ผู้ใช้/รายงานบริหาร, ห้ามเข้าร้านอื่น |
+| U17 | `cashier.pharm@exc.example.test` | `Test@EX2617` | แคชเชียร์ร้านยา | Pharmacy | `cashier` | `EX-CO-03` | `RPCDAAX` / `portal=staff` | แคชเชียร์ร้านยา | รับเงิน, ออกบิล, ค้นหาสินค้า/ล็อตตามสิทธิ์ | ห้ามจ่ายยาที่ต้องมีเภสัชกรตามนโยบายร้าน, ห้ามแก้ตั้งค่า/ผู้ใช้, ห้ามเข้าร้านอื่น |
+| U18 | `owner.service@exu.example.test` | `Test@EX2618` | เจ้าของธุรกิจบริการ | Service | `admin` | standalone | `RSUAAAX` | เจ้าของธุรกิจบริการ (standalone) | จัดการบริการ/ราคา/ticket/Bridge key/รายงานร้านตัวเอง | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง |
+| U19 | `owner.fnb.standalone@exu.example.test` | `Test@EX2619` | เจ้าของร้านอาหาร standalone | FNB | `admin` | standalone | `RFUAAAX` | เจ้าของ FNB standalone | จัดการร้านอาหารของตัวเอง, ทดสอบ standalone/license แยก | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง |
+| U20 | `owner.retail.standalone@exu.example.test` | `Test@EX2620` | เจ้าของร้านค้า standalone | Retail | `admin` | standalone | `RTUAAAX` | เจ้าของ Retail standalone | จัดการร้านค้าตัวเอง, ทดสอบ standalone/shared email+shopCode, ตัดสต็อก | ห้ามเข้าข้อมูลร้านอื่น, ห้ามแก้ license โดยตรง |
+| N01 | `mba.operator@exa.example.test` | `Test@EX2621` | ผู้ปฏิบัติการ MBA | Core / MBA | `admin` | company 1 | — | 1.2 ผู้ปฏิบัติการ MBA (DB/License ops) | ดูแล DB กลาง, ออก/ต่ออายุ/ระงับ license_key ตามคำสั่งที่อนุมัติ, SELECT/grants/migration แบบ read-only ตาม flow | ห้ามแตะ `_prisma_migrations`; ห้าม push/deploy; ห้ามแก้ prod DB โดยไม่มี TOTP+อนุมัติ; ห้ามแก้โค้ดโมดูลอื่นเป็นงานหลัก |
+| N02 | `finance.core@exa.example.test` | `Test@EX2622` | ฝ่ายการเงิน บัญชี/สต็อก เครือ EXA | Core | `admin` | company 76 | — | 2.2 การเงิน/บัญชีเครือ | ดูงบ/ภาษี/กำไรขาดทุน/ต้นทุนรวม, ตรวจ shop_code vs company_id แบบ read-only | ห้ามแก้ตารางต้นทางโมดูล, ห้ามออก license, ห้ามแก้ข้อมูลนอกขอบเขตบริษัท |
+| N03 | `sales.core@exa.example.test` | `Test@EX2623` | ฝ่ายขาย เครือ EXA | Core | `admin` | company 76 | — | 2.3 ฝ่ายขาย | รับสมัครลูกข่าย/แฟรนไชส์, ส่งต่อคำขอ license ให้ MBA, บันทึกข้อมูลการขายตามที่ระบบอนุญาต | ห้ามออก license เอง, ห้ามแก้ DB ตรง, ห้ามปน `link_code` กับ `license_key` |
+| N04 | `dev.core@exa.example.test` | `Test@EX2624` | Dev ประสานงาน MBA (CORE) | Core | `admin` | company 76 | — | 2.4 Dev ประสานงาน | ดูแล link_code/affiliation, ตรวจสิทธิ์ read-only/view/RLS, ประสานงานตาม ticket | ห้ามก๊อป license logic ไปโมดูลอื่น, ห้ามแตะ `_prisma_migrations`, ห้าม push/deploy โดยไม่มี flow |
+| N05 | `member.customer@exa.example.test` | `Test@EX2625` | ลูกค้าสมาชิก (ทดสอบ) | Core / Customer portal | `user` | company 76 | — | 4.1 ลูกค้าสมาชิก | ล็อกอินพอร์ทัลลูกค้า, ดูประวัติ/สิทธิ์/สถานะคำสั่งของตนเอง | ห้ามเข้าหลังบ้าน/หน้า admin, ห้ามเห็นข้อมูลลูกค้าคนอื่น, ห้ามแก้ข้อมูลระบบ |
 
 **หมายเหตุเพิ่มเติมสำหรับ AI/QA**
 
-- 20 บัญชีชุดเดิม (U01–U20) เป็น **บัญชีกลาง** ใช้ได้กับทุกโมดูลที่ role ตรงกัน (ไม่มี SSO → ต้อง login แยกแต่ละแอป); N01–N05 ในข้อ 4.1 เป็นบัญชีถาวรเพิ่มเพื่อให้ครบ 25 user / 57 บริบท
-- ถ้าต้องการทดสอบ role ที่ไม่มีอยู่ (เช่น housekeeping) ให้ใช้ role ใกล้เคียงที่ enum รองรับ แล้วระบุบริบทใน record แทนการเพิ่ม role ใหม่เอง
-- credentials ชุดเดิมใน `Developer-Team/READMEX.md` **ถูกยกเลิกทั้งหมด ห้ามใช้** — เหลือเฉพาะรายชื่อ email เพื่อ cleanup; ใช้ชุดกลางในข้อ 4 เท่านั้น
-
-### 4.1 User account ถาวรเพิ่ม (Core/บริบท 57) — 5 user (**เพิ่ม 2026-12-30 · ห้ามลบ**)
-
-> เพิ่มเพื่อให้ตาราง `users` (Core) ครบ **60 accounts** และแมปบริบท Core/MBA/ลูกค้าสมาชิกให้ครบชุด 57 บริบท (ข้อ 4.2)
-> รหัสผ่านรูปแบบเดียวกับชุดเดิม (`Test@EX26<NN>`) · INSERT ลง Neon DB จริงแล้ว (2026-12-30, TOTP-verified)
-
-| # | Email | Password | ชื่อ | ระบบ | Role | company_id (DB) | บริบทหน้าที่ / ใช้ทดสอบอะไร |
-|---|---|---|---|---|---:|---:|---|
-| N01 | `mba.operator@exa.example.test` | `Test@EX2621` | ผู้ปฏิบัติการ MBA | Core / MBA | `admin` | 1 | 1.2 ผู้ปฏิบัติการ MBA: ดูแล DB กลาง, ออก/ต่ออายุ/ระงับ license_key ตามคำสั่งที่อนุมัติ, SELECT/grants/migration แบบ read-only (เขียน DB เฉพาะเมื่อมี CR+TOTP); ไม่แตะ _prisma_migrations |
-| N02 | `finance.core@exa.example.test` | `Test@EX2622` | ฝ่ายการเงิน บัญชี/สต็อก เครือ EXA | Core | `admin` | 76 | 2.2 แผนกการเงิน บัญชี+สต็อก: รวมงบ/ภาษี/กำไรขาดทุน/ต้นทุนระดับเครือจากข้อมูลสาขาที่ Push ขึ้น; ตรวจ shop_code vs company_id แบบ read-only |
-| N03 | `sales.core@exa.example.test` | `Test@EX2623` | ฝ่ายขาย เครือ EXA | Core | `admin` | 76 | 2.3 แผนกฝ่ายขาย: รับสมัครลูกข่าย/แฟรนไชส์, ส่งต่อคำขอ license_key ให้ MBA; อธิบายว่า link_code ≠ license_key |
-| N04 | `dev.core@exa.example.test` | `Test@EX2624` | Dev ประสานงาน MBA (CORE) | Core | `admin` | 76 | 2.4 Dev ประสานงาน MBA: ดูแล link_code/affiliation, ตรวจสิทธิ์ read-only/View/RLS, คง proxy.ts/กัน CSRF/IDOR; ไม่ก๊อป license logic/ไม่แตะ _prisma_migrations |
-| N05 | `member.customer@exa.example.test` | `Test@EX2625` | ลูกค้าสมาชิก (ทดสอบ) | Core / Customer portal | `user` | 76 | 4.1 ลูกค้าสมาชิก: ล็อกอินพอร์ทัลลูกค้า ดูประวัติ/สิทธิ์/สถานะคำสั่งของตนเองเท่านั้น (แยก session จากพนักงาน/แอดมิน) |
+- 25 บัญชีนี้เป็น **user ถาวร** (ห้ามลบ) — ใช้ทดสอบ/พรีเซนต์/QA
+- U01–U20 = ชุดเดิม, N01–N05 = ชุดเพิ่ม 2026-12-30 (ครบ 57 บริบท)
+- credentials ชุดเดิมใน `Developer-Team/READMEX.md` **ถูกยกเลิกทั้งหมด ห้ามใช้**
+- การเข้าถึง Vercel/Deploy เป็นสิทธิ์ปฏิบัติการนอกแอป: **พี่ฆังคนเดียว**; AI เข้าได้เฉพาะเมื่อพี่ฆังสั่ง + TOTP (ตาม AGENTS)
 
 ### 4.2 Profile mapping 57 บริบททดสอบ (ครบทุกบริบท · แยกหน้าที่ชัดเจน)
 
