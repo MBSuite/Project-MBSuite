@@ -43,7 +43,7 @@
 
 | งาน | เจ้าของ | กำหนดส่ง | ผลส่งมอบ/หลักฐาน |
 |---|---|---|---|
-| A01/A07 role matrix + tenant isolation ครบ resource (FNB,Retail,Service,Rental,Hotel,Pharmacy) | AI Dev | 2027-01-02 | matrix + curl/script evidence ต่อโมดูล |
+| A01/A07 role matrix + tenant isolation ครบ resource (FNB,Retail,Service,Rental,Hotel,Pharmacy) | AI Dev | 2027-01-02 | matrix + curl/script evidence ต่อโมดูล | **IN PROGRESS (smoke+code scan done 2026-12-31; residual: full endpoint runtime, CSRF token, rate-limit ทุก endpoint, Service role design)** |
 | A01/A07 Suite/Admin deep checks (expired/invalidated session, CSRF/origin, rate limit) | AI Dev | 2027-01-03 | evidence + อัปเดต OWARP status |
 | A09/A10 evidence pack (audit/log samples redacted, error-handling no leak, validation negatives) | AI Dev | 2027-01-02 | evidence files ต่อโมดูล/ระบบกลาง |
 | A03 remediation plan + safe attempt (prisma/mysql2 path) | AI Dev | 2027-01-02 แผน, 2027-01-03 ทดลองแบบควบคุม | รายงาน + PR/commit local ถ้าปลอดภัย |
