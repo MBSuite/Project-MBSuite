@@ -45,3 +45,4 @@
 - FNB `29c2d6c`, Hotel `b345f35`, Pharmacy `333efd2`: เติม CSP directives (default-src/script-src/style-src/img-src/font-src/connect-src) ให้ครบขึ้น (ยังคง `unsafe-inline` เป็น residual risk ตามที่ตกลง)
 - Typecheck/build PASS ทุกโมดูลที่แก้
 - ยังไม่แก้: CORS `*` (ไม่พบในโค้ด; อาจเป็น platform/Vercel config — ต้องตรวจ/แก้ระดับ deploy), CSP unsafe-inline (ต้องแผนลดแบบปลอดภัย), A03 bumps (รอตามคำสั่ง)
+- FNB `17ba583`, Service `9414efe`, Hotel `fae9551`, Pharmacy `5074c2c`: เพิ่ม CORS allowlist ใน proxy (OPTIONS + allowlist จาก 8 โดเมน production + env override) เพื่อลดความเสี่ยง CORS กว้าง; ยังต้องยืนยันบน deployed ว่า `*` หายไป (ถ้ายังมีอาจมาจาก Vercel/platform config)
