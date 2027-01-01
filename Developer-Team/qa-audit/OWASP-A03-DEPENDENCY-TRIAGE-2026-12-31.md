@@ -41,3 +41,8 @@
 - เป็นการ scan local workspace ณ วันที่ 2026-12-31
 - ไม่ได้แก้ package.json/lockfile (เพื่อไม่กระทบ build/runtime โดยไม่ทดสอบ)
 - ไม่ได้ยืนยัน advisory ทั้งหมดเทียบ runtime path ลึกทุกโมดูล
+
+## Remediation attempt (2026-12-31)
+- FNB: ทดสอบ bump `prisma/@prisma/client/@prisma/adapter-pg` เป็น 8.0.1 เพื่อตรวจ mysql2 transitive — เป็น major bump และเสี่ยง break; **revert กลับ** (ไม่ commit)
+- ข้อสรุป: `mysql2` เป็น transitive ผ่าน prisma 7.x; remediation จริงต้องวางแผน bump prisma แบบควบคุม + ทดสอบทุกโมดูล หรือรอ upstream ปลด lock chain
+- ระหว่างรอ: ถือเป็น **ยังไม่ปิด A03** (ผู้ใช้เลือก remediate จริง ไม่ใช่ accepted risk) — ต้องทำแผน bump/ทดสอบแยกรอบ

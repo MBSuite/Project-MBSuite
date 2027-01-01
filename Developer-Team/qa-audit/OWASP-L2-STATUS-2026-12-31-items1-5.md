@@ -29,7 +29,7 @@
   - ข้อสังเกต FNB: `GET /api/orders` ไม่มี tableId คืน 400 ก่อน auth (flow QR/table; ไม่พบ data leak แต่ควร review defense-in-depth)
 - ยังขาด: role matrix (admin/user), tenant isolation แบบมี session ครบทุก resource, CSRF, expired/invalidated session, rate limit, ครอบคลุมทุก endpoint
 
-## 4) A03 dependency scan (`pnpm audit --prod`, สรุป)
+## 4) A03 dependency scan (`pnpm audit --prod`, สรุป) + remediation attempt
 | โมดูล | info | low | moderate | high | critical |
 |---|---:|---:|---:|---:|---:|
 | Suite | 0 | 1 | 5 | 0 | 0 |
@@ -52,3 +52,12 @@
 ## สรุป
 - ปิดได้จริง: item 1 (6 โมดูล E2E runtime local), item 2 local harness/migration local+approved env apply
 - ยังต้องทำต่อ: item 3 matrix เต็มต่อโมดูล, item 4 triage ราย package, item 5 config/log/error evidence เต็ม, production verification, owner checklist
+
+## 6) Owner decisions (รับทราบ/สั่งทำแล้ว 2026-12-31)
+- Audit log: เลือก **fail-closed เฉพาะ action วิกฤต** (ทำแล้วใน MBA `175fcd7`)
+- A03: เลือก **Remediate จริง** (ยังไม่ปิด — prisma/mysql2 transitive ต้องแผน bump ควบคุม)
+- CSP: เลือก **ลด unsafe-inline แบบค่อยเป็นค่อยไป** (ทำขั้นแรก: เพิ่ม `object-src 'none'`, `worker-src 'self' blob:` ใน MBA)
+- CORS: เลือก **allowlist** (ทำแล้วใน MBA proxy.ts: same-origin + allowlist MBSuite domains + env `CORS_ALLOWED_ORIGINS`)
+
+## 7) Code changes รอบนี้
+- MBA `175fcd7` `fix(security): fail-closed critical audit log, CORS allowlist, tighten CSP`
