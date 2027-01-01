@@ -19,6 +19,12 @@
 - CSP ดูไม่ครบ/บางส่วน: FNB/Hotel/Pharmacy (เห็นแค่ frame-ancestors/base-uri/object-src/form-action ใน response ที่เก็บ)
 - XFO: Suite ใช้ `SAMEORIGIN` (คนละนโยบายกับที่เหลือที่เป็น DENY)
 
+## อัปเดต 2027-01-01 — ต้นตอ CORS `*` บน static/prerendered
+- ตรวจซ้ำแล้ว `*` เฉพาะ response ที่เป็น **static/prerendered cache** (`x-nextjs-prerender: 1` + `x-vercel-cache: HIT/PRERENDER` + `content-disposition: inline`) ไม่ใช่โค้ดแอปและไม่ใช่ Vercel project response-header config
+- API/dynamic response อยู่ภายใต้ proxy CORS allowlist แล้ว (`Origin: https://evil.example` → ไม่ได้ ACAO; origin ใน allowlist → ได้ origin นั้น)
+- ไม่มี `Access-Control-Allow-Credentials: true` คู่กับ `*`
+- รายละเอียดหลักฐานและทางเลือก: `CORS-WILDCARD-ROOT-CAUSE-2027-01-01.md` (รอพี่ฆังเลือกแนวทาง)
+
 ## ยังไม่ตรวจ
 - Cookie flags จาก login จริง
 - OAuth redirect/callback จริง
