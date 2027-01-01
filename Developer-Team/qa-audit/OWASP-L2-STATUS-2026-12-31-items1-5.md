@@ -54,10 +54,10 @@
 - ยังต้องทำต่อ: item 3 matrix เต็มต่อโมดูล, item 4 triage ราย package, item 5 config/log/error evidence เต็ม, production verification, owner checklist
 
 ## 6) Owner decisions (รับทราบ/สั่งทำแล้ว 2026-12-31)
-- Audit log: เลือก **fail-closed เฉพาะ action วิกฤต** (ทำแล้วใน MBA `175fcd7`)
-- A03: เลือก **Remediate จริง** (ยังไม่ปิด — prisma/mysql2 transitive ต้องแผน bump ควบคุม)
-- CSP: เลือก **ลด unsafe-inline แบบค่อยเป็นค่อยไป** (ทำขั้นแรก: เพิ่ม `object-src 'none'`, `worker-src 'self' blob:` ใน MBA)
-- CORS: เลือก **allowlist** (ทำแล้วใน MBA proxy.ts: same-origin + allowlist MBSuite domains + env `CORS_ALLOWED_ORIGINS`)
+- Audit log: เลือก **fail-closed เฉพาะ action วิกฤต** (ทำแล้วใน MBA `175fcd7`) — `mba_audit_log` ตรวจแล้วว่ามีอยู่บน DB ตาม MBA env (77 rows, schema พร้อม) ✅; ยังไม่ deploy โค้ดนี้
+- A03: เลือก **Remediate จริง** (ยังไม่ปิด — prisma/mysql2 transitive ต้องแผน bump ควบคุม; ทดสอบ bump prisma 8.0.1 ใน FNB แล้ว revert เพราะ major risk)
+- CSP: เลือก **ลด unsafe-inline แบบค่อยเป็นค่อยไป** (ทำขั้นแรกในโค้ด MBA: เพิ่ม `object-src 'none'`, `worker-src 'self' blob:`) — ยังไม่ deploy
+- CORS: เลือก **allowlist** (ทำแล้วในโค้ด MBA proxy.ts: same-origin + allowlist MBSuite domains + env `CORS_ALLOWED_ORIGINS`) — ยังไม่ deploy; deployed ยังเห็น `access-control-allow-origin: *` (ตรวจ 2026-12-31)
 
 ## 7) Code changes รอบนี้
 - MBA `175fcd7` `fix(security): fail-closed critical audit log, CORS allowlist, tighten CSP`
