@@ -39,3 +39,9 @@
 ## เริ่มปรับปรุง CODE ได้เมื่อไร
 - เริ่มได้ทันทีหลังบันทึกคำตอบ/นโยบายลงเอกสารนี้ (บันทึกแล้ว 2026-12-31)
 - เงื่อนไข: ทำแยกโมดูล, ไม่ push, ไม่แตะ Vercel/Neon/prod โดยไม่มีอนุมัติ+TOTP, ผ่าน typecheck/build/ทดสอบที่เกี่ยวข้อง และอัปเดตเอกสารตาม DoD
+
+## ความคืบหน้าปรับปรุง CODE (2026-12-31)
+- MBA `c228534`: `writeMbaAuditLog` fail-closed สำหรับ critical action เดิมอยู่แล้ว; เพิ่ม best-effort alert เมื่อ audit log insert ล้มเหลว (บันทึก console + ส่ง alert) เพื่อให้ตรวจสอบได้
+- FNB `29c2d6c`, Hotel `b345f35`, Pharmacy `333efd2`: เติม CSP directives (default-src/script-src/style-src/img-src/font-src/connect-src) ให้ครบขึ้น (ยังคง `unsafe-inline` เป็น residual risk ตามที่ตกลง)
+- Typecheck/build PASS ทุกโมดูลที่แก้
+- ยังไม่แก้: CORS `*` (ไม่พบในโค้ด; อาจเป็น platform/Vercel config — ต้องตรวจ/แก้ระดับ deploy), CSP unsafe-inline (ต้องแผนลดแบบปลอดภัย), A03 bumps (รอตามคำสั่ง)
