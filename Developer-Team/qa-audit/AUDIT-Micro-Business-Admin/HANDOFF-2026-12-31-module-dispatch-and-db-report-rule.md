@@ -35,13 +35,29 @@
 - Fail-open audit log decision (`lib/audit-log.ts`)
 - Production verification หลัง deploy
 
-## คำสั่งพี่ฆัง (2026-12-31) — MBA Profile/Password UI
-- พี่ฆังสั่งให้ DEV ปรับหน้า Profile ส่วน method เปลี่ยนรหัสผ่าน/ความปลอดภัย (MBA `/admin/profile`) ให้รูปแบบดังนี้:
-  - Password / Configured
-  - Old password
-  - New password
-  - Confirm new password
-  - ข้อความ: `Make sure it's at least 15 characters OR at least 8 characters including a number and a lowercase letter. Learn more.`
-  - ปุ่ม: `Update password` | `I forgot my password`
-- สถานะ: ทำแล้วในโค้ด MBA (local commit `b1765c6`, `app/admin/profile/page.tsx`, typecheck ผ่าน)
-- หมายเหตุ: MBA ยังไม่มีหน้า `/forgot-password` จริง จึงลิงก์ปุ่ม `I forgot my password` ไป `/help` ชั่วคราวเพื่อไม่ให้ 404 (ถ้าพี่ฆังยืนยัน route จริง ค่อยแก้ต่อ)
+## คำสั่งพี่ฆัง (2026-12-31) — DEV MODE ทำต่อให้เสร็จ
+**งาน:** หน้า Profile (MBA) ส่วน Sign in methods / Security → ปรับปรุง UX การเปลี่ยนรหัสผ่านให้เสร็จสมบูรณ์
+
+### สิ่งที่พี่ฆังสั่งให้เป็นรูปแบบ
+```
+Password
+Configured
+Old password ***___
+New password ***___
+Confirm new password ***___
+
+-Make sure it's at least 15 characters OR at least 8 characters including a number and a lowercase letter. Learn more.-
+
+ปุ่ม update password | ปุ่ม I forgot my password
+```
+
+### สถานะล่าสุด
+- แก้ UI form แล้วใน `00-PRODUCTS/Micro-Business-Admin/app/admin/profile/page.tsx` (commit MBA `b1765c6`, typecheck ผ่าน)
+- ปุ่ม `I forgot my password` ยังลิงก์ไป `/help` ชั่วคราว เพราะ MBA ยังไม่มี route `/forgot-password` จริง
+
+### DEV MODE ต้องทำต่อให้เสร็จ
+1. ทำ flow `I forgot my password` ให้ใช้งานได้จริงใน MBA (route/page + API ตามสถาปัตยกรรม MBA) หรือเชื่อมไป flow ที่ถูกต้องของระบบ
+2. ตรวจ UX จริงด้วยการคลิก/กรอกจริง (happy path + อย่างน้อย 2 unhappy path) และเก็บหลักฐาน screenshot
+3. ตรวจว่า validation message ตรงเงื่อนไขรหัสผ่าน (15 chars OR 8 chars including number+lowercase) และไม่โชว์ศัพท์เทคนิคผิดบริบท
+4. ห้ามแตะ Neon/Prod DB; ถ้าต้องแก้ schema/migration ให้ส่ง REPORT ไป `Developer-Team/qa-audit/AUDIT-Micro-Business-Admin/REPORTS` เท่านั้น
+5. อัปเดตเอกสารนี้เมื่อทำเสร็จ พร้อม commit hash + หลักฐาน
