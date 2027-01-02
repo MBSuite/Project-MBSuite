@@ -7,6 +7,8 @@
 > **อัปเดต 2026-12-25 (DEV+retest ปิดงาน):** Contacts new redirect, edit redirect, delete ใช้งานได้บน deployed; Promotions create แสดง notice+รายการบน deployed; Branches 409 แสดง error ชัดเจนบน deployed. ไม่มีค้างในรายการนี้. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
 >
 > **อัปเดต 2026-12-31 (ตรวจ drift โค้ด vs เอกสาร + แก้โค้ด):** ตรวจซ้ำ code จริงที่ `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` (git log ล่าสุด `55abc46`) — พบรันไทม์ DDL drift ใน `app/api/intl-sync/push/route.ts` (CREATE TABLE IF NOT EXISTS 3 จุด) และแก้แล้วโดยย้ายไป `migrations/add_intl_sync_tables.sql` + ลงทะเบียน bootstrap + route ใช้ read-only schema check (503 เมื่อขาด). ยังไม่ commit/push/ยังไม่รัน migration บน DB. Typecheck ผ่าน, `tests/intl-sync-gateway-auth.test.ts` 2/2 ผ่าน. Route pages (`page.tsx`) = 80 ไฟล์ ตรงกับ `Core-SITEMAP.md`.
+>
+> **อัปเดต 2027-01-03 (UAT financial E2E — มติพี่ฆัง, ทาง A):** นำเข้า FIN-01..FIN-04 จาก UAT staging financial E2E (2027-01-02) ลง 4 ไฟล์หลักแล้ว. มติพี่ฆัง: ไม่ถูก logic ต้องแก้; DEV แก้โค้ด + เก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย; UAT retest หลังแจ้ง build. ใบส่ง DEV: `REPORTS/2027-01-03-DEV-HANDOFF-FINANCIAL-PAYMENT-VALIDATION.md`. **สถานะรวม: เปิด (รอ DEV แก้ + retest)**.
 
 **วันที่ตรวจซ้ำ/แก้ไข:** 2026-10-23
 **วิธีตรวจ:** อ่านไฟล์จริงใน repository + `git diff` (ไม่เชื่อรายงาน `docs/AUDIT.md` เพียงอย่างเดียว) แล้วรัน typecheck/test
@@ -22,6 +24,15 @@
 | AUD-02 | Runtime code ทำ schema changes | ✅ ยืนยันครบ 5 จุด | ✅ แก้ครบ 5 จุด + 6 จุดนอกขอบเขต (รอบ 2) + แก้ drift intl-sync 2026-12-31 | เดิมไม่เหลือ DDL ในจุด AUD-02; ตรวจซ้ำ 2026-12-31 พบ drift ใน `app/api/intl-sync/push/route.ts` แล้วแก้โค้ดแล้ว (ย้ายไป migration + read-only schema check). ยังไม่ commit/ยังไม่รัน migration บน DB (ดูข้อ 112) |
 | AUD-03 | Migration เปลี่ยนชนิดคอลัมน์ใน bootstrap runner | ✅ ยืนยัน | ✅ แก้แล้ว | ถอดออกจาก runner + เพิ่มสคริปต์ตรวจแบบอ่านอย่างเดียว |
 | AUD-04 | เอกสารบทบาทไม่ตรงกัน | ✅ ยืนยัน | ✅ แก้แล้ว | `CORE_RULES.md` ตรงกับ `docs/RBAC_STANDARD.md` |
+
+## UAT Financial E2E 2027-01-02 (เปิด — รอ DEV แก้ + retest)
+
+| ID | รายการ | ตรวจพบแล้ว | แก้ไขแล้ว | หมายเหตุ |
+|---|---|---|---|---|
+| FIN-01 | รับเงิน 0 บาทแล้วใบแจ้งหนี้ถูกปิดเป็น "ชำระแล้ว" + ออกใบเสร็จ 0 บาท (Critical) | ✅ UAT staging จริง (invoice 21 / payment 15) | ❌ ยังไม่แก้ | ห้ามรับยอด <= 0; ห้ามปิดบิลถ้าเงินไม่ครบ; ห้ามสร้างใบเสร็จถ้าไม่ผ่านเงื่อนไข |
+| FIN-02 | กรอกยอดติดลบได้ (-500) คำนวณ VAT/ยอดสุทธิติดลบ; มี payment 16,17 เกิดขึ้น (Major) | ✅ UAT staging จริง | ❌ ยังไม่แก้ | กันค่าติดลบทั้งหน้าจอ/ระบบ; ตรวจ+กลับรายการ payment 16,17 แบบมีร่องรอย |
+| FIN-03 | กดบันทึกซ้ำแล้วเห็น error ดิบฐานข้อมูล `payments_payment_no_key` (Major) | ✅ UAT staging จริง | ❌ ยังไม่แก้ | กันกดซ้ำ + สร้างเลขที่รับเงินปลอดภัย + ข้อความไทยไม่เปิดเผย constraint |
+| FIN-04 | คำว่า "ยอดสุทธิ" คนละความหมาย (รายการ/ใบเสร็จก่อน VAT vs หน้าชำระ/พรีวิวรวม VAT) (Major) | ✅ UAT staging จริง | ❌ ยังไม่แก้ | ใช้นิยามเดียวกันทุกหน้า (ยอดก่อนภาษี/VAT/ยอดรวมทั้งสิ้น) |
 
 ---
 

@@ -15,6 +15,15 @@
 - ✅ ปิดแล้ว (deployed retest 2026-12-25): Promotions create แสดง success notice + รายการในตาราง (`_evidence__promotions-retest-no-result-2026-12-25.png`, network POST/GET 200)
 - ✅ ปิดแล้ว (deployed retest 2026-12-25): Branches QA01 แสดงในรายการ, POST ซ้ำได้ 409 และ UI แสดง error ชัดเจน (`_evidence__branches-list-shows-qa01-after-deploy.png`, `_evidence__branches-duplicate-409-error-shown-2026-12-25.png`)
 
+## ปัญหาใหม่ (2027-01-03, UAT financial E2E — ต้องแก้ก่อนปิด)
+- 🔴 **FIN-01 (Critical):** รับเงิน 0 บาทได้ แล้วใบแจ้งหนี้ 2,140 บาทถูกเปลี่ยนเป็น "ชำระแล้ว" พร้อมออกใบเสร็จ 0 บาท (invoice 21 / payment 15) — logic การเงินผิด
+- 🟠 **FIN-02 (Major):** กรอกยอดติดลบได้ (-500) ระบบคำนวณ VAT/ยอดสุทธิติดลบ และมี payment 16,17 เกิดขึ้น
+- 🟠 **FIN-03 (Major):** กดบันทึกซ้ำทำให้เห็นข้อความ error ดิบจากฐานข้อมูล (`payments_payment_no_key`)
+- 🟠 **FIN-04 (Major):** คำว่า "ยอดสุทธิ" ใช้คนละความหมายระหว่างรายการ/ใบเสร็จ (ก่อน VAT) กับหน้าพรีวิว/หน้าชำระ (รวม VAT)
+- หลักฐาน/รายละเอียด: `REPORTS/2027-01-02-ONLINE-FINANCIAL-E2E-ISSUES.md`, `REPORTS/2027-01-03-DEV-HANDOFF-FINANCIAL-PAYMENT-VALIDATION.md` (ใบส่ง DEV), รายงาน UAT `MBSuite-UAT-TESTER/reports/2027-01-02-ONLINE-FINANCIAL-E2E-SUITE.md`
+- มติพี่ฆัง 2027-01-03: "ไม่ถูก logic ต้องแก้" · (ก) **ทาง A = DEV Core นำเข้า 4 ไฟล์หลัก** (บันทึกแล้วในรอบนี้) · (ข) DEV ต้องแก้โค้ด + เก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย (ห้ามลบทิ้งเงียบ) · (ค) แก้เสร็จแล้วให้ UAT retest บน staging
+- สถานะ: **เปิด (รอ DEV แก้ + retest)** — ห้ามปิดจนมีหลักฐาน UAT retest ครบ (Happy/Unhappy/UX copy/Screenshot)
+
 ## หลักฐานบั๊ก
 - `_evidence__contact-new-after-save-still-on-form.png`
 - `_evidence__contact-edit-after-save-still-on-form.png`

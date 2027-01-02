@@ -5,6 +5,8 @@
 > **อัปเดต 2026-12-25 (DEV+retest ปิดงาน):** Contacts new redirect, edit redirect, delete ใช้งานได้บน deployed; Promotions create แสดง notice+รายการบน deployed; Branches 409 แสดง error ชัดเจนบน deployed. ไม่มีค้างในรายการนี้. ดู `AUDIT-CONTEXT.md` / `Core-SITEMAP.md`.
 >
 > **อัปเดต 2026-12-31 (ตรวจ drift โค้ด vs เอกสาร + แก้โค้ด):** ตรวจ code จริง `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` (git `55abc46`) — พบ DDL drift ใน `app/api/intl-sync/push/route.ts` และแก้แล้ว (ย้าย DDL ไป migration + read-only schema check). ยังไม่ commit/push/ยังไม่รัน migration บน DB. รายละเอียดดู `AUDIT-CONTEXT.md` / `AUDIT-CHECKLIST.md`.
+>
+> **อัปเดต 2027-01-03 (UAT financial E2E — มติพี่ฆัง):** พบปัญหาการเงิน Critical/Major `FIN-01..FIN-04` (รับเงิน 0 บาทแล้วใบแจ้งหนี้ถูกปิดเป็นชำระแล้ว, ยอดติดลบ, กดซ้ำแล้ว error ดิบ DB, คำว่า “ยอดสุทธิ” คนละความหมาย). มติพี่ฆัง: ไม่ถูก logic ต้องแก้; ทาง A = DEV Core นำเข้า 4 ไฟล์หลัก; DEV แก้โค้ดและเก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย; UAT retest หลังแจ้ง build. หลักฐาน/ใบส่งงาน: `REPORTS/2027-01-02-ONLINE-FINANCIAL-E2E-ISSUES.md`, `REPORTS/2027-01-03-DEV-HANDOFF-FINANCIAL-PAYMENT-VALIDATION.md`. **สถานะ: เปิด (รอ DEV แก้ + retest)**.
 
 > **สถานะการแก้ไขล่าสุด (2026-10-23):** ดู `AUDIT-CHECKLIST.md` — AUD-01, AUD-02, AUD-03, AUD-04 ตรวจซ้ำและแก้ไขแล้ว (รายละเอียด/ข้อค้างอยู่ในไฟล์นั้น)
 
@@ -15,6 +17,29 @@
 ## สรุปผล
 
 **สถานะ: ยังไม่ผ่านข้อกำหนดทั้งหมด — ควรแก้รายการในหัวข้อ Findings ก่อน sign-off**
+
+## Findings ใหม่ (2027-01-03, UAT financial E2E — เปิด)
+
+> มติพี่ฆัง 2027-01-03: ไม่ถูก logic ต้องแก้ · ทาง A (DEV Core นำเข้า 4 ไฟล์หลัก) · DEV แก้โค้ด + เก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย · UAT retest หลังแจ้ง build
+
+### FIN-01 — รับเงิน 0 บาทแล้วปิดใบแจ้งหนี้เป็น “ชำระแล้ว” (Critical)
+- หลักฐาน: invoice 21 / INV002 (2,140 บาท) ถูกเปลี่ยนเป็นชำระแล้วหลังบันทึกรับเงิน 0 บาท; ใบเสร็จ `RE-OBJ-INV002` (payment id 15) ยอด 0 บาท (`REPORTS/2027-01-02-ONLINE-FINANCIAL-E2E-ISSUES.md`)
+- ผลกระทบ: หนี้/รายได้/VAT ผิด ทั้งที่เงินไม่เข้า
+- แนวทาง: บล็อกยอด <= 0 ทั้งหน้าจอและฝั่งระบบ; ห้ามเปลี่ยนสถานะเป็นชำระแล้วถ้ายอดรับจริงไม่ครบ; ห้ามสร้างใบเสร็จเมื่อไม่ผ่านเงื่อนไข
+
+### FIN-02 — ยอดติดลบผ่านการตรวจและคำนวณผิด (Major)
+- หลักฐาน: กรอก -500 ได้, VAT/ยอดสุทธิติดลบ, มี payment id 16,17 เกิดขึ้น (ต้องตรวจตาราง payments)
+- แนวทาง: กันค่าติดลบทั้งหน้าจอและฝั่งระบบ; ตรวจ/กลับรายการ payment 16,17 แบบมีร่องรอย
+
+### FIN-03 — กดซ้ำทำให้เห็น error ดิบจากฐานข้อมูล (Major)
+- หลักฐาน: ซ้ำ INV002 แล้วเห็น `duplicate key value violates unique constraint "payments_payment_no_key"`
+- แนวทาง: กันกดซ้ำ + สร้างเลขที่รับเงินให้ปลอดภัย + แสดงข้อความไทยที่ไม่เปิดเผยชื่อ constraint
+
+### FIN-04 — คำว่า “ยอดสุทธิ” คนละความหมาย (Major)
+- หลักฐาน: รายการ/ใบเสร็จแสดงยอดก่อน VAT แต่หน้าพรีวิว/หน้าชำระใช้ยอดรวม VAT
+- แนวทาง: ใช้นิยามเดียวกันทุกหน้า (แยก “ยอดก่อนภาษี / VAT / ยอดรวมทั้งสิ้น” ให้ชัด)
+
+**ข้อมูลทดสอบค้าง staging (ต้องเก็บกวาดแบบมีร่องรอย):** invoice 20/21, payment 15/16/17/18 — ห้ามลบทิ้งเงียบ.
 
 ## Findings
 

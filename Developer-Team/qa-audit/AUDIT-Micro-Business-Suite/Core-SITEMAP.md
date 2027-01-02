@@ -5,13 +5,18 @@
 > ตรวจ drift 2026-12-31: เทียบ code จริง `/home/employee1/Workspace/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite` — จำนวน `app/**/page.tsx` = 80 ไฟล์ ตรงรายการ route ด้านล่าง (ไม่ได้ทดสอบ UI ใหม่รอบนี้).
 
 ## สรุป
-- รวม 80 route: ✅ 80 / ⚠️ 0
+- รวม 80 route: UI โหลดได้ 80/80 (สวีป 2026-12-25) · **แต่มีปัญหา logic การเงินเปิดใหม่ (2027-01-03, FIN-01..FIN-04) — ยังไม่ผ่าน UAT การเงิน**
 
 ## บั๊ก/ข้อผิดพลาดที่พบ (หลักฐาน)
 - **[ปิดแล้ว] Contacts/new redirect หลังบันทึก**: retest หลัง deploy 2026-12-25 — บันทึกแล้ว redirect ไป `/contacts` และเห็นรายการใหม่. หลักฐาน: `screenshots/_evidence__contact-new-redirect-works-2026-12-25.png`.
 - **[ปิดแล้ว] Contacts edit redirect + delete**: edit redirect กลับ `/contacts` บน deployed และปุ่มลบทำงาน (confirm + ลบจริง). หลักฐาน: `screenshots/_evidence__contact-edit-redirect-works-2026-12-25.png`, `screenshots/_evidence__contact-delete-works-2026-12-25.png`.
 - **[ปิดแล้ว] Promotions create feedback/รายการ**: สร้างสำเร็จ เห็น notice "สร้างโปรโมชันแล้ว" และแถว QA25 ในตาราง (deployed 2026-12-25). หลักฐาน: `screenshots/_evidence__promotions-retest-no-result-2026-12-25.png` (ภาพรวม), network POST 200 / GET 200.
 - **[ปิดแล้ว] Branches ซ้ำ QA01 ได้ 409 / UI แสดง error**: 500 เดิมปิดแล้ว. รีเทสต์ deployed 2026-12-25 พบ QA01 แสดงในรายการ, กดสร้างซ้ำได้ 409 และ UI แสดง "รหัสสาขา \"QA01\" มีอยู่ในบริษัทนี้แล้ว". หลักฐาน: `screenshots/_evidence__branches-list-shows-qa01-after-deploy.png`, `screenshots/_evidence__branches-duplicate-409-error-shown-2026-12-25.png`.
+- **[เปิด/CRITICAL] FIN-01 รับเงิน 0 บาทแล้วใบแจ้งหนี้ถูกปิดเป็น "ชำระแล้ว"** (staging 2027-01-02, U01): invoice 21 (2,140 บาท) กลายเป็นชำระแล้วหลังรับ 0 บาท; ออกใบเสร็จ `RE-OBJ-INV002` (payment 15) ยอด 0. หลักฐาน: `REPORTS/2027-01-02-ONLINE-FINANCIAL-E2E-ISSUES.md`, UAT evidence `suite-payment-zero-*.png/json`
+- **[เปิด/MAJOR] FIN-02 ยอดติดลบผ่านได้**: กรอก -500 ได้ คำนวณ VAT/ยอดสุทธิติดลบ; มี payment 16,17 เกิดขึ้น (ต้องตรวจ/กลับรายการแบบมีร่องรอย)
+- **[เปิด/MAJOR] FIN-03 กดซ้ำแล้ว error ดิบ DB**: `payments_payment_no_key`
+- **[เปิด/MAJOR] FIN-04 "ยอดสุทธิ" คนละความหมาย** (ก่อน VAT vs รวม VAT) บนรายการ/ใบเสร็จ/พรีวิว/หน้าชำระ
+- มติพี่ฆัง 2027-01-03: ไม่ถูก logic ต้องแก้ · ทาง A DEV Core นำเข้า 4 ไฟล์หลักแล้ว · DEV แก้โค้ด + เก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย · UAT retest หลังแจ้ง build. ใบส่ง DEV: `REPORTS/2027-01-03-DEV-HANDOFF-FINANCIAL-PAYMENT-VALIDATION.md`
 
 ## Route status
 
