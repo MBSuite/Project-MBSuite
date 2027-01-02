@@ -22,7 +22,7 @@
 - 🟠 **FIN-04 (Major):** คำว่า "ยอดสุทธิ" ใช้คนละความหมายระหว่างรายการ/ใบเสร็จ (ก่อน VAT) กับหน้าพรีวิว/หน้าชำระ (รวม VAT)
 - หลักฐาน/รายละเอียด: `REPORTS/2027-01-02-ONLINE-FINANCIAL-E2E-ISSUES.md`, `REPORTS/2027-01-03-DEV-HANDOFF-FINANCIAL-PAYMENT-VALIDATION.md` (ใบส่ง DEV), รายงาน UAT `MBSuite-UAT-TESTER/reports/2027-01-02-ONLINE-FINANCIAL-E2E-SUITE.md`
 - มติพี่ฆัง 2027-01-03: "ไม่ถูก logic ต้องแก้" · (ก) **ทาง A = DEV Core นำเข้า 4 ไฟล์หลัก** (บันทึกแล้วในรอบนี้) · (ข) DEV ต้องแก้โค้ด + เก็บกวาดรายการทดสอบค้างบน staging แบบมีร่องรอย (ห้ามลบทิ้งเงียบ) · (ค) แก้เสร็จแล้วให้ UAT retest บน staging
-- สถานะ: **เปิด (รอ DEV แก้ + retest)** — ห้ามปิดจนมีหลักฐาน UAT retest ครบ (Happy/Unhappy/UX copy/Screenshot)
+- สถานะ: **Dev Complete (รอ deploy + UAT retest)** — แก้โค้ด local ใน `00-PRODUCTS/Micro-Business-Suite` commit `e765ffc` (`typecheck` ผ่าน). **ยังไม่ได้เปิด UX/UI คลิกจริง** เพราะ env local ชี้ Neon production (`npm run db:target` = production) และต้องปฏิบัติตามกฎความปลอดภัย; ต้องทดสอบบน staging/disposable DB หลัง deploy. ยังต้องเก็บกวาดรายการทดสอบค้าง staging (invoice 20/21, payment 15/16/17/18) แบบมีร่องรอย.
 
 ## หลักฐานบั๊ก
 - `_evidence__contact-new-after-save-still-on-form.png`
