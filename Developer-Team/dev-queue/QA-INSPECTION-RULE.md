@@ -30,7 +30,7 @@
 
 ## วิธีปฏิบัติขั้นต่ำ (รอบตรวจ)
 
-- ใช้บัญชีทดสอบจาก `Developer-Team/README.md` เท่านั้น (ห้ามเดา/ห้ามใช้บัญชีที่ปิดแล้ว)
+- ใช้บัญชีทดสอบจาก `TEST-DATA-MASTER.md` ที่ root ของ MBSuite เท่านั้น (ชุดใน `Developer-Team/README.md` ถูกยกเลิกแล้วตั้งแต่ 2026-12-21; ห้ามเดา/ห้ามใช้บัญชีที่ปิดแล้ว)
 - เปิด browser จริง (Playwright/Chrome) ที่ viewport เดสก์ท็อป และ mobile (390px) เมื่อเกี่ยวข้อง
 - เก็บหลักฐานไว้ที่ `/tmp/opencode/ux-audit-YYYY-MM-DD/evidence/` (หรือ path ที่ระบุในรายงาน)
 - บันทึกผลคลิก/response ลงไฟล์ผลตรวจ (`results*.json`/log) คู่กับ screenshot
